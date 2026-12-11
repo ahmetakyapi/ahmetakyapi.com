@@ -137,13 +137,13 @@ export const projects: Project[] = [
     group: 'oyun',
     onlyDark: true,
     description:
-      'Tarayıcıda tek başına ya da oda koduyla en fazla dört kişi birlikte oynanan, piksel grafikli bir zindan oyunu. Savaşçı, Büyücü, Okçu ve Şifacı arasından sınıfını seçip on katlık bir zindana iniyorsun; 3, 5, 7 ve 8. katlarda birer boss, onuncu katta Demon bekliyor. Her kat yeniden üretiliyor, kata göre değişen kurallar, güçlendirilmiş canavarlar, yetenek seçimi ve dükkan da bir turu öncekinden ayırıyor.',
+      'Tarayıcıda tek başına, bot yoldaşlarla ya da oda koduyla en fazla dört kişi birlikte oynanan bir zindan oyunu. Altı sınıftan birini seçip Zephara\'nın on katına iniyorsun; yolda dört Bekçi ve beş hikâye boss\'u, en dipte Kral Karanmir bekliyor. Her kat yeniden üretiliyor; tılsımlarla build kuruyor, bulmaca ve gizli odalar buluyor, telefonda da aynı oyunu oynuyorsun. Sefer dışında Sonsuz Derinlik, Boss Koşusu, Kuşatma, Günlük ve Haftalık sefer, antrenman ve 1v1 / 2v2 düello dahil on iki mod var.',
     detail:
-      'Oyunun bütün mantığı Node sunucusunda saniyede 20 kez işleniyor; tarayıcı yalnız tuş ve eylem gönderiyor, gelen durumu Canvas\'a çiziyor. Haritalar BSP ile sunucuda üretiliyor ve odadaki herkese aynısı gidiyor. Ses efektlerinin hiçbiri dosya değil, Web Audio ile o an üretiliyor.',
-    tags: ['Next.js 14', 'Canvas', 'Socket.io', 'WebAudio', 'TypeScript'],
+      'Dövüşün bütün sonucu Node sunucusunda saniyede 20 kez hesaplanıyor; tarayıcı girdiyi gönderip durum farkından çiziyor, kendi kahramanını yerel tahminle anında oynatıyor. Durum keyframe ve delta olarak akıyor. Kahramanlar Canvas\'ta vektör çiziliyor, canavarlar açık lisanslı boyama görseller; sesin ve müziğin hiçbiri dosya değil, Web Audio ile o an üretiliyor. Denge sayıları botların oynadığı tohumlu boss dövüşü benzetimleriyle ölçülüyor.',
+    tags: ['Next.js 14', 'Socket.io', 'Canvas', 'WebAudio', 'TypeScript'],
     link: 'https://dungeon-mates.vercel.app',
     github: 'https://github.com/ahmetakyapi/dungeon-mates',
-    accent: '#a855f7',
+    accent: '#fb923c',
     badge: 'Canlı',
     featured: false,
     postSlug: 'bsp-ile-prosedurel-zindan-uretmek',

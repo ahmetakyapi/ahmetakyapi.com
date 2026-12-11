@@ -20,6 +20,9 @@ import RENDITIONS from './shot-renditions.json'
  *   (dev-starter-storybook.vercel.app; masaüstü Tanıtım sayfası, ikinci
  *   masaüstü ve telefon Pusula panosu, Signature paleti). 2 Kasım'daki
  *   çekimde masaüstü Giriş sayfasıydı; eskiden README afişi kapaktı.
+ * - dungeon-mates: 11 Aralık 2026'da yeniden çekildi: masaüstü ve telefon canlı
+ *   açılış sayfası (yeni "Arkadaşlarınla Zindana İn" açılışı), ikinci masaüstü yerel
+ *   derlemede dört kişilik dövüş (Minotor hücum hattı, ağır saldırı işareti).
  * - ahmetakyapi-com: henüz yok (yeni site bitince çekilecek); tipografik kapak.
  * - Küçük kopyalar (srcset adayları): her asıl dosyanın yanında
  *   `<görünüm>-<tema>.w<genişlik>.webp`, genişlikler shot-renditions.json'da.
