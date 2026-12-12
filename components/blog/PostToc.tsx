@@ -1,7 +1,6 @@
 import { ChevronDown, ListTree } from 'lucide-react'
 import { Inline } from './Inline'
 import type { PostSection } from './posts'
-import { TocSpy } from './TocSpy'
 
 /**
  * İçindekiler, iki biçimde ve ikisi de sunucuda basılı:
@@ -32,9 +31,9 @@ export function PostTocAside({ sections }: { sections: PostSection[] }) {
       <p className="post-toc-title">
         <ListTree aria-hidden="true" className="size-4 text-primary-ink" />
         Bu Yazıda
+        <span className="post-toc-progress" aria-hidden="true" />
       </p>
       <TocList sections={sections} />
-      <TocSpy ids={sections.map((s) => s.id)} />
     </nav>
   )
 }
@@ -44,7 +43,8 @@ export function PostTocInline({ sections }: { sections: PostSection[] }) {
   return (
     <details className="post-toc-m">
       <summary>
-        <span>Bu Yazıda</span>
+        <ListTree aria-hidden="true" />
+        <span className="post-toc-m-title">Bu Yazıda</span>
         <span className="post-toc-m-count">{sections.length} Bölüm</span>
         <ChevronDown aria-hidden="true" />
       </summary>

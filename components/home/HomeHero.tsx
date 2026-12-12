@@ -3,12 +3,13 @@ import Link from 'next/link'
 import { GlobeControls } from '@/components/home/GlobeControls'
 import { ContactLink } from '@/components/home/ContactLink'
 import { GlobeIsland } from '@/components/home/GlobeIsland'
-import { LocalTime } from '@/components/home/LocalTime'
+import { GlobeCityPicker, GlobeCityProvider } from '@/components/home/GlobeCity'
 import { PauseOffscreen } from '@/components/site/PauseOffscreen'
 import { PointerLight } from '@/components/site/PointerLight'
 import { splitLead } from '@/components/projects/project-text'
 import { ButtonLink } from '@/components/ui/Button'
 import type { HomeContent } from '@/lib/site-content'
+import '@/app/(site)/globe.css'
 
 /**
  * Hero: "Gece Mavisi" (3 Ekim 2026, sahibinin üç yön taslağından seçtiği).
@@ -27,6 +28,14 @@ import type { HomeContent } from '@/lib/site-content'
  * transform vermek onu boyama alanından çıkarıyor (globals.css → TUZAK).
  */
 export function HomeHero({ home }: { home: HomeContent }) {
+  return (
+    <GlobeCityProvider>
+      <HeroContent home={home} />
+    </GlobeCityProvider>
+  )
+}
+
+function HeroContent({ home }: { home: HomeContent }) {
   const { lead, rest } = splitLead(home.intro)
   return (
     <section aria-labelledby="hero-baslik" className="home-hero">
@@ -80,15 +89,9 @@ export function HomeHero({ home }: { home: HomeContent }) {
         </div>
       </div>
 
-      {/* Sahnenin alt kenarı (yalnız geniş ekranda): solda kürenin ev
-          şehri ve oradaki saat, sağda Hakkımda bağlantısı. */}
+      {/* Daha dar ya da alçak ekranda şehir seçici kürenin altına taşınır. */}
       <div className="home-hero-foot">
-        <p className="home-hero-place">
-          <span className="home-hero-dot" />
-          İstanbul
-          <span className="home-hero-sep">·</span>
-          <LocalTime />
-        </p>
+        <GlobeCityPicker />
         <Link href="/#hakkimda" className="home-hero-cue">
           Hakkımda
           <ArrowDown aria-hidden="true" />

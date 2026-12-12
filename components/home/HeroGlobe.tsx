@@ -1,6 +1,9 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { useGlobeCity } from './GlobeCity'
+import { localTime } from './LocalTime'
+import { CITIES, cityAt, nearestYaw, type City, type CityPoint } from './globe-cities'
 import { camera, flightPath, graticule, landPoints, radians, spherePoint, TAU, type Point } from './globe-geometry'
 
 /**
@@ -8,8 +11,7 @@ import { camera, flightPath, graticule, landPoints, radians, spherePoint, TAU, t
  * sürükleme bittiği yerde durur. Bağlantılar, nabızlar ve yörüngedeki ışık
  * ayrı bir katmanda ilerler. Açı sabitken harita yeniden hesaplanmaz.
  */
-const FOCUS = { lat: 41.01, lng: 28.98 }
-const HOME_YAW = -radians(FOCUS.lng)
+const HOME_YAW = -radians(CITIES[0].lng)
 const HOME_TILT = 0.55
 const TILT_LIMIT = 1.1
 const RADIUS_RATIO = 0.375
@@ -21,33 +23,8 @@ const LOCK_SLOP = 8
 const HOLD_MS = 220
 
 type Rgb = readonly [number, number, number]
-type City = {
-  name: string
-  lat: number
-  lng: number
-  /** İlk ton İstanbul'a, diğerleri mavi ailesine ayrıldı. */
-  tone: 0 | 1 | 2 | 3 | 4
-  size?: number
-  labelDir?: 'above' | 'below'
-}
-type Label = { x: number; y: number; w: number; h: number }
-type Marker = Point & { city: City; dot: number; label?: Label }
-
-const CITIES: City[] = [
-  { name: 'İstanbul', lat: FOCUS.lat, lng: FOCUS.lng, tone: 0, size: 6, labelDir: 'above' },
-  { name: 'New York', lat: 40.71, lng: -74.01, tone: 1, size: 4 },
-  { name: 'Tokyo', lat: 35.68, lng: 139.69, tone: 2, size: 4 },
-  { name: 'Londra', lat: 51.51, lng: -0.13, tone: 3, size: 3.5 },
-  { name: 'Sidney', lat: -33.87, lng: 151.21, tone: 4, size: 3.5 },
-  { name: 'Singapur', lat: 1.35, lng: 103.82, tone: 3, size: 3 },
-  { name: 'Dubai', lat: 25.2, lng: 55.27, tone: 1, size: 3.5 },
-  { name: 'Mumbai', lat: 19.07, lng: 72.88, tone: 2, size: 3, labelDir: 'below' },
-  { name: 'Seul', lat: 37.57, lng: 126.98, tone: 4, size: 3 },
-  { name: 'São Paulo', lat: -23.55, lng: -46.63, tone: 2, size: 3 },
-  { name: 'Meksiko', lat: 19.43, lng: -99.13, tone: 4, size: 3 },
-  { name: 'Johannesburg', lat: -26.2, lng: 28.04, tone: 1, size: 3 },
-  { name: 'Lagos', lat: 6.52, lng: 3.38, tone: 3, size: 2.5 },
-]
+type Label = NonNullable<CityPoint['label']>
+type Marker = CityPoint & { city: City; dot: number; selected: boolean }
 
 const ARCS = [
   { from: 0, to: 3 }, // İstanbul-Londra
@@ -68,7 +45,7 @@ const ARCS = [
 const cities = CITIES.map((city) => spherePoint(city.lat, city.lng))
 const routes = ARCS.map(({ from, to }) => ({
   ...flightPath(cities[from], cities[to]),
-  tone: CITIES[from].tone,
+  from, to,
 }))
 
 type Palette = {
@@ -123,15 +100,15 @@ function placeLabels(markers: Marker[], ctx: CanvasRenderingContext2D, size: num
     occupied.push({ x: x - r, y: y - r, w: 2 * r, h: 2 * r })
   }
   for (const marker of markers) {
-    const { x, y, city, z, dot } = marker
+    const { x, y, city, z, dot, selected } = marker
     marker.label = undefined
-    if (z <= 0.28 || (size < 220 && city.tone !== 0)) continue
+    if (z <= 0.28 || (size < 220 && !selected)) continue
     const w = Math.ceil(ctx.measureText(city.name).width) + 14
     const h = fontSize + 9
-    const gap = dot * 1.7 + (city.tone === 0 ? 6 : 4)
+    const gap = dot * 1.7 + (selected ? 6 : 4)
     // Dar ekranda Londra noktası İstanbul adının sol kenarına denk
     // gelebilir. Etiketi, şehir hâlâ altında kalacak kadar yana al.
-    const offsets = city.tone === 0 ? [0, w / 4, -w / 4] : [0]
+    const offsets = selected ? [0, w / 4, -w / 4, w / 2, -w / 2] : [0]
     for (const offset of offsets) {
       const left = x - w / 2 + offset
       for (const below of [city.labelDir === 'below', city.labelDir !== 'below']) {
@@ -279,37 +256,42 @@ function drawPacket(ctx: CanvasRenderingContext2D, points: Point[], phase: numbe
   ctx.globalAlpha = 1
 }
 
-function drawMarkers(ctx: CanvasRenderingContext2D, markers: Marker[], palette: Palette, time: number) {
-  for (const { city, dot, x, y, z } of markers) {
+function drawMarkers(ctx: CanvasRenderingContext2D, markers: Marker[], palette: Palette, time: number, hover: number) {
+  for (const { city, dot, x, y, z, selected } of markers) {
     if (z <= 0) continue
-    const color = palette.tones[city.tone]
-    const home = city.tone === 0
+    const color = palette.tones[selected ? 0 : city.tone]
     ctx.globalAlpha = clamp(z * 3)
+    if (markers[hover]?.city === city) {
+      circle(ctx, x, y, dot + 4)
+      ctx.strokeStyle = rgba(palette.star, 0.9)
+      ctx.lineWidth = 1.2
+      ctx.stroke()
+    }
     const pulse = (time / 3.1 + city.lat / 180 + 1) % 1
-    circle(ctx, x, y, dot * (1.6 + pulse * (home ? 3 : 2)))
-    ctx.strokeStyle = rgba(color, (1 - pulse) * (home ? 0.95 : 0.66))
-    ctx.lineWidth = home ? 1.3 : 0.9
+    circle(ctx, x, y, dot * (1.6 + pulse * (selected ? 3 : 2)))
+    ctx.strokeStyle = rgba(color, (1 - pulse) * (selected ? 0.95 : 0.66))
+    ctx.lineWidth = selected ? 1.3 : 0.9
     ctx.stroke()
     circle(ctx, x, y, dot)
     ctx.fillStyle = rgba(color, 1)
     ctx.fill()
-    ctx.strokeStyle = rgba(palette.star, home ? 0.86 : 0.55)
+    ctx.strokeStyle = rgba(palette.star, selected ? 0.86 : 0.55)
     ctx.stroke()
     circle(ctx, x, y, dot * 0.36)
     ctx.fillStyle = rgba(palette.star, 1)
     ctx.fill()
   }
-  for (const { label, city, z } of markers) {
+  for (const { label, city, z, selected } of markers) {
     if (!label) continue
     const { x, y, w, h } = label
-    const home = city.tone === 0
+    const highlighted = selected || markers[hover]?.city === city
     ctx.globalAlpha = clamp((z - 0.28) * 5)
     ctx.beginPath()
     ctx.roundRect(x, y, w, h, 7)
-    ctx.fillStyle = rgba(palette.labelBg, home ? 0.98 : 0.87)
+    ctx.fillStyle = rgba(palette.labelBg, selected ? 0.98 : 0.87)
     ctx.fill()
-    ctx.strokeStyle = rgba(palette.tones[city.tone], home ? 0.95 : 0.4)
-    ctx.lineWidth = home ? 1.3 : 0.8
+    ctx.strokeStyle = rgba(palette.tones[selected ? 0 : city.tone], highlighted ? 0.95 : 0.4)
+    ctx.lineWidth = highlighted ? 1.3 : 0.8
     ctx.stroke()
     ctx.fillStyle = rgba(palette.labelInk, 1)
     ctx.fillText(city.name, x + w / 2, y + h / 2)
@@ -318,6 +300,8 @@ function drawMarkers(ctx: CanvasRenderingContext2D, markers: Marker[], palette: 
 }
 
 export default function HeroGlobe() {
+  const { target, select } = useGlobeCity()
+  const focusCity = useRef<((index: number) => void) | null>(null)
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const statusRef = useRef<HTMLSpanElement>(null)
@@ -341,6 +325,8 @@ export default function HeroGlobe() {
     let lastFrame = 0
     let time = 0
     let announce = false
+    let active = 0
+    let hover = -1
     let yaw = HOME_YAW
     let tilt = HOME_TILT
     let dirty = true
@@ -348,7 +334,7 @@ export default function HeroGlobe() {
     let land: Point[] = []
     let tween: { startY: number; startX: number; endY: number; endX: number; start: number; duration: number } | null = null
     let tap: { x: number; y: number; start: number } | null = null
-    const markers: Marker[] = CITIES.map((city) => ({ city, dot: 0, ...point() }))
+    const markers: Marker[] = CITIES.map((city, i) => ({ city, dot: 0, selected: i === 0, ...point() }))
     const paths = routes.map(({ samples }) => samples.map(point))
 
     // Harita, ışık, siluet, yaylar, şehir konumları ve etiket kutuları
@@ -362,7 +348,8 @@ export default function HeroGlobe() {
       drawSphere(bg, center, radius, palette)
       drawMap(bg, project, land, size, palette)
 
-      for (const [index, { samples, tone }] of routes.entries()) {
+      for (const [index, { samples, from, to }] of routes.entries()) {
+        const tone = from === active || to === active ? 0 : CITIES[from].tone
         let started = false
         bg.beginPath()
         for (let i = 0; i < samples.length; i++) {
@@ -387,9 +374,9 @@ export default function HeroGlobe() {
       for (const [index, marker] of markers.entries()) {
         project(cities[index], marker)
         if (marker.z <= 0) continue
-        marker.dot = (marker.city.size ?? 3) * Math.max(0.76, size / 480)
+        marker.dot = (marker.selected ? 6 : marker.city.size ?? 3) * Math.max(0.76, size / 480)
         const { dot, x, y, city } = marker
-        const color = palette.tones[city.tone]
+        const color = palette.tones[marker.selected ? 0 : city.tone]
         const halo = bg.createRadialGradient(x, y, 0, x, y, dot * 5)
         halo.addColorStop(0, rgba(color, 0.48 * clamp(marker.z * 3)))
         halo.addColorStop(1, rgba(color, 0))
@@ -401,7 +388,7 @@ export default function HeroGlobe() {
       ctx.font = `600 ${labelSize}px ${palette.font}`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
-      placeLabels(markers, ctx, size, labelSize)
+      placeLabels([markers[active], ...markers.filter((m) => !m.selected)], ctx, size, labelSize)
       if (announce && !tween && statusRef.current) {
         const names = markers.filter((marker) => marker.z > 0.08).map(({ city }) => city.name)
         statusRef.current.textContent = names.length
@@ -436,7 +423,8 @@ export default function HeroGlobe() {
       ctx.stroke()
 
       for (let i = 0; i < routes.length; i++) {
-        const { tone, duration } = routes[i]
+        const { from, to, duration } = routes[i]
+        const tone = from === active || to === active ? 0 : CITIES[from].tone
         const phase = (time / duration + i * 0.618 + 0.32) % 1
         drawPacket(ctx, paths[i], phase, palette.tones[tone])
       }
@@ -453,7 +441,7 @@ export default function HeroGlobe() {
         }
         if (t > 1.2) tap = null
       }
-      drawMarkers(ctx, markers, palette, time)
+      drawMarkers(ctx, markers, palette, time, hover)
     }
 
     // 60 Hz'de zaman damgası yuvarlaması yüzünden kare düşmesin.
@@ -548,8 +536,15 @@ export default function HeroGlobe() {
     })
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-motion'] })
 
+    const setHover = (index: number) => {
+      if (index === hover) return
+      hover = index
+      canvas.toggleAttribute('data-city', index !== -1)
+      if (still && visible) draw()
+    }
+    const clearHover = () => setHover(-1)
     const moveTo = (endY: number, endX: number, duration: number) => {
-      announce = true
+      clearHover()
       if (still) {
         yaw = endY
         tilt = endX
@@ -559,26 +554,51 @@ export default function HeroGlobe() {
         run()
       }
     }
-    const reset = () => {
-      // Kullanıcı kaç tur çevirmiş olursa olsun İstanbul'a kısa yönden dön.
-      const delta = HOME_YAW - yaw
-      const turn = Math.atan2(Math.sin(delta), Math.cos(delta))
-      const distance = Math.hypot(turn, HOME_TILT - tilt)
+    focusCity.current = (index) => {
+      const city = CITIES[index]
+      if (!city) return
+      announce = false
+      markers[active].selected = false
+      active = index
+      markers[active].selected = true
+      const nextYaw = nearestYaw(yaw, city.lng)
+      // İstanbul'a dönerken ilk kompozisyonun açısını koru.
+      const nextTilt = index === 0 ? HOME_TILT : radians(city.lat)
+      const distance = Math.hypot(nextYaw - yaw, nextTilt - tilt)
+      if (statusRef.current) statusRef.current.textContent = `${city.name}, yerel saat ${localTime(city.zone)}.`
       if (distance < 0.001 && !still && !tween) {
-        tap = { x: markers[0].x, y: markers[0].y, start: time }
+        tap = { x: markers[index].x, y: markers[index].y, start: time }
+        invalidate()
         return
       }
-      moveTo(yaw + turn, HOME_TILT, 0.28 + 0.15 * distance)
+      tap = null
+      moveTo(nextYaw, nextTilt, 0.28 + 0.15 * distance)
     }
+    const reset = () => select({ index: 0 })
     const onKey = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return
+      if (event.key === 'PageUp' || event.key === 'PageDown') {
+        event.preventDefault()
+        const step = event.key === 'PageDown' ? 1 : -1
+        select({ index: (active + step + CITIES.length) % CITIES.length })
+        return
+      }
       const dx = Number(event.key === 'ArrowRight') - Number(event.key === 'ArrowLeft')
       const dy = Number(event.key === 'ArrowDown') - Number(event.key === 'ArrowUp')
       if (!dx && !dy && event.key !== 'Home') return
       event.preventDefault()
       if (event.key === 'Home') return reset()
       const nextX = (tween?.endX ?? tilt) + dy * radians(10)
+      announce = true
       moveTo((tween?.endY ?? yaw) + dx * radians(15), clamp(nextX, -TILT_LIMIT, TILT_LIMIT), 0.23)
+    }
+
+    // Tuvalin kendi çözünürlüğü 560'ta sınırlı. CSS boyutu değişse de
+    // dokunma alanı ekranda aynı kalır.
+    const position = (event: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect()
+      const scale = size / rect.width
+      return { x: (event.clientX - rect.left) * scale, y: (event.clientY - rect.top) * scale, scale }
     }
 
     const s = {
@@ -619,8 +639,8 @@ export default function HeroGlobe() {
         startDrag(event.pointerId)
         return
       }
-      const rect = canvas.getBoundingClientRect()
-      const onDisc = Math.hypot(event.clientX - rect.left - size / 2, event.clientY - rect.top - size / 2) <= size * RADIUS_RATIO
+      const { x, y } = position(event)
+      const onDisc = Math.hypot(x - size / 2, y - size / 2) <= size * RADIUS_RATIO
       if (!onDisc) return
       const id = event.pointerId
       s.holdTimer = window.setTimeout(() => {
@@ -635,6 +655,7 @@ export default function HeroGlobe() {
       s.holdTimer = 0
     }
     const startDrag = (pointerId: number) => {
+      clearHover()
       tween = null
       announce = false
       s.dragging = true
@@ -649,10 +670,14 @@ export default function HeroGlobe() {
       if (s.dragging && event.touches.length === 1 && event.cancelable) event.preventDefault()
     }
     const onMove = (event: PointerEvent) => {
-      // Basılı değilken hareket yok sayılır. Önceden fareyle yalnız üzerine
-      // gelmek de küreyi döndürüyordu: başlangıç noktası 0'da kaldığı için
-      // ilk harekette yön kararı verilip sürükleme başlıyordu (4 Ekim 2026).
-      if (!s.pressed || !event.isPrimary) return
+      if (!event.isPrimary) return
+      if (!s.pressed) {
+        if (event.pointerType === 'mouse' && !tween) {
+          const { x, y, scale } = position(event)
+          setHover(cityAt(markers, x, y, 12 * scale))
+        }
+        return
+      }
       const totalX = event.clientX - s.startX
       const totalY = event.clientY - s.startY
       if (Math.hypot(totalX, totalY) > TAP_SLOP) s.moved = true
@@ -663,7 +688,7 @@ export default function HeroGlobe() {
         if (s.lock === 'page') return
         startDrag(event.pointerId)
       }
-      if (!s.dragging) return
+      if (!s.dragging || !s.moved) return
       const dx = event.clientX - s.lastX
       const dy = event.clientY - s.lastY
       // Merkezdeki yüzey, ekranın boyutundan bağımsız olarak parmağı izler.
@@ -684,11 +709,11 @@ export default function HeroGlobe() {
       delete canvas.dataset.dragging
     }
     const onClick = (event: MouseEvent) => {
-      if (still || s.moved) return
-      const rect = canvas.getBoundingClientRect()
-      const x = event.clientX - rect.left
-      const y = event.clientY - rect.top
-      if (Math.hypot(x - size / 2, y - size / 2) > size * RADIUS_RATIO) return
+      if (s.moved) return
+      const { x, y, scale } = position(event)
+      const index = cityAt(markers, x, y, (s.touch ? 22 : 12) * scale)
+      if (index >= 0) return select({ index })
+      if (still || Math.hypot(x - size / 2, y - size / 2) > size * RADIUS_RATIO) return
       tap = { x, y, start: time }
     }
 
@@ -696,6 +721,7 @@ export default function HeroGlobe() {
     canvas.addEventListener('globe:reset', reset)
     canvas.addEventListener('pointerdown', onDown)
     canvas.addEventListener('pointermove', onMove)
+    canvas.addEventListener('pointerleave', clearHover)
     canvas.addEventListener('pointerup', onUp)
     // Kürenin dışında bırakılan parmak/fare da basılı durumu bitirir.
     window.addEventListener('pointerup', onUp)
@@ -705,6 +731,7 @@ export default function HeroGlobe() {
     canvas.addEventListener('touchmove', onTouchMove, { passive: false })
 
     return () => {
+      focusCity.current = null
       pause()
       motionQuery.removeEventListener('change', onMotionChange)
       document.fonts?.removeEventListener('loadingdone', invalidate)
@@ -716,6 +743,7 @@ export default function HeroGlobe() {
       canvas.removeEventListener('globe:reset', reset)
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointermove', onMove)
+      canvas.removeEventListener('pointerleave', clearHover)
       canvas.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointerup', onUp)
       canvas.removeEventListener('pointercancel', onUp)
@@ -724,7 +752,11 @@ export default function HeroGlobe() {
       canvas.removeEventListener('touchmove', onTouchMove)
       clearHold()
     }
-  }, [])
+  }, [select])
+
+  useEffect(() => {
+    if (target) focusCity.current?.(target.index)
+  }, [target])
 
   return (
     <div ref={boxRef} className="size-full">
@@ -732,8 +764,8 @@ export default function HeroGlobe() {
         ref={canvasRef}
         tabIndex={0}
         role="application"
-        aria-label="Şehir bağlantılarını gösteren dünya küresi. Ok tuşlarıyla döndür, Home tuşuyla İstanbul’a dön."
-        aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home"
+        aria-label="Dünya küresi. Ok tuşlarıyla döndür, Page Up ve Page Down ile şehir seç, Home ile İstanbul’a dön."
+        aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight PageUp PageDown Home"
         className="home-globe-canvas"
       />
       <span ref={statusRef} role="status" className="sr-only" />

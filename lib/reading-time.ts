@@ -23,6 +23,8 @@ function blockWords(block: Block): { words: number; codeLines: number } {
     case 'quote':
     case 'callout':
       return { words: countWords(block.text), codeLines: 0 }
+    case 'figure':
+      return { words: countWords(block.caption), codeLines: 0 }
     case 'ul':
     case 'ol':
       return { words: block.items.reduce((n, item) => n + countWords(item), 0), codeLines: 0 }
@@ -84,4 +86,10 @@ export function formatPostDate(dateStr: string): string {
     year: 'numeric',
     timeZone: 'UTC',
   })
+}
+
+/** İçerik tarihleri Türkiye takvimine göre tutuluyor. Gece yarısıyla
+ * 03.00 arasında yayımlanan yazı RSS'te gelecekte görünmesin. */
+export function postDate(date: string): Date {
+  return new Date(`${date}T00:00:00+03:00`)
 }

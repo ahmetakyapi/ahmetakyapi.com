@@ -4,8 +4,8 @@ import { CopyCode } from './CopyCode'
 
 /**
  * Kod bloğu, sunucuda boyanır: CodeHighlight artık istemci paketinde değil.
- * Başlık satırında dosya yolu (yoksa dil) ve kopyala butonu; gövde
- * yatayda kayar, satır kırılmaz (kodda kırılan satır yanlış okunur).
+ * Başlıkta dosya yolu (yoksa dil), satır kaydırma ve kopyalama.
+ * Satır kaydırma açılmadıkça kodun özgün satırları korunur.
  */
 export function CodeBlock({ lang, text, file }: { lang: string; text: string; file?: string }) {
   return (

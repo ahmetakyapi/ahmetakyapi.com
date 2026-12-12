@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react'
 
 /**
- * İstanbul'da şimdiki saat ("15:42"), dakikada bir yenilenir.
+ * Seçili şehirde şimdiki saat ("15:42"), dakikada bir yenilenir.
  *
  * Sayfa statik: sunucu saati bilemez, ilk boyamada yer tutucu (`--:--`)
  * basılır ve istemci kendi saatini koyar. Hidrasyon farkı yok:
@@ -11,12 +11,21 @@ import { useSyncExternalStore } from 'react'
  * kullanır, sonra istemcininkine geçer. Zamanlayıcı dakikanın başına
  * hizalanır; saniyede bir değil, dakikada bir çalışır.
  */
-const FORMAT = new Intl.DateTimeFormat('tr-TR', {
-  timeZone: 'Europe/Istanbul',
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23',
-})
+const clocks = new Map<string, Intl.DateTimeFormat>()
+
+export function localTime(zone = 'Europe/Istanbul') {
+  let clock = clocks.get(zone)
+  if (!clock) {
+    clock = new Intl.DateTimeFormat('tr-TR', {
+      timeZone: zone,
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    })
+    clocks.set(zone, clock)
+  }
+  return clock.format(Date.now())
+}
 
 function subscribe(onChange: () => void) {
   let timer: ReturnType<typeof setTimeout>
@@ -28,14 +37,12 @@ function subscribe(onChange: () => void) {
   return () => clearTimeout(timer)
 }
 
-/* Dakika içinde aynı dizeyi döndürür: React gereksiz çizim yapmaz. */
-const snapshot = () => FORMAT.format(Date.now())
 const serverSnapshot = () => null
 
-export function LocalTime({ className }: { className?: string }) {
-  const time = useSyncExternalStore(subscribe, snapshot, serverSnapshot)
+export function LocalTime({ zone, id }: { zone?: string; id?: string }) {
+  const time = useSyncExternalStore(subscribe, () => localTime(zone), serverSnapshot)
   return (
-    <time className={className} suppressHydrationWarning>
+    <time id={id}>
       {time ?? '--:--'}
     </time>
   )
@@ -44,7 +51,7 @@ export function LocalTime({ className }: { className?: string }) {
 /** Kadranın merkezi (0, 0). Sunucuda saat bilinmediği için ibreler
  * yalnızca yerel saat hazır olduğunda çizilir. Saniye döngüsü gerekmez. */
 export function ClockHands() {
-  const time = useSyncExternalStore(subscribe, snapshot, serverSnapshot)
+  const time = useSyncExternalStore(subscribe, localTime, serverSnapshot)
   if (!time) return null
   const [hours, minutes] = time.split(':').map(Number)
   return (

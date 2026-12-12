@@ -3,24 +3,25 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'firebase-realtime-chat-uygulamasi',
   tag: 'Gerçek Zamanlı',
-  title: "İlk Sohbet Uygulamam: 2021'den Bugüne Ne Değişti",
+  title: 'İlk Sohbet Uygulamamdan Karalama’ya Beş Yıl',
   excerpt:
-    "2021'de yazdığım ilk sohbet uygulamasının sunucusu on beş satırdı ve mesajın kimden geldiğini tarayıcı söylüyordu. Beş yıl sonra bir çizim oyununda aynı soruya bambaşka bir cevap verdim.",
+    '2021’de yazdığım sohbette mesajın sahibini tarayıcı söylüyordu. Beş yıl sonra Karalama’da tek bir kelimeyi gizli tutmak, sunucuya bakışımı değiştirdi.',
   date: '2026-05-16',
+  updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: "Haziran 2021'de ilk sohbet uygulamamı yazdım: React ile bir arayüz, Express ve Socket.io ile bir sunucu. Mesaj yazıyorsun, aynı sayfayı açmış herkes anında görüyor. Sunucu on beş satırdı ve tek bir iş yapıyordu: gelen her mesajı herkese geri yollamak. Mesajın kimden geldiğini ise tarayıcı söylüyordu. Beş yıl sonra Karalama'yı yazarken aynı soruya bambaşka bir cevap verdim ve bu yazı o iki cevabın karşılaştırması.",
+      text: 'Haziran 2021’de React, Express ve Socket.IO ile ilk sohbet uygulamamı yazdım. Bir sekmeye mesaj yazıp ötekinde belirdiğini görünce iş tamam sanmıştım. Yıllar sonra kodu açtığımda gözüme bir satır takıldı. Sunucu her tarayıcıya bağlantı kimliğini gönderiyor, ardından mesajı kimin yazdığını öğrenmek için aynı kimliği tarayıcıdan geri istiyordu.',
     },
     {
       type: 'p',
-      text: 'Eski kodu yeniden açmak biraz utandırıcı, biraz da öğretici. O dönem öğrenmek için yazdığım iki küçük projeye bugünkü gözle bakınca, aradaki farkın teknoloji değil tek bir soru olduğunu gördüm: kararı kim veriyor?',
+      text: 'Karalama’yı yazarken benzer bir soruyla tekrar karşılaştım. Bu kez mesajın kime ait olduğunu doğru belirlemek, oyunun puanını da etkiliyordu.',
     },
 
     { type: 'h2', text: 'Sunucu Yalnızca Yankı Yapıyordu' },
     {
       type: 'p',
-      text: 'Sunucunun tamamı buydu:',
+      text: 'Eski projede sunucunun sohbetle ilgili kısmı altı satıra sığıyordu.',
     },
     {
       type: 'code',
@@ -35,7 +36,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bağlanan her tarayıcıya kendi kimliğini söylüyor, sonra gelen mesajı olduğu gibi herkese yayıyor. Tarayıcı tarafı mesajı şöyle kuruyordu:',
+      text: 'Yeni bağlantıya `socket.id` değerini veriyorum. Sonra o bağlantıdan gelen mesajı olduğu gibi herkese iletiyorum. Sıra tarayıcıdaki `sendMessage` fonksiyonuna gelince işin tuhaflığı ortaya çıkıyor.',
     },
     {
       type: 'code',
@@ -50,13 +51,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Mesajın sahibini tarayıcı yazıyor. Sunucu gerçek kimliği zaten biliyordu, elinin altındaydı, ama kullanmıyordu. Mesajın ekranda sağa mı sola mı düşeceğine de yine tarayıcı karar veriyordu. Yani biri başkasının kimliğiyle mesaj atsaydı, o mesaj karşı tarafın ekranında sanki kendi yazmış gibi görünürdü. Uygulama yine de çalışıyordu; sohbette herkes kendi adıyla yazdığı sürece kimin haklı olduğuna karar verecek bir sunucuya gerek kalmıyor.',
+      text: 'Mesaj balonunun sağda mı solda mı görüneceği `id` alanına bağlıydı. Bu alan yanlışsa bir başkasının yazdığı mesaj benim ekranımda kendi mesajım gibi görünebilirdi. Sunucu hangi bağlantıdan mesaj aldığını zaten biliyordu. O bilgiyi yayınladığım mesaja eklemeyi düşünmemiştim.',
     },
 
     { type: 'h2', text: 'Bir Ay Önce: Firebase' },
     {
       type: 'p',
-      text: "Bundan bir ay önce de React, Tailwind ve Firebase ile bir Twitter klonu yazmıştım. Orada hiç sunucu kodu yoktu; tarayıcı doğrudan Firestore'a yazıyor, akışı da oradan dinliyordu.",
+      text: 'Mayıs 2021’de de React, Tailwind ve Firebase ile küçük bir Twitter kopyası yapmıştım. Tarayıcı doğrudan Firestore’a yazıyor, yeni gönderileri de oradan dinliyordu.',
     },
     {
       type: 'code',
@@ -71,17 +72,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: "Burada da kim olduğunu tarayıcı söylüyor; adım ve kullanıcı adım koda gömülü. Kimin yazabileceğine karar verecek tek yer Firestore'un güvenlik kurallarıydı ve depoda kural dosyası yok. Sunucunun karar verdiği tek şey zamandı: zaman damgası sunucudan geldiği için sıralama tarayıcının saatine kalmıyordu.",
+      text: 'Bu kez adımı ve kullanıcı adımı doğrudan koda yazmışım. Depoda Firestore kurallarına ait bir dosya bulamadım, dolayısıyla o gün kimlerin yazma izni olduğunu bu koda bakarak söyleyemiyorum. Tarih konusunda ise çok daha dikkatli davranmışım.',
     },
     {
       type: 'quote',
-      text: "2021'deki iki projemde sunucunun karar verdiği tek şey saatti. Birinde o bile değil.",
+      text: 'Gönderinin saatini sunucudan almışım. Yazarın adınıysa daha uygulama açılmadan ben doldurmuşum.',
     },
 
     { type: 'h2', text: 'Beş Yıl Sonra: Karalama' },
     {
       type: 'p',
-      text: 'Karalama arkadaşlarla oynanan bir çizim ve tahmin oyunu. Orada bu soru en baştan karşıma çıktı, çünkü oyunun kendisi üç karara dayanıyor: tahmin doğru mu, cevabı kim biliyor, puanı kim veriyor. Üçünün de cevabı sunucu.',
+      text: 'Karalama’da bir kişi çiziyor, diğerleri sohbet kutusuna tahminlerini yazıyor. Her mesajda önce turun hangi aşamada olduğuna, sonra da tahmini yapan kişinin o turda çizim yapıp yapmadığına bakıyorum.',
     },
     {
       type: 'code',
@@ -102,36 +103,36 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: "Tahmin sohbetten düz metin olarak geliyor ve oyuncunun kimliği mesajın içinden değil, bağlantının kendisinden okunuyor. Kelime tahmin edenlere tur boyunca hiç gönderilmiyor; onlara yalnızca ipucu ve harf sayısı gidiyor. Puanı da sunucu hesaplıyor. 2021'de tarayıcının yazdığı kimlik alanının yerini burada bağlantının kimliği aldı.",
+      text: 'Sunucu, tahmini gönderen bağlantıyı odadaki oyuncuyla eşleştirip `playerId` değerini bu fonksiyona geçiriyor. Tahmin yapanlar ipucunu ve harf sayısını görebiliyor. Asıl kelimeyi çizene yolluyorum. Tahminle cevabı karşılaştıran ve doğruysa puanı hesaplayan kod sunucuda kalıyor.',
     },
 
     { type: 'h2', text: "Firebase'de Aynısı Nasıl Olurdu" },
     {
       type: 'p',
-      text: 'Firebase\'de veritabanı veriyi tutar, karar vermez. Güvenlik kuralları "bu kullanıcı kendi adına mı yazıyor" sorusunu cevaplayabilir; Twitter klonunda eksik olan da buydu. "Bu tahmin doğru mu" sorusu başka. Doğru cevap okunabilir bir yerde duruyorsa tarayıcı onu okur. Okunamaz bir yere koyarsan, karşılaştırmayı yapacak bir sunucu fonksiyonu gerekir. Sonunda yine sunucu kodu yazıyorsun, sadece başka bir yerde.',
+      text: 'Bugün o ilk akışı Firebase ile kursam önce oturum açan kullanıcıyla gönderinin yazarını nasıl eşleştireceğimi düşünürdüm. Karalama için bir adım daha gerekirdi. Tahminleri karşılaştıran ve puanı hesaplayan kodu sunucuda çalıştırır, oyuncuların dinlediği akışa sadece görmeleri gereken sonucu yazardım.',
     },
 
     { type: 'h2', text: 'Bugün Hangisini Seçerdim' },
     {
       type: 'p',
-      text: 'Artık tek bir soruya bakıyorum: sunucu, tarayıcının bilmemesi gereken bir şey tutuyor mu?',
+      text: 'Seçim yaparken önce bir mesajın izlediği yolu çiziyorum. Kimler görebilir, kimler değiştirebilir ve yayınlanmadan önce hangi kararların verilmesi gerekir?',
     },
     {
       type: 'steps',
       items: [
         {
-          title: 'Tutmuyorsa, Hazır Bir Gerçek Zamanlı Veritabanı',
-          text: 'Sohbet, bildirim, canlı sayaç, ortak liste. Herkes her şeyi görebilir; kurallar yalnızca kimin neyi yazabileceğini sınırlar. Böyle bir işte kendi sunucunu yazmak boşa emek.',
+          title: 'Ortak veriyi güncel tutmak',
+          text: 'Bir ekip listesindeki değişiklikleri yetkili kişilere anında göstermek istiyorsam gerçek zamanlı bir veritabanıyla başlardım.',
         },
         {
-          title: 'Tutuyorsa, Kendi Sunucun',
-          text: 'Oyun mantığı, gizli kalması gereken bilgi, sunucuda işleyen zamanlayıcı, hileye karşı kontrol. Kararı veren kod senin elinde olmalı.',
+          title: 'Oyun kurallarını uygulamak',
+          text: 'Karalama’da süre, gizli kelime, çizen oyuncu ve puan hesabı birbirine bağlı. Bu kararları odanın durumunu yöneten aynı sınıfta takip etmek bana daha kolay geliyor.',
         },
       ],
     },
     {
       type: 'p',
-      text: "2021'deki iki projede bu soruya verilmiş bir cevap yok. İkisi de çalıştı, çünkü ikisinde de saklanacak bir şey yoktu. Karalama'da saklanması gereken ilk şey bir kelimeydi ve sunucu o kelimenin etrafında kuruldu. Bir sonraki projede saklanacak şeyin ne olacağını henüz bilmiyorum; bu kez onu kodun ilk gününde görmek istiyorum.",
+      text: 'İlk sohbeti yeniden yazsam tarayıcıdan yalnızca mesaj metnini alırdım. Mesajın yanına kimin gönderdiğini eklemek, sunucunun o altı satırda atladığı işti.',
     },
   ],
 }

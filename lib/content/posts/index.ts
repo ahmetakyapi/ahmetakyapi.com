@@ -1,6 +1,7 @@
 import { typeset } from '@/lib/typeset'
 import type { BlogPost } from '../types'
 
+import sekSek from './sek-sek-sehirleri-oyuna-cevirmek'
 import acilisZili from './acilis-zili-nasil-yapildi'
 import acilisZiliYuzde from './acilis-zili-abd-borsalarini-takip'
 import spoilerWiki from './spoiler-vermeyen-wiki'
@@ -23,6 +24,7 @@ import firebase from './firebase-realtime-chat-uygulamasi'
  * değişmez, dönüşüm burada bir kez yapılır.
  */
 export const blogPosts: BlogPost[] = [
+  sekSek,
   acilisZiliYuzde,
   acilisZili,
   spoilerWiki,

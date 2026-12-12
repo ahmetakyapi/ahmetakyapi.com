@@ -8,12 +8,12 @@ import './blog.css'
 export const metadata: Metadata = {
   title: 'Blog',
   description:
-    'Projelerimi anlatan yazılar: ne yaptım, nasıl kurdum ve hangi kararı neden verdim. Borsa takibi, klinik paneller, çok oyunculu oyunlar ve bu sitenin kendisi.',
+    'Bir platform oyununda zıplama süresinden bir borsa takviminin doğru saati göstermesine kadar, geliştirdiğim ürünlerin tasarım ve yazılım hikâyeleri.',
   alternates: { ...ALTERNATES_BASE, canonical: '/blog' },
   openGraph: {
     ...OPEN_GRAPH_BASE,
     title: 'Blog · Ahmet Akyapı',
-    description: 'Projelerimi anlatan yazılar: ne yaptım, nasıl kurdum, neyi neden seçtim.',
+    description: 'Web uygulamaları ve oyunlar geliştirirken aldığım kararlar, denemelerim ve öğrendiklerim.',
     url: '/blog',
   },
 }

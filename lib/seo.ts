@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { postDate } from '@/lib/reading-time'
 import type { BlogPost, Project } from '@/lib/content/types'
 import { EMAIL, JOB_TITLE, SOCIAL_LINKS } from '@/lib/nav'
 
@@ -22,7 +23,7 @@ export const TWITTER = '@ahmetakyapi'
 /** Site adı ve başlık şablonunun soneki (`%s · Ahmet Akyapı`). */
 export const SITE_NAME = AUTHOR
 export const SITE_DESCRIPTION =
-  'Full-Stack & AI Developer. Next.js, TypeScript, Postgres ve Claude API ile uçtan uca web ürünleri geliştiriyorum; yaptıklarımın nasıl yapıldığını da yazıyorum.'
+  'Ahmet Akyapı’nın kişisel sitesi. Açılış Zili, DigyNotes ve Sek-Sek’i keşfet. Web uygulamaları, yapay zekâ ve oyun tasarımı üzerine yazıları oku.'
 
 /*
  * Metadata TABANLARI. Next metadata'yı üst anahtar bazında sığ birleştirir:
@@ -169,14 +170,14 @@ export function blogListJsonLd(posts: BlogPost[]) {
       '@type': 'BlogPosting',
       headline: post.title,
       url: abs(`/blog/${post.slug}`),
-      datePublished: new Date(post.date).toISOString(),
+      datePublished: postDate(post.date).toISOString(),
       keywords: post.tag,
     })),
   }
 }
 
 export function blogPostingJsonLd(post: BlogPost) {
-  const published = new Date(post.date).toISOString()
+  const published = postDate(post.date).toISOString()
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -186,9 +187,7 @@ export function blogPostingJsonLd(post: BlogPost) {
     mainEntityOfPage: { '@type': 'WebPage', '@id': abs(`/blog/${post.slug}`) },
     image: abs(postOgImagePath(post.slug)),
     datePublished: published,
-    /* Yazıların ayrı bir güncellenme tarihi tutulmuyor; uydurmak yerine
-       yayın tarihi. Alan eklenirse burası onu okumalı. */
-    dateModified: published,
+    dateModified: post.updated ? postDate(post.updated).toISOString() : published,
     inLanguage: 'tr-TR',
     keywords: post.tag,
     author: { '@type': 'Person', name: AUTHOR, url: SITE_URL },

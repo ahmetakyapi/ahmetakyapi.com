@@ -1,3 +1,4 @@
+import { postDate } from '@/lib/reading-time'
 import { postsByDate } from '@/components/blog/posts'
 import { FEED_GUID_ORIGIN, SITE_NAME, SITE_URL } from '@/lib/seo'
 
@@ -16,9 +17,8 @@ export const dynamic = 'force-static'
 export function GET() {
   /* Yeniden eskiye; sıra dizinle aynı kaynaktan (components/blog/posts.ts). */
   const posts = postsByDate
-  /* `lastBuildDate` en yeni yazının tarihi: derleme anı her derlemede
-     değişip okuyuculara "yeni bir şey var" dedirtiyordu. */
-  const lastBuild = posts[0] ? new Date(posts[0].date) : new Date(0)
+  // Feed yalnızca bir yazı yayımlandığında veya düzenlendiğinde yenilenir.
+  const lastBuild = new Date(Math.max(0, ...posts.map((post) => postDate(post.updated ?? post.date).getTime())))
 
   const items = posts
     .map(
@@ -27,7 +27,7 @@ export function GET() {
       <title>${escapeXml(p.title)}</title>
       <link>${SITE_URL}/blog/${p.slug}</link>
       <guid isPermaLink="true">${FEED_GUID_ORIGIN}/blog/${p.slug}</guid>
-      <pubDate>${new Date(p.date).toUTCString()}</pubDate>
+      <pubDate>${postDate(p.date).toUTCString()}</pubDate>
       <category>${escapeXml(p.tag)}</category>
       <description>${escapeXml(p.excerpt)}</description>
     </item>`,
@@ -40,7 +40,7 @@ export function GET() {
     <title>${escapeXml(`Blog · ${SITE_NAME}`)}</title>
     <link>${SITE_URL}/blog</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>Projelerimi anlatan yazılar: ne yaptım, nasıl kurdum ve hangi kararı neden verdim.</description>
+    <description>Geliştirdiğim uygulamaların ve oyunların tasarım hikâyeleri.</description>
     <language>tr-TR</language>
     <lastBuildDate>${lastBuild.toUTCString()}</lastBuildDate>${items}
   </channel>

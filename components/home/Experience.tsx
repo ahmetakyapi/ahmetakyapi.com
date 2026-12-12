@@ -16,7 +16,7 @@ import type { HomeContent } from '@/lib/site-content'
  *
  * Sağ kart ("Kendi Ürünlerim") 4 Ekim 2026'da sıfırdan kuruldu. Önceki
  * denemeler (dev rakam + ikonlu haplar; pirinç tonlu kart; lacivert "kasa";
- * arkada solan eğik mozaik) hep aynı yerde takıldı: kart 13 gerçek ürünü
+ * arkada solan eğik mozaik) hep aynı yerde takıldı: kart gerçek ürünleri
  * anlatacakken içinde ya yalnız sayılar ya da yarı saydam, okunmayan
  * kapaklar vardı. Şimdi kartın ortası bir FİLM ŞERİDİ: iki sıra net kapak,
  * ters yönde yavaşça akıyor, her kapağın altında projenin adı (home.css →
@@ -30,7 +30,7 @@ import type { HomeContent } from '@/lib/site-content'
 const DOMAINS = {
   Finans: ['Finansal Takip', 'Finans'],
   Sağlık: ['Klinik SaaS', 'Klinik Panel'],
-  Oyun: ['Günlük Oyun', 'Çok Oyunculu Oyun'],
+  Oyun: ['Platform Oyunu', 'Günlük Oyun', 'Çok Oyunculu Oyun'],
   Araçlar: ['Üretkenlik', 'Geliştirici Aracı', 'Yardımcı Araç'],
   İçerik: ['Fan Platformu', 'Portfolyo'],
 } as const satisfies Record<string, readonly string[]>
@@ -124,21 +124,23 @@ export function Experience({ experience, projects }: { experience: HomeContent['
             <MotionToggle />
           </header>
 
-          {/* İki sıra, ters yönde akar; her sıra iki kez basılır ki döngü
-              dikişsiz olsun. Süs: adlar ve bağlantı aşağıda, sayılar
-              ekran okuyucuya yetiyor. `tabIndex={-1}`: hareketsizken şerit
-              kaydırılabilir ve Chrome onu Tab durağı yapıyordu; odak gizli
-              bir öğede sessizce kalıyordu. */}
-          <div className="home-own-reel" aria-hidden="true" tabIndex={-1}>
+          {/* Döngü kopyası klavye sırasına ve erişilebilirlik ağacına girmez. */}
+          <div className="home-own-reel">
             {rows.map((row, r) => (
               <div key={r} className="home-own-row" data-dir={r === 0 ? 'left' : 'right'}>
                 {[0, 1].map((copy) => (
-                  <div key={copy} className="home-own-track">
+                  <div key={copy} className="home-own-track" aria-hidden={copy === 1 || undefined}>
                     {row.map((project) => (
-                      <figure key={project.slug} className="home-own-tile">
+                      <Link
+                        key={project.slug}
+                        href={`/projeler/${project.slug}`}
+                        className="home-own-tile"
+                        prefetch={false}
+                        tabIndex={copy === 1 ? -1 : undefined}
+                      >
                         <ProjectCover project={project} alt="" sizes="12rem" />
-                        <figcaption>{project.title}</figcaption>
-                      </figure>
+                        <span>{project.title}</span>
+                      </Link>
                     ))}
                   </div>
                 ))}

@@ -9,14 +9,15 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'tailwindcss-dark-tema-tasarimi',
   tag: 'Tasarım',
-  title: 'ahmetakyapi.com: Açık ve Koyu Tema Nasıl Çalışıyor',
+  title: 'Koyu Temada Bembeyaz Bir Çizginin Peşinde',
   excerpt:
-    'Bu sitede tema bir çerezde duruyor, ilk boyamadan önce okunuyor ve bütün renkler tek bir token listesinden geliyor. Bu düzene nasıl geldiğimi ve beni oraya iten görünmez CSS hatasını anlatıyorum.',
+    'Tailwind sınıfı HTML’de duruyordu, CSS dosyasında ise yoktu. İnce bir ayırıcıyı düzeltirken bu sitenin renklerini ve tema tercihini nasıl düzenledim?',
   date: '2026-08-17',
+  updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Bu sitenin sağ üstünde bir tema butonu var. Tıkladığın noktadan yeni tema bir daire gibi büyüyor, sayfa yenilenince de aynı tema geliyor, ilk karede bile yanlış renk görünmüyor. Bu yazı o küçük butonun arkasındaki düzeni anlatıyor: tema nerede duruyor, renkler nereden geliyor ve bu düzeni kurmadan önce koyu temanın yer yer açık temanın renkleriyle çizilmesine yol açan hata neydi.',
+      text: 'Koyu temada ana sayfayı açınca gözüme ilk çarpan şey ince, bembeyaz bir çizgiydi. Sayfanın iki bölümünü hafifçe ayırsın diye eklemiştim. Opaklığını azaltmak için yazdığım sınıf da yerli yerindeydi. En azından HTML’de.',
     },
 
     { type: 'h2', text: 'Tema Bugün Nasıl Çalışıyor' },
@@ -24,20 +25,20 @@ export const post: BlogPost = {
       type: 'steps',
       items: [
         {
-          title: 'Tercih Çerezde',
-          text: 'Tema butonuna basınca sayfa anında değişiyor; çerezi de tarayıcı kendisi yazıyor, sunucuya hiç gidilmiyor.',
+          title: 'Tema tercihi',
+          text: 'Düğmeye bastığında tarayıcı hem sayfanın temasını değiştiriyor hem de tercihini bir çereze kaydediyor.',
         },
         {
-          title: 'İlk Boyamadan Önce Okunuyor',
-          text: 'Sayfanın başındaki birkaç yüz baytlık betik çerezi okuyup `<html>` etiketine temayı yazıyor. Sayfalar statik kalıyor, yine de yanlış tema bir an bile görünmüyor.',
+          title: 'İlk çizim',
+          text: 'Sayfanın başındaki küçük betik çerezi okuyup `<html>` etiketine `data-theme` değerini yazıyor.',
         },
         {
-          title: 'Renkler Tek Listeden',
-          text: 'Zemin, kart, çizgi ve metin renkleri CSS değişkeni. Koyu tema aynı değişkenlerin başka değerleri; bileşenlerde "koyu temada şu renk" diye ikinci bir sınıf yok.',
+          title: 'Renkler',
+          text: 'Zemin, kart, çizgi ve metin için ayrı CSS değişkenleri tanımladım. Temayı değiştirince her değişken karşılık gelen rengini alıyor.',
         },
         {
-          title: 'Görseller İki Kez Çekildi',
-          text: 'Her proje görselinin açık ve koyu hali sayfada duruyor; hangisinin görüneceğine CSS karar veriyor. JavaScript beklenmiyor.',
+          title: 'Proje görselleri',
+          text: 'Bir projenin iki temada da ekran görüntüsü varsa sayfada hangisinin görüneceğini CSS belirliyor. Tek temalı projelerde aynı görseli kullanıyorum.',
         },
       ],
     },
@@ -65,21 +66,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bileşende `bg-surface` ya da `text-body` yazıyorum, gerisini değişken hallediyor. Bir kartın rengini değiştirmek istediğimde on üç dosyayı değil tek bir satırı düzenliyorum. Sayfadaki her kontrast oranı da bu listenin yanında yorum olarak duruyor; gövde metni her iki temada da sekizin üstünde.',
-    },
-    {
-      type: 'p',
-      text: 'Bu düzen baştan böyle değildi. Oraya beni bir hata götürdü.',
+      text: 'Kartta `bg-surface`, açıklamasında `text-body` yazıyorum. Örneğin koyu temadaki kartları biraz açacaksam `--surface` değerinin koyu temaya ait satırını değiştiriyorum.',
     },
 
     { type: 'h2', text: 'Hata: Hiç CSS Üretmeyen Sınıflar' },
     {
       type: 'p',
-      text: "Sitenin ilk hali Tailwind v3 ile yazılmıştı. Ana sayfanın üst bölümünde ince bir ayırıcı çizgi vardı ve koyu temada neredeyse beyaz, tam opak bir çizgi olarak çiziliyordu. Sebebi, koyu tema için yazdığım sınıfın CSS'te hiç karşılığı olmamasıydı.",
+      text: 'Sitenin ilk sürümünü Tailwind v3 ile yazmıştım. O çizginin ortasındaki beyaz rengin yüzde sekiz opaklıkta görünmesi gerekiyordu. Derlenmiş CSS dosyasında ilgili kuralı arayınca neden görmediğimi anladım.',
     },
     {
       type: 'p',
-      text: "Tailwind v3'ün opaklık ölçeği beşin katlarından oluşuyor: 5, 10, 15 diye yüze kadar. Yani `bg-white/10` üretiliyor, `bg-white/8` üretilmiyor. Üretilmeyen sınıf için ne hata çıkıyor ne uyarı. Sınıf HTML'de duruyor, CSS'te karşılığı yok, tarayıcı onu görmezden geliyor.",
+      text: 'Kullandığım yapılandırmada `bg-white/10` için bir kural üretiliyordu. `bg-white/8` içinse tanımlı bir opaklık değeri yoktu. Derleme bu eksikliği bildirmeden tamamlanıyordu. Ayırıcıdaki `dark:via-white/8` sınıfının başına da bu gelmişti.',
     },
     {
       type: 'code',
@@ -92,49 +89,45 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'İşin kötü yanı şu: koyu tema öneki açık temadaki değerin üzerine yazar. Üzerine yazılacak bir şey üretilmeyince alttaki açık tema rengi geçerli oluyor. Yani koyu tema, açık temanın rengiyle çiziliyor. Bütün projeyi taradığımda liste uzadı; bileşenlere dağılmış on küsur farklı ara değer vardı ve hiçbiri CSS üretmiyordu.',
+      text: 'Degradenin ortasındaki rengi `via-slate-200` belirliyordu. Koyu temada onu değiştirecek kural hiç üretilmediğinden açık gri yerinde kalıyordu. Başka bileşenleri taradığımda benzer opaklık değerlerine tekrar rastladım.',
     },
     {
       type: 'callout',
       variant: 'info',
-      text: "Tailwind v4'te bu hata türü yok. Opaklık artık sabit bir ölçekten gelmiyor; yazdığın sayı doğrudan `color-mix()` içine giriyor. Bu site v4'e geçtiğinden beri hangi değeri yazarsam yazayım üretiliyor.",
+      text: 'Bu örnek sitenin eski Tailwind v3 kurulumundan kaldı. v4’e geçtikten sonra da renk beklediğim gibi görünmüyorsa önce tarayıcıya giden CSS’te ilgili sınıfı arıyorum.',
     },
 
     { type: 'h2', text: 'Asıl Sorun Daha Derindeydi' },
     {
       type: 'p',
-      text: 'Opaklık hatası işin görünen kısmıydı. Asıl sorun, sitede zemin ve kart renkleri için tanımlı bir sıra olmamasıydı. Kart renklerini tek tek saydım: bileşenlerin içine elle yazılmış on üç farklı koyu renk kodu vardı. Çoğu aynı seviyedeki kartlardı. Yan yana bakınca birinin farklı durduğu seziliyor ama hangisi olduğu söylenemiyordu. Sayfa zeminleri de birbirini tutmuyordu; ana sayfadan bir yazıya geçince zemin değişiyordu.',
+      text: 'Diğer bileşenleri tararken neredeyse aynı işi yapan kartlara ayrı ayrı koyu renk kodları verdiğimi fark ettim. Ana sayfadan bir yazıya geçtiğinde sayfanın zemini bile değişiyordu.',
     },
     {
       type: 'p',
-      text: 'Çözüm kademeli tek bir renk sırası oldu: sayfa zemini, kart, kartın üstündeki katman ve içe gömülü alan. Dört kademe, iki tema, tek liste. Yukarıdaki değişkenler o günün kararı; değerleri o günden beri birkaç kez değişti ama yapı aynı kaldı.',
+      text: 'Önce hangi yüzeylere ihtiyaç duyduğumu yazdım. Sayfanın zemini, kart, kartın üstünde duran küçük bir kutu ve kartın içine gömülü alan. Her birine iki temada da kullanabileceğim bir isim verdim.',
     },
     {
       type: 'compare',
       label: 'Bir Kartın Zemin Tanımı',
       before: { label: 'Önce', value: 'bg-white dark:bg-[#0c0e17]' },
       after: { label: 'Sonra', value: 'bg-surface' },
-      note: 'İki sınıf yerine bir sınıf. Rengi değiştirmek tek bir değişkeni düzenlemek.',
+      note: '`bg-surface` kullanan kartlar aynı renk değişkenini izliyor.',
     },
 
     { type: 'h2', text: 'Açık Temada Kenarlar Kaybolmuştu' },
     {
       type: 'p',
-      text: 'Aynı temizlikte açık temanın kontrastını da ölçtüm. Kart kenarlıkları pratikte görünmüyordu; zeminle arasındaki kontrast bire bir buçuk bile değildi. Altbilgideki ikonlar da erişilebilirlik eşiğinin altındaydı. Koyu temada yumuşak duran bir gri, açık temada görünmez oluyor. Aynı opaklığı iki temada kullanmak, iki temayı da yarım yapmak demek.',
-    },
-    {
-      type: 'quote',
-      text: 'Koyu temanın tersini alıp açık tema yapamazsın. Açık tema kendi başına çizilmek zorunda.',
+      text: 'Koyu temadaki çizgiyi inceltmeye uğraşırken açık temada tam tersiyle karşılaştım. Kartın sınırı zeminle neredeyse birleşiyordu. Alt bilgideki simgeleri de seçmek zordu. Aynı opaklık değerinin iki zeminde ne kadar farklı göründüğünü en iyi bu simgelerde fark ettim.',
     },
     {
       type: 'p',
-      text: 'Bugün sitenin açık teması gerçekten kendi başına çizili: zemin soğuk kırık beyaz, kart ondan daha açık, görsel çerçeveleri bir ton mavimsi koyu. Hepsi aynı soğuk aileden, marka mavisiyle çatışmasın diye. Varsayılan tema da artık açık olan.',
+      text: 'Açık tema için zeminde soğuk bir kırık beyaz, kartlarda daha açık bir ton seçtim. Görsel çerçevelerini de hafifçe maviye çektim. Varsayılan tema olarak bu paleti kullanıyorum.',
     },
 
     { type: 'h2', text: 'Titremeyi Önlemek' },
     {
       type: 'p',
-      text: 'Sunucu, okuyan kişinin hangi temayı seçtiğini bilmiyor, çünkü sayfalar derleme anında üretiliyor. Sunucu çerezi okusaydı her sayfa dinamik olurdu. O yüzden sunucu her zaman varsayılan temayı basıyor ve sayfanın başındaki betik, tarayıcı ilk kareyi çizmeden hemen önce çerezi okuyup doğru temayı yazıyor.',
+      text: 'Bir de renk değişiminin zamanlaması var. Derlemede hazırladığım HTML’de açık tema seçili. Koyu temayı tercih ettiysen ve ben bu tercihi React çalıştıktan sonra okursam önce açık sayfayı görebilirsin. O yüzden çerezi okuyan betiği `<head>` içine aldım.',
     },
     {
       type: 'code',
@@ -146,13 +139,13 @@ document.documentElement.dataset.theme = m ? m[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Tema butonu da kendi durumunu tutmuyor; `<html>` üstündeki özniteliği dinliyor. Böylece başlıktaki buton ile komut paletindeki buton hep aynı şeyi gösteriyor ve sayfa açılırken bir an yanlış ikon görünüp sonra değişmiyor.',
+      text: 'Üst menüdeki düğme ve komut paleti aynı `data-theme` değerini izliyor. Birinden temayı değiştirince ötekinin de yeni seçimi göstermesi için iki ayrı durum tutmam gerekmiyor.',
     },
 
     { type: 'h2', text: 'Baştan Yapsam' },
     {
       type: 'p',
-      text: 'Bir CSS aracının hiçbir şey üretmemesini fark etmek zor. Derleme uyarmıyor, tarayıcı uyarmıyor ve ekranda yine bir renk görünüyor; sadece yanlış renk. Bugün başlasam iki şeyi ilk gün yapardım: zemin ve kart renklerini değişken olarak tanımlar, iki temanın kontrastını tasarım sırasında ölçerdim. Bu sitede ikisi de ancak bir temizlik turunda yapıldı; ama o günden beri her renk kararı o listeden geçiyor.',
+      text: 'Bugün bu siteye baştan başlasam ilk iş bir kart, bir ayırıcı ve bir simgeyi iki zeminde de yan yana koyardım. Bunları çoğaltmadan önce kontrastlarını ölçer, sonra renklerini ortak değişkenlere bağlardım. O beyaz çizgiyi bulmak için sitenin tamamını yazmış olmama gerek yoktu.',
     },
   ],
 }

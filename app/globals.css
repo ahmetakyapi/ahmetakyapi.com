@@ -616,9 +616,9 @@
 @media (min-width: 64rem) {
   .site-gutters { --gutter: 2rem; }
 }
-.site-nav,
-.site-search {
-  box-shadow: var(--shadow-sm);
+.site-nav { box-shadow: var(--shadow-sm); }
+@media (min-width: 40rem) {
+  .site-search { box-shadow: var(--shadow-sm); }
 }
 .site-nav a {
   min-height: 2.125rem;

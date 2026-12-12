@@ -3,6 +3,7 @@
 import { LocateFixed, Pause, Play } from 'lucide-react'
 import { useSyncExternalStore } from 'react'
 import { SketchArrow } from '@/components/ui/Sketch'
+import { GlobeCityPicker, useGlobeCity } from './GlobeCity'
 
 /* Kontrol hem kürede hem kayan şeritlerde var. Tercih bu sekmedeki
    dolaşım boyunca korunur. İşletim sisteminin tercihi her zaman öncelikli. */
@@ -40,8 +41,10 @@ export function MotionToggle() {
 }
 
 export function GlobeControls() {
+  const { select } = useGlobeCity()
   return (
     <div className="home-globe-controls">
+      <GlobeCityPicker />
       <span className="home-globe-hint" aria-hidden="true">
         <SketchArrow />
         <span>Sürükleyerek döndür</span>
@@ -51,7 +54,7 @@ export function GlobeControls() {
         className="home-locate"
         aria-label="Küreyi İstanbul’a döndür"
         title="İstanbul’a dön"
-        onClick={() => document.querySelector('.home-globe-canvas')?.dispatchEvent(new Event('globe:reset'))}
+        onClick={() => select({ index: 0 })}
       >
         <LocateFixed aria-hidden="true" />
       </button>

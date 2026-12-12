@@ -15,11 +15,11 @@ import { JOB_TITLE } from '@/lib/nav'
 export type HomeContent = {
   firstName: string
   lastName: string
-  /** Hero cümlesi: tek cümle, en fazla 16 kelime (ilk ekrana sığmalı). */
+  /** Girişin ilk cümlesi kalın dizilir. */
   intro: string
   /** İsmin altındaki unvan satırı. */
   role: string
-  /** Seçili İşler: sırası ekranda da geçerli, proje başına tek cümle. */
+  /** Ana sayfada gösterilecek projeler ve kısa özetleri. */
   selectedWork: readonly { slug: string; summary: string }[]
   /** Hakkımda: sahibinin kendi metni. Son paragraf ekran dışı hayat. */
   about: { title: string; paragraphs: readonly string[] }
@@ -49,65 +49,35 @@ export type SiteContent = {
 export const defaultHomeContent: HomeContent = {
   firstName: 'Ahmet',
   lastName: 'Akyapı',
-  /* Hero bir dönem dört kutulu bir künye ızgarası taşıyordu (Ne Yapıyorum,
-     Şu An, Tech Stack, Bağlantı). Telefonda ilk ekranın tamamını o
-     kaplıyordu ve isim ancak altında başlıyordu; "Şu an X'i geliştiriyorum"
-     gibi zamanla eskiyen bir satır da kimliğin önüne geçiyordu. Künye
-     kalktı, alanları da (`now`, `stack`): bağlantılar kapanışta ve alt
-     bilgide, tech stack kendi marquee'sinde. Hero yalnız isim, unvan, bu
-     cümle ve iki buton. */
-  /* Hero cümlesi (4 Ekim 2026, üçüncü sürüm): sahibinin kendi metni, iki
-     cümleye sıkıştırılmış hali. İkinci sürümün gerekçesi aşağıda.
-     Hero cümlesi (3 Ekim 2026, ikinci sürüm). Önceki "fikirden yayına
-     kendim götürüyorum" cümlesi sahibine göre sönüktü. Bu cümle Hakkımda'daki
-     ilkeden geliyor ("iyi bir ürün sessizdir: hızlı açılır, rahat okunur,
-     doğru bilgi verir") ve işin kapsamını tek nefeste söylüyor. */
-  intro: 'Web ürünlerini uçtan uca geliştiriyorum: arayüzünü ve sistemini tasarlıyor, yayına kadar götürüyorum. Kurumsal enerji sistemlerinden kendi ürünlerime kadar hepsinde aynı şeyin peşindeyim: hızlı açılan, kolay anlaşılan ve doğru çalışan işler.',
-  /* Unvan her yerde birebir bu yazımla (lib/nav.ts → JOB_TITLE): tireli
-     "Full-Stack", iki parçası da büyük; tiresiz "Fullstack" yok. Yapay zeka
-     kısmı gerçek işe dayanıyor: Açılış Zili'nde Claude API ile haber
-     çevirisi ve analiz, dev-starter'da agentic arayüz (AG-UI) şablonu. */
+  intro: 'Web uygulamaları ve oyunlar geliştiriyorum. Enerji sektöründe akıllı sayaçlardan gelen verilerle çalışıyorum. Kendi projelerimde ise borsa takibinden oyun tasarımına uzanan farklı alanları keşfediyorum.',
   role: JOB_TITLE,
   selectedWork: [
     {
       slug: 'acilis-zili',
       summary:
-        'ABD piyasasını Türkçe takip etmek için kurduğum site: bilanço takvimi, analizler, makro göstergeler ve günlük bülten aynı yerde.',
+        'New York’ta açıklanacak bir bilanço İstanbul’da saat kaça denk geliyor? ABD piyasalarını Türkçe ve Türkiye saatiyle takip etmek için Açılış Zili’ni kurdum.',
     },
     {
       slug: 'digynotes',
       summary:
-        'İzlediğin filmleri, okuduğun kitapları, oynadığın oyunları ve gezdiğin yerleri not ettiğin kişisel bir defter: puan, etiket, koleksiyon ve takip ettiklerinin notları.',
+        'Bir filmden aklında kalan sahneyi, bitirdiğin kitaptaki bir cümleyi ya da bir sonraki gezinde uğramak istediğin yeri saklayabileceğin kişisel bir defter.',
     },
     {
-      slug: 'derinay',
+      slug: 'sek-sek',
       summary:
-        'Tek kişilik bir klinik pratiğin yönetim paneli: gelir-gider, danışan, seans, fatura, ödeme ve vergi takibi tek sakin arayüzde.',
+        'Nevşehir’de balona bin, Mardin’de damdan dama atla. Gezgin’in yarım kalan defterini tamamlamak için İstanbul’dan Semerkant’a uzanan bir yolculuğa çık.',
     },
   ],
-  /* Sahibinin kendi metni, kelimesine dokunulmaz (Ekim 2026). Yalnız ürün
-     adı yazımı ürünle tutarlı: "Dungeon Mates". Önce yerinde "Nasıl
-     Çalışırım" vardı ve çalışma ilkelerini anlatıyordu (ölçmek, bayat
-     veri, klavye odağı); okuyan kişi kim olduğumu öğrenmeden ilkeleri
-     okuyordu. İkinci kısım (iş deneyimi ve kendi ürünlerim) okunabilirlik
-     için iki paragraf; metin aynı. Nar Sistem paragrafı sahibinin isteğiyle
-     güncellendi (3 Ekim 2026): "Thor ve Lena gibi iki büyük projede" ve
-     Ar-Ge ile TÜBİTAK projeleri. */
   about: {
-    /* Başlıkta sonda nokta yok (sahibinin kuralı, 10 Ekim 2026: başlık ve
-       imza noktasız; soru işareti kalır). */
     title: 'Merhaba, Ben Ahmet',
     paragraphs: [
-      'Bir fikri alıp tasarımından geliştirmesine, oradan da yayına almasına kadar uçtan uca kendim götürmeyi seviyorum. Bana göre iyi bir ürün kendini anlatmak zorunda kalmaz. Hızlı açılır, rahat okunur, kullanana ne yapacağını söyler ve doğru bilgi verir. Ben de tam olarak bunu yapmaya çalışıyorum.',
-      "Nar Sistem Teknoloji'de enerji sektörüne yönelik Thor ve Lena gibi iki büyük projede görev aldım. Thor, iş emirlerinin, faturaların ve tahakkukların oluşturulup takip edildiği bir sistem. Lena ise akıllı sayaçlardan gelen veriyi toplayıp yöneten bir platform. Bunların dışında Ar-Ge ve TÜBİTAK projelerinde de görev aldım.",
-      "Kendi tarafımda da birkaç ürün geliştirdim. Açılış Zili, ABD borsalarını Türkçe takip eden bir site. Derinay, bir psikoloğun danışanlarını takip ettiği bir panel. Bir de Ramazan Vakitleri ve arkadaşlarımla oynamak için yaptığım çok oyunculu oyun Dungeon Mates var. Bunları çoğunlukla Next.js, TypeScript ve PostgreSQL ile yapıyorum.",
-      "İşin büyük kısmını artık yapay zeka ajanlarıyla birlikte yürütüyorum. Araştırma, tasarım kontrolü, test ve metin düzeltme gibi işleri kendi kurduğum ajanlara bırakıyorum. Neyin yapılacağına ve neyin yayına çıkacağına ise ben karar veriyorum. Açılış Zili'ndeki bültenleri ve bilanço analizlerini de her gün bu ajanlar yazıyor.",
-      'İş hayatı dışında saatlere meraklıyım. Bir kadranın neden kolay okunduğunu düşünmek, bir ekranın neden kolay okunduğunu düşünmekten pek farklı değil. Oyun oynamayı severim, Fenerbahçeliyim. Gezmeyi, yeni yerler görmeyi ve o gezileri önceden en ince ayrıntısına kadar planlamayı severim. İyi bir yemek için yol yapmaya da her zaman varım.',
+      'Bir kol saatine baktığımda ilk dikkat ettiğim şey kadranı. Saati bir bakışta okuyabiliyor muyum? Yazılım geliştirirken de sık sık aynı soruya dönüyorum. Ekrana bakan kişi aradığı bilgiyi ne kadar çabuk bulabiliyor?',
+      '2021’den beri Nar Sistem Teknoloji’de enerji sektörüne yönelik yazılımlar geliştiriyorum. Thor’da iş emirleri, faturalar ve tahakkuklar üzerinde çalıştım. Bugün Lena’da akıllı sayaçlardan gelen verilerle çalışıyorum. Bu süreçte Ar-Ge ve TÜBİTAK destekli projelerde de görev aldım.',
+      'Kendi ürünlerimde bir fikrin ilk çiziminden yayına kadar her aşamasıyla ilgileniyorum. Açılış Zili’nde bir şirketin bilançosunu, Derinay’da bir danışanın seans geçmişini okumayı kolaylaştırmaya çalıştım. Arkadaşlarımla oynamak için Dungeon Mates’i yaptım. Seyahat merakımın izlerini de Sek-Sek’in şehirlerinde bulabilirsin.',
+      'Araştırma, tasarım incelemesi, test ve metin düzenleme işlerinde kendi kurduğum yapay zekâ ajanlarıyla çalışıyorum. Açılış Zili’nin günlük bültenlerini ve bilanço analizlerini de bu ajanlar hazırlıyor. Ne geliştireceğime ve neyi yayımlayacağıma ben karar veriyorum.',
+      'Fenerbahçeliyim. Oyun oynamayı, yeni şehirler görmeyi ve daha yola çıkmadan o şehirlerin sokaklarında harita üzerinde gezinmeyi seviyorum. İyi bir yemek için yolumu uzatmaya da her zaman varım.',
     ],
   },
-  /* Ana sayfanın Deneyim bölümü (Ekim 2026, "Ne Yaptım"ın yerine). Roller,
-     dönemler ve proje açıklamaları sahibinin kendi yazdığı haliyle (3 Ekim
-     2026); yalnız unvan yazımı sitenin geri kalanıyla tutarlı: "Full-Stack". */
   experience: {
     company: 'Nar Sistem Teknoloji',
     sector: 'Enerji',
@@ -122,17 +92,17 @@ export const defaultHomeContent: HomeContent = {
         text: 'Sayaç takibi, kayıp kaçak tespiti ve OSB enerji yönetimi.',
         items: [
           { name: 'MDM', text: 'Sayaç takibi.' },
-          { name: 'Revenue', text: 'Kayıp kaçak tespiti.' },
+          { name: 'Revenue', text: 'Kayıp ve kaçak tespiti.' },
           { name: 'OYS', text: 'OSB enerji yönetimi.' },
         ],
       },
     ],
     /* Sahibinin Hakkımda metninden (4 Ekim 2026). */
-    note: 'Rollerin yanında Ar-Ge ve TÜBİTAK destekli projelerde de görev aldım.',
+    note: 'Ar-Ge çalışmalarına ve TÜBİTAK destekli projelere de katkıda bulundum.',
   },
   closing: {
     title: 'İletişim',
-    text: 'Bir ürün fikri, yarım kalmış bir arayüz ya da yalnızca bir soru. En kısa yol e-posta.',
+    text: 'Üzerinde çalıştığın bir fikri konuşmak ya da bir yazım hakkında soru sormak istersen bana e-posta gönderebilirsin.',
   },
 }
 

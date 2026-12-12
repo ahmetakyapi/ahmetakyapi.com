@@ -17,7 +17,17 @@
    başlık, kapak, gövde ve kutular tek sütunda; içindekiler sağda.
    ========================================================================== */
 
-/* Okuma ilerlemesi artık ortak: app/craft.css → `.scroll-progress`. */
+/* TocSpy yalnızca yazı gövdesini ölçer. Betik yokken gösterge gizlidir. */
+.post-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--primary-soft), var(--primary));
+  pointer-events: none;
+}
 
 /* --------------------------------------------------------------------------
    Sayfa ızgarası: okuma sütunu + içindekiler
@@ -91,6 +101,7 @@
   line-height: 1.6;
   color: color-mix(in srgb, var(--text-body) 70%, var(--text-strong));
   text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 640px) {
@@ -128,7 +139,8 @@
 @media (max-width: 639.98px) {
   .post-cover[data-variant="hero"] {
     width: auto;
-    margin-inline: calc(-1 * max(1rem, env(safe-area-inset-left)));
+    margin-left: calc(-1 * max(1rem, env(safe-area-inset-left)));
+    margin-right: calc(-1 * max(1rem, env(safe-area-inset-right)));
     border-inline-width: 0;
     border-radius: 0;
   }
@@ -230,12 +242,13 @@
   --prose-size: 1.0625rem;
   --prose-ink: color-mix(in srgb, var(--text-body) 35%, var(--text-strong));
 
+  position: relative; /* Bölüm konumları gövdeye göre ölçülür. */
   max-width: 68ch;
   margin-top: 2.5rem;
   font-size: var(--prose-size);
   line-height: 1.75;
   color: var(--prose-ink);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 
@@ -278,6 +291,7 @@
   font-family: var(--font-mono);
   font-size: 0.86em;
   color: var(--text-strong);
+  -webkit-text-fill-color: currentColor;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -287,6 +301,29 @@
   font-size: 1.125em;
   line-height: 1.65;
   color: var(--text-strong);
+}
+
+.post-prose > [data-block="figure"] {
+  margin-block: 1.75em;
+}
+
+.post-prose [data-block="figure"] :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+}
+
+.post-prose [data-block="figure"] figcaption {
+  margin-top: 0.875rem;
+  padding-left: 0.875rem;
+  border-left: 2px solid var(--primary-soft);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-body);
+  text-wrap: pretty;
 }
 
 /* Ara başlıklar BÖLÜM AÇAR (3 Ekim 2026, "başlıklar daha vurgulu,
@@ -344,6 +381,10 @@
   border-radius: 2px;
   background: var(--primary);
   transform-origin: left;
+}
+
+.post-prose > h2:target::after {
+  width: 5rem;
 }
 
 /* Bölüm bağlantısı (PostBody → SectionAnchor, HeadingAnchors). Numara
@@ -565,7 +606,7 @@
   color: var(--text-strong);
 }
 
-/* Kod: kendi zemininde, kontrastlı; uzun satır kayar, kırılmaz. */
+/* Satırları sarma her kod bloğu için ayrı açılır. */
 .post-prose > [data-block="code"] {
   overflow: hidden;
   background: var(--surface-sunken);
@@ -601,9 +642,22 @@
 }
 
 .post-code-file > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+
+.post-code-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.post-code-actions [aria-pressed] {
+  min-width: 2.75rem;
+}
+
+.post-code-actions :is([aria-pressed="true"], [data-copy="copied"]) {
+  color: var(--primary-ink);
+  background: var(--primary-wash);
 }
 
 .post-code pre {
@@ -616,6 +670,30 @@
   tab-size: 2;
   text-wrap: nowrap;
   overscroll-behavior-inline: contain;
+}
+
+.post-code:has([aria-pressed="true"]) pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 35rem) {
+  .post-code figcaption {
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+  }
+  .post-code-file {
+    padding-block: 0.5rem;
+  }
+  .post-code-actions {
+    margin-left: auto;
+  }
+}
+
+@media (scripting: none) {
+  .post-code-actions {
+    display: none;
+  }
 }
 
 @media (min-width: 640px) {
@@ -1069,20 +1147,48 @@
   background: var(--surface);
 }
 
-.post-toc a[aria-current] {
+:is(.post-toc, .post-toc-m-list) a[aria-current] {
   border-left-color: var(--primary);
   background: var(--primary-wash);
   color: var(--text-strong);
 }
 
-.post-toc [aria-current] .post-toc-index {
+:is(.post-toc, .post-toc-m-list) [aria-current] .post-toc-index {
   color: var(--primary-ink);
 }
 
-/* Telefonda: başlığın altında katlanır liste, JavaScript'siz. */
+.post-toc-progress {
+  margin-left: auto;
+  padding-right: 0.5rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-ink);
+}
+
+/* Dar ekranda etkin bölüm ve açılır liste. Betik yokken liste normal
+   akışta kalır. Bağlantı hedefleri başlıkla menünün altında görünür. */
 .post-toc-m {
-  margin-top: 2rem;
-  border-block: 1px solid var(--line);
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-sm);
+}
+
+.post-toc-m[data-ready] {
+  position: sticky;
+  top: calc(4rem + 1px + env(safe-area-inset-top));
+  z-index: 15;
+}
+
+@media (max-width: 1023.98px) {
+  .post-prose :is(h2[id], h3, a, button, [tabindex]) {
+    scroll-margin-top: 3.75rem;
+  }
+
+  .post-toc-m + .post-prose {
+    margin-top: 1.75rem;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -1094,8 +1200,10 @@
 .post-toc-m summary {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.625rem;
   min-height: 3rem;
+  padding-inline: 0.875rem;
+  border-radius: inherit;
   list-style: none;
   cursor: pointer;
   font-size: 0.9375rem;
@@ -1107,26 +1215,57 @@
   display: none;
 }
 
+.post-toc-m-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .post-toc-m-count {
+  flex: none;
   margin-left: auto;
   font-size: 0.875rem;
-  font-weight: 400;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 
 .post-toc-m summary svg {
+  flex: none;
   width: 1rem;
   height: 1rem;
   color: var(--text-muted);
   transition: rotate 200ms;
 }
 
-.post-toc-m[open] summary svg {
+.post-toc-m summary svg:first-child {
+  color: var(--primary-ink);
+}
+
+.post-toc-m[open] summary svg:last-child {
   rotate: 180deg;
 }
 
 .post-toc-m-list {
-  padding-bottom: 1rem;
+  padding: 0.75rem;
+}
+
+.post-toc-m[data-ready] .post-toc-m-list {
+  position: absolute;
+  inset: calc(100% + 0.375rem) -1px auto;
+  max-height: min(58dvh, var(--room, 58dvh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-md);
+}
+
+.post-toc-m[data-ready] .post-toc-m-list[data-above] {
+  inset-block: auto calc(100% + 0.375rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1148,9 +1287,9 @@
    -------------------------------------------------------------------------- */
 .post-after {
   display: grid;
-  gap: 3.5rem;
-  padding-top: 4.5rem;
-  padding-bottom: 6rem;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: 1.5rem;
 }
 
 .post-end-title {
@@ -1345,6 +1484,76 @@
   width: 1.125rem;
   height: 1.125rem;
   flex: none;
+}
+
+.bl-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text-body);
+}
+
+.bl-results button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: 0.375rem;
+  color: var(--primary-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bl-results button:hover {
+  color: var(--text-strong);
+}
+
+.bl-results svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.bl-resume {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 0.875rem 1rem;
+  background: var(--primary-wash);
+  border-radius: var(--radius-button);
+  color: var(--primary-ink);
+  font-size: 0.875rem;
+}
+
+.bl-resume svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.bl-resume > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.bl-resume > span > span {
+  color: var(--text-body);
+}
+
+.bl-resume:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.bl-results + :is(.bl-featured-item, .bl-archive),
+.bl-resume + :is(.bl-featured-item, .bl-archive) {
+  margin-top: 1.5rem;
 }
 
 .bl-empty {
@@ -1651,3 +1860,5 @@
     transform: scale(1.06) rotate(5deg);
   }
 }
+
+.post-main > .post-related { margin-top: 2.5rem; }

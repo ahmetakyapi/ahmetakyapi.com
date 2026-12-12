@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Moon, Sun, X, ZoomIn, ZoomOut } from 'lucide-react'
 import {
   useEffect,
   useId,
@@ -10,6 +10,7 @@ import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
   type TouchEvent as ReactTouchEvent,
 } from 'react'
 import { buttonClass } from '@/components/ui/Button'
@@ -19,6 +20,7 @@ import { ThemedImage } from '@/components/ui/ThemedImage'
 export type ViewerShot = { light: string; dark?: string; width: number; height: number; alt: string; caption: string }
 
 const ICON = buttonClass({ variant: 'ghost', size: 'icon' })
+type Drag = { id: number; x: number; y: number; left: number; top: number; moved: boolean }
 
 /**
  * Sunucuda basılan tüm [data-shot] düğmeleri aynı yerel dialog'u açar.
@@ -31,10 +33,13 @@ export function ShotViewer({ shots }: { shots: ViewerShot[] }) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
+  const drag = useRef<Drag | null>(null)
   const anchor = useRef({ x: 0.5, y: 0.5 })
   const captionId = useId()
+  const instructionsId = useId()
   const [index, setIndex] = useState(0)
   const [zoomed, setZoomed] = useState(false)
+  const [dark, setDark] = useState(false)
 
   useEffect(() => {
     function onClick(event: MouseEvent) {
@@ -44,6 +49,7 @@ export function ShotViewer({ shots }: { shots: ViewerShot[] }) {
       if (!Number.isInteger(i) || i < 0 || i >= shots.length) return
       openerRef.current = target
       setIndex(i)
+      setDark(document.documentElement.dataset.theme === 'dark')
       setZoomed(false)
       dialogRef.current?.showModal()
       closeRef.current?.focus({ preventScroll: true })
@@ -61,6 +67,8 @@ export function ShotViewer({ shots }: { shots: ViewerShot[] }) {
 
   function toggleZoom(event?: ReactMouseEvent<HTMLButtonElement>) {
     if (event && event.detail > 0) {
+      // Fareyle sürükleme bittikten sonra üretilen tıklama görüntüyü küçültmesin.
+      if (drag.current?.moved) return
       const rect = event.currentTarget.getBoundingClientRect()
       anchor.current = { x: (event.clientX - rect.left) / rect.width, y: (event.clientY - rect.top) / rect.height }
     } else {
@@ -69,8 +77,32 @@ export function ShotViewer({ shots }: { shots: ViewerShot[] }) {
     setZoomed(!zoomed)
   }
 
+  function startDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    const stage = stageRef.current
+    drag.current = null
+    if (!zoomed || !stage || event.pointerType !== 'mouse' || event.button !== 0) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    drag.current = {
+      id: event.pointerId, x: event.clientX, y: event.clientY,
+      left: stage.scrollLeft, top: stage.scrollTop, moved: false,
+    }
+  }
+
+  function moveDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    const start = drag.current
+    const stage = stageRef.current
+    if (!start || !stage || start.id !== event.pointerId || !(event.buttons & 1)) return
+    const dx = event.clientX - start.x
+    const dy = event.clientY - start.y
+    if (!start.moved && Math.hypot(dx, dy) < 4) return
+    start.moved = true
+    stage.scrollLeft = start.left - dx
+    stage.scrollTop = start.top - dy
+  }
+
   function step(delta: number) {
     setZoomed(false)
+    drag.current = null
     setIndex((i) => (i + delta + shots.length) % shots.length)
   }
 
@@ -78,11 +110,16 @@ export function ShotViewer({ shots }: { shots: ViewerShot[] }) {
     openerRef.current?.focus({ preventScroll: true })
     openerRef.current = null
     touch.current = null
+    drag.current = null
   }
 
   function onKeyDown(event: ReactKeyboardEvent<HTMLDialogElement>) {
     if (event.metaKey || event.altKey || event.ctrlKey) return
-    if (zoomed && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+    if (event.key === '+' || event.key === '-' || event.key === '0') {
+      event.preventDefault()
+      if (event.key === '+' && !zoomed) toggleZoom()
+      else if (event.key !== '+') setZoomed(false)
+    } else if (zoomed && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
       event.preventDefault()
       stageRef.current?.scrollBy({
         left: event.key === 'ArrowLeft' ? -80 : event.key === 'ArrowRight' ? 80 : 0,
@@ -91,6 +128,9 @@ export function ShotViewer({ shots }: { shots: ViewerShot[] }) {
     } else if (shots.length > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
       event.preventDefault()
       step(event.key === 'ArrowRight' ? 1 : -1)
+    } else if (!zoomed && (event.key === 'Home' || event.key === 'End')) {
+      event.preventDefault()
+      setIndex(event.key === 'Home' ? 0 : shots.length - 1)
     }
   }
 
@@ -121,16 +161,22 @@ export function ShotViewer({ shots }: { shots: ViewerShot[] }) {
   const shot = shots[index]
   if (!shot) return null
   const zoomLabel = zoomed ? 'Ekrana sığdır' : 'Yakınlaştır'
+  const themeLabel = dark ? 'Görüntüyü açık temada göster' : 'Görüntüyü koyu temada göster'
 
   return (
     <dialog
       ref={dialogRef}
       className="shot-dialog"
       aria-label="Ekran görüntüsü"
+      aria-describedby={instructionsId}
       onClose={onClose}
       onKeyDown={onKeyDown}
       onClick={closeOnBackdrop}
     >
+      <p id={instructionsId} className="sr-only">
+        Artı tuşuyla yakınlaştırın, eksi tuşuyla ekrana sığdırın. Ok tuşlarıyla görüntü değiştirin
+        veya yakınlaştırılmış görüntüyü kaydırın. Escape ile kapatın.
+      </p>
       <figure className="shot-figure" aria-labelledby={captionId} onClick={closeOnBackdrop}>
         <div
           ref={stageRef}
@@ -147,33 +193,53 @@ export function ShotViewer({ shots }: { shots: ViewerShot[] }) {
             aria-label={`${shot.alt}, ${zoomLabel}`}
             style={{ '--shot-ratio': shot.width / shot.height, '--shot-width': `${shot.width}px` } as CSSProperties}
             onClick={toggleZoom}
+            onPointerDown={startDrag}
+            onPointerMove={moveDrag}
+            onPointerCancel={() => { drag.current = null }}
+            onDragStart={(event) => event.preventDefault()}
           >
-            <ThemedImage key={index} light={shot.light} dark={shot.dark} width={shot.width} height={shot.height} alt={shot.alt} />
+            <ThemedImage
+              key={index}
+              light={dark && shot.dark ? shot.dark : shot.light}
+              width={shot.width}
+              height={shot.height}
+              alt={shot.alt}
+            />
           </button>
         </div>
         <figcaption className="shot-tools">
           <span id={captionId} aria-live="polite" aria-atomic="true" className="shot-caption">
             <span className="shot-count">{index + 1} / {shots.length}</span>
             <span className="truncate">{shot.caption}</span>
+            <span className="sr-only">
+              {shot.dark && (dark ? 'Koyu tema. ' : 'Açık tema. ')}
+              {zoomed ? 'Yakınlaştırıldı.' : 'Ekrana sığdırıldı.'}
+            </span>
           </span>
-          <span className="flex shrink-0 items-center">
+          <span className="shot-controls">
             {shots.length > 1 ? (
               <>
-                <button type="button" onClick={() => step(-1)} aria-label="Önceki görüntü" className={ICON}>
+                <button type="button" onClick={() => step(-1)} aria-label="Önceki görüntü" title="Önceki görüntü" className={ICON}>
                   <ChevronLeft aria-hidden="true" />
                 </button>
-                <button type="button" onClick={() => step(1)} aria-label="Sonraki görüntü" className={ICON}>
+                <button type="button" onClick={() => step(1)} aria-label="Sonraki görüntü" title="Sonraki görüntü" className={ICON}>
                   <ChevronRight aria-hidden="true" />
                 </button>
               </>
             ) : null}
-            <button type="button" onClick={() => toggleZoom()} aria-label={zoomLabel} className={ICON}>
+            {shot.dark ? (
+              <button type="button" onClick={() => setDark(!dark)} aria-label={themeLabel} title={themeLabel} className={ICON}>
+                {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+              </button>
+            ) : null}
+            <button type="button" onClick={() => toggleZoom()} aria-label={zoomLabel} title={`${zoomLabel} (${zoomed ? '−' : '+'})`} className={ICON}>
               {zoomed ? <ZoomOut aria-hidden="true" /> : <ZoomIn aria-hidden="true" />}
             </button>
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Kapat"
+              title="Kapat (Esc)"
               ref={closeRef}
               className={buttonClass({ variant: 'secondary', size: 'icon' })}
             >

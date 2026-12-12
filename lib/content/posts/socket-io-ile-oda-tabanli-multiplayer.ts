@@ -3,61 +3,60 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'socket-io-ile-oda-tabanli-multiplayer',
   tag: 'Gerçek Zamanlı',
-  title: 'Karalama: Arkadaşlarla Oynanan Çizim Oyunu',
+  title: 'Karalama’da “İSTANBUL” Neden Yanlış Sayıldı?',
   excerpt:
-    "Karalama, kayıt olmadan bir bağlantıyla oynanan Türkçe çizim ve tahmin oyunu. Oyunun nasıl işlediğini, sunucunun neden her kararı kendisinin verdiğini ve Türkçe harflerin başıma açtığı işi anlatıyorum.",
+    'Çizim oyununda doğru cevabı bir nokta yüzünden kaçırdım. Türkçe harfleri, yakın tahminleri ve puanlamayı Socket.IO sunucusunda nasıl ele aldım?',
   date: '2026-05-15',
+  updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: "Karalama, arkadaşlarınla oynadığın bir çizim ve tahmin oyunu. Biri oda açıyor, bağlantıyı gruba atıyor, kayıt filan yok. Sırası gelen üç kelimeden birini seçip çiziyor, ötekiler sohbete tahmin yazıyor; süre azaldıkça kelimenin harfleri ipucu olarak açılıyor ve erken bilen daha çok puan alıyor. Kelimelerin hepsi Türkçe, on sekiz kategoride binin üstünde kelime var.",
+      text: 'Ekranda “istanbul” yazıyor. Oyuncu “İSTANBUL” diyor. İki kelimeyi de küçük harfe çevirip karşılaştırıyorum ve sonuç yanlış çıkıyor. Karalama’yı yazarken Türkçe kelimelerle oynamanın en ince ayrıntısı, bir türlü göremediğim o ikinci noktaydı.',
     },
     {
       type: 'p',
-      text: 'Benzerlerini herkes bilir; benim istediğim Türkçe kelimelerle, Türkçe harflerle ve telefonda rahat oynanan bir sürümdü. Bir de oyunun kurallarını sunucunun tuttuğu bir yapı kurmak istiyordum; önceki gerçek zamanlı denemelerimde bunu hiç yapmamıştım.',
+      text: 'Karalama, arkadaşlarınla tarayıcıda oynayabileceğin bir çizim oyunu. Odayı açıp bağlantıyı gruba gönderiyorsun. Sırası gelen kişi bir kelimeyi çiziyor. Diğerleri tahminlerini sohbet kutusuna yazıyor. Telefonda hızlı yazan birinin hangi hatasını hoş göreceğime karar vermek de bana kaldı.',
     },
 
     { type: 'h2', text: 'Oyun Nasıl İşliyor' },
     {
       type: 'table',
-      head: ['Ayar', 'Değer'],
+      head: ['Aşama', 'Oyuncunun gördüğü'],
       rows: [
-        ['Oyuncu Sayısı', '2 ile 12 arası'],
-        ['Bot', 'En fazla 5; kişi azsa lobiden çağırılıyor'],
-        ['Çizim Süresi', '30 ile 120 saniye arası, oda kurucusu seçiyor'],
-        ['Kelime Seçme', '15 saniye; seçilmezse rastgele atanıyor'],
-        ['İlk Harf İpucu', 'Sürenin üçte ikisi kalınca'],
-        ['İkinci Harf', 'Sürenin üçte biri kalınca'],
-        ['Kelime Havuzu', '1.071 kelime: 390 kolay, 527 orta, 154 zor'],
+        ['Lobi', 'Oda kurucusu çizim süresini seçiyor, isterse bot ekliyor.'],
+        ['Kelime seçimi', 'Çizecek oyuncuya üç seçenek geliyor. Süre dolarsa oyun birini seçiyor.'],
+        ['Çizim', 'Tahmin edenler kelimenin harf sayısını ve çizimi görüyor.'],
+        ['İpuçları', 'Tur ilerledikçe bazı harfler açılıyor.'],
+        ['Tur sonu', 'Kelime ve kazanılan puanlar açıklanıyor.'],
       ],
     },
     {
       type: 'p',
-      text: 'Çizecek kişiye her turda üç kelime sunuluyor, mümkünse her zorluktan bir tane. "Merdiven" birkaç çizgiyle anlatılabiliyor; "özgürlük" zor seviyede ve karşılığında puanı bir buçuk kat. Oda kurucusu isterse havuza kendi kelimelerini de ekleyebiliyor. İki kişi oynamak isterse boş yerleri botlar dolduruyor; adları Fırça, Kalem, Palet, Tuval ve Piksel.',
+      text: 'Seçenekleri mümkün olduğunca farklı zorluklardan getiriyorum. “Merdiven” birkaç çizgiyle anlatılabiliyor. “Özgürlük” için biraz daha düşünmek gerekiyor. Zor kelimeyi seçmenin bir karşılığı olsun diye puana bir çarpan ekledim.',
     },
 
     { type: 'h2', text: 'Nasıl Kurdum' },
     {
       type: 'p',
-      text: "Oyun iki ayrı yerde çalışıyor: Next.js ile yazılmış arayüz Vercel'de, Socket.io sunucusu Railway'de. İkisi de aynı tipleri kullanıyor; oda durumu, oyuncu, çizim verisi, olay adları. Bunları iki yere kopyalarsan bir tarafta alan adı değişip ötekinde değişmediği gün oyun hata vermeden bozulur. O yüzden tipler en baştan ortak bir pakette ve proje bir monorepo.",
+      text: 'İlk sürümde Next.js arayüzünü Vercel’e, Socket.IO sunucusunu Railway’e yerleştirdim. İkisi de odanın, oyuncunun ve çizimin nasıl göründüğünü bilmek zorunda. Bir tarafta alan adı değişince ötekinde unutmayayım diye bunları aynı depodaki ortak pakete taşıdım.',
     },
     {
       type: 'steps',
       items: [
-        { title: 'apps/web', text: 'Next.js arayüzü: çizim tuvali, sohbet, lobi ve skor ekranları. Durum yönetimi Zustand ile.' },
-        { title: 'apps/server', text: 'Socket.io sunucusu: oda yönetimi, tur akışı, puanlama, botlar.' },
-        { title: 'packages/shared', text: 'Tipler, sabitler ve puan formülü. İki tarafın da içe aktardığı tek kaynak.' },
+        { title: 'apps/web', text: 'Çizim tuvali, sohbet, lobi ve skor ekranlarını Next.js ile yazdım. Durumu Zustand ile yönetiyorum.' },
+        { title: 'apps/server', text: 'Socket.IO sunucusu odaları, turları, puanlamayı ve botları yönetiyor.' },
+        { title: 'packages/shared', text: 'İki tarafın kullandığı tipler, sabitler ve puan formülü burada.' },
       ],
     },
     {
       type: 'p',
-      text: 'Veritabanı yok. Oda kodu altı karakter, oda nesnesi sunucunun belleğinde bir Map içinde duruyor. Beş dakikada bir temizlik çalışıyor ve otuz dakika hareketsiz kalan oda siliniyor. Sunucu yeniden başlarsa bütün odalar gidiyor; bunu baştan kabul ettim. On dakika süren bir oyun için kalıcı kayıt tutmaya değmedi.',
+      text: 'Oda kodunu anahtar olarak kullanıp odaları sunucunun belleğinde bir `Map` içinde tutuyordum. Bir süredir kimsenin uğramadığı odaları siliyordum. Bu ilk sürümde sunucu yeniden başladığında süren oyunlar da kayboluyordu.',
     },
 
     { type: 'h2', text: 'Kararları Sunucu Veriyor' },
     {
       type: 'p',
-      text: 'Oyunun özünde üç karar var: tahmin doğru mu, cevabı kim biliyor, puanı kim veriyor. Üçünün de cevabı sunucu. Tahmin sohbetten düz metin olarak geliyor; kimin yazdığını mesajın içinden değil, bağlantının kendi kimliğinden okuyorum. Kelime de tur bitene kadar yalnızca çizen kişide. Tahmin edenlerin tarayıcısına kelimenin kendisi hiç gitmiyor, sadece harf sayısı ve açılan ipuçları gidiyor. İsteyen ağ sekmesini açsın; orada bulacağı bir şey yok.',
+      text: 'Sohbetten bir tahmin geldiğinde sunucu, bağlantıyı odadaki oyuncuyla eşleştiriyor. Tur boyunca cevabı yalnızca çizene gönderiyor. Tahmin doğruysa kalan süreye, kelimenin zorluğuna ve kaçıncı sırada bildiğine bakarak oyuncunun puanını hesaplıyor.',
     },
     {
       type: 'code',
@@ -74,20 +73,20 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Puan formülü ortak pakette ama onu yalnızca sunucu çağırıyor. İlk bilen 50, ikinci 35, üçüncü 20 puan bonus alıyor; sonrası sıfır. Çizen kişinin puanı da ayrı: kaç kişinin bildiğiyle orantılı, kimse bilemezse sıfır. Yani herkesi elemek için kasten kötü çizmek işe yaramıyor.',
+      text: 'Sıra sayacını sıfırdan başlatınca ilk doğru tahmin 50, ikincisi 35, üçüncüsü 20, dördüncüsü 5 ek puan getiriyor. Beşinciden itibaren sıra bonusu bitiyor. Süre bonusu ise devam ediyor. Çizenin puanı da kaç kişinin bildiğine bağlı.',
     },
 
     { type: 'h2', text: 'Türkçe Harf Tuzağı' },
     {
       type: 'p',
-      text: 'Tahmini cevapla karşılaştırmak normalde tek satır: ikisini küçük harfe çevir, eşit mi bak. Türkçede bu yetmiyor. JavaScript\'in `toLowerCase()` fonksiyonu dile bakmadan genel kuralları uyguluyor. Büyük "İ"yi "i" yapıyor ama arkasına görünmez bir birleştirici nokta ekliyor; büyük "I"yı da "i" yapıyor, oysa Türkçede "ı" olmalı. Yani "İSTANBUL" yazan biri "istanbul"u bilememiş sayılıyor.',
+      text: 'İlk denememde tahmini ve cevabı `toLowerCase()` ile küçültüp karşılaştırdım. “İ” harfi bu işlemden sonra “i” ve hemen ardından gelen bir birleştirici noktaya dönüşüyor. Öte yandan “I” da “i” oluyor. Yani “İSTANBUL” fazladan bir işaretle, “ISPARTA” ise yanlış bir harfle başlıyor.',
     },
     {
       type: 'compare',
       label: 'Oyuncu "İSTANBUL" Yazdı, Cevap "istanbul"',
       before: { label: 'toLowerCase()', value: 'Eşleşmiyor' },
       after: { label: 'Önce Harf Değişimi', value: 'Eşleşiyor' },
-      note: 'Küçültülmüş "İ" tek harf değil, iki karakter. Ekranda aynı görünüyor, karşılaştırmada eşit değil.',
+      note: '“İ” küçülünce ortaya çıkan ikinci karakteri ekranda seçmek zor. İki metnin uzunluğuna bakınca farkı görebiliyorsun.',
     },
     {
       type: 'code',
@@ -104,37 +103,37 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Sondaki temizlik noktalamayı ve rakamları siliyor; şapkalı harfler listede, çünkü havuzda "rüzgar" ve "yapay zeka" gibi kelimeler var. Bugün yazsam harfleri elle değiştirmezdim: `toLocaleLowerCase("tr-TR")` aynı işi tek çağrıda yapıyor. O iki satır, dile göre çalışan bir fonksiyonun elle yazılmış hali.',
+      text: 'Büyük harfleri dönüştürmek için bugün `toLocaleLowerCase("tr-TR")` kullanırdım. Bir ayrıntıyı daha düzeltirdim. Son satırlardaki filtre noktalama ve rakamlarla birlikte â, î ve û harflerini de siliyor. “Rüzgâr” kelimesi bu yüzden “rüzgr” oluyor. Bu kelimeleri havuza eklerken hem cevabı hem oyuncunun yazabileceği biçimleri test etmek gerek.',
     },
 
     { type: 'h3', text: 'Yakın Tahmin' },
     {
       type: 'p',
-      text: 'Hızlı yazan biri harf atlıyor: "bisiklet" yerine "bisklet". Bu doğru sayılmamalı ama oyuncuya "çok yaklaştın" demek oyunu güzelleştiriyor. Sunucu tahmini cevapla harf uzaklığına göre karşılaştırıyor; fark en fazla iki harfse yalnızca yazan kişiye haber veriyor ve mesajı sohbete düşürmüyor. Düşürseydi "bisklet" mesajı herkese cevabı ele verirdi. Kısa kelimelerde bu kontrol kapalı, çünkü cevap "at" iken "el" yazan biri de iki harf uzakta.',
+      text: '“Bisiklet” yerine “bisklet” yazdığında bunu doğru saymıyorum. Ama kelimeye çok yaklaştığını yalnızca sana söylüyorum. Bu tahmin sohbete düşse cevabı herkese göstermiş olurdum. İlk sürümde iki harfe kadar farkı kabul ettim. Kısa kelimelerde bu kontrolü kapattım. “At” ile “el” arasında da iki harf fark var.',
     },
 
     { type: 'h2', text: 'Çizimi Nasıl Gönderiyorum' },
     {
       type: 'p',
-      text: 'Fare her kıpırdadığında paket göndermek, ekranın yenileme hızı kadar mesaj demek. Çizim olayları saniyede yaklaşık otuzla sınırlı, sohbetin de kendi sınırı var. Koordinatlar piksel yerine 0 ile 1 arasında bir oran olarak gidiyor; telefonda çizilen bir ev masaüstündeki geniş tuvalde de aynı yere düşüyor, telefonu yan çevirince çizim orantılı büyüyor.',
+      text: 'Fareyi hareket ettirdiğim her an ayrı bir mesaj göndermek yerine çizim olaylarının sıklığını sınırladım. Her noktayı tuvalin enine ve boyuna oranlayıp 0 ile 1 arasında iki sayı olarak gönderiyorum. Böylece telefonda tam ortaya koyduğum nokta masaüstündeki tuvalin de ortasına düşüyor.',
     },
     {
       type: 'p',
-      text: 'Aynı biçim botların da işine yaradı. Sırası gelen bot hazır şekillerden birini çiziyor: daire, ev, ağaç, yıldız, kalp, balık. Şekli rastgele seçtiği için cevap "merdiven" iken ekrana bir balık gelebiliyor. Bunu bilerek bıraktım; botun çizimi oyunu doldurmak için var, kazanmak için değil. Tahmin ederken de bot önce bir iki yanlış kelime yazıyor, sonra sürenin bir yerinde doğruyu buluyor. Her seferinde ilk bilen olsaydı insanlar puan alamazdı.',
+      text: 'İlk botlar da aynı biçimde koordinat gönderiyordu. Yalnız şekli rastgele seçiyorlardı. Cevap “merdiven” iken bir balık çizebilen botlarım vardı. Oyuna insanlarla devam etmenin iyi bir sebebi.',
     },
 
     { type: 'h2', text: 'Bugün Olsa Neyi Değiştirirdim' },
     {
       type: 'p',
-      text: 'Düz WebSocket\'i ciddi olarak denerdim. Yeniden bağlanmayı ve odaları Socket.io hazır veriyor ama karşılığında tarayıcıya ayrı bir paket iniyor ve özelliklerinin yalnızca bir kısmını kullanıyorum.',
+      text: 'Socket.IO oda yönetimini ve yeniden bağlanmayı kolaylaştırdı. Daha küçük bir istemci için düz WebSocket’i denersem önce kopan oyuncuyu aynı odaya geri döndürmenin maliyetine bakarım.',
     },
     {
       type: 'p',
-      text: 'Tur akışını da en baştan bir durum makinesi olarak yazardım. Şu an oda sınıfının içinde on yedi ayrı "hangi aşamadayız" kontrolü var. Çalışıyor, ama yeni bir aşama eklemek o on yedi yeri tek tek gezmek demek. Bağlantısı kopup geri gelen oyuncunun oyuna dönebilmesi ve çizen kişi çıkınca turun kelimeyi gösterip kapanması gibi düzeltmeler de bu dağınıklık yüzünden geç geldi.',
+      text: 'Önceliğim tur akışını bir durum makinesine taşımak olurdu. Çizen oyuncu kelimeyi seçmeden çıkarsa sıra devredilebilir. Çizim başladıktan sonra çıkarsa kelimenin gösterilmesi ve turun kapanması gerekebilir. Hangi aşamada hangi olayın geçerli olduğunu tek yerde tutmak, bu iki durumu ayrı ayrı test etmeyi kolaylaştırır.',
     },
     {
       type: 'p',
-      text: 'Emin olamadığım tek karar odaların bellekte durması. Bir gün biri "on dakika önce oynadığımız oda nerede" diye sorarsa verecek cevabım yok. O gün gelene kadar veritabanı eklemeyeceğim.',
+      text: 'İlk yazacağım testin girdileri ise belli. “İSTANBUL”, “ISPARTA” ve “rüzgâr”.',
     },
   ],
 }

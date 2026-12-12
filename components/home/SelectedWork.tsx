@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import { MaskTitle } from '@/components/home/MaskTitle'
 import { BrowserFrame } from '@/components/projects/BrowserFrame'
 import { ButtonLink } from '@/components/ui/Button'
-import { titleCaseTr } from '@/components/projects/project-text'
+import { liveLabel, titleCaseTr } from '@/components/projects/project-text'
 import { Container } from '@/components/ui/Container'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { PointerLight } from '@/components/site/PointerLight'
@@ -81,8 +81,8 @@ export function SelectedWork({ home, projects }: { home: HomeContent; projects: 
                   </div>
                 </BrowserFrame>
                 {mobile ? (
-                  <div className="home-stack-phone overflow-hidden">
-                    <ThemedImage {...mobile} alt="" sizes={PHONE_SIZES} />
+                  <div className="home-stack-phone overflow-hidden" data-landscape={mobile.width > mobile.height || undefined}>
+                    <ThemedImage {...mobile} alt="" sizes={mobile.width > mobile.height ? '(min-width: 1024px) 25vw, 42vw' : PHONE_SIZES} />
                   </div>
                 ) : null}
               </Link>
@@ -112,8 +112,8 @@ export function SelectedWork({ home, projects }: { home: HomeContent; projects: 
                     Projeyi İncele
                     <ArrowRight aria-hidden="true" className="size-4" />
                   </Link>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="tint-card-link" aria-label={`Siteyi Aç, ${project.title} (yeni sekme)`}>
-                    Siteyi Aç
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="tint-card-link" aria-label={`${liveLabel(project)}, ${project.title} (yeni sekme)`}>
+                    {liveLabel(project)}
                     <ArrowUpRight aria-hidden="true" className="size-4" />
                   </a>
                 </div>

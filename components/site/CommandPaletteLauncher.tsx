@@ -9,9 +9,9 @@ import { NAV_ITEMS } from '@/lib/nav'
 /**
  * ⌘K komut paletinin açıcısı: ilk yükte yalnızca bu küçük dinleyici var.
  *
- *   <CommandPaletteLauncher projects={…} posts={…} />   // (site)/layout.tsx
+ *   <CommandPaletteLauncher projects={…} posts={…} />   // SiteSearch.tsx
  *
- * Açılış yolları: ⌘K / Ctrl+K, başlıktaki buton (`command-palette:open`
+ * Açılış yolları: ⌘K, Ctrl+K, metin alanı dışında /, arama butonu (`command-palette:open`
  * olayı) ve G H / G P / G B kısayolları (iki tuş, 800 ms içinde).
  *
  * Paletin kendisi (ikonlar, arama, liste) tembel: tarayıcı boşta kalınca
@@ -48,18 +48,33 @@ export function CommandPaletteLauncher({ projects, posts }: { projects: PaletteL
     let lastKeyAt = 0
 
     function onKey(e: KeyboardEvent) {
-      if (e.isComposing || e.defaultPrevented || document.querySelector('dialog[open]')) return
+      if (e.isComposing || e.defaultPrevented || e.altKey) return
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        if (document.querySelector('dialog[open]')) return
         e.preventDefault()
-        setOpen((v) => !v)
+        if (!e.repeat) setOpen((v) => !v)
         return
       }
-      if (open) return
+      if (open) {
+        // Ağ yavaşsa palet yüklenmeyi beklerken de kapatılabilir.
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          setOpen(false)
+        }
+        return
+      }
 
       const target = e.target as HTMLElement | null
       const tag = target?.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return
-      if (e.metaKey || e.ctrlKey || e.altKey) return
+      if (e.metaKey || e.ctrlKey || e.repeat || document.querySelector('dialog[open]')) return
+
+      // Türkçe klavyede / Shift ile yazıldığından shiftKey engellenmez.
+      if (e.key === '/') {
+        e.preventDefault()
+        setOpen(true)
+        return
+      }
 
       const now = Date.now()
       if (lastKey === 'g' && now - lastKeyAt < SEQUENCE_MS) {
@@ -77,12 +92,18 @@ export function CommandPaletteLauncher({ projects, posts }: { projects: PaletteL
     }
 
     function onOpenRequest() {
-      setOpen(true)
+      if (!document.querySelector('dialog[open]')) setOpen(true)
     }
 
+    function closeOnHistoryChange() {
+      setOpen(false)
+    }
+
+    window.addEventListener('popstate', closeOnHistoryChange)
     window.addEventListener('keydown', onKey)
     window.addEventListener('command-palette:open', onOpenRequest)
     return () => {
+      window.removeEventListener('popstate', closeOnHistoryChange)
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('command-palette:open', onOpenRequest)
     }

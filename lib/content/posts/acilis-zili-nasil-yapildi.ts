@@ -9,89 +9,86 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'acilis-zili-nasil-yapildi',
   tag: 'Ürün',
-  title: 'Açılış Zili: ABD Borsasını Türkçe Takip Eden Site',
+  title: 'Açılış Zili’nde Fiyatları Nasıl Kontrol Ediyorum?',
   excerpt:
-    "Açılış Zili'ni ABD borsasını Türkiye saatiyle, tek ekrandan ve Türkçe takip etmek için yazdım. Sitede ne var, nasıl kurdum ve ekrandaki her sayının doğru olması için hangi kuralları koydum.",
+    'ABD borsasını Türkçe izlemek için Açılış Zili’ni yazdım. Fiyatlar gecikince ne gösteriyorum, F/K oranını nasıl hesaplıyorum, Brent kartını neden sildim?',
   date: '2026-08-12',
+  updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: "Açılış Zili, ABD borsasını Türkiye'den takip eden biri için yazdığım bir site. Endeksler, hisse fiyatları, bilanço takvimi, makro veriler, haberler ve her gün yazılan bir bülten aynı ekranda duruyor; saatlerin hepsi Türkiye saatine çevrilmiş. Adı da oradan geliyor: zil çalmadan önce bugün ne olacağını görmek.",
+      text: 'Açılış Zili’ni sabahları açtığım sekmeleri kapatabilmek için yazdım. ABD borsası açılmadan önce hangi şirketler bilanço açıklayacak, günün önemli verisi saat kaçta gelecek, endeksler ne durumda? Bunları tek ekranda, Türkçe ve Türkiye saatiyle görmek istiyordum.',
     },
     {
       type: 'p',
-      text: "Yatırım tavsiyesi veren bir yer değil, arkasında bir aracı kurum ya da sponsor da yok. Benim her sabah açtığım üç dört sekmenin yerine geçsin diye başladı; şimdi başkalarının da sabah rutini. Ücretsiz, reklamsız ve kodu açık.",
+      text: 'Siteye adını veren geri sayım hâlâ ana sayfada. Altında da o günün takvimi, haberler ve bülten var. Kaynak kodunu da açtım.',
     },
 
     { type: 'h2', text: 'Neden Böyle Bir Şey Yaptım' },
     {
       type: 'p',
-      text: "ABD borsasını Türkiye'den izlemek küçük ama her gün tekrar eden bir çeviri işi. Bütün kaynaklar New York saatiyle yazıyor. Bir şirketin bilançosunu \"kapanıştan sonra\" açıklayacağını okuyorsun, bunun bizde kaç olduğunu kafandan hesaplıyorsun, ABD yaz saatine geçince de hesap bir saat kayıyor. Veriler bir sitede, takvim başka bir sitede, haberler bir üçüncüsünde. Türkçe kaynak da zaten az.",
+      text: 'Bir şirketin sonuçlarını “kapanıştan sonra” açıklayacağını okumak bana yetmiyordu. O akşam bilgisayarın başına saat kaçta dönmeliyim? New York ile İstanbul arasındaki fark yıl içinde değişiyor. Üstelik bilanço takvimini tutan siteyle fiyatı gösteren uygulamanın saatleri de birbirini tutmayabiliyor.',
     },
     {
       type: 'p',
-      text: "Açılış Zili bu çeviriyi bir kez yapıp bir daha düşündürmemek için var. Siteyi açıyorsun, açılışa ne kadar kaldığını, bugün kimlerin bilanço açıklayacağını, hangi makro verinin saat kaçta geleceğini ve endekslerin nerede olduğunu kendi saatinle görüyorsun.",
+      text: 'İlk işim takvimi açılış ve kapanış saatlerinin yanına yerleştirmek oldu. Şirket adına tıklayınca beklentileri, bilanço gelince de açıklanan sonuçları görebileceğim bir sayfa ekledim.',
     },
 
     { type: 'h2', text: 'Sitede Neler Var' },
     {
       type: 'p',
-      text: 'Site birkaç ana bölümden oluşuyor ve her bölüm aslında tek bir soruya cevap veriyor.',
+      text: 'Bir şirketi seçip takvime ekleyene kadar bu bölümler arasında gidip geliyorum.',
     },
     {
       type: 'steps',
       items: [
         {
           title: 'Bugün',
-          text: 'Açılışa geri sayım, endeks kartları, günün en çok yükselen ve düşenleri, bugünün bilançoları ve makro takvimi. Günün özeti de burada; siteyi açınca ilk gördüğün ekran.',
+          text: 'Açılışa ne kadar kaldığına, endekslere ve günün takvimine bakıyorum. Seans başlayınca en çok yükselen ve düşen hisseleri de burada görüyorum.',
         },
         {
           title: 'Şirketler',
-          text: "Bini aşkın şirketin sayfası: gün içinden beş yıla grafik, profil, değerleme oranları, analist beklentileri, temettü, haberler ve geçmiş bilanço sürprizleri. İki ile dört hisseyi aynı ölçekte yan yana karşılaştırabiliyorsun.",
+          text: 'Şirket sayfasında fiyat grafiğiyle birlikte değerleme oranları, analist beklentileri, temettüler ve haberler var. İstersem birkaç hisseyi aynı ölçekte karşılaştırabiliyorum.',
         },
         {
           title: 'Bilançolar',
-          text: 'Kim ne zaman bilanço açıklıyor, açılıştan önce mi kapanıştan sonra mı, beklenti ne, gerçekleşen ne. Açıklanan her bilanço için skorlu bir analiz yazılıyor. Takvimi kendi telefonuna da ekleyebiliyorsun.',
+          text: 'Şirketin sonuçları açılıştan önce mi, kapanıştan sonra mı açıklayacağını takvimden kontrol ediyorum. Sonuçlar gelince beklentiyle gerçekleşen değeri yan yana okuyorum.',
         },
         {
           title: 'Piyasa ve Makro',
-          text: 'Sektörler, tahvil faizleri, VIX, dünya piyasaları, FED kararları, enflasyon ve istihdam verileri. Takvimde hepsi saatleriyle ve bizim saatimizle.',
+          text: 'Tahvil faizlerini, VIX’i ve sektörleri burada izliyorum. Fed kararlarıyla enflasyon ve istihdam verilerinin açıklanacağı saatler de takvimde.',
         },
         {
           title: 'Yazılar',
-          text: 'Her gün yazılan bülten, olayların arkasındaki mekanizmayı anlatan uzun "Mercek" yazıları, borsayı sıfırdan öğreten sıralı bir rehber ve bir terimler sözlüğü.',
+          text: 'Günlük bülten o günün gündemini topluyor. Mercek yazılarında tek bir olaya daha yakından bakabiliyorum. Rehber ve sözlük de buradan erişebildiğim başvuru kaynakları.',
         },
         {
-          title: 'Senin Tarafın',
-          text: "Takip listeleri, yalnızca kendi şirketlerinin bilanço takvimi, alış günü kuruyla TL kar-zarar tutan bir portföy ve yurt dışı hisse vergisini hesaplayan bir araç.",
+          title: 'Takip Listesi ve Portföy',
+          text: 'Listeye eklediğim şirketlerin bilanço takvimini ayrıca görebiliyorum. Portföyde alış gününün kurunu kullanarak maliyetimi TL cinsinden de izliyorum.',
         },
       ],
-    },
-    {
-      type: 'p',
-      text: "Sitenin bir de günlük ritmi var. Sabah dokuzda önceki günün bilanço analizleri çıkıyor, öğleden sonra bülten yazılıyor, 16:30'da zil çalıyor ve ekran canlıya geçiyor, akşam kapanışla birlikte bilançolar açıklanıyor. Pazartesi sabahları da haftalık bülten var. Siteyi ilk açan biri bu ritmi fark etmese bile ekran onu takip ediyor.",
     },
 
     { type: 'h2', text: 'Nasıl Kurdum' },
     {
       type: 'p',
-      text: 'Teknik tarafta büyük sürpriz yok; son projelerimde kullandığım yığının aynısı. Asıl iş veri katmanında.',
+      text: 'Ana sayfanın büyük bölümünü sunucuda hazırlıyorum. Bu sayede fiyatı alan, kontrol eden ve önbelleğe yazan kod aynı yerde duruyor.',
     },
     {
       type: 'table',
       head: ['Parça', 'Ne Kullandım', 'Neden'],
       rows: [
-        ['Çatı', 'Next.js 16, React 19, TypeScript', 'Sunucu bileşenleri sayfayı istek anında çiziyor; tarayıcıya gereksiz JavaScript gitmiyor.'],
-        ['Stil', 'Tailwind CSS v4', 'Renkler ve boşluklar tek bir token dosyasında, açık ve koyu tema aynı değişkenlerden.'],
-        ['Veritabanı', 'Neon PostgreSQL ve Drizzle', 'Tipler şemadan türüyor; bir kolon eklediğimde onu unutan her ekran derlemede hata veriyor.'],
-        ['Grafikler', 'lightweight-charts', 'Hisse grafikleri için hafif ve hızlı; küçük grafikler elle çizilmiş SVG.'],
+        ['Arayüz', 'Next.js 16, React 19, TypeScript', 'Sayfanın ilk hâlini sunucuda hazırlıyorum. Etkileşim gerektiren bölümler tarayıcıda çalışıyor.'],
+        ['Stil', 'Tailwind CSS v4', 'İki temada da aynı renk ve boşluk değişkenlerini kullanıyorum.'],
+        ['Veritabanı', 'Neon PostgreSQL ve Drizzle', 'Sorguların dönüş tiplerini tablo tanımlarından çıkarıyorum.'],
+        ['Grafikler', 'lightweight-charts', 'Hisse grafikleri için kütüphaneyi kullandım. Küçük grafikleri SVG ile çizdim.'],
         ['Giriş', 'next-auth v5', 'Takip listesi ve portföy için hesap.'],
         ['Veri', 'Alpaca, Finnhub, FRED, TCMB', 'Fiyat ve grafikler, şirket profili ve haberler, makro seriler, dolar kuru.'],
       ],
     },
     {
       type: 'p',
-      text: 'Sayfaların çoğu her istekte sunucuda çiziliyor, çünkü fiyat değişiyor. Ama sağlayıcıya giden her istek bir kota harcıyor; o yüzden önbellek sunucuda ve bütün ziyaretçiler için ortak. Seans içinde fiyat en fazla 15 saniye, piyasa kapalıyken 15 dakika önbellekte kalıyor. Kaç kişi bakarsa baksın sağlayıcıya giden istek sayısı değişmiyor.',
+      text: 'Her ziyaretçi aynı hisseye baktığında sağlayıcıdan tekrar fiyat istesem kotayı kısa sürede tüketirdim. Önbelleği sunucuda paylaşıyorum. Aşağıdaki fonksiyon normal seansta fiyatı 15 saniye, açılış öncesinde ve kapanış sonrasında bir dakika, piyasa kapalıyken de 15 dakika saklıyor.',
     },
     {
       type: 'code',
@@ -110,20 +107,20 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Ekranda Uydurma Sayı Yok' },
     {
       type: 'p',
-      text: 'Projenin en başında koyduğum ve her kararı belirleyen tek bir kural var: ekranda bir sayı görünüyorsa, nereden geldiği ve ne zaman alındığı da görünür. Ücretsiz sağlayıcılar dünyayı yarım gösteriyor; ben eksiği gizlemek yerine söylemeyi seçtim.',
+      text: 'Önbelleği 15 saniyede bir yenileyebilirim. Sağlayıcı gecikmeli veri gönderiyorsa o 15 saniye fiyatın yaşını söylemez. Kartları tasarlarken bu ayrımı görünür kılmaya çalıştım.',
     },
     {
       type: 'ul',
       items: [
-        'Her kartın altında kaynak ve saat yazıyor. Sağlayıcı dakika vermiyorsa saat yaklaşık olduğunu belli ediyor.',
-        'Fiyatlar 15 dakika gecikmeli bir beslemeden geliyor ve ekran bunu açıkça yazıyor.',
-        'Endeksler ETF üzerinden izleniyor; arayüz bunu da söylüyor.',
-        'Veri yoksa kart boş kalıyor. Hiçbir aşamada tahmini değer üretilmiyor.',
+        'Fiyatın yanına kaynağını ve saatini yazıyorum. Saat yaklaşık ise bunu belirtiyorum.',
+        'Gecikmeli fiyatları işaretliyorum.',
+        'Bir endeksin hareketini borsa yatırım fonu (ETF) üzerinden izlediğimde kartta fonun sembolünü gösteriyorum.',
+        'Kaynaklardan veri gelmediyse kartı boş bırakıyorum.',
       ],
     },
     {
       type: 'p',
-      text: 'Bu kural sağlayıcılarla konuşan katmanı da şekillendirdi. Dört farklı API dört farklı biçimde cevap veriyor ve dört farklı biçimde hata veriyor. Hepsini tek bir sonuç tipine indirdim; hata bir istisna değil, bir değer olarak dönüyor. Kart "veri alınamadı" diyor, sayfanın geri kalanı çalışmaya devam ediyor.',
+      text: 'Sağlayıcılardan biri kotanın dolduğunu söylerken diğeri hiç yanıt vermeyebiliyor. Bağlantı kodunda bu farklılıkları tek bir sonuç tipinde topladım. Böylece bir kart “veri alınamadı” derken sayfanın geri kalanı çalışmaya devam edebiliyor.',
     },
     {
       type: 'code',
@@ -137,98 +134,96 @@ type FailReason = "missing-key" | "rate-limited" | "not-found" | "upstream-error
     },
     {
       type: 'p',
-      text: 'Sıra hep aynı: önce canlı kaynak, olmazsa yedek kaynak, o da olmazsa veritabanındaki son bilinen değer ve yanında "güncel değil" notu. Bunun güzel bir yan etkisi de var: projeyi klonlayıp hiçbir API anahtarı girmeden çalıştırabiliyorsun. İlgili kartlar boş kalıyor, site ayakta duruyor.',
+      text: 'Ana kaynaktan yanıt alamazsam varsa yedek kaynağı deniyorum. Veritabanında önceki bir fiyat bulursam tarihini ve güncellik uyarısını da gönderiyorum. İlgili API anahtarını tanımlamadan projeyi çalıştırdığımda da aynı hata yolunu kullanabiliyorum.',
     },
 
     { type: 'h3', text: 'Bir Kartı Kaldırmak da Bir Karar' },
     {
       type: 'p',
-      text: "Brent petrol kartı bu kuralın kurbanı oldu. İlk denediğim kaynak günlerce geriden yayınlıyordu; ekranda varilin fiyatı on dört yüzde yanlış duruyordu. Daha güncel olsun diye bir Brent fonunun fiyatına geçtim, bu kez kartta 50 dolar yazdı, oysa gerçek Brent 89 dolardı. Fonun fiyatını büyük puntoyla, \"bu fonun fiyatıdır\" notunu küçük puntoyla göstermek bana dürüst gelmedi. Ücretsiz bir canlı emtia kaynağı bulamadım ve kartı kaldırdım.",
+      text: 'Brent petrol fiyatı için bulduğum ilk kaynak birkaç gün geriden geliyordu. Daha sık güncellenen bir Brent fonunu denedim. Bu kez “Brent” başlığının altında bir fon payının fiyatı duruyordu. Kartı açan biri haklı olarak varil fiyatı okuduğunu sanacaktı. İhtiyacıma uyan ücretsiz bir kaynak bulamayınca kartı kaldırdım.',
     },
     {
       type: 'quote',
-      text: 'Bir sayıyı büyük puntoyla yanlış, küçük puntoyla doğru göstermek, yanlış göstermektir.',
+      text: 'Kartın başlığında verdiğim yanlış fikri altına küçük bir açıklama yazarak düzeltemedim.',
     },
 
     { type: 'h2', text: 'Oranı Değil, Girdisini Saklamak' },
     {
       type: 'p',
-      text: "Bilanço analizlerinde en çok işime yarayan karar buydu. Bir analize F/K oranını yazmak çok doğal geliyor; sağlayıcı hazır veriyor, kaydedip geçiyorsun. Sorun haftalar sonra çıkıyor. Analiz o günün fiyatıyla hesaplanmış oranı taşıyor, sayfanın üstünde ise bugünün canlı fiyatı duruyor. Aynı sayfada iki farklı fiyat var ve hangisinin hangisi olduğunu kimse söylemiyor.",
+      text: 'Aynı sorun bilanço ekranında daha zor fark ediliyor. Analizi yazdığım gün sağlayıcının verdiği fiyat/kazanç (F/K) oranını kaydettim diyelim. Ertesi gün sayfanın tepesindeki fiyat değişiyor. Alttaki F/K ise hâlâ dünkü fiyata göre hesaplanmış.',
     },
     {
       type: 'p',
-      text: 'Çözüm oranı hiç saklamamak oldu. Veritabanında oranın böleni duruyor, mesela son dört çeyreğin hisse başına karı; oranı sayfa, o anki fiyatla kendisi hesaplıyor. Okuyan kişi isterse çarpıp doğrulayabiliyor. Aynı mantıkla büyüme oranının yanına "hangi büyüme" sorusunun cevabını da ayrı bir alan olarak koydum, çünkü aynı şirket için iki kaynağa baktığımda biri ileriye dönük tahmini, öteki son on iki ayı kullanıyordu ve PEG değerleri üç kat farklıydı.',
+      text: 'Veritabanına son dört çeyreğin toplam hisse başına kârını yazıp ekrandaki fiyatı bu değere bölüyorum. Büyüme verisi için bir de dönem bilgisi ekledim. Aynı şirketin PEG oranını iki kaynaktan karşılaştırırken birinin gelecek döneme ilişkin tahmini, diğerinin geçmiş on iki ayı kullandığını gördüm.',
     },
     {
       type: 'callout',
       variant: 'tip',
-      text: 'Kural şu oldu: hesaplanmış sayıyı değil girdisini sakla. Girdi zamanla eskimiyor; hesaplanmış sayı bir anın fotoğrafı ve o an geçince kimseye haber vermeden yanlışa dönüyor.',
+      text: 'Geçmiş bir analize o günün oranını yazacaksam tarihini de ekliyorum. Güncel fiyatla yan yana göstereceğim oranıysa o fiyatla yeniden hesaplıyorum.',
     },
 
     { type: 'h2', text: 'Yazıları Kim Yazıyor' },
     {
       type: 'p',
-      text: "Bültenleri, Mercek yazılarını ve bilanço analizlerini bir dil modeli yazıyor; ama sitenin sunucusunda yazı üreten bir model çağrısı yok. claude.ai'da kurduğum zamanlanmış görevler belli saatlerde çalışıyor, sitenin korumalı bir ucundan o günün verisini çekiyor, yazıyı yazıyor ve başka bir korumalı uca gönderiyor. Site yalnızca veritabanından okuyor. Yayın gecikirse ekran en son yazılanı gösteriyor ve yenisinin ne zaman geleceğini söylüyor.",
+      text: 'Günlük bülteni, Mercek yazılarını ve bilanço analizlerini bir dil modeli hazırlıyor. claude.ai üzerinde zamanladığım görevler sitedeki bir API’den o günün verilerini alıyor, metni hazırlıyor ve sonucu başka bir API üzerinden kaydediyor. İki istek de kimlik doğrulaması gerektiriyor. Sen sayfayı açtığında sunucu veritabanında hazır duran yazıyı getiriyor.',
     },
     {
       type: 'table',
       head: ['Görev', 'Ne Zaman', 'Nereye'],
       rows: [
-        ['Bilanço Analizi', 'Her gün 09:00', 'Bilançolar'],
-        ['Günlük Bülten', 'Her gün 16:00', 'Ana Sayfa'],
-        ['Mercek Yazısı', 'Her gün 11:30 ve 23:30', 'Mercek'],
-        ['Haftalık Bülten', 'Pazartesi 09:30', 'Bülten'],
+        ['Bilanço analizi', 'Sonuçlar açıklandıkça, gün içinde birkaç kez', 'Bilançolar'],
+        ['Günlük bülten', 'Seans öncesi', 'Ana sayfa'],
+        ['Mercek', 'Açılıştan önce ve kapanıştan sonra', 'Mercek'],
+        ['Haftalık bülten', 'Pazartesi sabahı', 'Bülten'],
       ],
     },
     {
       type: 'p',
-      text: 'Model sayı üretmiyor, yorum yazıyor. Göstergeleri site kendi fiyat verisinden hesaplayıp modele veriyor; model onların üstüne metin kuruyor. Gönderilen yazı doğrulamadan geçemezse uç hata koduyla birlikte beklenen şemayı da geri yazıyor; karşı taraf bir model olduğu için hata mesajını okuyup kendini düzeltebiliyor.',
+      text: 'Göstergeleri sitede hesaplıyorum. Modelin görevi bunları yorumlamak. Gönderdiği metin beklenen yapıya uymazsa yanıta veri şemasını da ekliyorum ki görev hatayı düzelterek yeniden deneyebilsin. Bu kontrol yazının biçimini denetliyor. Yorumun doğruluğu ayrı bir konu.',
     },
     {
       type: 'p',
-      text: "Yazıların görseli de yok, çizimi var. Metnin içine yazılan küçük bloklar siteyi çubuk grafik, pay dağılımı ya da öncesi-sonrası karşılaştırmasına dönüştürüyor. Yazan kişi yalnızca satırları yazıyor, hesabı ve çizimi site yapıyor. Telif derdi yok, görsel barındırmıyorum ve tema değişince çizimler de ona uyuyor.",
+      text: 'Yazılardaki grafikleri de site çiziyor. Modele bir çubuk grafiğin satırlarını ya da karşılaştırılacak iki değeri yazdırmak yetiyor. Renkler ve boyutlar sayfanın temasına uyuyor.',
     },
 
     { type: 'h2', text: 'Bir de Saatler Vardı' },
     {
       type: 'p',
-      text: "Saat dönüşümü projenin çıkış sebebi ama kodun küçük bir kısmı. Tek tuzak şu: Türkiye yaz saati uygulamıyor, ABD uyguluyor. New York ile aramızdaki fark yazın yedi, kışın sekiz saat. Borsa her zaman 09:30'da açılıyor ama bizde bu yazın 16:30, kışın 17:30.",
+      text: 'New York’ta normal seans 09.30’da başlıyor. İstanbul’da bu saat, ABD yaz saatindeyken 16.30’a, kışın 17.30’a denk geliyor.',
     },
     {
       type: 'callout',
       variant: 'warning',
-      text: "Bir yere 7 yazıp geçmek çok kolay. Yazsaydım Kasım'da ABD kış saatine döndüğü gün sitedeki bütün saatler bir saat kayacaktı. Site çökmeyecek, sadece yanlış saat gösterecekti; en kötü hata türü.",
+      text: 'Takvimde gelecek ayın bilançosunu gösterirken bugünkü saat farkını kullanırsan yaz saati geçişine denk gelen haftalarda bir saat yanılabilirsin.',
     },
     {
       type: 'p',
-      text: 'Bu yüzden hiçbir yerde elle saat hesabı yok. Bütün dönüşümler tek dosyada ve o günün tarihine göre yapılıyor. Yarım günler de orada; Şükran Günü ertesi borsa 13:00\'te kapanıyor ve site bunu biliyor. Türkçe arayüzde öne çıkan saat İstanbul, yanında küçük yazılan New York; İngilizceye geçince sıra tersine dönüyor.',
+      text: 'Saatleri olayın gerçekleşeceği tarihe göre dönüştürüyorum. Erken kapanışları da aynı dosyada tutuyorum. Türkçe arayüzde İstanbul, İngilizcede New York saati öne çıkıyor.',
     },
 
     { type: 'h2', text: 'Sayılarla' },
     {
       type: 'stats',
-      label: 'Açılış Zili · Ağustos 2026',
+      label: 'Fiyatın önbellekte kalma süresi',
       items: [
-        { value: '24', note: 'Sayfa' },
-        { value: '14', note: 'Postgres Tablosu' },
-        { value: '4', note: 'Veri Sağlayıcı' },
-        { value: '513', note: 'Takip Edilen Şirket' },
-        { value: '2', note: 'Dil' },
+        { value: '15 sn', note: 'Normal seans' },
+        { value: '1 dk', note: 'Açılış öncesi ve kapanış sonrası' },
+        { value: '15 dk', note: 'Piyasa kapalıyken' },
       ],
     },
     {
       type: 'p',
-      text: 'Bu sayılar yazının yazıldığı güne ait; site o günden beri büyümeye devam etti. Güncel hali için projeler sayfasındaki karta bakabilirsin.',
+      text: 'Bu süreleri yukarıdaki fonksiyonda değiştirince doğrudan iki yerde etkisini görüyorum. Sağlayıcıya kaç istek gönderiyorum ve yeni bir fiyat ekrana ne kadar sonra yansıyor?',
     },
 
     { type: 'h2', text: 'Geriye Dönüp Bakınca' },
     {
       type: 'p',
-      text: "Veri çekmek işin en kolay kısmıydı; dört API, birkaç fetch. Zor olan o verinin doğru haliyle ekrana çıkması. Yanlış bir sayı siteyi çökertmiyor, sadece güvenilmez yapıyor ve bunu fark etmek günler sürebiliyor. Kaydedilen oranın ertesi gün eskimesi, Brent kartının bir haftalık fiyatı bugünmüş gibi göstermesi, hiçbir hata vermeden oldu.",
+      text: 'Brent kartında etiketin, F/K oranında ise iki sayıyı yan yana koymanın ne kadar önemli olduğunu öğrendim. İkisinde de API isteği başarılıydı. Birinin yanlış anlaşılacağını, ötekinin ertesi gün eskiyeceğini görmek için kartı okuyan kişinin yerine geçmem gerekti.',
     },
     {
       type: 'p',
-      text: "Bu yüzden Açılış Zili'nde en çok zaman harcadığım şey yeni özellik değil, takibin doğru olması oldu: doğru saat, doğru gün, doğru sıra ve eksiksiz bağlam. Bunun ne demek olduğunu ayrı bir yazıda anlattım.",
+      text: 'Daha sonra aynı soruna yükselen hisseler listesinde rastladım. O kez hata, “bugün” kelimesinin gece yarısı hangi günü anlattığında saklıydı.',
     },
   ],
 }

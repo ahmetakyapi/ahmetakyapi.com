@@ -1,17 +1,19 @@
 'use client'
 
-import { Search, SearchX, X } from 'lucide-react'
-import { useRef, useState, type ReactNode } from 'react'
+import { ArrowRight, Bookmark, Search, SearchX, X } from 'lucide-react'
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { buttonClass } from '@/components/ui/Button'
+import { useArchiveFilters } from '@/components/ui/useArchiveFilters'
 import { matchesTokens, queryTokens } from '@/lib/search'
+import { ArticleLink } from './ArchiveLinks'
+import { lastSection, onRestore } from './reading'
 
-type Entry = { slug: string; tag: number; search: string; card: ReactNode }
+type Entry = { slug: string; title: string; sections: string[]; tag: number; search: string; card: ReactNode }
 
 /** İlk yazı hep aynı kapağı taşır. Süzgeçte elenirse arşiv yukarı gelir.
  * Çip sayıları arama sonuçları içindeki dağılımı gösterir. */
 export function BlogArchive({ tags, entries }: { tags: string[]; entries: Entry[] }) {
-  const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState(0)
+  const { query, selected, update } = useArchiveFilters('etiket', tags)
   const input = useRef<HTMLInputElement>(null)
   const all = useRef<HTMLInputElement>(null)
   const tokens = queryTokens(query)
@@ -20,11 +22,26 @@ export function BlogArchive({ tags, entries }: { tags: string[]; entries: Entry[
   const featured = entries[0] && visible[0] === entries[0] ? entries[0] : null
   const archive = featured ? visible.slice(1) : visible
   const filtering = selected !== 0 || tokens.length > 0
+  const saved = useSyncExternalStore(onRestore, lastSection, () => null)
+  const [slug, section] = saved?.split('#') ?? []
+  const resume = visible.find((post) => post.slug === slug && post.sections.includes(section))
+
+  // Geri dönüşte ya da paylaşılan bağlantıda seçili etiket yatay
+  // listenin dışında kalmasın. Sayfanın dikey konumu korunur.
+  useEffect(() => {
+    const list = all.current?.closest('fieldset')
+    const chip = list?.querySelector<HTMLInputElement>(':checked')?.parentElement
+    if (!list || !chip || list.scrollWidth <= list.clientWidth) return
+    const outer = list.getBoundingClientRect()
+    const inner = chip.getBoundingClientRect()
+    if (inner.left < outer.left + 16 || inner.right > outer.right - 32) {
+      list.scrollLeft += inner.left - outer.left - (outer.width - inner.width) / 2
+    }
+  }, [selected])
 
   function clear(resetTag = false) {
-    setQuery('')
+    update('', resetTag ? 0 : selected)
     if (resetTag) {
-      setSelected(0)
       all.current?.focus()
     } else {
       input.current?.focus()
@@ -44,7 +61,7 @@ export function BlogArchive({ tags, entries }: { tags: string[]; entries: Entry[
                 name="bl-tag"
                 id={`bl-f-${index}`}
                 checked={index === selected}
-                onChange={() => setSelected(index)}
+                onChange={() => update(query, index)}
                 className="bl-chip-input"
               />
               {label}
@@ -60,14 +77,20 @@ export function BlogArchive({ tags, entries }: { tags: string[]; entries: Entry[
           <input
             ref={input}
             type="search"
+            autoComplete="off"
+            spellCheck={false}
             aria-label="Başlık, özet veya etiket ara"
             placeholder="Yazılarda ara"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => update(event.target.value, selected)}
             onKeyDown={(event) => {
-              if (event.key === 'Escape' && query && !event.nativeEvent.isComposing) {
+              if (event.nativeEvent.isComposing) return
+              if (event.key === 'Escape' && query) {
                 event.preventDefault()
                 clear()
+              } else if (event.key === 'Enter' && visible.length) {
+                event.preventDefault()
+                event.currentTarget.closest('.bl-scope')?.querySelector<HTMLAnchorElement>('.bl-featured, .bl-row-link')?.focus()
               }
             }}
           />
@@ -79,16 +102,37 @@ export function BlogArchive({ tags, entries }: { tags: string[]; entries: Entry[
         </search>
       </div>
 
-      <p role="status" className="sr-only">
-        {visible.length ? `${visible.length} yazı` : 'Yazı bulunamadı.'}
-      </p>
+      <div className={filtering && visible.length ? 'bl-results' : 'sr-only'}>
+        <p role="status">
+          {visible.length ? `${visible.length} yazı` : 'Yazı bulunamadı.'}
+        </p>
+        {filtering && visible.length > 0 ? (
+          <button type="button" onClick={() => clear(true)}>
+            <X aria-hidden="true" /> Filtreleri temizle
+          </button>
+        ) : null}
+      </div>
+      {resume ? (
+        <ArticleLink className="bl-resume" slug={resume.slug} section={section}>
+          <Bookmark aria-hidden="true" />
+          <span>
+            <strong>Kaldığın yerden devam et · {resume.sections.indexOf(section) + 1}. bölüm</strong>
+            <span>{resume.title}</span>
+          </span>
+          <ArrowRight aria-hidden="true" />
+        </ArticleLink>
+      ) : null}
       {visible.length === 0 ? (
         <div className="bl-empty">
           <SearchX aria-hidden="true" />
           <h2>Yazı bulunamadı</h2>
-          <p>Başka bir kelime veya etiket deneyebilirsin.</p>
-          <button type="button" className={buttonClass({ size: 'sm' })} onClick={() => clear(true)}>
-            Tüm Yazıları Göster
+          <p>{matches.length ? `Diğer etiketlerde aramanla eşleşen ${matches.length} yazı var.` : 'Başka bir kelime veya etiket deneyebilirsin.'}</p>
+          <button type="button" className={buttonClass({ size: 'sm' })} onClick={() => {
+            if (!matches.length) return clear(true)
+            update(query, 0)
+            all.current?.focus()
+          }}>
+            {matches.length ? 'Tüm Etiketlerde Ara' : 'Tüm Yazıları Göster'}
           </button>
         </div>
       ) : null}

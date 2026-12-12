@@ -27,6 +27,8 @@ export interface Project {
   detail?: string
   tags: string[]
   link: string
+  /** Canlı üründeki herkese açık sayfalar veya bölümler. */
+  explore?: { title: string; path: string }[]
   github?: string
   accent: string
   /**
@@ -48,6 +50,8 @@ export type Block =
   /** Giriş paragrafı: yazının ilk cümlesi, gövdeden bir punto büyük. */
   | { type: 'lead'; text: string }
   | { type: 'p'; text: string }
+  /** Videolu örneklerde aynı boyuttaki sabit görsel yükleme öncesi kapaktır. */
+  | { type: 'figure'; src: string; video?: string; width: number; height: number; alt: string; caption: string }
   | { type: 'h2'; text: string }
   | { type: 'h3'; text: string }
   | { type: 'code'; lang: string; text: string; file?: string }
@@ -76,6 +80,8 @@ export interface BlogPost {
   title: string
   excerpt: string
   date: string
+  /** Son editöryel güncelleme. Yayın tarihi ve kronolojik sıra sabit kalır. */
+  updated?: string
   /**
    * Yazının anlattığı proje (projects.ts `slug`). Kapak görseli ve "ilgili
    * proje" bağlantısı buradan çözülür. Boşsa eski eşleşme geçerli: projenin

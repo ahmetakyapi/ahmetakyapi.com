@@ -37,10 +37,8 @@ function currentOf(pathname: string, href: string) {
  * odak menü butonuna döner. Menü açıldığı adrese bağlı: gezinme olunca
  * kendiliğinden kapanır (efekt içinde durum yazmadan).
  *
- * Telefonda arama mobil menünün başında (14 Ekim 2026): ⌘K hapı yalnız
- * 640 piksel üstünde görünüyor ve palet telefonda hiç açılamıyordu; proje
- * ya da yazı aramak için tek yol listeyi kaydırmaktı. Başlığa ayrı bir
- * büyüteç denendi: 390 pikselde imzanın üstüne biniyordu (ölçüldü, 17 px).
+ * 380 pikselden itibaren başlıkta ayrı bir arama düğmesi de var.
+ * Daha dar ekranlarda aynı palete mobil menüden ulaşılır.
  */
 export function Header() {
   const pathname = usePathname()
@@ -195,13 +193,13 @@ export function Header() {
           <button
             type="button"
             onClick={() => openPalette()}
-            className="site-search hidden min-h-11 items-center gap-2 rounded-full border border-line px-3 text-sm font-medium text-body transition-colors hover:border-primary-soft hover:text-strong pointer-fine:min-h-9 sm:inline-flex"
+            className="site-search hidden min-h-11 min-w-11 items-center justify-center gap-2 rounded-full text-sm font-medium text-body transition-colors hover:border-primary-soft hover:text-strong min-[380px]:inline-flex sm:border sm:border-line sm:px-3 sm:pointer-fine:min-h-9"
             aria-label="Ara, komut paletini aç" aria-haspopup="dialog"
-            aria-keyshortcuts="Meta+K Control+K"
+            aria-keyshortcuts="Meta+K Control+K /"
           >
-            <Search className="size-4" aria-hidden="true" />
-            Ara
-            <kbd className="hidden items-center gap-0.5 border-l border-line-strong pl-2 font-mono text-micro text-muted pointer-fine:flex" aria-hidden="true">
+            <Search className="size-5 sm:size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Ara</span>
+            <kbd className="hidden items-center gap-0.5 border-l border-line-strong pl-2 font-mono text-micro text-muted sm:pointer-fine:flex" aria-hidden="true">
               <Command className="size-3.5" />K
             </kbd>
           </button>

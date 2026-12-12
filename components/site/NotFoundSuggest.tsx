@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Search } from 'lucide-react'
 import Link from 'next/link'
 import { useSyncExternalStore } from 'react'
 import { similarity } from '@/lib/search'
@@ -79,5 +79,21 @@ export function NotFoundSuggest({ targets }: { targets: readonly SuggestTarget[]
         </span>
       </Link>
     </div>
+  )
+}
+
+export function NotFoundSearch() {
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Meta+K Control+K /"
+      onClick={() => window.dispatchEvent(new CustomEvent('command-palette:open'))}
+      className="missing-search mx-auto mt-7 flex min-h-14 w-full max-w-md items-center gap-3 rounded-2xl border border-line bg-surface px-5 text-left font-medium text-body shadow-sm transition-colors hover:border-primary-soft hover:text-primary-ink"
+    >
+      <Search className="size-5 text-primary-ink" aria-hidden="true" />
+      Proje veya yazı ara
+      <kbd className="ml-auto rounded-md border border-line px-2 text-muted pointer-coarse:hidden" aria-hidden="true">/</kbd>
+    </button>
   )
 }

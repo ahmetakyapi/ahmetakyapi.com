@@ -29,7 +29,7 @@ export function Footer() {
   return (
     <footer className="site-footer relative mt-16 overflow-clip border-t border-line pb-[env(safe-area-inset-bottom)] sm:mt-20">
       <div className="site-gutters mx-auto w-full max-w-[88rem]">
-        <div className="flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-5 py-7 sm:gap-8 sm:py-9 lg:flex-row lg:items-center lg:justify-between">
           {/* Telefonda Başa Dön imzanın hizasında, en sağda: alttaki künye
               satırına sığmayıp sola, tek başına bir satıra düşüyordu
               (4 Ekim 2026). Geniş ekranda künye satırının sağında. */}
@@ -41,7 +41,7 @@ export function Footer() {
             <BackToTop className="lg:hidden" />
           </div>
 
-          <nav aria-label="Alt gezinme" className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <nav aria-label="Alt gezinme" className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
             {NAV_ITEMS.map((item) => (
               <Link key={item.href} href={item.href} className="tap-y text-[0.9375rem] font-medium text-body transition-colors hover:text-strong">
                 {item.label}
@@ -75,20 +75,12 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-4 sm:py-5">
           <p className="text-small font-medium text-muted">
             © {year} Ahmet Akyapı · {JOB_TITLE}
           </p>
           <BackToTop className="max-lg:hidden" />
         </div>
-      </div>
-
-      {/* Sayfanın son satırı imza: kenardan kenara, kaydırıp alta inen
-          okuyucunun gözünün önünde kalem soldan sağa yazar (globals.css'teki
-          başlık imzasının aynı hareketi, burada kaydırmaya bağlı;
-          app/craft.css → `.footer-mark`). Dekoratif, ad zaten yukarıda. */}
-      <div className="footer-mark" aria-hidden="true">
-        <Signature className="footer-signature" />
       </div>
     </footer>
   )

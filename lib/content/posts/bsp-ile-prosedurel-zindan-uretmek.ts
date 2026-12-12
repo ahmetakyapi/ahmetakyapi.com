@@ -3,18 +3,19 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'bsp-ile-prosedurel-zindan-uretmek',
   tag: 'Oyun',
-  title: 'Dungeon Mates: Dört Kişilik Tarayıcı Zindanı',
+  title: 'Dungeon Mates’te Sildiğim Odanın İçindeydim',
   excerpt:
-    "Dungeon Mates, oda koduyla dört kişi birlikte oynanan, her katı yeniden üretilen bir zindan oyunu. Oyunda ne var, sunucu neden her şeyi kendisi hesaplıyor ve haritaları hem rastgele hem oynanabilir yapmak için ne yaptım.",
+    'Bir odayı listeden sildim ama hâlâ içine yürüyebiliyordum. Dungeon Mates’te katları BSP ile üretirken haritanın çizimiyle oyun kuralları nerede ayrıldı?',
   date: '2026-08-03',
+  updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Dungeon Mates, tarayıcıda oynanan piksel grafikli bir zindan oyunu. Bir oda açıyorsun, dört haneli kodu arkadaşlarına veriyorsun, herkes sınıfını seçiyor ve birlikte on katlık bir zindana iniyorsunuz. Kurulum yok, indirme yok; tek başına da oynanabiliyor. Her kat o an üretiliyor, yani aynı zindanı iki kez görmüyorsun.',
+      text: 'Zindanda bazen bomboş bir odaya giriyordum. Duvarları vardı, içinde yürüyebiliyordum ama ne bir canavar çıkıyor ne de bir olay tetikleniyordu. Odalar listesini açtım. Durduğum yerde oda yoktu.',
     },
     {
       type: 'p',
-      text: 'Arkadaşlarımla akşam bir saat oynayabileceğimiz, kimsenin bir şey kurmasını gerektirmeyen bir oyun istiyordum. Bir de merak ettiğim bir şey vardı: hiç hazır sprite ve ses dosyası kullanmadan, her şeyi kodla çizip kodla sentezleyerek bir oyun ne kadar iyi olabilir? Oyundaki bütün karakterler, canavarlar ve efektler piksel piksel Canvas ile çiziliyor; seslerin hiçbiri dosya değil, Web Audio ile o an üretiliyor.',
+      text: 'Bu hatayı bulduğum oyun Dungeon Mates. Arkadaşlarımla akşam oturup bir şey kurmadan oynayalım diye yazdım. Tarayıcıda bir oda açıyor, kodu paylaşıyor ve beraber zindana iniyoruz. Her katta odaları, koridorları ve merdivenin yerini sunucu yeniden belirliyor.',
     },
 
     { type: 'h2', text: 'Oyunda Neler Var' },
@@ -22,50 +23,58 @@ export const post: BlogPost = {
       type: 'steps',
       items: [
         {
-          title: 'Dört Sınıf',
-          text: 'Savaşçı yakın mesafede dayanıklı, Büyücü alan hasarı veriyor, Okçu uzaktan vuruyor, Şifacı takımı ayakta tutuyor. Her sınıfın kendi yeteneği ve kendi saldırı sesi var.',
+          title: 'Sınıf seçimi',
+          text: 'İlk sürümde Savaşçı, Büyücü, Okçu ve Şifacı vardı. Haydut ve Simyacı da eklenince seferden önce altı sınıf arasından seçim yapar olduk.',
         },
         {
-          title: 'On Kat',
-          text: 'Her kat bir öncekinden zor. Üçüncü, beşinci, yedinci ve sekizinci katlarda birer boss, onuncu katta Demon bekliyor. Kata göre değişen kurallar, güçlendirilmiş canavarlar, yetenek seçimi ve bir dükkan her turu bir öncekinden ayırıyor.',
+          title: 'On katlık sefer',
+          text: 'Zephara’nın derinliklerine inerken odaları temizliyor, sandıkları açıyor ve bir sonraki kata inen merdiveni arıyoruz. Son katta Kral Karanmir bekliyor.',
         },
         {
-          title: 'Dokuz Canavar',
-          text: 'Fare sürüyle gelir, hayalet duvardan geçer, örümcek ağ atıp yavaşlatır, goblin canı azalınca kaçar. Her birinin kendi yapay zekası ve kendi davranışı var.',
+          title: 'Canavarların huyları',
+          text: 'Yerde bir sandık görünce hemen yanına koşmak iyi fikir olmayabilir. Yutan, sandık kılığına girebiliyor. Bir de dümdüz koşup duvara toslayan Minotor var. Koridorun şekli böyle anlarda önem kazanıyor.',
         },
         {
-          title: 'Birlikte Oynamak',
-          text: 'Oda, sohbet, minimap ve sandıklar. Zorluk oyuncu sayısına göre ölçekleniyor; dört kişiyle canavarlar daha kalabalık ve daha dayanıklı, tek başına daha çok loot düşüyor.',
+          title: 'Takım',
+          text: 'Tek başına da oynayabiliyorsun. Dört kişi girince harita genişliyor, odalar kalabalıklaşıyor. Birimiz öne çıkıp yolu açarken geride kalanlar küçük haritadan bizi bulabiliyor.',
         },
       ],
     },
     {
-      type: 'p',
-      text: "Oyunun bir de hikayesi var: yerin yedi kat altında kurulmuş Zephara şehri, kendi halkını kurtarmak isterken onu lanetleyen kral ve en altta onu bekleyen son savaş. Hikaye oyunun içinde satır satır anlatılmıyor; katlar, bosslar ve dükkandaki eşyalar ona göre adlandırılmış.",
+      type: 'figure',
+      src: '/projects/dungeon-mates/class-select.webp',
+      width: 1600,
+      height: 1000,
+      alt: 'Dungeon Mates’te altı kahraman sınıfı, seçilen sınıfın istatistikleri ve yetenekleri.',
+      caption: 'Seferden önce sınıfımı seçerken can, saldırı, savunma ve hız değerlerini yeteneklerle birlikte görüyorum.',
     },
 
     { type: 'h2', text: 'Nasıl Çalışıyor' },
     {
       type: 'p',
-      text: "Arayüz Next.js, oyun ise bir Node sunucusunda çalışıyor ve ikisi Socket.io ile konuşuyor. Bütün oyun mantığı sunucuda: canavarların yapay zekası, çarpışmalar, hasar, loot ve harita üretimi saniyede yirmi kez işleniyor. Tarayıcı yalnızca tuşları gönderiyor, gelen durumu Canvas'a çiziyor. Bu hem hileyi zorlaştırıyor hem de dört oyuncunun aynı dünyayı görmesini garanti ediyor.",
+      text: 'Arayüzü Next.js ile yazdım. Tarayıcı, oyuncunun hareketlerini Socket.IO üzerinden Node.js sunucusuna iletiyor. Sunucu katı bir kez üretiyor, ardından oyun döngüsü saniyede yirmi adım ilerliyor. Canavarların nereye gideceğine ve kimin ne kadar hasar aldığına orada karar veriyorum.',
     },
     {
       type: 'p',
-      text: 'Çizim tarafı mantıksal olarak 480×270 piksellik küçük bir ekrana yapılıyor ve sonra büyütülüyor; piksel grafiğin keskinliği oradan geliyor. Zemin, dekor, loot, canavarlar, mermiler, oyuncular, parçacıklar ve görüş sisi ayrı katmanlarda çiziliyor. Cihaz yavaş kalırsa oyun kare hızını izleyip kaliteyi kendisi düşürüyor. Telefonda ekranda bir joystick ve butonlar var.',
+      text: 'Kendi karakterimin hareketini ekranda hemen başlatıp sunucudan yanıt gelince konumunu düzeltiyorum. Kahramanları Canvas ile çiziyorum. Zemin ve canavarlar için açık lisanslı görseller de kullanıyorum. Seslerse oyunun başından beri en sevdiğim denemelerden biri. Efektleri Web Audio ile oyun sırasında üretiyorum.',
     },
     {
-      type: 'p',
-      text: 'Bu yazının geri kalanı oyunun en çok uğraştıran parçası olan harita üretimine ayrılıyor; çünkü rastgele üretimin sorunu şu: çoğu zaman çalışıyor.',
+      type: 'figure',
+      src: '/projects/dungeon-mates/gameplay.webp',
+      width: 1600,
+      height: 739,
+      alt: 'Telefonda yatay Dungeon Mates oyun ekranında zindan, sanal yön çubuğu ve yetenek tuşları.',
+      caption: 'Telefonda yön çubuğuyla hareket ediyor, yetenekleri ekrandaki tuşlarla kullanıyorum. Haritayı ve çarpışmaları yine sunucu yönetiyor.',
     },
 
     { type: 'h2', text: 'Haritayı Nasıl Üretiyorum' },
     {
       type: 'p',
-      text: 'Akla ilk gelen yol, rastgele yerlere rastgele boyutta odalar koyup sonra hepsini birbirine bağlamak. Bunun iki sorunu var. Odalar üst üste biner; çakışma kontrolü eklersen bu kez bazı odalar hiç yerleşemez. Odalar arasındaki bağlantılar da kopuk kalabilir: iki oda grubu oluşur ve birinden ötekine geçilemez.',
+      text: 'Haritanın iki koşulu var. Odalar üst üste binmeyecek ve her odadan merdivene ulaşılabilecek. Rastgele koordinat seçip boş yer bulana kadar denemek ilk koşulu sağlayabilir. İkincisi için odaları hangi sırayla bağlayacağımı da bilmem gerekiyor.',
     },
     {
       type: 'p',
-      text: 'Ben alanı ikiye bölerek ilerleyen yöntemi kullandım (BSP). Haritayı ikiye böl, her yarıyı yine ikiye böl, en alttaki parçalara birer oda koy. Odalar ayrı parçaların içinde olduğu için çakışamıyor. Bağlarken de ağacın kendisini izliyorsun: sol daldaki bir oda sağ daldaki bir odayla birleşiyor, köke çıkınca bütün harita bağlanmış oluyor. Her odaya ulaşılabilmesi yapının kendisinden geliyor.',
+      text: 'Bunun için ikili uzay bölümleme (BSP) kullandım. Bir dikdörtgeni ikiye, çıkan parçaları da sığdığı sürece tekrar ikiye bölüyorum. Oluşan ağacın her yaprağına bir oda yerleştiriyorum. Sonra aşağıdan yukarı çıkarken her düğümde sol ve sağ daldan birer odayı koridorla bağlıyorum. İki dal da kendi içinde bağlıysa aralarında tek bir koridor yeterli.',
     },
     {
       type: 'code',
@@ -89,33 +98,33 @@ if (canSplitH && canSplitV) {
     },
     {
       type: 'p',
-      text: 'Bir parçanın en küçük boyu, en büyük oda artı dört kare. Bir parçaya en büyük oda bile konsa kenarlarda koridorların geçebileceği ikişer karelik pay kalıyor; bu pay olmasa odalar parçanın kenarına yapışır ve koridorlar duvarların içinden geçmek zorunda kalırdı. Koridorlar L biçiminde ve iki kare genişliğinde; hangi kolun önce oyulacağına yazı tura karar veriyor, böylece aynı iki oda arasında iki farklı yol çıkabiliyor.',
+      text: 'Bir parçanın en kısa kenarını, en büyük odadan dört kare uzun tuttum. Böylece iki yanda ikişer kare pay kalıyor. İki oda arasına L biçiminde, iki kare genişliğinde bir koridor açıyorum. Önce yatay mı dikey mi gideceğime yazı tura karar veriyor.',
     },
 
     { type: 'h2', text: 'Oyuncu Sayısı Haritayı Değiştiriyor' },
     {
       type: 'p',
-      text: 'Tek kişi için büyük bir harita fazla; dakikalarca boş koridorda yürürsün. Dört kişi için küçük bir harita da fazla; herkes birbirinin üstüne düşer. Bu yüzden harita boyutu oyuncu sayısına bağlı.',
+      text: 'Tek başıma oynarken boş koridorlarda uzun süre yürümek sıkıcıydı. Dört kişi girdiğimizdeyse dar bir odada kimin nerede durduğunu seçmek zorlaştı. Haritanın kenar uzunluğunu ve oda başına düşen canavar sayısını ayrı ayrı ayarladım. Aşağıdaki tablo sonradan genişlettiğim haritalardaki ayarları gösteriyor.',
     },
     {
       type: 'table',
-      head: ['Oyuncu', 'Harita', 'Oda Boyutu'],
+      head: ['Oyuncu', 'Harita (kare)', 'Canavar sayısı çarpanı'],
       rows: [
-        ['1', '48 × 48', '6-11'],
-        ['2', '56 × 56', '7-12'],
-        ['3', '64 × 64', '7-13'],
-        ['4', '72 × 72', '8-14'],
+        ['1', '68 × 68', '0,85'],
+        ['2', '78 × 78', '1,15'],
+        ['3', '88 × 88', '1,35'],
+        ['4', '96 × 96', '1,55'],
       ],
     },
     {
       type: 'p',
-      text: 'Kat numarası ikinci bir ayar: yukarı çıktıkça oda sayısı, canavarların canı ve saldırı gücü artıyor. Bu iki ayarın birbirini ezebildiğini bir denge hatasıyla öğrendim. Oyuncu sayısına göre ölçekleyen fonksiyon kat ölçeğini siliyordu; dört kişilik oyunda canavarlar birinci kat seviyesinde kalmış, tek kişilik oyun ise iki kat zorlaşmıştı.',
+      text: 'Bir de kat ilerledikçe artan zorluk var. Bir ara oyuncu sayısına göre ayar yapan fonksiyon, katın verdiği değerlerin üzerine yazıyordu. Dört kişilik oyunda aşağı katlara insek de canavarların gücü birinci kattakiyle aynı kalıyordu. Her ayarı tek başına denediğimde bunu fark edememiştim.',
     },
 
     { type: 'h2', text: 'Hiçbir Odaya Ait Olmayan Boşluklar' },
     {
       type: 'p',
-      text: 'Bazı katlarda tuhaf bir şey oluyordu: üzerinde yürünebilen ama içinde canavar doğmayan, oraya basınca hiçbir şey tetiklenmeyen boşluklar. Harita üretilmişti, odalar vardı, oyun çalışıyordu. Sebep şuydu: ağaç bazen katın istediğinden fazla oda üretiyor ve ben fazla odaları listeden çıkarıyordum. Ama odalar listeye girmeden önce haritaya oyulmuştu.',
+      text: 'Baştaki boş odanın izini sürerken aynı haritanın iki ayrı kaydına baktım. Biri odaların listesi, öteki de üzerinde yürünebilen kareler. BSP bazen o kat için istediğimden fazla oda üretiyordu. Ben de fazla odaları listeden kesip atıyordum. Oysa tam o sırada zemin çoktan oyulmuş oluyordu.',
     },
     {
       type: 'code',
@@ -132,31 +141,31 @@ if (this.rooms.length > targetMax) {
     },
     {
       type: 'p',
-      text: 'Diziden silmek odayı oyunun mantığından çıkarıyordu ama zeminden çıkarmıyordu. Oyuncu oraya yürüyebiliyor, oyun ise orayı tanımıyordu. Açılan alanı yeniden duvara çeviren küçük bir fonksiyon yazmam gerekti.',
+      text: 'Düzeltmenin sırası önemli. Önce fazladan açtığım odaların zeminini tekrar duvara çeviriyorum. Ancak ondan sonra listeyi kısaltıyorum. Tersini yaparsam hangi kareleri kapatacağımı bulmak için gereken koordinatları da silmiş oluyorum.',
     },
 
     { type: 'h2', text: 'Haritayı Kim Görüyor' },
     {
       type: 'p',
-      text: "Harita sunucuda üretiliyor, çünkü canavarlar ve dövüş zaten orada. Yalnızca bir tohum paylaşıp her tarayıcının aynı haritayı kendisinin üretmesi cazip görünüyor; ağ trafiği neredeyse sıfıra iner. Ama JavaScript'in rastgele sayı üreteci tohum almıyor ve iki tarafın birebir aynı davrandığından emin olmak ayrı bir iş.",
+      text: 'Sunucu katı ürettikten sonra tarayıcılara haritayı gönderiyor. İlk sürümde yalnızca rastgele sayı üretecinin başlangıç değerini paylaşmayı da düşündüm. Bunun için aynı üreteci iki tarafta da çalıştırmam, üstelik rastgele sayıları aynı sırayla tüketmem gerekiyordu. Bir tarafın fazladan attığı tek bir yazı tura bile koridorun yönünü değiştirebilirdi.',
     },
     {
       type: 'p',
-      text: "Burada bir itirafım var. Sunucu her katın başında haritanın tamamını her oyuncuya bir kez gönderiyor. Görüş sisi, yani görülmemiş, keşfedilmiş ve görünür ayrımı yalnızca çizimde uygulanıyor. Meraklı bir oyuncu tarayıcının ağ sekmesini açıp boss odasının nerede olduğunu görebilir. Co-op bir oyunda kandırılacak bir rakip yok; şimdilik sorun değil.",
+      text: 'O yüzden ilk ortak seferlerde katın başında haritanın tamamını yolladım. Tarayıcı hiç görmediğim kareleri saklıyor, daha önce geçtiğim ama artık göremediğim yerleri karartıyordu.',
     },
     {
       type: 'quote',
-      text: 'Sunucu haritayı üretiyor ama oyuncudan saklamıyor. Keşfetme hissi tamamen çizimden geliyor.',
+      text: 'Sunucunun bildiği harita, oyuncunun ekranına çizilen harita ve odalar listesi. Üçünü de aynı şey sanınca bir odayı silmek beklediğimden zor oldu.',
     },
 
     { type: 'h2', text: 'Geriye Dönüp Bakınca' },
     {
       type: 'p',
-      text: 'Bugün başlasam üretimden hemen sonra bir kontrol adımı koyardım: her yürünebilir karenin bir odaya ya da koridora ait olduğunu ve her odadan merdivene ulaşılabildiğini kontrol eden basit bir dolaşma. Ağaç yapısı odaların bağlı olmasını garanti ediyor ama sahipsiz boşluklar bu garantinin kodun tamamını kapsamadığını gösterdi.',
+      text: 'Bugün başlasam harita üretildikten sonra merdivenden başlayıp yürünebilen kareleri dolaşan bir kontrol yazardım. Önce bütün odalara ulaşabildim mi diye bakardım. Sonra da açıkta kalan her karenin bir odaya ya da koridora ait olduğundan emin olurdum.',
     },
     {
       type: 'p',
-      text: 'Emin olmadığım bir karar da harita boyutunun oyuncu sayısına bağlanması. Tek kişilik oyun ile dört kişilik oyun artık farklı haritalarda oynanıyor ve ikisinin aynı oyun olması gerekip gerekmediğini hala bilmiyorum. Bir gün rekabetçi bir mod gelirse haritanın tamamını göndermeyi de yeniden düşünmem gerekecek.',
+      text: 'İlk test tek başına o tuhaf odayı bulamazdı. Oda zaten listede yoktu.',
     },
   ],
 }

@@ -7,11 +7,16 @@ export const projects: Project[] = [
     slug: 'acilis-zili',
     group: 'platform',
     description:
-      'ABD borsasını Türkiye saatiyle, Türkçe ve tek ekrandan takip etmek için kurduğum site. Endeksler, binden fazla şirketin sayfası, bilanço takvimi ve her bilanço için yazılan analizler, makro göstergeler, haber akışı ve takip listeleri bir arada. Üstüne her gün yazılan bir bülten, olayların arkasındaki mekanizmayı anlatan uzun yazılar ve günde üç kez yenilenen teknik analizler. İki dil, açık ve koyu tema; ücretsiz ve reklamsız.',
+      'ABD borsalarını Türkiye saatiyle izlemek isteyenler için hazırladığım Türkçe piyasa rehberi. Bir şirketin sayfasında fiyat hareketlerini, son bilançosunu ve yaklaşan açıklamaları yan yana görebilirsin. Takip listene eklediğin şirketlerin bilanço tarihleri kişisel takvimine de yansır.',
     detail:
-      'Analizlerde oran değil oranın böleni saklanıyor: F/K\'nin payı fiyat olduğu için kaydedilen oran ertesi gün yanlış olmaya başlıyor. Her kartın altında kaynak ve saat damgası var; veri yoksa kart boş kalıyor.',
+      'New York’ta seans hep aynı saatte başlar. Türkiye’deyse açılış saati yıl içinde değişir. Bu yüzden tatilleri, erken kapanışları ve yaz saati geçişlerini New York takvimine göre hesaplayıp İstanbul saatine çeviriyorum. Her verinin yanında kaynağını ve ne zaman güncellendiğini gösteriyorum.',
     tags: ['Next.js 16', 'React 19', 'Tailwind v4', 'Drizzle', 'Neon', 'next-auth v5'],
     link: 'https://aciliszili.com',
+    explore: [
+      { title: 'Bilanço Takvimi', path: '/bilancolar' },
+      { title: 'Piyasalar', path: '/piyasalar' },
+      { title: 'Tanıtım Filmi', path: '/hakkinda#film' },
+    ],
     github: 'https://github.com/ahmetakyapi/acilis-zili',
     accent: '#0d74c4',
     tint: '#0d74c4',
@@ -19,9 +24,32 @@ export const projects: Project[] = [
     featured: true,
     postSlug: 'acilis-zili-nasil-yapildi',
     stats: [
-      { value: '31', label: 'Postgres Tablosu' },
-      { value: '53', label: 'Sayfa' },
-      { value: '9', label: 'Veri Kaynağı' },
+      { value: '61', label: 'Veri tablosu' },
+      { value: '14', label: 'Veri kaynağı' },
+      { value: '2', label: 'Dil' },
+    ],
+  },
+  {
+    category: 'Platform Oyunu',
+    title: 'Sek-Sek',
+    slug: 'sek-sek',
+    group: 'oyun',
+    description:
+      'Gezgin’in yarım kalan defterini tamamlamak için 105 şehri dolaştığın bir platform oyunu. Nevşehir’de bir balonun sepetine biniyor, Mardin’de damdan dama atlıyor, Gaziantep’te bakırcı tokmaklarının arasından geçiyorsun. Türkiye’nin 81 ilinden sonra Avrupa, Amerika ve Asya defterlerinde 24 şehir daha var.',
+    detail:
+      'Her şehirde bulduğun üç hatıra, o yere özgü birer bilgi kartı açıyor. İstersen sokaklarda oyalanıp şehir sakinleriyle konuşabilir, istersen bir arkadaşınla aynı ekranda yarışabilirsin. Oyunun fizik motorunu TypeScript ile yazdım. El boyaması görünümlü manzaraların üzerine karakterleri ve hareketli parçaları Canvas ile çiziyorum.',
+    tags: ['TypeScript', 'Canvas', 'Next.js 16', 'React 19', 'Capacitor', 'Drizzle', 'Neon', 'Vitest'],
+    link: 'https://sek-sek.vercel.app',
+    github: 'https://github.com/ahmetakyapi/sek-sek',
+    accent: '#da733a',
+    tint: '#c5652e',
+    badge: 'Canlı',
+    featured: true,
+    postSlug: 'sek-sek-sehirleri-oyuna-cevirmek',
+    stats: [
+      { value: '105', label: 'Şehir' },
+      { value: '315', label: 'Hatıra' },
+      { value: '7', label: 'Yolcu' },
     ],
   },
   {
@@ -30,11 +58,15 @@ export const projects: Project[] = [
     slug: 'mimio',
     group: 'platform',
     description:
-      'Ergoterapistlerin danışanlarını, seanslarını ve terapi oyunlarını tek panelde yönettiği klinik uygulama. Danışan profilleri, haftalık terapi programı, seansta tarayıcıdan açılan yedi terapi oyunu, seans notları ve ilerleme raporu aynı yerde. Oyunlar ergoterapi literatüründeki ölçeklere dayanıyor ve her oyunun skoru doğrudan danışanın dosyasına düşüyor; zamanla o dosyadan bir ilerleme çizgisi çıkıyor.',
+      'Ergoterapistlerin haftalık programlarını hazırlayıp seansları kaydedebildikleri bir çalışma alanı. Terapist, danışanın dosyasından yedi oyundan birini açabiliyor. Oyun sonuçları aynı dosyada biriktiği için bir sonraki görüşmede önceki seanslara dönmek kolaylaşıyor.',
     detail:
-      'Seans notları serbest metin ya da mesleğin kendi biçimi olan SOAP notu olarak tutuluyor; kendi alanlarımı uydurmak yerine mesleğin zaten kullandığı formatı aldım. Panelde klinik veri durduğu için hiçbir yere analitik, hata izleme ya da üçüncü taraf script koymadım.',
+      'Seans notlarını iki biçimde tutmak mümkün. Terapist isterse serbestçe yazıyor, isterse gözlemlerini, değerlendirmesini ve bir sonraki adımı SOAP formatında ayrı ayrı kaydediyor. İlerleme raporunda oyun sonuçlarıyla bu notları birlikte inceleyebiliyor.',
     tags: ['Next.js 15', 'TypeScript', 'Tailwind v4', 'Neon', 'Framer Motion'],
     link: 'https://mimios.vercel.app',
+    explore: [
+      { title: 'Platform Turu', path: '/#walkthrough' },
+      { title: 'Oyunlar', path: '/#games' },
+    ],
     github: 'https://github.com/ahmetakyapi/Mimio',
     accent: '#2b62f5',
     tint: '#2b62f5',
@@ -48,11 +80,15 @@ export const projects: Project[] = [
     slug: 'onepiece-hub',
     group: 'platform',
     description:
-      'One Piece evrenini Türkçe ve spoiler yemeden gezmek için yaptığım fan sitesi. Otuz altı ark on saga altında ve filler bölümler ayıklanmış sırada; altmış altı karakter, şeytan meyveleri, büyük savaşlar, karakter ilişkileri haritası, her ark için quiz ve ⌘K ile açılan arama. İzlediğin bölümleri işaretleyip kaldığın yeri hatırlayabiliyorsun.',
+      'One Piece izlerken hikâyenin ilerisini öğrenmeden başvurabileceğin Türkçe bir rehber. İzlediğin bölümü işaretlediğinde karakterler, karşılaşmalar ve ilişkiler kaldığın yere göre görünür. Ana hikâyeyi takip etmek istersen ek bölümleri atlayabilirsin.',
     detail:
-      'Spoiler perdesi var: hangi arkta olduğunu söylüyorsun, sonrasına ait kartlar bulanıklaşıyor ve istersen tek tek açıyorsun. İçeriğin tamamı tipli TypeScript dosyalarında duruyor; veritabanı yalnızca izleme ilerlemesini ve quiz skorlarını tutuyor.',
+      'Bir karakterin ileride kiminle karşılaşacağını bilmek bile bazen bütün sürprizi kaçırır. Bu yüzden ilerideki olaylara ait kartları bulanıklaştırdım. Merak ettiğin bir kartı açtığında geri kalanlar kapalı kalıyor.',
     tags: ['Next.js 14', 'TypeScript', 'Drizzle', 'Neon', 'JWT'],
     link: 'https://onepiece-hub.vercel.app',
+    explore: [
+      { title: 'Karakterler', path: '/characters' },
+      { title: 'Hikâye Akışları', path: '/arcs' },
+    ],
     github: 'https://github.com/ahmetakyapi/onepiece-hub',
     accent: '#ef4444',
     tint: '#c8902e',
@@ -66,11 +102,16 @@ export const projects: Project[] = [
     slug: 'harfiyen',
     group: 'oyun',
     description:
-      'Her gün saat 09:00\'da üç yeni Türkçe kare bulmaca yayınlayan günlük oyun. 6×6 kolay, 8×8 orta ve 10×10 zor; süre bazlı liderlik tablosu, seri takibi ve geçmiş günlere dönebildiğin bir arşiv var.',
+      'Her sabah saat 09.00’da üç yeni Türkçe kare bulmaca yayımlayan bir kelime oyunu. Altıya altı küçük bir kareyle başlayabilir, kahve molasında orta boy bulmacayı çözebilir ya da doğrudan günün en zor sorularına geçebilirsin. Kaçırdığın günler arşivde seni bekler.',
     detail:
-      'Cevaplar istemciye hiç gitmiyor, süre sunucu saatiyle ölçülüyor. Bulmaca havuzu kelime bankasından toplu üretiliyor.',
+      'Süreyi sunucu tutuyor ve cevaplar da orada kalıyor. Böylece sıralamaya giren herkes aynı saatle yarışıyor. Bir bulmacayı bitirdiğinde süreni ve günlük serini birlikte görüyorsun.',
     tags: ['Next.js', 'TypeScript', 'Drizzle', 'Neon', 'Vitest'],
     link: 'https://harfiyen.vercel.app',
+    explore: [
+      { title: 'Nasıl Oynanır?', path: '/how-to-play' },
+      { title: 'Bulmaca Arşivi', path: '/archive' },
+      { title: 'Sıralama', path: '/leaderboard' },
+    ],
     github: 'https://github.com/ahmetakyapi/harfiyen',
     accent: '#f59e0b',
     badge: 'Canlı',
@@ -82,11 +123,15 @@ export const projects: Project[] = [
     slug: 'elevenforge',
     group: 'oyun',
     description:
-      '16 arkadaşın aynı ligde yarıştığı Türkçe futbol menajerlik oyunu. Davet koduyla katılıyorsun, boş kalan yerleri bot dolduruyor, kadronu ve taktiğini kuruyorsun; maçlar ligi kuran kişinin seçtiği saatte simüle ediliyor ve canlı anlatımla izleniyor.',
+      'Arkadaşlarınla bir lig kurup kendi takımını yönettiğin Türkçe futbol menajerlik oyunu. İki ligde 36 kulüp var. Kadronu kuruyor, transfer yapıyor, taktiğini belirliyorsun. Maçlar her akşam ligin seçtiği saatte başlıyor. Canlı anlatımdan pozisyonları dakika dakika takip edebiliyorsun.',
     detail:
-      'Maç motoru deterministik: fikstür kimliğinden üretilen tohum, aynı maçı tekrar oynattığında aynı skoru veriyor. Transfer pazarında iyimser kilitleme var: on alıcıdan yalnızca biri kazanıyor.',
+      'Bir maçı yeniden hesaplarken aynı koşullarda aynı sonucun çıkması gerekiyor. Maç motorunun kullandığı rastgele sayı dizisini bu yüzden fikstürdeki maç kimliğinden üretiyorum. Bir pozisyonu incelerken o maçı baştan sona yeniden oynatabiliyorum.',
     tags: ['Next.js 16', 'React 19', 'Drizzle', 'TypeScript', 'Cron'],
     link: 'https://elevenforge.vercel.app',
+    explore: [
+      { title: 'Canlı Maç', path: '/#canli-mac' },
+      { title: 'Lig Gazetesi', path: '/#gazete' },
+    ],
     github: 'https://github.com/ahmetakyapi/elevenforge',
     accent: '#22c55e',
     tint: '#16a34a',
@@ -99,11 +144,15 @@ export const projects: Project[] = [
     slug: 'digynotes',
     group: 'arac',
     description:
-      'İzlediğin film ve dizileri, oynadığın oyunları, okuduğun kitapları ve gezdiğin yerleri not ettiğin kişisel bir arşiv. Her kayda yarım puanlık adımlarla 5 üzerinden puan, izlendi ya da izlenecek gibi bir durum, etiketler ve zengin metinli bir inceleme ekleniyor. Başka kullanıcıları takip edip akışlarını görebiliyor, notlarını koleksiyonlara ayırıp bir istek listesi tutabiliyorsun.',
+      'Filmlerden, kitaplardan, oyunlardan ve yolculuklardan aklında kalanları yazabileceğin kişisel bir arşiv. Bir diziye puan verebilir, bir şehir için gezi notları tutabilir, farklı türden kayıtları aynı koleksiyonda buluşturabilirsin. Takip ettiğin kişilerin son notları da akışına gelir.',
     detail:
-      'Kayıt açarken adını yazman yetiyor; kapak, yönetmen, yazar ya da geliştirici ve yıl her türün kendi kaynağından doluyor. Film ve dizi TMDB\'den (önce Türkçe aranıyor, sonuç yoksa İngilizce), oyun RAWG\'den, kitap Open Library\'den, gezi yerleri OpenStreetMap\'ten geliyor.',
-    tags: ['Next.js 14', 'TypeScript', 'Prisma', 'Neon', 'NextAuth', 'Tailwind CSS'],
+      'Bir film eklerken adını yazman yeterli. Uygulama önce Türkçe sonuçları arıyor, ardından afişi, yılı ve yönetmeni getiriyor. Filmler ve diziler için TMDB’yi, oyunlar için RAWG’yi, kitaplar için Open Library’yi, yerler için OpenStreetMap’i kullanıyorum.',
+    tags: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'Neon', 'NextAuth', 'Tailwind CSS'],
     link: 'https://digy-notes.vercel.app',
+    explore: [
+      { title: 'Arşivler', path: '/#arsivler' },
+      { title: 'Vitrin', path: '/#vitrin' },
+    ],
     github: 'https://github.com/ahmetakyapi/DigyNotes',
     accent: '#b9a8ff',
     /* Arayüz mürekkep siyahı + lavanta (9 Ekim 2026 yeniden tasarımı);
@@ -119,11 +168,15 @@ export const projects: Project[] = [
     group: 'oyun',
     onlyDark: true,
     description:
-      'Kayıt olmadan, bir bağlantıyla arkadaşlarınla oynadığın Türkçe çizim ve tahmin oyunu. Sırası gelen kelimesini seçip çiziyor, ötekiler sohbete tahmin yazıyor; süre azaldıkça kelimenin iki harfi ipucu olarak açılıyor ve erken bilen daha çok puan alıyor. Havuzda 18 kategoride 1.071 kelime var, oda kurucusu kendi kelimelerini ekleyebiliyor, kişi azsa lobiye bot çağırabiliyor.',
+      'Bir arkadaşının çizdiği kelimeyi süre dolmadan bulmaya çalıştığın çok oyunculu bir oyun. Oda bağlantısını paylaşman yeterli. Her turda bir kişi çiziyor, diğerleri tahminlerini yazıyor. Kelimeyi erken bulan daha çok puan kazanıyor. İstersen kendi kelimelerini ekleyebilir veya odaya bir bot çağırabilirsin.',
     detail:
-      'Oyunun durumu Railway\'de çalışan ayrı bir Socket.io sunucusunda, arayüz Vercel\'de. Tahmin edenlerin tarayıcısına kelimenin kendisi hiç gitmiyor, yalnız harf sayısı ve ipucu gidiyor. Bir iki harfle ıskalayan tahmini sunucu sohbete düşürmüyor, yalnız yazana "çok yaklaştın" diyor; yoksa ötekilere hazır ipucu olurdu.',
-    tags: ['Next.js 14', 'Socket.io', 'Zustand', 'TypeScript', 'Monorepo'],
+      'Bir harfle kaçırdığın cevabı sohbette herkes görse kelimeyi bir başkası hemen bulurdu. Sunucu bu yüzden yakın tahminleri yalnızca yazan kişiye gösteriyor. Çizim yapan kişi dışında kimseye cevabı göndermiyor.',
+    tags: ['Next.js 16', 'Socket.io', 'Node.js', 'React 19', 'Zustand', 'TypeScript', 'Monorepo'],
     link: 'https://karalama.vercel.app',
+    explore: [
+      { title: 'Nasıl Oynanır?', path: '/#nasil' },
+      { title: 'Oyun Özellikleri', path: '/#ozellikler' },
+    ],
     github: 'https://github.com/ahmetakyapi/karalama',
     accent: '#22d3ee',
     badge: 'Canlı',
@@ -137,11 +190,16 @@ export const projects: Project[] = [
     group: 'oyun',
     onlyDark: true,
     description:
-      'Tarayıcıda tek başına, bot yoldaşlarla ya da oda koduyla en fazla dört kişi birlikte oynanan bir zindan oyunu. Altı sınıftan birini seçip Zephara\'nın on katına iniyorsun; yolda dört Bekçi ve beş hikâye boss\'u, en dipte Kral Karanmir bekliyor. Her kat yeniden üretiliyor; tılsımlarla build kuruyor, bulmaca ve gizli odalar buluyor, telefonda da aynı oyunu oynuyorsun. Sefer dışında Sonsuz Derinlik, Boss Koşusu, Kuşatma, Günlük ve Haftalık sefer, antrenman ve 1v1 / 2v2 düello dahil on iki mod var.',
+      'Tek başına ya da dört kişilik bir ekiple oynayabileceğin, her seferinde haritası değişen bir zindan oyunu. Altı sınıftan birini seçip Zephara’nın on katına iniyorsun. Yol boyunca tılsımlar topluyor, gizli odalar buluyor ve ekibinle birlikte dokuz bölüm sonu düşmanıyla karşılaşıyorsun.',
     detail:
-      'Dövüşün bütün sonucu Node sunucusunda saniyede 20 kez hesaplanıyor; tarayıcı girdiyi gönderip durum farkından çiziyor, kendi kahramanını yerel tahminle anında oynatıyor. Durum keyframe ve delta olarak akıyor. Kahramanlar Canvas\'ta vektör çiziliyor, canavarlar açık lisanslı boyama görseller; sesin ve müziğin hiçbiri dosya değil, Web Audio ile o an üretiliyor. Denge sayıları botların oynadığı tohumlu boss dövüşü benzetimleriyle ölçülüyor.',
-    tags: ['Next.js 14', 'Socket.io', 'Canvas', 'WebAudio', 'TypeScript'],
+      'Sunucu, dövüşün durumunu saniyede yirmi kez hesaplıyor. Tarayıcı ise sen tuşa basar basmaz kahramanını hareket ettiriyor. Sunucudan yeni bilgiler geldiğinde konumları eşleştiriyor. Aynı odada oynayan dört kişi böylece tek bir dövüşü paylaşıyor.',
+    tags: ['Next.js 16', 'Socket.io', 'Node.js', 'React 19', 'Canvas', 'Web Audio', 'TypeScript'],
     link: 'https://dungeon-mates.vercel.app',
+    explore: [
+      { title: 'Sınıflar', path: '/#siniflar' },
+      { title: 'Zindan Katları', path: '/#katlar' },
+      { title: 'Oyun Modları', path: '/#modlar' },
+    ],
     github: 'https://github.com/ahmetakyapi/dungeon-mates',
     accent: '#fb923c',
     badge: 'Canlı',
@@ -154,16 +212,20 @@ export const projects: Project[] = [
     slug: 'derinay',
     group: 'platform',
     description:
-      'Tek kişilik bir klinik pratiğin bütün yönetimini tek sakin arayüzde toplayan panel. Gelir-gider, danışan ve seans takibi, fatura, ödeme ve vergi; serbest meslek makbuzu, KDV ve stopaj hesapları panelin içinde, danışanla ilgilenmek dışında her şey tek yerde.',
+      'Psikologların randevularını, seans notlarını ve ödemelerini takip edebildiği bir klinik yönetim paneli. Ajandadaki bir randevudan danışanın dosyasına geçebilir, önceki notlarına göz atabilir ve görüşmenin ardından tahsilatı kaydedebilirsin.',
     detail:
-      'Grafikler ana pakete girmiyor; Recharts ayrı bir lazy katmandan yükleniyor. Varsayılan tema açık.',
-    tags: ['Next.js 14', 'Drizzle', 'Neon', 'Recharts', 'next-auth v5'],
+      'Seans defteriyle finans kayıtları aynı randevuya bağlı. Bir görüşmenin ödemesini, serbest meslek makbuzunu ve vergi kalemlerini kontrol etmek için farklı listelerde aynı ismi tekrar tekrar aramak gerekmiyor.',
+    tags: ['Next.js 16', 'React 19', 'Drizzle', 'Neon', 'Recharts', 'next-auth v5'],
     link: 'https://derinay.vercel.app',
+    explore: [
+      { title: 'Seans Defteri', path: '/#defter' },
+      { title: 'Finans', path: '/#finans' },
+    ],
     github: 'https://github.com/ahmetakyapi/derinay',
     accent: '#0ea5e9',
     tint: '#2f7a6d',
     badge: 'Canlı',
-    featured: true,
+    featured: false,
   },
   {
     category: 'Finans',
@@ -171,9 +233,9 @@ export const projects: Project[] = [
     slug: 'keskealsaydim',
     group: 'arac',
     description:
-      'İki hisseyi aynı tarih aralığında ve aynı tutarla karşılaştırıp "onu değil de bunu alsaydım ne olurdu?" sorusunu sayıyla cevaplayan bir yatırım aracı. Sonuçta gün gün değer eğrisi, iki hissenin oynaklığı, aralarındaki korelasyon ve en sert düşüş var. Yanında komisyonlu alış-satış kaydeden bir portföy, izleme listesi ve fiyat alarmları duruyor; kaydettiğin bir karşılaştırmayı giriş gerektirmeyen bir bağlantıyla paylaşabiliyorsun.',
+      'Aynı tarihte iki farklı hisseye eşit tutarda yatırım yapsaydın bugün ne olurdu? Başlangıç tutarını ve tarih aralığını seçtiğinde iki yatırımın günlük değeri aynı grafikte görünür. Getirileri, dalgalanmaları ve en sert düşüşleri karşılaştırabilir, sonucu bir bağlantıyla paylaşabilirsin.',
     detail:
-      'Bütün toplamlar Türk lirası. ABD hissesi gibi dövizle işlem gören bir varlık bugünkü kurla değil, her işlem gününün kuruyla çevriliyor; sonuca hem hisse hem kur hareketi yansıyor. Arka uç Vercel\'de çalışan Go fonksiyonları, fiyat ve kur verisi Yahoo Finance\'tan geliyor ve Upstash Redis\'te önbelleğe alınıyor.',
+      'Dövizle işlem gören hisselerde her işlem gününün fiyatını o günün kuruyla liraya çeviriyorum. Böylece grafikte hem hissenin kendi hareketini hem de kur değişiminin toplam değere etkisini görebiliyorsun.',
     tags: ['React 18', 'TypeScript', 'Go', 'Neon', 'Redis', 'TanStack Query'],
     link: 'https://keskealsaydim.vercel.app',
     github: 'https://github.com/ahmetakyapi/keskealsaydim',
@@ -187,11 +249,15 @@ export const projects: Project[] = [
     slug: 'dev-starter',
     group: 'arac',
     description:
-      'Her yeni projeye sıfırdan başlamamak için kurduğum geliştirme altyapısı. İçinde üç hazır Next.js şablonu (full-stack uygulama, tanıtım sayfası, yapay zeka sohbet arayüzü), 141 kopyalanıp kullanılabilen arayüz bileşeni ve on iki adımlık bir rehber var. Bütün parçalar 781 hikayelik bir Storybook kataloğunda açık ve koyu temada, on renk paletiyle canlı olarak gezilebiliyor; her bileşen tek komutla bir projeye kuruluyor.',
+      'Yeni bir ürüne başlarken kullandığım Next.js şablonları ve arayüz bileşenleri. Katalogda bir butonun farklı durumlarını inceleyebilir, aynı bileşenin Pusula adlı örnek uygulamanın takviminde veya gelen kutusunda nasıl çalıştığını görebilirsin.',
     detail:
-      'Tasarım dili sakin bir yüzey ve renkli veri üzerine kurulu: beyaz sayfa, gri kuyu, içinde beyaz karolar; renk yalnızca veride ve tek birincil eylemde. Tokenlar ve bileşenler iki ayrı npm paketi (@ahmetakyapi/theme, @ahmetakyapi/ui); on palet aynı token adlarını kullandığı için bir projenin rengini değiştirmek tek satır ve her paletin kontrastı testte ölçülüyor. Katalogdaki “Pusula” örnek uygulaması 141 bileşenin hepsini pano, gelen kutusu, görevler, takvim, asistan ve raporlarıyla tek bir üründe, tutarlı örnek veriyle bir arada gösteriyor. Her görsel değişiklikten sonra 781 hikayenin etkileşim testi, kontrast ve hizalama ölçümleri koşuyor. Yanında Claude Code için uzman ajanlar (strateji, tasarım denetimi, metin editörü, kalite kapısı) ve projelerde yaşanmış hataların tutulduğu bir bilgi tabanı duruyor.',
-    tags: ['Next.js 16', 'TypeScript', 'Tailwind v4', 'Storybook 10', 'Claude Code'],
+      'Tema ile bileşenleri ayrı paketlerde tutuyorum. Bu sayede on renk paletinden birini değiştirdiğimde tablolardan grafiklere kadar bütün ekranlar aynı kuralları izliyor. Bir bileşeni tek başına kopyalamak da kitaplığın tamamını paket olarak kurmak da mümkün.',
+    tags: ['Next.js 16', 'TypeScript', 'Tailwind v4', 'React 19', 'Motion', 'Claude Code'],
     link: 'https://dev-starter-storybook.vercel.app',
+    explore: [
+      { title: 'Pusula Demosu', path: '/demo' },
+      { title: 'Bileşen Kataloğu', path: '/showcase' },
+    ],
     github: 'https://github.com/ahmetakyapi/dev-starter',
     accent: '#6366f1',
     badge: 'Canlı',
@@ -203,9 +269,9 @@ export const projects: Project[] = [
     slug: 'ramazan-vakitleri',
     group: 'arac',
     description:
-      "Sahur ve iftar vakitlerini, vakte kalan süreyi saniye saniye sayarak gösteren bir Ramazan uygulaması. Türkiye'nin 81 ili ve ilçeleri için Diyanet vakitlerini getiriyor; istersen imsak ile iftarın yanında günün altı vaktini de görüyorsun. Ramazan'ın kaçıncı günü olduğunu yazıyor, Kadir Gecesi'ni ayrıca işaretliyor, bildirime izin verirsen imsaktan ve iftardan 15 dakika önce hatırlatıyor.",
+      'Türkiye’nin 81 ilinde ve ilçelerinde sahura ve iftara ne kadar kaldığını gösteren bir uygulama. Bulunduğun ilçeyi seçtiğinde günün altı namaz vaktini ve bir sonraki vakte kalan süreyi görebilirsin. İstersen imsak ve iftardan on beş dakika önce hatırlatma alabilirsin.',
     detail:
-      "Vakitler Diyanet verisini yayımlayan ezanvakti.emushaf.net'ten geliyor ve tarayıcıda saklanıyor; bağlantı koparsa son alınan liste gösteriliyor. Ramazan'ın kaçıncı günü olduğu sabit bir tarih tablosundan değil, tarayıcının Hicri takviminden hesaplanıyor. API'nin ilçe listesinde eksik kalan Kadıköy, Üsküdar gibi İstanbul ilçeleri il merkezinin vaktine bağlanıp listeye ekleniyor.",
+      'Zayıf bir bağlantıda bile vakitleri hemen göstermek için son alınan listeyi cihazda saklıyorum. Uygulama açıldığında önce bu listeyi gösteriyor, ardından güncel saatleri kontrol ediyor.',
     tags: ['React 18', 'Vite', 'JavaScript', 'Service Worker'],
     link: 'https://ramazan-vakitleri.vercel.app',
     github: 'https://github.com/ahmetakyapi/ramazan-vakitleri',
@@ -219,9 +285,9 @@ export const projects: Project[] = [
     slug: 'ahmetakyapi-com',
     group: 'platform',
     description:
-      'Şu an gezdiğin site. Projelerim, her birinin nasıl yapıldığını anlatan yazılar ve kim olduğum tek bir adreste. Projeleri ekran görüntüleriyle gezebiliyor, yazılara yorum bırakabiliyor, ⌘K ile her yere klavyeden ulaşabiliyorsun.',
+      'Geliştirdiğim ürünleri ve tasarım kararlarımı anlattığım kişisel sitem. Bir projeyi ekran görüntüleriyle inceleyebilir, kullandığım teknolojilere göre başka işler bulabilir ya da doğrudan o projeyi anlatan yazıya geçebilirsin.',
     detail:
-      'Bütün sayfalar derleme anında hazırlanıyor ve CDN\'den statik olarak geliyor; tema bile sayfayı dinamik yapmadan, ilk boyamadan önce çalışan küçük bir betikle seçiliyor. Sayfa geçişleri ve proje kapağının detay sayfasına dönüşmesi View Transitions ile, kaydırma animasyonları JavaScript\'siz CSS ile. Ana sayfadaki küre kütüphanesiz bir canvas, başlıktaki imza yazı tipi değil SVG.',
+      'Projeler ve yazılar aynı kaynaktan besleniyor. Yeni bir oyun eklediğimde arşiv, arama sonuçları ve paylaşım kartları birlikte güncelleniyor. Ana sayfadaki küreyi Canvas ile çizdim. Hareketi azaltmayı tercih edenler de küreyi klavyeyle gezebiliyor.',
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'View Transitions', 'Satori OG'],
     link: 'https://www.ahmetakyapi.com',
     github: 'https://github.com/ahmetakyapi/ahmetakyapi.com',

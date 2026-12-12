@@ -21,7 +21,7 @@ import { cx } from '@/lib/utils'
  * `"armed"`: ad yalnız çevreleyen ArmedMorph tıklanınca takılır.
  *
  * İki durum, envantere göre (lib/content/project-shots.ts):
- *  · ekran görüntüsü var: masaüstü görünümü, 16/10, temaya göre
+ *  · ekran görüntüsü var: masaüstü görünümü, çekim oranında, temaya göre
  *  · görsel yok (ahmetakyapi.com): adın kendisinden tipografik kapak.
  *    Uydurma bir ekran çizilmez.
  */
@@ -69,7 +69,11 @@ export function ProjectCover({
   if (shot) {
     return (
       <Morph name={name} on={morph}>
-        <div className={cx(FRAME, 'aspect-[16/10]', className)} data-dark-ink={isDarkInk(project.slug) || undefined}>
+        <div
+          className={cx(FRAME, className)}
+          style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+          data-dark-ink={isDarkInk(project.slug) || undefined}
+        >
           <ThemedImage
             {...shot}
             alt={alt ?? `${project.title} ana ekranı`}

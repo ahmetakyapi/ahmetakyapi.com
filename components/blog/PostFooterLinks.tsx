@@ -1,11 +1,12 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
-import { splitLead } from '@/components/projects/project-text'
+import { liveLabel, liveUrl, splitLead } from '@/components/projects/project-text'
 import { CoverArt } from '@/components/ui/CoverArt'
 import { ThemedImage } from '@/components/ui/ThemedImage'
 import { shotSources } from '@/lib/content/project-shots'
 import type { BlogPost, Project } from '@/lib/content/types'
 import { formatPostDate, readingTime } from '@/lib/reading-time'
+import { ArchiveBackLink } from './ArchiveLinks'
 import { Inline } from './Inline'
 import { PostCover } from './PostCover'
 
@@ -23,11 +24,25 @@ import { PostCover } from './PostCover'
  */
 export function RelatedProject({ project }: { project: Project }) {
   const shot = shotSources(project.slug, 'desktop')
+  const url = liveUrl(project)
   return (
     <section aria-labelledby="ilgili-proje" className="post-related">
-      <h2 id="ilgili-proje" className="post-end-title">
-        İlgili Proje
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <h2 id="ilgili-proje" className="post-end-title">
+          İlgili Proje
+        </h2>
+        {url && project.slug !== 'ahmetakyapi-com' && (
+          <a
+            href={url}
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary-ink hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.title} · ${liveLabel(project)} (yeni sekme)`}
+          >
+            {liveLabel(project)}<ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        )}
+      </div>
       <Link href={`/projeler/${project.slug}`} className="group post-project edge-lit" aria-label={`${project.title} projesini incele`}>
         <div className="post-project-shot">
           {shot ? (
@@ -52,17 +67,15 @@ export function RelatedProject({ project }: { project: Project }) {
   )
 }
 
-export function MorePosts({ posts }: { posts: BlogPost[] }) {
+export function MorePosts({ posts, slug }: { posts: BlogPost[]; slug: string }) {
   if (posts.length === 0) return null
   return (
     <section aria-labelledby="diger-yazilar" className="post-more">
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h2 id="diger-yazilar" className="post-end-title">
           Diğer Yazılar
         </h2>
-        <Link href="/blog" transitionTypes={['nav-back']} className="tap-y text-sm font-medium text-body transition-colors hover:text-strong">
-          Tüm Yazılar
-        </Link>
+        <ArchiveBackLink slug={slug} compact />
       </div>
       <ol className="post-more-list">
         {posts.map((post) => (

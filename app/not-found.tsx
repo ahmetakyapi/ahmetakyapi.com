@@ -1,6 +1,7 @@
+import { SiteSearch } from '@/components/site/SiteSearch'
 import type { Metadata } from 'next'
 import { Logo } from '@/components/site/Logo'
-import { NotFoundSuggest, type SuggestTarget } from '@/components/site/NotFoundSuggest'
+import { NotFoundSearch, NotFoundSuggest, type SuggestTarget } from '@/components/site/NotFoundSuggest'
 import { ButtonLink } from '@/components/ui/Button'
 import { blogPosts } from '@/lib/content/posts'
 import { projects } from '@/lib/content/projects'
@@ -26,7 +27,8 @@ const SUGGEST_TARGETS: SuggestTarget[] = [
 export default function NotFound() {
   return (
     <main id="main-content" tabIndex={-1} className="site-status mx-auto grid min-h-dvh max-w-2xl place-items-center px-4 py-16 text-center">
-      <div className="relative min-w-0">
+      <SiteSearch />
+      <div className="relative w-full min-w-0">
         <div className="missed-route" aria-hidden="true">
           <span>4</span>
           <span className="missed-orbit"><Logo size={48} /></span>
@@ -35,8 +37,9 @@ export default function NotFound() {
         <h1 className="mt-6 text-display font-semibold tracking-[-0.04em]">
           <span className="sr-only">404 </span>Sayfa Bulunamadı
         </h1>
-        <p className="mt-4 text-base text-body">Aradığın adres taşınmış ya da hiç var olmamış olabilir.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-2">
+        <p className="mt-4 text-base text-body">Bağlantı değişmiş olabilir. Aradığın projeyi veya yazıyı adıyla bulabilirsin.</p>
+        <NotFoundSearch />
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
           <ButtonLink href="/" variant="primary">Ana Sayfa</ButtonLink>
           <ButtonLink href="/projeler">Projeler</ButtonLink>
           <ButtonLink href="/blog" variant="ghost">Blog</ButtonLink>

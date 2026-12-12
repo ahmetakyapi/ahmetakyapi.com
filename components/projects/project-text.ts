@@ -1,4 +1,5 @@
-import { PROJECT_GROUPS, type Project, type ProjectGroup } from '@/lib/content/types'
+import type { Project, ProjectGroup } from '@/lib/content/types'
+import { foldTr, matchesTokens, queryTokens } from '@/lib/search'
 
 /**
  * Proje ekranlarının saf metin yardımcıları. `"use client"` DEĞİL: süzgeç
@@ -14,17 +15,35 @@ export const GROUP_LABELS = {
 
 /** Adres parametresinin adı: `/projeler?kategori=oyun`. */
 export const FILTER_PARAM = 'kategori'
+export const SEARCH_PARAM = 'ara'
 
-/**
- * Süzgecin `data-filter` yazdığı ve önizlemenin izlediği listenin kabı.
- * Burada, istemci modülünde değil: `"use client"` bir modülden dışa
- * aktarılan değer sunucu bileşenine gerçek değer olarak gelmez, istemci
- * referansına dönüşür.
- */
+export function projectSearchUrl(query: string, group: ProjectGroup | null = null) {
+  const params = new URLSearchParams()
+  if (query) params.set(SEARCH_PARAM, query)
+  if (group) params.set(FILTER_PARAM, group)
+  return params.size ? `/projeler?${params}` : '/projeler'
+}
+
+/** Nokta ve tire isteğe bağlıdır (Socket.io, socketio, next-auth, NextAuth). */
+export function projectSearchText(project: Project) {
+  const fields = [project.title, project.slug, project.category, GROUP_LABELS[project.group], ...project.tags]
+  if (project.tags.includes('Drizzle')) fields.push('Drizzle ORM')
+  if (project.tags.some((tag) => tag.startsWith('Tailwind'))) fields.push('Tailwind CSS')
+  if (project.tags.includes('Neon')) fields.push('PostgreSQL')
+  if (project.link.includes('.vercel.app')) fields.push('Vercel')
+  return foldTr(fields.join(' ')).replace(/[.-]/g, '')
+}
+
+export function projectMatcher(query: string) {
+  const tokens = queryTokens(query).map((word) => word.replace(/[.-]/g, ''))
+  return (text: string) => matchesTokens(text, tokens)
+}
+
+/** Süzgeç ve imleci izleyen önizleme aynı listeyi kullanır. */
 export const LIST_ID = 'proje-listesi'
 
-export function isProjectGroup(value: unknown): value is ProjectGroup {
-  return typeof value === 'string' && (PROJECT_GROUPS as readonly string[]).includes(value)
+export function liveLabel(project: Project) {
+  return project.group === 'oyun' ? 'Oyunu Oyna' : 'Siteyi Aç'
 }
 
 /**

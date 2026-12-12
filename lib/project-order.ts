@@ -3,9 +3,7 @@ import type { Project } from '@/lib/content/types'
 /**
  * Proje sırası: öne çıkanlar önce, geri kalanlar ORDER'daki sırayla.
  *
- * Sıra sahibinin kararı (9 Ekim 2026): öne çıkanlar Açılış Zili, DigyNotes,
- * Derinay; ardından dev-starter ve ElevenForge, sonra geri kalanlar. Listede olmayan
- * proje sona, veri dosyasındaki sırasıyla düşer (yeni proje kaybolmaz).
+ * Listede olmayan proje sona, veri dosyasındaki sırasıyla düşer.
  *
  * Saf fonksiyon kendi dosyasında: `lib/site-content.ts` varsayılan içerik
  * için `blogPosts`'u DEĞER olarak import ediyor ve istemci bileşenleri
@@ -15,6 +13,7 @@ import type { Project } from '@/lib/content/types'
 const ORDER = [
   'acilis-zili',
   'digynotes',
+  'sek-sek',
   'derinay',
   'dev-starter',
   'elevenforge',

@@ -1,13 +1,14 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Monitor, Search, Smartphone } from 'lucide-react'
 import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArmedMorph } from '@/components/projects/ArmedMorph'
 import { BrowserFrame } from '@/components/projects/BrowserFrame'
+import { CityRoutes } from '@/components/projects/CityRoutes'
 import { ProjectCover } from '@/components/projects/ProjectCover'
 import { ShotViewer, type ViewerShot } from '@/components/projects/ShotViewer'
-import { badgeLabel, liveUrl, splitLead, titleCaseTr } from '@/components/projects/project-text'
+import { badgeLabel, liveLabel, liveUrl, projectSearchUrl, splitLead, titleCaseTr } from '@/components/projects/project-text'
 import { BrandIcon } from '@/components/site/BrandIcon'
 import { PageTransition } from '@/components/site/PageTransition'
 import { buttonClass } from '@/components/ui/Button'
@@ -84,18 +85,22 @@ export async function generateMetadata({ params }: PageProps<'/projeler/[slug]'>
 /** Galeri ve pencere sırası: kahraman (0), ikinci ekran, telefon. */
 const VIEWS = ['desktop', 'desktop-2', 'mobile'] as const satisfies readonly ShotView[]
 
-const VIEW_ALT: Record<ShotView, (title: string) => string> = {
-  desktop: (title) => `${title} ana ekranı`,
-  'desktop-2': (title) => `${title} arayüzünden ikinci görünüm`,
-  mobile: (title) => `${title} telefonda`,
-}
-
-/* Pencerenin altyazısı bir künye, cümle değil: Title Case ve alt metinden
-   ayrı (alt metin ekran okuyucuya cümle olarak gider). */
-const VIEW_CAPTION: Record<ShotView, (title: string) => string> = {
-  desktop: (title) => `${title} · Ana Ekran`,
-  'desktop-2': (title) => `${title} · İkinci Ekran`,
-  mobile: (title) => `${title} · Telefon`,
+function shotText(project: Project, view: ShotView, src: ShotSources) {
+  const { title, slug } = project
+  if (view === 'mobile') {
+    if (slug === 'sek-sek') return { label: 'Mardin · Yatay Telefon', alt: 'Mardin’de oyun kontrollerinin arasında açılan konuşma penceresi' }
+    return src.width > src.height
+      ? { label: 'Yatay Telefon', alt: `${title} telefonda yatay görünüm` }
+      : { label: 'Telefon', alt: `${title} telefonda` }
+  }
+  if (slug === 'sek-sek') {
+    return view === 'desktop'
+      ? { label: 'Başlık Ekranı', alt: `${title} başlık ekranı` }
+      : { label: 'Bölüm Sonu', alt: `${title} bölüm sonu ekranı` }
+  }
+  return view === 'desktop'
+    ? { label: 'Ana Ekran', alt: `${title} ana ekranı` }
+    : { label: 'İkinci Ekran', alt: `${title} arayüzünden ikinci görünüm` }
 }
 
 /**
@@ -122,13 +127,16 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
 
   const shots = VIEWS.flatMap((view) => {
     const src = shotSources(project.slug, view)
-    return src ? [{ view, src, alt: VIEW_ALT[view](project.title), caption: VIEW_CAPTION[view](project.title) }] : []
+    if (!src) return []
+    const { alt, label } = shotText(project, view, src)
+    return [{ view, src, alt, label, caption: `${project.title} · ${label}` }]
   })
   /* Büyütülen görüntü asıl dosya: küçük kopyalar (srcSet) pencereye gitmez. */
   const viewerShots: ViewerShot[] = shots.map(({ src: { light, dark, width, height }, alt, caption }) => ({ light, dark, width, height, alt, caption }))
   const hasHeroShot = shots[0]?.view === 'desktop'
   const second = shots.find((s) => s.view === 'desktop-2')
   const phone = shots.find((s) => s.view === 'mobile')
+  const widePhone = phone && phone.src.width > phone.src.height
   const indexOf = (view: ShotView) => shots.findIndex((s) => s.view === view)
   const site = liveUrl(project)
 
@@ -150,7 +158,13 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
 
       {/* `.phero-scope` kahramanın DOĞRUDAN ebeveyni ve sayfanın tamamını
           kaplıyor: geçiş sürerken kahraman burada yapışkan (projects.css). */}
-      <div className="phero-scope" style={{ '--project-tone': project.tint ?? project.accent } as CSSProperties}>
+      <div
+        className="phero-scope"
+        style={{
+          '--project-tone': project.tint ?? project.accent,
+          '--project-ratio': hasHeroShot ? shots[0].src.width / shots[0].src.height : undefined,
+        } as CSSProperties}
+      >
         <Container size="default" className="pt-4 sm:pt-5">
           <nav aria-label="Projeler arasında gezin" className="phero-frame project-nav">
             <Link href="/projeler" transitionTypes={['nav-back']} className="project-back">
@@ -179,8 +193,8 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
           <div className="phero-frame">
             {hasHeroShot ? (
               <BrowserFrame url={site ?? project.link ?? project.github}>
-                <button type="button" data-shot={0} className="shot-zoom group relative block w-full" aria-label={`${VIEW_ALT.desktop(project.title)}, büyüt`}>
-                  <ProjectCover project={project} morph priority className="rounded-none! border-0!" />
+                <button type="button" data-shot={0} className="shot-zoom group relative block w-full" aria-label={`${shots[0].alt}, büyüt`}>
+                  <ProjectCover project={project} alt={shots[0].alt} morph priority className="rounded-none! border-0!" />
                   <ZoomHint />
                 </button>
               </BrowserFrame>
@@ -222,9 +236,25 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
               <div className="max-w-[68ch] space-y-5 text-read text-body">
                 {rest ? <p>{rest}</p> : null}
                 {project.detail ? <p>{project.detail}</p> : null}
+                {project.explore && (
+                  <nav aria-label={`${project.title} içinde keşfet`} className="flex flex-wrap gap-x-5 gap-y-1">
+                    {project.explore.map(({ title, path }) => (
+                      <a
+                        key={path}
+                        className="inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-primary-ink underline decoration-primary/35 underline-offset-4 hover:decoration-current"
+                        href={new URL(path, project.link).href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {title}<span className="sr-only"> (yeni sekme)</span>
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                      </a>
+                    ))}
+                  </nav>
+                )}
                 {project.onlyDark ? (
                   <p className="text-base text-muted">
-                    Uygulamanın yalnızca koyu teması var; ekran görüntüleri bu yüzden açık temada da koyu.
+                    Uygulama yalnızca koyu temada çalışıyor.
                   </p>
                 ) : null}
               </div>
@@ -244,6 +274,8 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
           </Container>
         ) : null}
 
+        {slug === 'sek-sek' && <CityRoutes url={project.link} />}
+
         {second || phone ? (
           <Container as="section" size="default" aria-labelledby="ekran-goruntuleri" className="mt-16 sm:mt-24">
             <h2 id="ekran-goruntuleri" className="project-subhead ink">
@@ -253,8 +285,8 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
               className="pgallery mt-6 grid items-start gap-4 sm:gap-6"
               style={second && phone ? { ['--gallery-cols' as string]: galleryColumns(second.src, phone.src) } : undefined}
             >
-              {second ? <GalleryShot index={indexOf('desktop-2')} shot={second} /> : null}
-              {phone ? <GalleryShot index={indexOf('mobile')} shot={phone} phone /> : null}
+              {second ? <GalleryShot index={indexOf('desktop-2')} shot={second} layout={widePhone ? 'pair' : 'desktop'} /> : null}
+              {phone ? <GalleryShot index={indexOf('mobile')} shot={phone} layout={widePhone ? 'pair' : 'portrait'} /> : null}
             </div>
           </Container>
         ) : null}
@@ -297,11 +329,7 @@ function isLongTitle(title: string) {
   return title.length > 13 && !title.includes(' ')
 }
 
-/**
- * Künye, başlığın yanında: kategori, durum, teknolojiler. Teknolojiler
- * virgüllü tek satır değil, tek tek etiket (göz tarar). Etiketler düz
- * yüzey: buton değil, kenarlıksız ve üstüne gelince değişmez.
- */
+/** Etiketler, aynı teknolojiyi kullanan projelerin süzülmüş dizinine gider. */
 function ProjectFacts({ project, live }: { project: Project; live: boolean }) {
   return (
     <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-5 border-t border-line pt-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pb-1 lg:pl-8">
@@ -323,8 +351,16 @@ function ProjectFacts({ project, live }: { project: Project; live: boolean }) {
         <dd className="mt-2.5">
           <ul className="flex flex-wrap gap-1.5">
             {project.tags.map((tag) => (
-              <li key={tag} className="rounded-md bg-surface-sunken px-2.5 py-1 text-small font-medium text-body">
-                {tag}
+              <li key={tag}>
+                <Link
+                  href={projectSearchUrl(tag)}
+                  prefetch={false}
+                  className="project-tag"
+                  aria-label={`${tag} kullanan projeleri göster`}
+                >
+                  {tag}
+                  <Search aria-hidden="true" className="size-3.5 shrink-0" />
+                </Link>
               </li>
             ))}
           </ul>
@@ -345,32 +381,42 @@ function ZoomHint() {
   )
 }
 
-/* Galeri yuvaları (srcset seçimi): `sm` üstünde iki sütun 3,46 : 1 (bkz.
-   galleryColumns), kap en çok 72rem; altında tek sütun, telefon görseli en
-   çok 15rem. */
-const GALLERY_DESKTOP_SIZES = '(min-width: 72rem) 52rem, (min-width: 640px) 75vw, 100vw'
-const GALLERY_PHONE_SIZES = '(min-width: 72rem) 15rem, (min-width: 640px) 21vw, 15rem'
+/* Dikey telefonlar dar sütunda kalır. Yatay çekimde her iki görsel de
+   satırın yaklaşık yarısını, telefonda ise tamamını kullanır. */
+const GALLERY_SIZES = {
+  desktop: '(min-width: 72rem) 52rem, (min-width: 640px) 75vw, 100vw',
+  portrait: '(min-width: 72rem) 15rem, (min-width: 640px) 21vw, 15rem',
+  pair: '(min-width: 72rem) 39rem, (min-width: 640px) 55vw, 100vw',
+} as const
 
 function GalleryShot({
   index,
   shot,
-  phone = false,
+  layout,
 }: {
   index: number
-  shot: { src: ShotSources; alt: string }
-  phone?: boolean
+  shot: { view: ShotView; src: ShotSources; alt: string; label: string }
+  layout: keyof typeof GALLERY_SIZES
 }) {
   return (
     <button
       type="button"
       data-shot={index}
       aria-label={`${shot.alt}, büyüt`}
-      className={phone ? 'shot-zoom group relative mx-auto max-w-[15rem] sm:max-w-none' : 'shot-zoom group relative'}
+      className={layout === 'portrait' ? 'shot-zoom group relative mx-auto max-w-[15rem] sm:max-w-none' : 'shot-zoom group relative'}
     >
-      <span className="shot-reveal block overflow-hidden rounded-card border border-line bg-surface-sunken">
-        <ThemedImage {...shot.src} alt={shot.alt} sizes={phone ? GALLERY_PHONE_SIZES : GALLERY_DESKTOP_SIZES} />
+      <span className="shot-reveal relative block overflow-hidden rounded-card border border-line bg-surface-sunken shadow-raised">
+        <ThemedImage {...shot.src} alt={shot.alt} sizes={GALLERY_SIZES[layout]} />
+        <ZoomHint />
       </span>
-      <ZoomHint />
+      <span aria-hidden="true" className="mt-3 flex items-center justify-center gap-2 text-sm font-medium text-body">
+        {shot.view === 'mobile' ? (
+          <Smartphone className={layout === 'pair' ? 'size-4 rotate-90' : 'size-4'} />
+        ) : (
+          <Monitor className="size-4" />
+        )}
+        {shot.label}
+      </span>
     </button>
   )
 }
@@ -389,7 +435,7 @@ function ProjectLinks({ project }: { project: Project }) {
     <div className="project-actions mt-6 flex flex-wrap gap-3">
       {site ? (
         <a href={site} {...EXTERNAL} className={buttonClass({ variant: 'primary', size: 'lg' })}>
-          Siteyi Aç
+          {liveLabel(project)}
           <ArrowUpRight aria-hidden="true" />
           <span className="sr-only"> (yeni sekmede açılır)</span>
         </a>

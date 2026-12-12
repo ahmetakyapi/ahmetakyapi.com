@@ -482,6 +482,14 @@
   border: clamp(2px, 0.28vw, 4px) solid var(--globe-core-3);
   border-radius: 12% / 5.55%;
 }
+.home-stack-phone[data-landscape] {
+  width: 42%;
+  border-radius: 6% / 13%;
+  box-shadow: var(--shadow-md);
+}
+.home-stack-media:has([data-landscape]) {
+  padding-bottom: 10%;
+}
 .home-card-tech {
   display: flex;
   flex-wrap: wrap;
@@ -500,11 +508,14 @@
     font-size: 0.875rem;
   }
 }
-@media (max-width: 349px) {
+@media (max-width: 369px) {
   .home-card-text :is(.tint-card-btn, .tint-card-link) {
     padding-inline: 0.5rem;
     gap: 0.25rem;
   }
+}
+@media (max-width: 339px) {
+  .home-card-text .tint-card-btn svg { display: none; }
 }
 /* Yapışma ve küçülme yalnız: destek var, hareket açık, ekran bir paneli
    tam gösterecek kadar geniş VE yüksek. 1280×800'de panel ~560 piksel;
@@ -618,7 +629,7 @@
 }
 .home-tech-head .home-motion-toggle { order: 1; }
 .home-marquee {
-  overflow: hidden;
+  overflow: clip;
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   border-radius: 4px;
 }
@@ -627,13 +638,6 @@
   display: flex;
   width: max-content;
   min-width: 200%;
-}
-
-/* Kap odaklanabilir (durdurmak için) ama kendi maskesi iki kenarı siliyor
-   ve taşmayı gizliyor: halka içeri, maske odakta kalkar. */
-.home-marquee:focus-visible {
-  outline-offset: -2px;
-  mask-image: none;
 }
 
 .home-marquee :focus-visible {
@@ -714,13 +718,42 @@
   .home-marquee-track {
     animation: home-marquee 48s linear infinite;
   }
-  /* `:focus`, `:focus-visible` değil: dokunma da kabı odaklar ama halkayı
-     açmaz; telefonda şeridi durdurmanın tek yolu bu (iOS dokunmada
-     `:hover` vermiyor). Başka yere dokununca akış sürer. */
-  .home-marquee:hover .home-marquee-track,
-  .home-marquee:focus .home-marquee-track {
+  .home-marquee:hover .home-marquee-track {
     animation-play-state: paused;
   }
+}
+
+/* Odaktaki bağlantı maske arkasında kalmasın. Kopyayı çıkarıp tek
+   sırayı doğal yatay kaydırmaya bırak. */
+.home-marquee:has(:focus-visible) {
+  overflow-x: auto;
+  mask-image: none;
+}
+.home-marquee:has(:focus-visible) .home-marquee-track {
+  animation: none;
+  min-width: 100%;
+}
+.home-marquee:has(:focus-visible) [aria-hidden="true"] {
+  display: none;
+}
+.home-stack-tile:focus-visible .home-stack-logo {
+  color: var(--primary-ink);
+  background: var(--primary-wash);
+}
+@media (pointer: coarse) {
+  .home-marquee {
+    overflow-x: auto;
+    mask-image: none;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+  }
+  .home-marquee-track {
+    min-width: 100%;
+    animation: none;
+  }
+  .home-stack-tile { scroll-snap-align: start; }
+  .home-marquee-list[aria-hidden="true"],
+  :is(.home-tech-head, .home-own-head) .home-motion-toggle { display: none; }
 }
 
 /* Hareketsiz: tek liste, sarılı, ortalı. */
@@ -1458,7 +1491,8 @@
 .home-own-tile .cover-art-kicker {
   display: none;
 }
-.home-own-tile figcaption {
+.home-own-tile > span {
+  display: block;
   margin-top: 0.5rem;
   padding-inline: 0.15rem;
   overflow: hidden;
@@ -1548,10 +1582,33 @@
   animation-play-state: paused;
 }
 
-/* Hareketsiz: tek kopya, yatay kaydırılır. */
-@media (prefers-reduced-motion: reduce) {
+/* İkinci sıradaki bir proje odaklandığında da iki sıra birlikte kayar. */
+.home-own-tile {
+  display: block;
+  flex: none;
+  border-radius: 0.7rem;
+  scroll-margin-inline: 0.75rem;
+}
+.home-own-tile:focus-visible {
+  outline-offset: -2px;
+}
+.home-own-tile:focus-visible > span {
+  color: var(--primary-ink);
+  text-decoration: underline;
+}
+.home-own-reel:has(:focus-visible) { overflow-x: auto; }
+.home-own-reel:has(:focus-visible) .home-own-row { animation: none; }
+.home-own-reel:has(:focus-visible) [aria-hidden="true"] { display: none; }
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .home-own-reel .home-own-row { animation: none; }
+  .home-own-reel { scroll-padding-inline: 0.5rem; }
+  .home-own-track { padding-inline: var(--own-pad); }
+  .home-own-tile { scroll-snap-align: center; }
   .home-own-reel {
     overflow-x: auto;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
   }
   .home-own-track + .home-own-track {
     display: none;
@@ -1812,7 +1869,7 @@
 .home-close-aurora {
   position: absolute;
   left: 50%;
-  bottom: -14rem;
+  bottom: -5rem;
   z-index: -1;
   width: 100vw;
   height: calc(100% + 10rem);
@@ -1907,7 +1964,7 @@
       transform-origin: 0 100%;
       animation: home-close-grow linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 40%;
+      animation-range: entry 0% entry 100%;
     }
   }
 }
@@ -1934,14 +1991,14 @@
     .home-plane > path {
       animation: sketch-draw linear both;
       animation-timeline: --plane;
-      animation-range: entry 0% cover 32%;
+      animation-range: entry 0% entry 85%;
     }
     .home-plane > g {
       transform-box: fill-box;
       transform-origin: center;
       animation: home-plane-arrive var(--ease-brand) both;
       animation-timeline: --plane;
-      animation-range: cover 24% cover 38%;
+      animation-range: entry 50% entry 100%;
     }
   }
 }

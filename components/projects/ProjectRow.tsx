@@ -1,10 +1,9 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
 import { ArmedMorph } from '@/components/projects/ArmedMorph'
 import { BrowserFrame } from '@/components/projects/BrowserFrame'
 import { ProjectCover } from '@/components/projects/ProjectCover'
-import { badgeLabel, liveUrl, splitLead } from '@/components/projects/project-text'
+import { badgeLabel, liveLabel, liveUrl, splitLead } from '@/components/projects/project-text'
 import { PointerLight } from '@/components/site/PointerLight'
 import type { Project } from '@/lib/content/types'
 
@@ -39,50 +38,51 @@ export function FeaturedRow({ project, priority = false }: { project: Project; p
   const { lead } = splitLead(project.description)
   const site = liveUrl(project)
   return (
-    <li className="pfeat" data-group={project.group} style={{ '--card-tint': project.tint ?? project.accent } as CSSProperties}>
-      <ArmedMorph
-        name={`project-${project.slug}`}
-        className="pfeat-in tint-card edge-lit reveal group relative"
-        coverClassName="pfeat-cover"
-        coverHidden
-        content={
-          <>
-            <span aria-hidden="true" className="tint-card-glow" />
-            <PointerLight />
-            <div className="pfeat-text">
-              <p className="tint-card-kicker">
-                {project.category}
-                {project.badge !== 'Canlı' ? <span> · {badgeLabel(project.badge)}</span> : null}
-              </p>
-              <h3 className="pfeat-title tint-card-title mt-4">
-                <Link href={`/projeler/${project.slug}`} transitionTypes={['nav-forward']} className={FEATURED_LINK}>
-                  {project.title}
-                </Link>
-              </h3>
-              <p className="pfeat-lead">{lead}</p>
-              <div className="pfeat-more flex flex-wrap gap-2">
-                <span className="tint-card-btn" aria-hidden="true">
-                  Projeyi İncele
-                  <ArrowRight className="size-4" />
-                </span>
-                {site ? (
-                  <a href={site} {...EXTERNAL} className="tint-card-link relative z-20">
-                    Siteyi Aç
-                    <ArrowUpRight aria-hidden="true" className="size-4" />
-                    <span className="sr-only"> ({project.title}, yeni sekmede açılır)</span>
-                  </a>
-                ) : null}
-              </div>
+    <ArmedMorph
+      name={`project-${project.slug}`}
+      className="pfeat-in tint-card edge-lit reveal group relative"
+      coverClassName="pfeat-cover"
+      coverHidden
+      content={
+        <>
+          <span aria-hidden="true" className="tint-card-glow" />
+          <PointerLight />
+          <div className="pfeat-text">
+            <p className="tint-card-kicker">
+              {project.category}
+              {project.badge !== 'Canlı' ? <span> · {badgeLabel(project.badge)}</span> : null}
+            </p>
+            <h3 className="pfeat-title tint-card-title mt-4">
+              <Link href={`/projeler/${project.slug}`} transitionTypes={['nav-forward']} className={FEATURED_LINK}>
+                {project.title}
+              </Link>
+            </h3>
+            <p className="pfeat-lead">
+              {lead}
+              <span className="project-search-tags">{project.tags.join(' · ')}</span>
+            </p>
+            <div className="pfeat-more flex flex-wrap gap-2">
+              <span className="tint-card-btn" aria-hidden="true">
+                Projeyi İncele
+                <ArrowRight className="size-4" />
+              </span>
+              {site ? (
+                <a href={site} {...EXTERNAL} className="tint-card-link relative z-20">
+                  {liveLabel(project)}
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                  <span className="sr-only"> ({project.title}, yeni sekmede açılır)</span>
+                </a>
+              ) : null}
             </div>
-          </>
-        }
-        cover={
-          <BrowserFrame url={site ?? project.github}>
-            <ProjectCover project={project} morph="armed" priority={priority} alt="" className="rounded-none! border-0!" />
-          </BrowserFrame>
-        }
-      />
-    </li>
+          </div>
+        </>
+      }
+      cover={
+        <BrowserFrame url={site ?? project.github}>
+          <ProjectCover project={project} morph="armed" priority={priority} alt="" className="rounded-none! border-0!" />
+        </BrowserFrame>
+      }
+    />
   )
 }
 
@@ -102,49 +102,50 @@ export function ProjectRow({ project }: { project: Project }) {
   const { lead } = splitLead(project.description)
   const site = liveUrl(project)
   return (
-    <li className="prow" data-group={project.group} style={{ '--card-tint': project.tint ?? project.accent } as CSSProperties}>
-      <ArmedMorph
-        name={`project-${project.slug}`}
-        className="prow-in row-sweep group relative"
-        coverClassName="pprev"
-        coverHidden
-        content={
-          <>
-            <h3 className="prow-title">
-              <Link href={`/projeler/${project.slug}`} transitionTypes={['nav-forward']} className={LINK}>
-                {project.title}
-              </Link>
-            </h3>
-            <p className="prow-lead">{lead}</p>
-            <p className="prow-meta">
-              <span className="prow-cat">
-                {project.category}
-                {project.badge !== 'Canlı' ? <span className="prow-badge">{badgeLabel(project.badge)}</span> : null}
-              </span>
-              <span className="prow-stack">{project.tags.slice(0, STACK_PREVIEW).join(', ')}</span>
-              {site ? (
-                <a href={site} {...EXTERNAL} className="prow-live relative z-20">
-                  Siteyi Aç
-                  <ArrowUpRight aria-hidden="true" />
-                  <span className="sr-only"> ({project.title}, yeni sekmede açılır)</span>
-                </a>
-              ) : null}
-            </p>
-            <span className="prow-arrow" aria-hidden="true">
-              <span>Projeyi İncele</span>
-              <ArrowRight />
+    <ArmedMorph
+      name={`project-${project.slug}`}
+      className="prow-in row-sweep group relative"
+      coverClassName="pprev"
+      coverHidden
+      content={
+        <>
+          <h3 className="prow-title">
+            <Link href={`/projeler/${project.slug}`} transitionTypes={['nav-forward']} className={LINK}>
+              {project.title}
+            </Link>
+          </h3>
+          <p className="prow-lead">
+            {lead}
+            <span className="project-search-tags">{project.tags.join(' · ')}</span>
+          </p>
+          <p className="prow-meta">
+            <span className="prow-cat">
+              {project.category}
+              {project.badge !== 'Canlı' ? <span className="prow-badge">{badgeLabel(project.badge)}</span> : null}
             </span>
-          </>
-        }
-        cover={
-          <ProjectCover
-            project={project}
-            morph="armed"
-            alt=""
-            sizes="(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) 22rem, 9rem"
-          />
-        }
-      />
-    </li>
+            <span className="prow-stack">{project.tags.slice(0, STACK_PREVIEW).join(', ')}</span>
+            {site ? (
+              <a href={site} {...EXTERNAL} className="prow-live relative z-20">
+                {liveLabel(project)}
+                <ArrowUpRight aria-hidden="true" />
+                <span className="sr-only"> ({project.title}, yeni sekmede açılır)</span>
+              </a>
+            ) : null}
+          </p>
+          <span className="prow-arrow" aria-hidden="true">
+            <span>Projeyi İncele</span>
+            <ArrowRight />
+          </span>
+        </>
+      }
+      cover={
+        <ProjectCover
+          project={project}
+          morph="armed"
+          alt=""
+          sizes="(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) 22rem, 9rem"
+        />
+      }
+    />
   )
 }

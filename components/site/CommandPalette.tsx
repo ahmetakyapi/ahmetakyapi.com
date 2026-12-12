@@ -1,11 +1,11 @@
 'use client'
 
-import { ArrowRight, ArrowUp, BookOpen, FileText, Folder, Home, Layers, Mail, Moon, Rss, Search, SearchX, Sun, UserRound, X } from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, BookOpen, FileText, Folder, Home, Layers, Mail, Moon, Rss, Search, SearchX, Sun, UserRound, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { BrandIcon } from '@/components/site/BrandIcon'
 import { EMAIL, NAV_ITEMS, SOCIAL_LINKS } from '@/lib/nav'
-import { foldTr, matchesTokens, queryTokens } from '@/lib/search'
+import { indexCommand, matchingRanges, searchCommands } from '@/components/site/palette-search'
 import { DEFAULT_THEME } from '@/lib/theme'
 import { readTheme, subscribeTheme, switchTheme } from '@/lib/theme-client'
 
@@ -16,7 +16,7 @@ import { readTheme, subscribeTheme, switchTheme } from '@/lib/theme-client'
  *
  *   <CommandPalette projects={…} posts={…} onClose={() => setOpen(false)} />
  *
- * Liste SUNUCUDAN, yalnızca başlık ve adres olarak gelir: istemci paketine
+ * Liste sunucudan kısa künyeler ve etiketler olarak gelir. İstemci paketine
  * proje açıklaması ya da yazı gövdesi girmez (lib/data barrel'ı bir kez
  * dokuz yazının tam metnini, 124 KB, istemciye taşımıştı).
  *
@@ -25,8 +25,7 @@ import { readTheme, subscribeTheme, switchTheme } from '@/lib/theme-client'
  *
  * Arama Türkçe harflere duyarsız ve kelime kelime (lib/search.ts):
  * "acilis" Açılış Zili'yi, "oyun drizzle" iki kelimeyi birden taşıyan
- * satırı bulur. Satırın künyesi (kategori, tarih) ve görünmeyen anahtar
- * kelimeler (tech stack) de aranır.
+ * satırı bulur. Eşleşen teknolojiler künye satırında görünür.
  *
  * Dokunmatikte klavye ipuçları (Esc, ↑↓) yok; yerine görünür bir Kapat
  * butonu var (telefonda Esc tuşu yok, örtüye dokunmak tek yoldu).
@@ -36,8 +35,8 @@ export type PaletteLink = {
   href: string
   /** Satırın altındaki kısa künye: proje kategorisi, yazı tarihi ve etiketi. */
   meta?: string
-  /** Görünmez, yalnız aranır (projenin tech stack'i). */
-  keywords?: string
+  /** Sorguda eşleşen teknolojiler sonuç satırında da görünür. */
+  keywords?: readonly string[]
 }
 
 type Command = {
@@ -48,7 +47,8 @@ type Command = {
   category: string
   action: () => void
   shortcut?: string
-  keywords?: string
+  external?: boolean
+  keywords?: readonly string[]
 }
 
 const ICON = 'size-4'
@@ -59,6 +59,25 @@ const NAV_COMMANDS: Record<(typeof NAV_ITEMS)[number]['href'], { id: string; ico
   '/projeler': { id: 'nav-projects', icon: <Layers className={ICON} /> },
   '/blog': { id: 'nav-blog', icon: <BookOpen className={ICON} /> },
 }
+
+const Highlight = memo(function Highlight({ text, tokens }: { text: string; tokens: string[] }) {
+  if (!tokens.length) return text
+  const ranges = matchingRanges(text, tokens)
+  if (!ranges.length) return text
+  const parts: ReactNode[] = []
+  let cursor = 0
+  for (const { start, end } of ranges) {
+    parts.push(text.slice(cursor, start))
+    parts.push(
+      <mark key={start} className="rounded-sm bg-primary-wash font-semibold text-strong underline decoration-primary/60 underline-offset-2">
+        {text.slice(start, end)}
+      </mark>,
+    )
+    cursor = end
+  }
+  parts.push(text.slice(cursor))
+  return parts
+})
 
 export default function CommandPalette({
   projects,
@@ -150,6 +169,7 @@ export default function CommandPalette({
         description: link.handle,
         icon: <BrandIcon name={link.id} />,
         category: 'Bağlantılar',
+        external: true,
         action: openExternal(link.href),
       })),
       {
@@ -169,6 +189,7 @@ export default function CommandPalette({
         description: 'Yeni yazılardan haberdar ol',
         icon: <Rss className={ICON} />,
         category: 'Bağlantılar',
+        external: true,
         action: openExternal('/rss.xml'),
       },
       {
@@ -184,26 +205,14 @@ export default function CommandPalette({
     ]
   }, [projects, posts, theme, router, close])
 
-  /* Her satırın aranan metni bir kez katlanır, tuş başına değil. */
-  const haystacks = useMemo(
-    () => commands.map((c) => foldTr([c.label, c.description, c.category, c.keywords].filter(Boolean).join(' '))),
-    [commands],
-  )
+  const index = useMemo(() => commands.map(indexCommand), [commands])
+  const { tokens, groups, rows } = useMemo(() => searchCommands(index, query), [index, query])
 
-  const filtered = useMemo(() => {
-    const tokens = queryTokens(query)
-    if (tokens.length === 0) return commands
-    return commands.filter((_, i) => matchesTokens(haystacks[i] ?? '', tokens))
-  }, [commands, haystacks, query])
-
-  const grouped = useMemo(
-    () =>
-      filtered.reduce<Record<string, Command[]>>((acc, cmd) => {
-        ;(acc[cmd.category] ||= []).push(cmd)
-        return acc
-      }, {}),
-    [filtered],
-  )
+  function updateQuery(value: string) {
+    fromPointer.current = false
+    setQuery(value)
+    setSelected(0)
+  }
 
   /* Klavyeyle seçilen satır görünür alana kaysın. */
   useEffect(() => {
@@ -216,19 +225,16 @@ export default function CommandPalette({
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.isComposing || e.defaultPrevented) return
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        close()
-      } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && filtered.length) {
+      if (e.isComposing || e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && rows.length) {
         e.preventDefault()
         fromPointer.current = false
-        inputRef.current?.focus()
+        inputRef.current?.focus({ preventScroll: true })
         const change = e.key === 'ArrowDown' ? 1 : -1
-        setSelected((v) => (v + change + filtered.length) % filtered.length)
-      } else if (e.key === 'Enter' && e.target === inputRef.current && filtered[selected]) {
+        setSelected((v) => (v + change + rows.length) % rows.length)
+      } else if (e.key === 'Enter' && e.target === inputRef.current && rows[selected]) {
         e.preventDefault()
-        filtered[selected].action()
+        rows[selected].command.action()
       } else if (e.key === 'Tab') {
         const controls = panelRef.current?.querySelectorAll<HTMLElement>('input, button:not([tabindex="-1"])')
         if (!controls?.length) return
@@ -239,7 +245,7 @@ export default function CommandPalette({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [filtered, selected, close])
+  }, [rows, selected])
 
   /* Odak: açılışta arama kutusuna, sökülünce geldiği yere. Kaydırma kilidi
      KÖKTE, body'de değil: kökte `overflow-x: clip` var ve body'nin
@@ -254,10 +260,13 @@ export default function CommandPalette({
     // Telefonun ekran klavyesi layout yüksekliğini değiştirmeyebilir.
     const viewport = window.visualViewport
     const resize = () => {
-      if (viewport) panelRef.current?.style.setProperty('--available', `${viewport.height}px`)
+      if (!viewport || !panel) return
+      panel.style.setProperty('--available', `${viewport.height}px`)
+      panel.style.marginTop = `${viewport.offsetTop}px`
     }
     resize()
     viewport?.addEventListener('resize', resize)
+    viewport?.addEventListener('scroll', resize)
     inputRef.current?.focus({ preventScroll: true })
     const root = document.documentElement
     const previous = { overflow: root.style.overflow, gutter: root.style.scrollbarGutter }
@@ -267,6 +276,7 @@ export default function CommandPalette({
       root.style.overflow = previous.overflow
       root.style.scrollbarGutter = previous.gutter
       viewport?.removeEventListener('resize', resize)
+      viewport?.removeEventListener('scroll', resize)
       // Çapa komutu odağı çoktan hedefe taşıdıysa eski konuma dönme.
       if (document.activeElement === document.body || panel?.contains(document.activeElement)) {
         restore?.focus?.({ preventScroll: true })
@@ -277,9 +287,9 @@ export default function CommandPalette({
   /* Ekran okuyucuya sonuç sayısı: bölge baştan yerinde, yalnız metni
      değişir (metniyle birlikte eklenen bölge çoğu zaman duyurulmuyor). */
   const status = query.trim()
-    ? filtered.length === 0
+    ? rows.length === 0
       ? 'Sonuç bulunamadı. Başka bir kelimeyle dene.'
-      : `${filtered.length} sonuç`
+      : `${rows.length} sonuç`
     : ''
 
   return (
@@ -291,7 +301,7 @@ export default function CommandPalette({
         role="dialog"
         aria-modal="true"
         aria-label="Komut paleti"
-        className="site-palette panel-in fixed left-1/2 z-[91] w-full max-w-xl -translate-x-1/2 px-3"
+        className="site-palette panel-in fixed left-1/2 z-[91] w-full max-w-xl -translate-x-1/2 px-3 text-left"
       >
         <div className="palette-body flex flex-col overflow-hidden rounded-card border border-line-strong bg-surface-solid shadow-modal">
           <div className="palette-search flex shrink-0 items-center gap-3 border-b border-line px-4 py-2">
@@ -299,32 +309,27 @@ export default function CommandPalette({
             <input
               ref={inputRef}
               value={query}
-              onChange={(e) => {
-                fromPointer.current = false
-                setQuery(e.target.value)
-                setSelected(0)
-              }}
-              placeholder="Sayfa, proje ya da yazı ara"
+              onChange={(event) => updateQuery(event.target.value)}
+              placeholder="Proje, teknoloji, yazı ara"
               aria-label="Komut ara"
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
               enterKeyHint="go"
               role="combobox"
+              aria-autocomplete="list"
               aria-expanded="true"
               aria-controls="komut-listesi"
-              aria-activedescendant={filtered[selected] ? `komut-${selected}` : undefined}
-              className="min-w-0 flex-1 bg-transparent text-base text-strong outline-none placeholder:text-muted"
+              aria-activedescendant={rows[selected] ? `komut-${selected}` : undefined}
+              className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-strong outline-none placeholder:text-muted"
             />
             {query && (
               <button
                 type="button"
                 className="min-h-11 text-small font-medium text-primary-ink hover:underline"
                 onClick={() => {
-                  fromPointer.current = false
-                  setQuery('')
-                  setSelected(0)
-                  inputRef.current?.focus()
+                  updateQuery('')
+                  inputRef.current?.focus({ preventScroll: true })
                 }}
               >
                 Temizle
@@ -341,25 +346,30 @@ export default function CommandPalette({
           </div>
 
           <div id="komut-listesi" role="listbox" aria-label="Komutlar" className="min-h-0 max-h-[26rem] overflow-y-auto overscroll-contain p-2">
-            {filtered.length === 0 ? (
+            {rows.length === 0 ? (
               <p className="px-4 py-8 text-center text-sm text-muted" aria-hidden="true">
                 <SearchX className="mx-auto mb-3 size-7 text-primary-ink" />
                 <strong className="mb-1 block text-base font-semibold text-strong">Sonuç bulunamadı</strong>
                 Proje adı, teknoloji veya yazı konusuyla tekrar dene.
               </p>
             ) : (
-              Object.entries(grouped).map(([category, cmds]) => (
+              [...groups].map(([category, matches]) => (
                 <div key={category} role="group" aria-label={category}>
-                  <p className="palette-group px-3 pb-1.5 pt-3 text-small font-semibold text-muted">{category}</p>
-                  {cmds.map((cmd) => {
-                    const idx = filtered.indexOf(cmd)
+                  <p className="palette-group px-3 pb-1.5 pt-3 text-small font-semibold text-muted" aria-hidden="true">
+                    <span><Highlight text={category} tokens={tokens} />{tokens.length > 0 && ` · ${matches.length}`}</span>
+                  </p>
+                  {matches.map((match) => {
+                    const idx = rows.indexOf(match)
+                    const { command: cmd, detail } = match
                     const active = selected === idx
+                    const Arrow = cmd.external ? ArrowUpRight : ArrowRight
                     return (
                       <button
                         key={cmd.id}
                         id={`komut-${idx}`}
                         type="button"
                         role="option"
+                        aria-label={[cmd.label, detail, cmd.external && 'yeni sekmede açılır'].filter(Boolean).join(', ')}
                         aria-selected={active}
                         data-index={idx}
                         tabIndex={-1}
@@ -377,13 +387,13 @@ export default function CommandPalette({
                           {cmd.icon}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="line-clamp-2 text-sm font-medium">{cmd.label}</span>
-                          {cmd.description ? (
-                            <span className="mt-0.5 block truncate text-small text-muted">{cmd.description}</span>
-                          ) : null}
+                          <span className="block text-sm font-medium [overflow-wrap:anywhere]"><Highlight text={cmd.label} tokens={tokens} /></span>
+                          {detail && (
+                            <span className="mt-0.5 block text-small text-muted [overflow-wrap:anywhere]"><Highlight text={detail} tokens={tokens} /></span>
+                          )}
                         </span>
                         {cmd.shortcut ? (
-                          <span className="flex shrink-0 gap-1">
+                          <span className="flex shrink-0 gap-1 pointer-coarse:hidden">
                             {cmd.shortcut.split(' ').map((k) => (
                               <kbd key={k} className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-micro text-muted">
                                 {k}
@@ -391,7 +401,7 @@ export default function CommandPalette({
                             ))}
                           </span>
                         ) : null}
-                        <ArrowRight className="palette-arrow size-4 shrink-0 text-primary-ink" aria-hidden="true" />
+                        <Arrow className="palette-arrow size-4 shrink-0 text-primary-ink" aria-hidden="true" />
                       </button>
                     )
                   })}
@@ -407,7 +417,7 @@ export default function CommandPalette({
             <span><kbd>↑↓</kbd> Seç</span>
             <span><kbd>↵</kbd> Aç</span>
             <span><kbd>Esc</kbd> Kapat</span>
-            <span className="ml-auto tabular-nums">{filtered.length} sonuç</span>
+            <span className="ml-auto tabular-nums">{rows.length} sonuç</span>
           </div>
         </div>
       </div>

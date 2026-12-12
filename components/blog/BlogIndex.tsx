@@ -1,5 +1,4 @@
 import { ArrowRight, ArrowUpRight, Rss } from 'lucide-react'
-import Link from 'next/link'
 import { splitLead } from '@/components/projects/project-text'
 import { Container } from '@/components/ui/Container'
 import { KunyeLine } from '@/components/ui/Kunye'
@@ -7,9 +6,11 @@ import { SketchUnderline } from '@/components/ui/Sketch'
 import type { BlogPost } from '@/lib/content/types'
 import { formatPostDate, readingTime } from '@/lib/reading-time'
 import { foldTr } from '@/lib/search'
+import { ArticleLink } from './ArchiveLinks'
 import { BlogArchive } from './BlogArchive'
 import { Inline } from './Inline'
 import { PostCover } from './PostCover'
+import { postSections } from './posts'
 
 /** Kapaklar ve satırlar sunucuda çizilir. Arama için yalnızca kısa dizin
  * gönderilir, yazı gövdeleri istemci paketine girmez. */
@@ -19,8 +20,10 @@ export function BlogIndex({ posts }: { posts: readonly BlogPost[] }) {
   const tags = [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b, 'tr')).map(([name]) => name)
   const entries = posts.map((post, index) => ({
     slug: post.slug,
+    title: post.title,
+    sections: postSections(post).sections.map(({ id }) => id),
     tag: tags.indexOf(post.tag) + 1,
-    search: foldTr([post.title, post.excerpt, post.tag, post.slug].join(' ')),
+    search: foldTr([post.title, post.excerpt, post.tag, post.slug, post.slug.replaceAll('-', '')].join(' ')),
     card: index === 0 ? <Featured post={post} /> : <Row post={post} />,
   }))
 
@@ -35,7 +38,7 @@ export function BlogIndex({ posts }: { posts: readonly BlogPost[] }) {
         </h1>
         <div>
           <p className="page-lead">
-            Her yazı bir projeyi anlatıyor: ne yaptım, kimin için, nasıl kurdum ve hangi kararı neden verdim.
+            Bir oyun ne zaman adil hissettirir? Bir fiyat ne zaman eskir? Ürün geliştirirken karşıma çıkan sorular ve koda nasıl yansıdıkları.
           </p>
           <p className="mt-2 flex flex-wrap items-center gap-x-4 text-sm text-muted">
             <span>{posts.length} Yazı</span>
@@ -69,9 +72,8 @@ export function BlogIndex({ posts }: { posts: readonly BlogPost[] }) {
 function Featured({ post }: { post: BlogPost }) {
   const id = `yazi-${post.slug}`
   return (
-    <Link
-      href={`/blog/${post.slug}`}
-      transitionTypes={['nav-forward']}
+    <ArticleLink
+      slug={post.slug}
       aria-labelledby={id}
       aria-describedby={`${id}-ozet`}
       className="group bl-featured edge-lit"
@@ -96,16 +98,15 @@ function Featured({ post }: { post: BlogPost }) {
           <ArrowRight aria-hidden="true" />
         </span>
       </div>
-    </Link>
+    </ArticleLink>
   )
 }
 
 function Row({ post }: { post: BlogPost }) {
   const id = `yazi-${post.slug}`
   return (
-    <Link
-      href={`/blog/${post.slug}`}
-      transitionTypes={['nav-forward']}
+    <ArticleLink
+      slug={post.slug}
       aria-labelledby={id}
       aria-describedby={`${id}-meta ${id}-ozet`}
       className="group bl-row-link row-sweep"
@@ -124,6 +125,6 @@ function Row({ post }: { post: BlogPost }) {
         </p>
       </div>
       <span className="bl-row-arrow" aria-hidden="true"><ArrowUpRight /></span>
-    </Link>
+    </ArticleLink>
   )
 }

@@ -3,24 +3,25 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'typescript-ile-daha-iyi-react-bilesenleri',
   tag: 'TypeScript',
-  title: 'ahmetakyapi.com: Yazılar Neden Markdown Değil',
+  title: 'Bu Blogu Neden TypeScript Dosyalarına Yazıyorum?',
   excerpt:
-    'Bu blogdaki her yazı bir TypeScript dosyası ve içerik bir blok dizisi. Bunun nasıl çalıştığını, bana neler kazandırdığını ve tip sisteminin nerede yetmediğini anlatıyorum.',
+    'Bir tabloda satırları unutursam TypeScript beni uyarıyor. Peki okuma süresi yanlışsa? Blogun içerik yapısını iki gerçek hata üzerinden anlatıyorum.',
   date: '2026-08-14',
+  updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Bu blogda Markdown yok. Şu an okuduğun yazı bir TypeScript dosyası ve içeriği bir dizi: paragraf, başlık, kod, tablo, karşılaştırma kutusu, adım adım akış. Kulağa fazladan iş gibi geliyor ve ilk bakışta öyle. Ama bir blok türünü çizmeyi unutmam mümkün değil, çünkü unutsam site derlenmiyor.',
+      text: 'Şu an okuduğun paragraf bir TypeScript dosyasında, `type` alanı “lead” olan bir nesnenin içinde duruyor. Bir sonraki paragraf da aynı dizinin ikinci elemanı. Evet, bazen yazı yazarken cümleden çok virgülle ve süslü parantezle uğraşıyorum.',
     },
     {
       type: 'p',
-      text: 'Bu yazıda sitenin içerik düzeninin nasıl çalıştığını, bunu neden seçtiğimi ve tip sisteminin hangi hatayı yakalayıp hangisini yakalamadığını anlatacağım.',
+      text: 'Karşılığında editör, yazıya tablo eklediğimde hangi alanları dolduracağımı söylüyor. Yeni bir içerik türü ekleyip onu sayfada gösterecek kodu unutursam da derleme sırasında haberim oluyor.',
     },
 
     { type: 'h2', text: 'Bir Yazı Nasıl Duruyor' },
     {
       type: 'p',
-      text: 'Her yazının dosyasında önce künye var: adres, etiket, başlık, özet, tarih ve yazının anlattığı proje. Sonra içerik geliyor; her öğe türünü söyleyen bir nesne. Sayfa bu diziyi sırayla gezip her bloğu kendi bileşeniyle çiziyor. İçindekiler tablosu başlıklardan, okuma süresi kelime sayısından, paylaşım kartı da başlık ve özetten aynı dosya okunarak üretiliyor.',
+      text: 'Dosyanın başına adresi, etiketi, başlığı, özeti ve yayın tarihini yazıyorum. Ardından `content` dizisi geliyor. Sayfa o dizideki blokları sırayla çiziyor. İçindekiler listesi de aynı dizideki başlıklardan çıkıyor. Örneğin iki değeri yan yana göstermek için kullandığım blok şöyle görünüyor.',
     },
     {
       type: 'code',
@@ -34,13 +35,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Markdown yerine bunu seçmemin sebebi, yazıların içinde düz metinden fazlası olması. Karşılaştırma kutusu, rakam ızgarası, adım listesi gibi parçaları Markdown ile yazmak için ya özel bir sözdizimi uydurmam ya da HTML gömmem gerekiyordu. İkisi de tasarımı yazının içine sızdırıyor. Blok dizisinde yazı ne olduğunu söylüyor, nasıl görüneceğine site karar veriyor.',
+      text: 'Buradaki sayılar eski bir karşılaştırmadan. Yazıya eklerken yalnızca iki etiketi ve değerlerini girmişim. Dar ekranda alt alta mı duracaklar, renkleri nasıl olacak, bunlara tek bir React bileşeninde karar veriyorum. Aynı düzeni Markdown içinde kurmak için her defasında HTML yazmak veya ek bir söz dizimi tanımlamak istemedim.',
     },
 
     { type: 'h2', text: 'Tipi Ortak Alan Söylüyor' },
     {
       type: 'p',
-      text: 'Bir yazının içeriğini tutmanın ilk akla gelen yolu tek, esnek bir nesne: her alan isteğe bağlı, hiçbiri garanti değil.',
+      text: 'Bütün blokları aynı arayüzle tanımlamayı denesem muhtemelen şöyle bir şey yazardım.',
     },
     {
       type: 'code',
@@ -55,7 +56,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bu tip hiçbir şey söylemiyor. Tablo bloğunun satırları olduğunu bilmiyorsun, çizen kodun her yerinde "yoksa boş dizi" yazman gerekiyor ve bir paragrafa yanlışlıkla satır verirsen kimse itiraz etmiyor. Ayrımlı birleşim (discriminated union) bunu tersine çeviriyor: her türün kendi şekli var ve hangisi olduğunu tek bir alan söylüyor.',
+      text: 'Bu tanımla sadece `type` alanını doldurarak boş bir tablo oluşturabiliyorum. Tabloyu çizen bileşen de satırların gerçekten var olup olmadığını kontrol etmek zorunda kalıyor. Her blok türünü ayrı tanımlayıp ortak `type` alanıyla birbirinden ayırdım. TypeScript’te buna “discriminated union” deniyor. Tanımın kısaltılmış hâli şöyle.',
     },
     {
       type: 'code',
@@ -75,13 +76,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Çizen koddaki `switch` içinde TypeScript her dalda tipi daraltıyor. Tablo dalında satırlar doğrudan oradadır; isteğe bağlı değil, kontrol etmene gerek yok.',
+      text: '`switch` içinde `case "table"` dalına geldiğim anda TypeScript artık bir tabloyla uğraştığımı biliyor. `block.rows` ve `block.head` doğrudan kullanılabiliyor. Aynı yerde `block.text` okumaya kalkarsam editör uyarıyor.',
     },
 
     { type: 'h3', text: 'Unuttuğunu Derleyici Söylesin' },
     {
       type: 'p',
-      text: 'Birleşimin asıl işe yaradığı yer burası. Bu sitede blok türü uzun süre altı taneydi ve çizen koddaki `switch` "bilinmeyen tür gelirse hiçbir şey çizme" diye bitiyordu. Sonra tek değişiklikte yedi tür ekledim. O satır kalsaydı, yedisinden birini çizmeyi unuttuğum an blok sayfadan sessizce kaybolurdu. Ne derleyici bir şey derdi ne tarayıcı.',
+      text: 'Başta `switch` sonunda tanımadığım bir blok gelirse `null` döndürüyordum. Yeni türler eklerken bunun nasıl bir sorun çıkaracağını fark ettim. Örneğin karşılaştırma bloğunun tipini tanımlayıp sayfada göstermeyi unutsam yazımda iki paragrafın arasından koca bir bölüm eksilecekti.',
     },
     {
       type: 'code',
@@ -104,13 +105,13 @@ switch (block.type) {
     {
       type: 'callout',
       variant: 'tip',
-      text: 'Bu desen hatayı öne çekiyor. Eksik dal önceden çalışırken sessizce kaybolurdu; şimdi aynı eksik, dosyayı kaydettiğim anda editörde kırmızı çizgi olarak çıkıyor.',
+      text: 'Bütün durumlar ele alındıysa `default` dalına ulaşabilecek bir tip kalmıyor. Tek bir dalı eksik bıraktığımda ise `block` hâlâ o tipte olabiliyor. `assertNever` sadece `never` kabul ettiği için derleyici tam bu satırda itiraz ediyor.',
     },
 
     { type: 'h2', text: 'Veriyi Tipe Çevirmek' },
     {
       type: 'p',
-      text: 'Aynı yaklaşımı sitenin gezinme listesinde de kullanıyorum. Küçük bir ek olan `as const`, değerleri salt okunur yapıyor ve harfi harfine tiplerini koruyor.',
+      text: 'Üst menüde de veriden yararlanıyorum. `as const` sayesinde TypeScript, aşağıdaki listedeki adreslerin her birini kendi yazıldığı biçimde hatırlıyor.',
     },
     {
       type: 'code',
@@ -126,35 +127,35 @@ export type NavItem = (typeof NAV_ITEMS)[number]`,
     },
     {
       type: 'p',
-      text: 'Bu olmadan adres alanının tipi düz bir metin olurdu; onunla birlikte yalnızca bu üç adresten biri. Tipi elle yazmıyorum, veriden türetiyorum. Üst menü, komut paleti, 404 sayfasındaki öneriler ve site haritası aynı listeyi okuyor; listeye bir öğe eklediğimde hem tip hem bu dört yer kendiliğinden güncelleniyor.',
+      text: '`NavItem` dizinin herhangi bir öğesinin tipini veriyor. `NavItem["href"]` ise yalnızca `/`, `/projeler` veya `/blog` olabiliyor. Komut paletindeki simgeleri bu adreslere göre eşleştirdim. Menüye yeni bir adres ekleyip simgesini unutursam TypeScript eksik anahtarı gösteriyor.',
     },
 
     { type: 'h2', text: 'Tip Sisteminin Yakalayamadığı Şey' },
     {
       type: 'p',
-      text: "Proje kartlarındaki küçük önizleme çizimleri bir dönem sıraya bağlıydı: ilk kart not listesi, ikinci kart çubuk grafik. Sıra değişince bir projenin maketi başka bir projenin kartında görünüyordu. Düzeltme, görseli veriye bağlamaktı; her proje kendi önizlemesini bir alanla söylüyordu.",
+      text: 'Proje kartlarında bir dönem küçük çizimler vardı. İlk kartta bir not listesi, ikincisinde çubuk grafik gösteriyordum. Projelerin sırasını değiştirince çizimler eski yerlerinde kaldı. Her projeye hangi çizimi kullanacağını söyleyen bir alan ekleyerek sorunu çözdüm.',
     },
     {
       type: 'p',
-      text: 'Sonra maketleri tamamen kaldırıp yerlerine gerçek ekran görüntülerini koydum. Ama o alan tipte kaldı, her proje onu doldurmaya devam etti ve hiçbir bileşen okumadı. Derleyici bunu hiç söylemedi.',
+      text: 'Sonra bu çizimlerin yerine gerçek ekran görüntüleri koydum. Çizimin adını tutan alan ise proje tipinde öylece kaldı. Yeni proje eklediğimde hâlâ bu alanı dolduruyordum.',
     },
     {
       type: 'quote',
-      text: "Kapsama kontrolü yalnızca bir switch'in olduğu yerde çalışır. Kimsenin okumadığı bir alan, tip sistemine göre hatasız bir alandır.",
+      text: 'Derleyici eksik bıraktığım her çizim adını buluyordu. O adı artık hiçbir yerde kullanmadığımı fark eden ben oldum.',
     },
     {
       type: 'p',
-      text: 'Okuma süresinde de aynısı oldu. Süre elle yazılıyordu ve tutmuyordu; 287 kelimelik bir yazının üstünde "11 dakika" yazıyordu. Tip bir metin istiyordu ve "11 dakika" geçerli bir metin. Alanı kaldırıp süreyi içerikten hesaplattım. Tip, alanın şeklini kontrol eder; içindeki değerin doğru olup olmadığını bilmez.',
+      text: 'Okuma süresinde de benzer bir hata vardı. Kısa bir yazının üstünde “11 dakika” yazıyordu. Bu değer `string` tipine gayet uygundu. Metni kısalttığımda süreyi güncellemeyi unutmuştum. Sonunda o alanı silip okuma süresini içeriğin kendisinden hesapladım.',
     },
 
     { type: 'h2', text: 'Nerede Duruyorum' },
     {
       type: 'p',
-      text: 'Blok birleşimi uzun bir tip ama tek dosyada duruyor ve okuyunca ne olduğu anlaşılıyor. Yeni bir blok türü eklemek, derleyicinin gösterdiği yerleri doldurmaktan ibaret. Yazı yazarken Markdown\'ın rahatlığını özlediğim anlar oluyor, ama bir yazının içine bozuk bir tablo girmeyeceğini bilmek o rahatlığa değiyor.',
+      text: 'Yalnızca birkaç paragraf yazacağım zaman Markdown’ın rahatlığını özlüyorum. Ama araya bir tablo veya karşılaştırma eklediğim anda bu düzenin bana ne kazandırdığını hatırlıyorum.',
     },
     {
       type: 'p',
-      text: 'Yetmediği yer de belli. Birleşim bir şeyi unuttuğumu söylüyor, kullanmayı bıraktığım bir şeyi söylemiyor. Kimsenin okumadığı alanları tip sistemiyle yakalamanın temiz bir yolunu henüz bulmadım; şimdilik arama ve dikkat.',
+      text: 'Bugün yeni bir alan eklemeden önce iki şeye bakıyorum. Bu bilgiyi hangi bileşen okuyacak? Zaten elimdeki veriden hesaplayabilir miyim? Okuma süresini elle yazmaktan ikinci soru sayesinde kurtuldum.',
     },
   ],
 }

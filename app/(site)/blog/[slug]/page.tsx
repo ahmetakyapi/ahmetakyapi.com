@@ -1,7 +1,7 @@
-import { ArrowLeft, Clock3, Rss } from 'lucide-react'
+import { Clock3, Rss } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { ArchiveBackLink } from '@/components/blog/ArchiveLinks'
 import { Comments } from '@/components/blog/Comments'
 import { HeadingAnchors } from '@/components/blog/HeadingAnchors'
 import { Inline } from '@/components/blog/Inline'
@@ -9,6 +9,7 @@ import { PostBody } from '@/components/blog/PostBody'
 import { PostCover } from '@/components/blog/PostCover'
 import { MorePosts, RelatedProject } from '@/components/blog/PostFooterLinks'
 import { PostTocAside, PostTocInline } from '@/components/blog/PostToc'
+import { TocSpy } from '@/components/blog/TocSpy'
 import { findPost, morePosts, postSections, postsByDate, projectForPost } from '@/components/blog/posts'
 import { PageTransition } from '@/components/site/PageTransition'
 import { Container } from '@/components/ui/Container'
@@ -24,7 +25,7 @@ import {
   breadcrumbJsonLd,
   jsonLdHtml,
 } from '@/lib/seo'
-import { formatPostDate, readingTime } from '@/lib/reading-time'
+import { formatPostDate, postDate, readingTime } from '@/lib/reading-time'
 import '../blog.css'
 
 /*
@@ -33,8 +34,8 @@ import '../blog.css'
  * masaüstünde sağda yapışkan içindekiler. Ayrıntı blog.css başındaki notta.
  * İstemciye inen adacıklar: kod kopyala (CopyCode), içindekilerin etkin
  * bölüm işareti (TocSpy), bölüm bağlantısını kopyalama (HeadingAnchors),
- * yazının sonundaki "Bağlantıyı Kopyala" ve kimlikleri tanımlıysa Giscus. Okuma ilerlemesi CSS'te
- * (`animation-timeline: scroll()`), desteklemeyen tarayıcıda hiç görünmez.
+ * yazının sonundaki "Bağlantıyı Kopyala" ve kimlikleri tanımlıysa Giscus.
+ * TocSpy okuma ilerlemesini yalnızca yazı gövdesi boyunca ölçer.
  *
  * Bu segmentte `loading.tsx` YOK ve olmamalı: varsa sayfa bir Suspense
  * sınırında akış olarak gönderilir, başlıklar ilk baytla 200 gider ve
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): P
   const post = findPost(slug)
   if (!post) return { title: 'Yazı Bulunamadı' }
 
-  const published = new Date(post.date).toISOString()
+  const published = postDate(post.date).toISOString()
   const url = `/blog/${post.slug}`
 
   return {
@@ -70,7 +71,7 @@ export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): P
       description: post.excerpt,
       url,
       publishedTime: published,
-      modifiedTime: published,
+      modifiedTime: post.updated ? postDate(post.updated).toISOString() : published,
       authors: [AUTHOR],
       tags: [post.tag],
     },
@@ -104,21 +105,13 @@ export default async function BlogPostPage({ params }: PageProps<'/blog/[slug]'>
           ]),
         ])}
       />
-      <div className="scroll-progress" aria-hidden="true" />
-
       <article className="post">
+        <TocSpy slug={post.slug} />
         <Container className="pt-6 sm:pt-10">
           <div className="post-grid">
             <div className="post-main">
               <header>
-                <Link
-                  href="/blog"
-                  transitionTypes={['nav-back']}
-                  className="post-back"
-                >
-                  <ArrowLeft className="size-4" aria-hidden="true" />
-                  Tüm Yazılar
-                </Link>
+                <ArchiveBackLink slug={post.slug} />
                 <KunyeLine
                   className="mt-4 sm:mt-6"
                   items={[
@@ -153,7 +146,14 @@ export default async function BlogPostPage({ params }: PageProps<'/blog/[slug]'>
                   Paylaşım menüsü (Web Share) bilerek yok: tarayıcının kendi
                   penceresi açılmasın, okur adresi istediği yere yapıştırsın. */}
               <footer className="post-end">
-                <KunyeLine items={[AUTHOR, formatPostDate(post.date)]} />
+                <KunyeLine
+                  items={[
+                    AUTHOR,
+                    post.updated ? (
+                      <time key="updated" dateTime={post.updated}>{formatPostDate(post.updated)} tarihinde güncellendi</time>
+                    ) : formatPostDate(post.date),
+                  ]}
+                />
                 <div className="post-end-actions">
                   <CopyButton value={`${SITE_URL}/blog/${post.slug}`} variant="ghost" size="sm" copiedLabel="Bağlantı Kopyalandı">
                     Bağlantıyı Kopyala
@@ -164,11 +164,11 @@ export default async function BlogPostPage({ params }: PageProps<'/blog/[slug]'>
                   </a>
                 </div>
               </footer>
+              {project ? <RelatedProject project={project} /> : null}
               <Comments />
 
               <div className="post-after">
-                {project ? <RelatedProject project={project} /> : null}
-                <MorePosts posts={more} />
+                <MorePosts posts={more} slug={post.slug} />
               </div>
             </div>
           </div>

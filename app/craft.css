@@ -36,7 +36,7 @@
   --edge-light: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.35) 40%, rgb(16 32 52 / 0.06));
   /* Film greni: açıkta koyu, koyuda açık tanecik. */
   --grain-ink: 0 0 0;
-  --grain-opacity: 0.045;
+  --grain-opacity: 0.025;
 }
 
 :root[data-theme="dark"] {
@@ -54,7 +54,7 @@
     0 2px 6px rgb(0 0 0 / 0.35), 0 10px 20px -10px color-mix(in srgb, var(--primary) 45%, transparent);
   --edge-light: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06) 35%, rgb(255 255 255 / 0.03));
   --grain-ink: 255 255 255;
-  --grain-opacity: 0.035;
+  --grain-opacity: 0.02;
 }
 
 /* --------------------------------------------------------------------------
@@ -288,51 +288,6 @@ body::after {
 }
 
 /* --------------------------------------------------------------------------
-   Alt bilginin imzası (components/site/Footer.tsx). Kenardan kenara dev
-   "Ahmet Akyapı"; alt kenarı sayfanın dibine gömülür (maske), üstü
-   başlıklardaki mürekkep degradesi. Kaydırıp alta inen okuyucunun gözü
-   önünde soldan sağa yazılır; destek yoksa ya da hareket azaltılmışsa
-   baştan yazılı durur.
-   -------------------------------------------------------------------------- */
-.footer-mark {
-  display: flex;
-  justify-content: center;
-  max-width: 88rem;
-  margin-inline: auto;
-  padding: 0.5rem max(1rem, env(safe-area-inset-left)) 0;
-  -webkit-mask-image: linear-gradient(180deg, black 45%, transparent 100%);
-  mask-image: linear-gradient(180deg, black 45%, transparent 100%);
-  opacity: 0.9;
-  user-select: none;
-}
-@media (min-width: 640px) {
-  .footer-mark {
-    padding-inline: 1.5rem;
-  }
-}
-@media (min-width: 1024px) {
-  .footer-mark {
-    padding-inline: 2rem;
-  }
-}
-.footer-mark .footer-signature {
-  width: 100%;
-  height: auto;
-  /* Başlıktaki imzanın açılış hareketi burada yok (aşağıda kaydırmaya bağlı). */
-  animation: none;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .footer-mark .footer-signature {
-      animation: signature-write linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
-  }
-}
-
-/* --------------------------------------------------------------------------
    Sayfa sarmalayıcısı (components/site/PageTransition.tsx). Opak zemin
    YALNIZ rota geçişi sürerken: silmenin görüntüsü opak olsun diye. Eskiden
    hep opaktı ve sayfa zeminindeki sabit ışığı (globals.css → `body::before`,
@@ -559,4 +514,8 @@ body::after {
 @keyframes missed-spin {
   from { rotate: -145deg; }
   to { rotate: 43deg; }
+}
+
+@media (scripting: none) {
+  .missing-search { display: none; }
 }

@@ -1,5 +1,6 @@
 import { ArrowRight, Check, Info, Lightbulb, Link2, Quote, TriangleAlert } from 'lucide-react'
 import type { CSSProperties } from 'react'
+import { ThemedImage } from '@/components/ui/ThemedImage'
 import type { Block } from '@/lib/content/types'
 import { CodeBlock } from './CodeBlock'
 import { Inline } from './Inline'
@@ -57,7 +58,7 @@ function BlockView({ block, section }: { block: Block; section?: PostSection }) 
            listesinde her bölüm "… Bu bölümün bağlantısını kopyala" diye
            okunuyordu. */
         section ? (
-          <h2 id={section.id} aria-labelledby={`${section.id}--baslik`}>
+          <h2 id={section.id} tabIndex={-1} aria-labelledby={`${section.id}--baslik`}>
             <span id={`${section.id}--baslik`}>
               <Inline text={block.text} />
             </span>
@@ -79,6 +80,29 @@ function BlockView({ block, section }: { block: Block; section?: PostSection }) 
 
     case 'code':
       return <CodeBlock lang={block.lang} text={block.text} file={block.file} />
+
+    case 'figure':
+      return (
+        <figure data-block="figure">
+          {block.video ? (
+            <video
+              controls
+              playsInline
+              muted
+              loop
+              preload="none"
+              poster={block.src}
+              width={block.width}
+              height={block.height}
+              aria-label={block.alt}
+              src={block.video}
+            />
+          ) : (
+            <ThemedImage light={block.src} alt={block.alt} width={block.width} height={block.height} />
+          )}
+          <figcaption><Inline text={block.caption} /></figcaption>
+        </figure>
+      )
 
     case 'ul':
       return (

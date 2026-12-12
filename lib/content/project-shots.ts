@@ -56,6 +56,16 @@ const ALL_VIEWS = ['desktop', 'desktop-2', 'mobile'] as const
 
 export const PROJECT_SHOTS = {
   'acilis-zili': { views: ALL_VIEWS, themed: true, size: FULL },
+  // Oyunun kendi başlık ve bölüm sonu ekranları. Telefon yatay oynanıyor.
+  'sek-sek': {
+    views: ALL_VIEWS,
+    themed: false,
+    size: {
+      desktop: { width: 1280, height: 720 },
+      'desktop-2': { width: 1280, height: 720 },
+      mobile: { width: 2250, height: 1026 },
+    },
+  },
   digynotes: { views: ALL_VIEWS, themed: true, size: FULL },
   derinay: { views: ALL_VIEWS, themed: true, size: FULL },
   mimio: { views: ALL_VIEWS, themed: true, size: FULL },

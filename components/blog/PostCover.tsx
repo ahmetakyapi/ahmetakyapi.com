@@ -48,7 +48,8 @@ export function PostCover({
   const cover = (
     <div
       className={cx(
-        'post-cover relative aspect-[16/10] overflow-hidden border border-line',
+        'post-cover relative overflow-hidden border border-line',
+        found && found.shot.width / found.shot.height > 1.7 ? 'aspect-video' : 'aspect-[16/10]',
         variant === 'thumb' ? 'rounded-button' : 'rounded-card',
         className,
       )}
