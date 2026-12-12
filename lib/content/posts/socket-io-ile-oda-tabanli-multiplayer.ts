@@ -3,19 +3,15 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'socket-io-ile-oda-tabanli-multiplayer',
   tag: 'Gerçek Zamanlı',
-  title: 'Karalama’da “İSTANBUL” Neden Yanlış Sayıldı?',
+  title: 'Karalama’yı Socket.IO ile Nasıl Geliştirdim?',
   excerpt:
-    'İstanbul sekiz harfli. JavaScript dokuz karakter sayınca çizim oyununda doğru cevabı yazan oyuncu puan alamadı. Sebebini bulmak için tek harfe bakmak yetti.',
+    'Oyuncular bir yandan çizimi izlerken bir yandan da sohbet kutusuna tahminlerini yazıyor. Bu yazıda bir turun nasıl işlediğini, Türkçe kelimeleri nasıl karşılaştırdığımı ve puan hesabını anlatıyorum.',
   date: '2026-05-15',
   updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Cevap “istanbul”, oyuncunun tahmini “İSTANBUL”. İkisini de küçük harfe çevirdim. Ekranda yan yana okuyunca aynı görünüyorlardı. JavaScript’e göre birinin uzunluğu sekiz, ötekinin dokuzdu.',
-    },
-    {
-      type: 'p',
-      text: 'Karalama’da bir kişi çiziyor, diğerleri süre dolmadan kelimeyi bulmaya çalışıyor. Tahminini herkesin kullandığı sohbet kutusuna yazıyorsun. Burada yanlış cevapla doğru cevap arasında puandan başka bir fark daha var. Yanlış saydığım bir kelimeyi sohbete gönderirsem cevabı odadaki herkese ben söylemiş olabilirim.',
+      text: 'Karalama, arkadaşlarımla tarayıcıda oynayabilmek için geliştirdiğim bir çizim ve tahmin oyunu. Her turda bir kişi kendisine verilen kelimeyi çiziyor. Diğerleri süre dolmadan kelimeyi bulmaya çalışıyor. Bütün oyuncular aynı çizimi görüyor ama tur boyunca kimlerin hangi mesajları okuyabileceği değişiyor.',
     },
 
     { type: 'h2', text: 'Oyun nasıl işliyor?' },
@@ -32,13 +28,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Merdiven çizmek için iki uzun çizginin arasına birkaç basamak eklemek yeter. Peki özgürlüğü nasıl çizersin? Kelime havuzu elverdiğince çizecek kişiye farklı zorluklarda seçenekler sunuyorum. Zor bir kelimeyi bilen oyuncu daha çok puan alıyor.',
+      text: 'Her turda çizecek kişiye üç kelime sunuyorum. Mümkünse her zorluk seviyesinden birer kelime seçiyorum. Örneğin birkaç çizgiyle anlatılabilen “merdiven” ile “özgürlük” aynı puanı getirmiyor. Zorluk arttıkça doğru cevabın puanı da artıyor.',
     },
 
-    { type: 'h2', text: 'Nasıl kurdum?' },
+    { type: 'h2', text: 'İstemci, sunucu ve ortak kod', id: 'nasil-kurdum' },
     {
       type: 'p',
-      text: 'İlk sürümde arayüzü Vercel’de, Socket.IO sunucusunu Railway’de yayımladım. Bir çizgiye ait noktaları tarayıcıda nasıl kaydedersem sunucunun da öyle okuması gerekiyordu. İki yerde ayrı ayrı tip tanımlamakla uğraşmamak için ortak bir paket hazırladım.',
+      text: 'Oyun odalarını Socket.IO ile yönetiyorum. Tarayıcının gönderdiği bir çizginin biçimiyle sunucunun beklediği veri yapısı aynı olmalı. Bu yüzden arayüz ve sunucu kodunu ayrı tutup ikisinin de kullandığı veri tiplerini ortak bir pakete taşıdım.',
     },
     {
       type: 'steps',
@@ -50,13 +46,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'İlk odaları sunucunun belleğindeki bir `Map` içinde tutuyordum. Oda koduyla aradığım oyuna hemen ulaşabiliyordum. Sunucuyu yeniden başlatınca da devam eden bütün oyunlar siliniyordu.',
+      text: 'İlk sürümde oda kodunu anahtar olarak kullanıp her odanın bilgilerini sunucunun belleğindeki bir `Map` içinde tutuyordum. Bu sayede bir tahmini doğrudan ilgili oyuna iletebiliyordum. Sunucu yeniden başladığında ise bellekteki odalar ve devam eden oyunlar siliniyordu.',
     },
 
-    { type: 'h2', text: 'Kararları sunucu veriyor' },
+    { type: 'h2', text: 'Puan hesabı', id: 'kararlari-sunucu-veriyor' },
     {
       type: 'p',
-      text: 'Diyelim ki 60 saniyelik bir turda tam 30 saniye kala kelimeyi ilk sen bildin. Doğru cevap için 100, kalan süre için 75, ilk bildiğin için de 50 puan alıyorsun. Kelime orta zorluktaysa sunucu bu toplamı 1,2 ile çarpıyor. Puan tablosuna 270 yazılıyor.',
+      text: 'Tahmin geldiğinde sunucu, mesajı gönderen bağlantıdan oyuncuyu buluyor. Doğru cevabın puanı kalan süreye, oyuncunun kaçıncı sırada bildiğine ve kelimenin zorluğuna bağlı.',
+    },
+    {
+      type: 'p',
+      text: 'Örneğin 60 saniyelik bir turda, orta zorluktaki kelimeyi ilk oyuncu 30 saniye kala bulsun. Doğru cevap için 100, kalan süre için 75, ilk sırada bildiği için de 50 puan kazanıyor. Toplam 225 puanı orta zorluk çarpanı olan 1,2 ile çarptığımda sonuç 270 oluyor.',
     },
     {
       type: 'code',
@@ -73,13 +73,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: '`guessOrder` sıfırdan başlıyor. İlk dört oyuncuya sırasıyla 50, 35, 20 ve 5 ek puan veriyorum. Beşinci oyuncuysa yalnızca kalan süre için ek puan alıyor. Çizenin puanıysa kelimeyi bilenlerin oranına bağlı. Dört kişiden ikisi bilirse 100, dördü de bilirse 200 puan alıyor.',
+      text: '`guessOrder` sıfırdan başlıyor. İlk dört oyuncu sırasıyla 50, 35, 20 ve 5 ek puan alıyor. Beşinci oyuncudan itibaren sıralama ek puan getirmiyor. Çizen kişinin puanı ise kelimeyi bilenlerin oranına bağlı. Dört kişiden ikisi bilirse 100, dördü de bilirse 200 puan alıyor.',
     },
 
-    { type: 'h2', text: 'Türkçe harf tuzağı' },
+    { type: 'h2', text: 'Türkçe karakterleri karşılaştırmak', id: 'turkce-harf-tuzagi' },
     {
       type: 'p',
-      text: 'Gelelim İstanbul’un dokuzuncu karakterine. `toLowerCase()` büyük “İ” harfini küçük “i” ve hemen arkasına eklenen bir noktayla yazıyor. Bu iki işareti ekranda ayırt etmek zor. Tek harfle deneyince fazladan gelen noktayı görebiliyorum.',
+      text: 'Tahminleri büyük ve küçük harf ayrımı yapmadan karşılaştırıyorum. JavaScript’teki `toLowerCase()` Türkçedeki “İ” ve “I” harflerini beklediğim gibi dönüştürmüyor. Örneğin “İ” harfini küçük “i” ve birleştirici bir nokta olarak yazıyor. Bu yüzden “İSTANBUL” dönüşümden sonra ekranda sekiz harf gibi görünse de `length` değeri dokuz oluyor.',
     },
     {
       type: 'code',
@@ -90,7 +90,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Isparta’da başka bir sorun çıkıyor. “I” küçülünce “ı” beklerken “i” elde ediyorum. Bu yüzden Karalama’da önce iki harfi de tek tek dönüştürüyor, sonra kelimenin kalanını küçük harfe çeviriyorum. Cevabı ve tahmini aynı fonksiyondan geçiriyorum.',
+      text: '“ISPARTA” örneğinde ise “I” harfi “ı” yerine “i”ye dönüşüyor. Karalama’da önce bu iki harfi ayrı ayrı dönüştürüyorum. Ardından kalan harfleri küçültüp noktalama işaretlerini ve rakamları temizliyorum. Hem tahmini hem de doğru cevabı aynı fonksiyondan geçiriyorum.',
     },
     {
       type: 'code',
@@ -107,33 +107,37 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'İlk yazdığım filtrede â, î ve û harflerini unutmuşum. “Rüzgâr” yazan birinin cevabını “rüzgr” diye okuyordum. Şimdi üç harf de listede. Yine de “rüzgar” ve “rüzgâr” iki ayrı tahmin sayılıyor.',
+      text: 'Filtrede â, î ve û harflerini korudum. Örneğin “RÜZGÂR” ile “rüzgâr” aynı kabul ediliyor. “Rüzgar” ile “rüzgâr” ise iki farklı tahmin olarak kalıyor.',
     },
 
-    { type: 'h3', text: 'Yakın tahmin' },
+    { type: 'h3', text: 'Yakın tahminler' },
     {
       type: 'p',
-      text: '“Bisiklet” yerine “bisklet” yazdığında eksik bir “i” yüzünden puan alamıyorsun. Ama tahminin sohbete düşmüyor. O kadarını gören biri senden önce davranabilir. Sunucu yalnızca sana, cevaba yaklaştığını haber veriyor.',
+      text: 'Cevap “bisiklet” iken “bisklet” yazan bir oyuncuya puan vermiyorum. Bu mesajı herkes görürse kelimeyi tahmin etmek kolaylaşır. Bunun için sunucu, yakın tahminleri sohbete eklemeden yalnızca o oyuncuya geri bildirim gönderiyor.',
     },
     {
       type: 'p',
-      text: 'Yakınlığı ölçerken bir kelimeyi ötekine çevirmek için en az kaç harf eklemek, silmek ya da değiştirmek gerektiğini sayıyorum. Buna Levenshtein uzaklığı deniyor. En fazla iki işlem gerekiyorsa uyarı veriyorum. Üç harfli ve daha kısa cevaplarda bu kuralı kapattım. “At” ile “el” de birbirinden iki işlem uzakta.',
-    },
-
-    { type: 'h2', text: 'Çizimi nasıl gönderiyorum?' },
-    {
-      type: 'p',
-      text: 'Telefonda 300 piksel genişliğindeki tuvalin tam ortasına bir nokta koyduğumu düşün. Karşımdakinin tuvali 900 piksel genişliğindeyse, ona 150 gönderdiğimde nokta epey solda kalır. Bu yüzden konumu tuvalin genişliğine ve yüksekliğine bölüyorum. Tam orta, iki ekranda da `(0.5, 0.5)`.',
-    },
-    {
-      type: 'p',
-      text: 'Botlar da aynı biçimde çiziyor. Yalnız onların küçük bir kusuru var. Hazır şekillerden birini rastgele seçiyorlar. Kelime “merdiven” olsa da pekâlâ bir ağaç çizebiliyorlar.',
+      text: 'İki kelime arasındaki farkı Levenshtein uzaklığıyla ölçüyorum. Bu değer, birini diğerine dönüştürmek için gereken en az ekleme, silme ve değiştirme sayısı. “Bisklet” için tek harf eklemek yeterli. Oyunda en fazla iki işlem gerektiren tahminleri yakın sayıyorum. Üç harfli ve daha kısa cevaplarda bu kontrolü kapattım. Örneğin “at” ile “el” de birbirinden sadece iki işlem uzakta.',
     },
 
-    { type: 'h2', text: 'Bugün olsa neyi değiştirirdim?' },
+    { type: 'h2', text: 'Çizimi farklı ekranlara aktarmak', id: 'cizimi-nasil-gonderiyorum' },
     {
       type: 'p',
-      text: 'Harf dönüşümünü bugün `toLocaleLowerCase("tr-TR")` ile yazardım. “İSTANBUL” ve “KIŞ” için zaten birer testim var. Yanlarına “rüzgâr” ve “rüzgar” örneğini de eklerdim. Telefonda şapka işaretini atlayan birine, kelimeyi bildiği hâlde “yaklaştın” demek hâlâ içime sinmiyor.',
+      text: 'Çizginin her noktasını gönderirken yatay konumu tuvalin genişliğine, dikey konumu yüksekliğine bölüyorum. Karşı taraf bu iki oranı kendi tuvalinin ölçüleriyle çarpıyor.',
+    },
+    {
+      type: 'p',
+      text: 'Örneğin telefondaki 300 piksel genişliğindeki tuvalde çizginin başlangıcı soldan 150 piksel uzaktaysa yatay konum olarak `0.5` gönderiyorum. 900 piksellik bir tuvalde bu değer 450 piksele karşılık geliyor. Böylece çizgi her iki ekranda da ortadan başlıyor.',
+    },
+
+    { type: 'h2', text: 'Tahminleri nasıl test ediyorum?', id: 'bugun-olsa-neyi-degistirirdim' },
+    {
+      type: 'p',
+      text: 'Testlerde “İSTANBUL” ve “KIŞ” örneklerini kullanıyorum. Biri noktalı, diğeri noktasız I harfinin dönüşümünü kontrol ediyor. Elle yazdığım iki harf dönüşümünü `toLocaleLowerCase("tr-TR")` ile değiştirirsem aynı testlerle sonucu karşılaştırabilirim.',
+    },
+    {
+      type: 'p',
+      text: '“Rüzgar” örneğindeyse önce bir oyun kuralı belirlemem gerekiyor. Şapkasız yazımı da doğru saymak istersem bunu kabul edilen cevaplara eklemem gerekir. Yalnızca küçük harfe çevirme yöntemini değiştirmek bu iki yazımı eşitlemiyor.',
     },
   ],
 }

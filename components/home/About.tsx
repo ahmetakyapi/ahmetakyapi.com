@@ -9,7 +9,7 @@ import type { HomeContent } from '@/lib/site-content'
  * Hakkımda: sahibinin kendi metni, editoryal ve rahat okunan.
  *
  * Yerinde "Nasıl Çalışırım" vardı ve kelime kelime aydınlanan tek bir
- * paragraftı. Bu metin dört paragraf; o efekt bu uzunlukta okumayı
+ * paragraftı. Bu metin beş paragraf; o efekt bu uzunlukta okumayı
  * yavaşlatıyordu, kaldırıldı. Paragraflar görünüme girerken yalnız hafifçe
  * belirir (home.css → `.home-about-p`), hareketi azaltan okuyucuda hiç.
  *
@@ -29,8 +29,8 @@ import type { HomeContent } from '@/lib/site-content'
  */
 const PRODUCT_LINKS = [
   { name: 'Açılış Zili', slug: 'acilis-zili' },
-  { name: 'Nimbstia', slug: 'nimbstia' },
-  { name: 'Sek-Sek', slug: 'sek-sek' },
+  { name: 'Derinay', slug: 'derinay' },
+  { name: 'Ramazan Vakitleri', slug: 'ramazan-vakitleri' },
   { name: 'Dungeon Mates', slug: 'dungeon-mates' },
 ] as const
 

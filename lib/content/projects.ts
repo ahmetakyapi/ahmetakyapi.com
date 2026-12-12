@@ -35,9 +35,9 @@ export const projects: Project[] = [
     slug: 'sek-sek',
     group: 'oyun',
     description:
-      'Gezgin’in yarım kalan defterini tamamlamak için 105 şehri dolaştığın bir platform oyunu. Nevşehir’de bir balonun sepetine biniyor, Mardin’de damdan dama atlıyor, Gaziantep’te bakırcı tokmaklarının arasından geçiyorsun. Türkiye’nin 81 ilinin yanı sıra Avrupa, Amerika ve Asya defterlerinde 24 şehir daha var.',
+      'Tek başına ya da bir arkadaşınla aynı ekranda oynayabileceğin 105 bölümlük bir platform oyunu. Duvarlardan sekip engelleri aşarak meydana ulaşıyor, bölümün sonunda bekçiyle karşılaşıyorsun. İki kişilik modda parkuru birlikte tamamlayabilir veya ekranı ikiye bölüp birbirinize karşı yarışabilirsiniz.',
     detail:
-      'Her şehirde üç hatıra gizli. Bulduğun her hatıra o şehirle ilgili bir bilgi kartı açıyor. Hikâye Gezisi’nde şehir sakinleriyle sohbet edebilir, Düello’da ise bir arkadaşınla bölünmüş ekranda yarışabilirsin. Oyunun fizik motorunu TypeScript ile yazdım. Karakterleri ve hareketli nesneleri her şehre özgü bir manzaranın üzerine Canvas ile çiziyorum.',
+      'Platformların, engellerin ve toplanacak hatıraların yerlerini metin tabanlı haritalarda tanımladım. TypeScript ile yazdığım fizik motoru, karakterin hareketini ve çarpışmaları saniyede 120 kez hesaplıyor. Oyun sahnesini Canvas ile çiziyorum. Menüleri ve karakter seçim ekranını React ile hazırladım.',
     tags: ['TypeScript', 'Canvas', 'Next.js 16', 'React 19', 'Capacitor', 'Drizzle', 'Neon', 'Vitest'],
     link: 'https://sek-sek.vercel.app',
     github: 'https://github.com/ahmetakyapi/sek-sek',

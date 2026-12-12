@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArmedMorph } from '@/components/projects/ArmedMorph'
 import { BrowserFrame } from '@/components/projects/BrowserFrame'
-import { CityRoutes } from '@/components/projects/CityRoutes'
 import { ProjectCover } from '@/components/projects/ProjectCover'
 import { ShotViewer, type ViewerShot } from '@/components/projects/ShotViewer'
 import { badgeLabel, liveLabel, liveUrl, projectSearchUrl, splitLead, titleCaseTr } from '@/components/projects/project-text'
@@ -84,7 +83,7 @@ export async function generateMetadata({ params }: PageProps<'/projeler/[slug]'>
 
 const SECOND_SCREENS: Record<string, string> = {
   'acilis-zili': 'Sektörler ve Temalar',
-  'sek-sek': 'İstanbul · Boğaz Kıyısı',
+  'sek-sek': 'Oyun Ekranı',
   digynotes: 'Tanıtım Sayfası',
   'ehliyet-kampi': 'Deneme Sınavları',
   'ahmetakyapi-com': 'Proje Arşivi',
@@ -105,7 +104,7 @@ function shotText(project: Project, view: ShotView, src: ShotSources) {
   const { title, slug } = project
   if (view === 'mobile') {
     if (slug === 'ehliyet-kampi') return { label: 'Telefonda Sınav', alt: 'Ehliyet Kampı’nda deneme sınavının ilk sorusu ve cevap seçenekleri' }
-    if (slug === 'sek-sek') return { label: 'Yatay Telefon', alt: 'İstanbul bölümünde yön, hızlanma ve zıplama düğmeleri' }
+    if (slug === 'sek-sek') return { label: 'Yatay Telefon', alt: 'Sek-Sek’in dokunmatik yön, atılma ve zıplama düğmeleri' }
     return src.width > src.height
       ? { label: 'Yatay Telefon', alt: `${title} telefonda yatay görünüm` }
       : { label: 'Telefon', alt: `${title} telefonda` }
@@ -114,11 +113,11 @@ function shotText(project: Project, view: ShotView, src: ShotSources) {
     return { label: 'Panestia · Pencere Düzenleri', alt: 'Panestia’da uygulama pencerelerini yan yana yerleştirme seçenekleri' }
   }
   if (view === 'desktop-2') {
-    if (slug === 'sek-sek') return { label: SECOND_SCREENS[slug], alt: 'Galata Kulesi’nin önünde Uktun ve simit arabası' }
+    if (slug === 'sek-sek') return { label: SECOND_SCREENS[slug], alt: 'İlk bölümde Uktun, iki ahşap platform ve toplanacak ilk hatıra' }
     const label = SECOND_SCREENS[slug] ?? 'Uygulama Detayı'
     return { label, alt: `${title} · ${label}` }
   }
-  if (slug === 'sek-sek') return { label: 'Yolculuğa Başla', alt: 'Sek-Sek’in açılışında İstanbul manzarası ve dört yolculuk defteri' }
+  if (slug === 'sek-sek') return { label: 'Ana Menü', alt: 'Sek-Sek’in başlangıç ekranı ve oyun seçenekleri' }
   if (slug === 'digynotes') return { label: 'Not Defteri', alt: 'DigyNotes’ta Perfect Days filminin ve son notların yer aldığı kişisel arşiv' }
   if (slug === 'nimbstia') return { label: 'macOS Panelleri', alt: 'Nimbstia’nın pano geçmişi ve menü çubuğundaki durum paneli' }
   if (slug === 'ehliyet-kampi') return { label: 'Tanıtım', alt: 'Ehliyet Kampı tanıtımı. Deneme sınavı 50 soru ve 45 dakika.' }
@@ -294,8 +293,6 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
             </div>
           </Container>
         ) : null}
-
-        {slug === 'sek-sek' && <CityRoutes url={project.link} />}
 
         {gallery.length > 0 ? (
           <Container as="section" size="default" aria-labelledby="ekran-goruntuleri" className="mt-16 sm:mt-24">

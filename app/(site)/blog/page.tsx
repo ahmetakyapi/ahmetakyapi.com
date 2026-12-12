@@ -1,19 +1,18 @@
 import type { Metadata } from 'next'
 import { BlogIndex } from '@/components/blog/BlogIndex'
-import { postsByDate } from '@/components/blog/posts'
+import { BLOG_DESCRIPTION, postsByDate } from '@/components/blog/posts'
 import { PageTransition } from '@/components/site/PageTransition'
 import { ALTERNATES_BASE, OPEN_GRAPH_BASE, blogListJsonLd, breadcrumbJsonLd, jsonLdHtml } from '@/lib/seo'
 import './blog.css'
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description:
-    'Bir platform oyununda zıplama süresinden bir borsa takviminin doğru saati göstermesine kadar, geliştirdiğim ürünlerin tasarım ve yazılım hikâyeleri.',
+  description: BLOG_DESCRIPTION,
   alternates: { ...ALTERNATES_BASE, canonical: '/blog' },
   openGraph: {
     ...OPEN_GRAPH_BASE,
     title: 'Blog · Ahmet Akyapı',
-    description: 'Web uygulamaları ve oyunlar geliştirirken aldığım kararlar, denemelerim ve öğrendiklerim.',
+    description: BLOG_DESCRIPTION,
     url: '/blog',
   },
 }

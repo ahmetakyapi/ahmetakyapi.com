@@ -3,107 +3,135 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'sek-sek-sehirleri-oyuna-cevirmek',
   tag: 'Oyun',
-  title: 'Sek-Sek’te Bir Şehir Nasıl Oyuna Dönüşür?',
+  title: 'Sek-Sek’i Nasıl Geliştirdim?',
   excerpt:
-    'Gaziantep’te bir tokmağın önünde bekliyorsun. Nevşehir’de aynı hareket seni göğe çıkarıyor. Sek-Sek’te her şehre özgü bir oyun ritmini nasıl bulduğumu anlatıyorum.',
+    'Sek-Sek’in ilk iki platformunu dört satır metinle tanımladım. Bu haritanın nasıl oynanabilir bir bölüme dönüştüğünü, zıplamayı ve parkur testlerini oyunun kodu üzerinden anlatıyorum.',
   date: '2026-12-13',
   project: 'sek-sek',
   content: [
     {
       type: 'lead',
-      text: 'Gaziantep’te Bakırcılar Çarşısı’na giriyorsun. Önün açık. Biraz ileride, yolun üzerinde asılı duran tokmak hafifçe titriyor. Yerdeki gölgesi kızarmaya başlayınca elini sağ ok tuşundan çekiyorsun.',
+      text: 'Sek-Sek, tarayıcıda tek başına ya da bir arkadaşınla oynayabileceğin iki boyutlu bir platform oyunu. Oyunun fizik motorunu TypeScript ile yazdım. Çizim için Canvas, menüler ve karakter seçimi için React kullandım.',
     },
     {
       type: 'p',
-      text: 'Bu bölümde en sevdiğim an, oyuncunun o ilk tokmağın önünde durduğu an. Sadece bir saniye bekliyor belki. Ama o sırada çarşının nasıl işlediğini çözüyor. Bir sonraki adımını da az önce gördüğü vuruşa göre atıyor.',
+      text: 'Oyunda 105 bölüm var. Her bölümde platformlar arasında zıplayarak, duvarlardan sekerek ve havada ileri atılarak meydana ulaşıyorsun. Bölümü bitirmek için meydandaki bekçiyi yenmen gerekiyor. Saldırılarını atlatıp yorulduğu anda üzerine zıplıyorsun.',
     },
     {
       type: 'p',
-      text: 'Sek-Sek’te Gezgin’in yarım kalan defterini tamamlamak için 105 şehri dolaşıyorsun. Türkiye’nin 81 ilinin yanı sıra Avrupa, Amerika ve Asya defterlerinde 24 şehir var. İstanbul’u Galata Kulesi’nden, Nevşehir’i peri bacalarından tanımak kolay. Peki arka plandaki manzarayı kaldırsam, oynadığın bölümden hangi şehirde olduğunu çıkarabilir misin?',
+      text: 'Bölümü bitirmekle bütün hatıraları toplamak iki ayrı hedef. Her parkurda Gezgin’in defterine ekleyebileceğin üç hatıra var. İlkini oyunun başında, üst üste duran iki platformun en tepesine koydum. Süreye karşı yarışıyorsan hiç zıplamadan ikisinin de altından geçebiliyorsun.',
     },
-    { type: 'h2', text: 'Çarşının saati' },
-    {
-      type: 'p',
-      text: 'Gaziantep’i tasarlarken bir bakırcının elindeki tokmağı düşündüm. Usta tokmağı kaldırırken geçen süreyle bakıra vurduğu an arasında büyük bir fark var. O farkı oyuna taşıyınca çarşının içinden nasıl geçeceğimiz de belli oldu.',
-    },
+    { type: 'h2', text: 'İlk bölümün haritası' },
     {
       type: 'figure',
-      src: '/projects/sek-sek/bakircilar.webp',
-      video: '/projects/sek-sek/bakircilar.mp4',
-      width: 480,
-      height: 270,
-      alt: 'Gaziantep bölümünde sırayla inip kalkan bakırcı tokmakları.',
-      caption: 'Bakırcılar Çarşısı’nda gözünü yere çevir. Tokmak daha düşmeden gölgesinin rengi değişiyor.',
+      src: '/projects/sek-sek/desktop-2-light.w1280.webp',
+      width: 1280,
+      height: 720,
+      alt: 'İlk bölümde karakterin sağında iki ahşap platform ve üstteki platformun üzerinde bir hatıra var.',
+      caption: 'Alttaki platform beş, üstteki üç kare genişliğinde. İlk hatıra üstteki platformun ortasında.',
     },
     {
       type: 'p',
-      text: 'Bir vuruştan ötekine 3,11 saniye geçiyor. Tokmağın aşağı inmesi ise sadece 0,16 saniye sürüyor. Hareketi görüp tepki vermeye çalışırsan büyük olasılıkla geç kalırsın. Bu yüzden tokmak düşmeden 0,4 saniye önce yerdeki gölge kızarmaya başlıyor. Gözün karakterinin üzerindeyken bile bu uyarıyı görebiliyorsun.',
+      text: 'Bölümleri küçük parçalar hâlinde hazırlayıp yan yana ekliyorum. Her parça bir dizi metin satırından oluşuyor. Ekrandaki iki platformu ve hatırayı yerleştirmek için yazdığım satırlar bunlar.',
+    },
+    {
+      type: 'code',
+      lang: 'ts',
+      file: 'game/levels.ts',
+      text: `'                   C        ',
+'                  ===       ',
+'                            ',
+'              =====         ',`,
     },
     {
       type: 'p',
-      text: 'Vuruştan sonra tokmak kısa bir süre yerde kalıyor. Tekrar yukarı çıkması tam bir saniye sürüyor. Bir sonraki tokmak da aynı hızla inip kalkıyor ama vuruş anı, çarşıda onu nereye yerleştirdiğime göre değişiyor. İlkini geçince ne kadar vaktin olduğunu biliyorsun. Ne zaman koşacağını anlamak içinse hâlâ ikinciyi izlemen gerek.',
-    },
-    { type: 'h2', text: 'Nevşehir’de yukarı, sonra yerin altına' },
-    {
-      type: 'p',
-      text: 'Kapadokya’da bir balonun sepetine atladığında balon yükseliyor. Sepetten ayrılınca da yavaşça alçalıyor. Karşıdaki peri bacasına ulaşmak için, bir an önce zıplama isteğine direnip balonun biraz daha yükselmesini bekliyorsun.',
+      text: 'Metindeki her karakter haritada 16 × 16 piksellik bir kareye karşılık geliyor. `C` harfi toplanacak hatırayı gösteriyor. Aradaki boşluklar da konumu belirliyor. Örneğin `C` harfini bir sütun sola alırsam hatıra platformun sol ucuna kayıyor.',
     },
     {
       type: 'p',
-      text: 'Bölümün sonunda meydan kapısından geçip Derinkuyu’ya indiğinde bu kez çatlak bir taşın üzerinde bekliyorsun. Taş çöküyor ve alt kata düşüyorsun. Aynı hareketle Kapadokya’da göğe çıktın, Derinkuyu’da yerin altına indin. Ne yapacağını uzun uzun tarif etmek zorunda kalmadım. Balonun sepetiyle taşın üzerindeki çatlaklar yeterince ipucu veriyor.',
-    },
-    {
-      type: 'figure',
-      src: '/projects/sek-sek/parkurlar.webp',
-      width: 1488,
-      height: 648,
-      alt: 'Konya, Nevşehir, Gaziantep, Edirne, Van ve Ankara parkurlarından altı oyun sahnesi.',
-      caption: 'Altı şehirden kısa bir seçki. Üst sırada Konya’nın dönen halkalarını, Nevşehir’in balonlarını ve Gaziantep’in tokmaklarını görebilirsin.',
-    },
-    { type: 'h2', text: 'Parmakla ekran arasındaki küçük anlaşma' },
-    {
-      type: 'p',
-      text: 'Mardin’de bir damın kenarına kadar koşup zıplama tuşuna basıyorsun. Sen tam zamanında bastığını düşünüyorsun. Oyuna göre ise karakterin ayağı birkaç piksel önce yerden kesilmiş. Böyle bir durumda aşağı düşmek bana hep haksızlık gibi geliyor.',
+      text: 'Platformları `=` işaretiyle tanımladım. Karakter zıplarken bu platformların içinden geçebiliyor, aşağı inerken de üzerlerine basabiliyor. Aynı yere `#` koyarsam orası katı bir blok oluyor. Bu kez karakter alttan zıpladığında başını çarpıyor. Bu ayrımı bölümü yüklerken `World` sınıfında yapıyorum.',
     },
     {
       type: 'p',
-      text: 'Sek-Sek’te bu yüzden damın kenarını biraz geçsen de zıplayabiliyorsun. Oyun tasarımında buna “coyote time” deniyor. Adını, çizgi filmlerde uçurumun kenarını geçip bir süre daha havada koşan kır kurdundan alıyor.',
+      text: 'Parkurun sonuna da aynı yöntemle yeni bir parça ekliyorum. Aşağıdaki satırda `E` çıkışı, `@` meydan kapısını gösteriyor. Önce eski çıkışı kapıya çeviriyorum. Ardından meydanın, bekçinin ve yeni çıkışın bulunduğu haritayı satır satır sağ tarafa ekliyorum.',
+    },
+    {
+      type: 'code',
+      lang: 'ts',
+      file: 'game/levels.ts',
+      text: `l.map = l.map.map((r, y) => r.replace('E', '@') + fin[y])`,
+    },
+    { type: 'h2', text: 'Zıplama mekaniği' },
+    {
+      type: 'p',
+      text: 'İlk platform yerden 32 piksel yüksekte. Oyun motorunda karakteri aynı noktadan iki kez zıplatıp ne kadar yükseldiğini ölçtüm. Tuşu 50 milisaniye sonra bıraktığımda yaklaşık 33 piksele, basılı tuttuğumda 51 piksele ulaştı.',
     },
     {
       type: 'p',
-      text: 'Aynı sorun karşı dama inerken de çıkıyor. Hızını kaybetmeden ikinci kez zıplamak istiyorsun ve daha yere basmadan tuşa dokunuyorsun. Bu kez oyun, o komutu kısa bir süre saklıyor. Ayağın yere değer değmez yeniden havalanıyorsun.',
-    },
-    {
-      type: 'compare',
-      label: 'Normal oyunda zıplama payı',
-      before: { label: 'Kenardan ayrıldıktan sonra', value: '120 ms' },
-      after: { label: 'Yere basmadan önce', value: '160 ms' },
-      note: 'İlk süre geç kaldığın, ikinci süre erken davrandığın sıçrayışlar için.',
+      text: 'İki denemede de başlangıç hızı aynı. Karakter yükselirken tuşu bırakırsam yerçekimini 1,9 katına çıkarıyorum. Karakter daha çabuk yavaşlıyor ve daha erken düşmeye başlıyor.',
     },
     {
       type: 'p',
-      text: 'Aradaki farkı merak edersen Mardin’i bir de Af Yok modunda oyna. Damın kenarını geçtikten sonra artık zıplayamıyorsun. Yere inmeden önce bastığın tuşu da oyun sadece 20 milisaniye hatırlıyor. İki damı birbirinden bir piksel bile uzaklaştırmadan aralarındaki boşluğu büyütmüş oldum.',
-    },
-    { type: 'h2', text: 'Bir şehre ikinci kez uğramak' },
-    {
-      type: 'p',
-      text: 'Süreye karşı oynarken yol kenarında bekleyen birinin yanından koşarak geçmek çok kolay. Hikâye Gezisi’nde durup o kişiyle konuşabiliyorsun. Her şehirde saklı üç hatırayı ararken de ilk geçişinde gözden kaçırdığın ara sokaklara giriyorsun.',
+      text: 'Zıplamaya yalnızca karakterin ayağı yere değerken izin verirsem, platformun kenarını bir piksel geçince tuş artık işe yaramaz. Oyuncuya kalkışta ve inişte biraz zaman tanımak için iki ayrı sayaç kullandım.',
     },
     {
-      type: 'figure',
-      src: '/projects/sek-sek/yolcu-secimi.webp',
-      width: 1600,
-      height: 900,
-      alt: 'Karakter seçim ekranında haritacı Uktun ve telefoncu Memo.',
-      caption: 'Yola Uktun ya da Memo ile çıkabiliyorsun. İlerledikçe seçebileceğin yolcu sayısı yediye çıkıyor.',
+      type: 'stats',
+      label: 'Normal oyunda zıplama süreleri',
+      items: [
+        { value: '120 ms', note: 'Kenarı geçtikten sonra zıplamak için kalan süre' },
+        { value: '160 ms', note: 'Erken verilen zıplama komutunun geçerli olduğu süre' },
+      ],
     },
     {
       type: 'p',
-      text: 'Bir şehri ikinci kez oynarken yol tarifi biraz değişiyor. “İlk sokaktan sağa dön” diye hatırladığın yer, oyunda “Şu çatıya kadar koş, balonun yükselmesini bekle, çarşıya girince ilk tokmağın önünde dur” diye aklında kalıyor.',
+      text: 'İlk sayaç karakterin kenarı biraz geçtikten sonra da zıplamasını sağlıyor. İkincisi inişte devreye giriyor. Örneğin yere inmeden 100 milisaniye önce tuşa bastıysan oyun komutu hatırlıyor. Karakter yere değer değmez tekrar zıplıyor.',
+    },
+    { type: 'h2', text: 'Oyun döngüsü' },
+    {
+      type: 'p',
+      text: 'Oyun süresinin her saniyesini 120 eşit adıma bölüyorum. Her adımda karakterin hızını, konumunu ve çarpışmaları hesaplıyorum. Normal hızda, 60 Hz’lik bir ekranda iki kare arasında genellikle iki adım çalışıyor. 144 Hz’lik bir ekranda ise bazı karelerde tek adım için bile yeterli zaman geçmiyor.',
     },
     {
-      type: 'quote',
-      text: 'Biri Sek-Sek’teki Gaziantep’i anlatırken parmağıyla masaya o ritmi vursa çok hoşuma gider.',
+      type: 'p',
+      text: 'Bu yüzden son çizimden beri geçen süreyi `acc` değişkeninde biriktiriyorum. En az bir fizik adımı çalışacaksa klavyeden, dokunmatik ekrandan veya oyun kolundan gelen komutları okuyorum. Kodda `STEP` bir adımın süresini, `inp` o anda okuduğum komutları tutuyor.',
+    },
+    {
+      type: 'code',
+      lang: 'tsx',
+      file: 'components/Game.tsx',
+      text: `const rest = { ...inp, jumpPressed: false, dashPressed: false }
+let first = true
+while (acc >= STEP) {
+  renderer.capture(w)
+  w.step(STEP, first ? inp : rest)
+  first = false
+  acc -= STEP
+}`,
+    },
+    {
+      type: 'p',
+      text: 'Sağa koşarken bir kez zıplarsam yön tuşunu basılı tuttuğum sürece karakter sağa gitmeli. Ama oyunun aynı tuş vuruşunu iki ayrı zıplama isteği olarak algılamaması gerekiyor. Bu yüzden ilk adımda `inp` kullanıyorum. Sonraki adımlarda `rest` yön bilgisini koruyor, zıplama ve atılma komutlarını sıfırlıyor.',
+    },
+    {
+      type: 'p',
+      text: 'Her adımdan önce `renderer.capture(w)` ile karakterin ve hareketli nesnelerin konumlarını saklıyorum. Çizim sırasında kalan süreye göre önceki ve son konum arasında bir nokta hesaplıyorum. Canvas üzerinde gördüğün hareket böyle oluşuyor.',
+    },
+    { type: 'h2', text: 'Parkur testleri' },
+    {
+      type: 'p',
+      text: 'Zıplama hızındaki ufak bir değişiklik, başka bir bölümdeki hatırayı erişilmez hâle getirebilir. 105 bölümü her değişiklikten sonra tek tek oynamak yerine oyunun kendi fizik motoruyla çalışan bir test aracı yazdım.',
+    },
+    {
+      type: 'p',
+      text: 'Araç, karakteri farklı sürelerle koşturup zıplatıyor. Her inişte o noktadan nereye ulaşabileceğini hesaplıyor. İlk bölümde çalıştırdığımda çıkışa giden bir yol buldu. Üç hatıranın ve yedi kayıt bayrağının her birine ulaşabildiğini de doğruladı.',
+    },
+    {
+      type: 'p',
+      text: 'Bölümü baştan sona geçebilmek tek başına yeterli olmayabiliyor. Örneğin oyuncu bir kapıyı açan düğmeye basmadan kayıt bayrağına ulaşıp hemen ardından düşebilir. Bayraktan yeniden başladığında düğmeye geri dönemiyorsa orada takılıp kalır. Bu olasılığı da test etmek için oyuncunun bayrağa ulaştığı andaki anahtar ve düğme bilgilerini geri yükleyip çıkışa giden yolu bu kez bayraktan başlayarak arıyorum.',
+    },
+    {
+      type: 'p',
+      text: 'Bu testlerde düşmanları, ok tuzaklarını ve bölüm sonu bekçisini kapatıyorum. Böylece hatıraya ulaşmak için gereken atlayışın mümkün olduğunu kontrol edebiliyorum. O atlayışı bir saldırıdan kaçarken yapmanın ne kadar zor olduğunu ise bölümü oynayarak değerlendiriyorum.',
     },
   ],
 }

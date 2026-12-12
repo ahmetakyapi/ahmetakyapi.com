@@ -10,7 +10,7 @@ import { ArticleLink } from './ArchiveLinks'
 import { BlogArchive } from './BlogArchive'
 import { Inline } from './Inline'
 import { PostCover } from './PostCover'
-import { postSections } from './posts'
+import { BLOG_DESCRIPTION, postSections } from './posts'
 
 /** Kapaklar ve satırlar sunucuda çizilir. Arama için yalnızca kısa dizin
  * gönderilir, yazı gövdeleri istemci paketine girmez. */
@@ -37,9 +37,7 @@ export function BlogIndex({ posts }: { posts: readonly BlogPost[] }) {
           </span>
         </h1>
         <div>
-          <p className="page-lead">
-            Bir oyuncu zıplama tuşuna geç basarsa ne kadar süre tanımalı? Borsada “bugün” hangi saatte başlar? Projelerimde karşıma çıkan soruları ve denediğim çözümleri yazıyorum.
-          </p>
+          <p className="page-lead">{BLOG_DESCRIPTION}</p>
           <p className="mt-2 flex flex-wrap items-center gap-x-4 text-sm text-muted">
             <span>{posts.length} Yazı</span>
             <a

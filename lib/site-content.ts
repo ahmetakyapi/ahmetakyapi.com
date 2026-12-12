@@ -49,33 +49,36 @@ export type SiteContent = {
 export const defaultHomeContent: HomeContent = {
   firstName: 'Ahmet',
   lastName: 'Akyapı',
-  intro: 'Web uygulamaları ve oyunlar geliştiriyorum. İşimde akıllı sayaç verileriyle çalışıyorum. Kendi projelerimde ise bazen bir borsa takvimi hazırlıyor, bazen İstanbul’un çatılarında geçen bir oyun tasarlıyorum.',
+  // Açılış ve Hakkımda, Ahmet’in kendi metinleri. Editöryel düzenlemelerde aynen korunur.
+  intro: 'Web ürünlerini uçtan uca geliştiriyorum: arayüzünü ve sistemini tasarlıyor, yayına kadar götürüyorum. Kurumsal enerji sistemlerinden kendi ürünlerime kadar hepsinde aynı şeyin peşindeyim: hızlı açılan, kolay anlaşılan ve doğru çalışan işler.',
   role: JOB_TITLE,
   selectedWork: [
     {
       slug: 'acilis-zili',
       summary:
-        'New York’ta açıklanacak bir bilanço İstanbul’da saat kaça denk geliyor? Açılış Zili’nde şirketlerin bilanço takvimini, seans saatlerini ve günlük piyasa haberlerini bir araya getirdim.',
+        'ABD borsalarını Türkiye saatiyle takip etmek için geliştirdiğim platform. Şirketlerin bilanço tarihlerini, seans saatlerini ve günlük piyasa bültenini bir araya getirdim.',
     },
     {
       slug: 'sek-sek',
       summary:
-        'Gezgin’in yarım kalan defterini tamamlamak için 105 şehri dolaşıyorsun. Nevşehir’de bir balonun sepetine biniyor, Mardin’de damdan dama atlıyorsun.',
+        'Tarayıcıda tek başına veya bir arkadaşınla oynayabildiğin bir platform oyunu. Oyunun fizik motorunu TypeScript ile yazdım. Karakterleri ve parkurları Canvas ile çiziyorum.',
     },
     {
       slug: 'digynotes',
       summary:
-        'Bir filmden aklında kalan sahneyi, bir kitapta altını çizdiğin satırları ya da yeniden görmek istediğin bir şehri not edebileceğin kişisel bir arşiv.',
+        'İzlediğin filmleri, okuduğun kitapları, oynadığın oyunları ve gezdiğin yerleri kaydedebileceğin kişisel bir arşiv. Notlarına puan ve etiket ekleyebilir, kendi koleksiyonlarını oluşturabilirsin.',
     },
   ],
   about: {
+    /* Başlıkta sonda nokta yok (sahibinin kuralı, 10 Ekim 2026: başlık ve
+       imza noktasız; soru işareti kalır). */
     title: 'Merhaba, Ben Ahmet',
     paragraphs: [
-      'Kol saatlerinde önce kadrana bakarım. Üzerinde ne kadar çok ayrıntı olursa olsun, saati bir bakışta okuyabilmek isterim. Bir ekran tasarlarken de aynı şeyi düşünüyorum. O ekranı her sabah açan biri ilk olarak neyi görmek ister?',
-      '2021’de Nar Sistem Teknoloji’ye katıldım. Önce sayaç takibi ve enerji yönetimi için arayüzler geliştirdim. Ardından Thor’da iş emirleri, faturalama ve tahakkuk üzerine çalıştım. Şimdi Lena’da akıllı sayaçlardan gelen verilerle ilgileniyorum.',
-      'Kendi projelerimin çoğu günlük bir ihtiyaçtan çıkıyor. ABD borsalarının Türkiye saatiyle ne zaman açıldığını takip etmek için Açılış Zili’ni, Mac’te sık yaptığım işleri birkaç tuşla halletmek için Nimbstia’yı geliştirdim. Arkadaşlarımla oynamak için de Dungeon Mates’i yaptım.',
-      'Araştırma yaparken, tasarımları gözden geçirirken ve test yazarken kendi kurduğum yapay zekâ ajanlarından yararlanıyorum. Açılış Zili’nin günlük bültenlerini ve bilanço analizlerini de Claude’da zamanladığım görevlerle hazırlıyorum.',
-      'Fenerbahçeliyim. Oyun oynamayı ve yeni şehirler görmeyi seviyorum. Yolculuk daha başlamadan haritayı açıp sokak sokak gezerim. Sek-Sek’in şehirlerinde de bu merakın payı var. İyi bir yemek içinse yolumu uzatmaya her zaman varım.',
+      'Bir fikri alıp tasarımından geliştirmesine, oradan da yayına almasına kadar uçtan uca kendim götürmeyi seviyorum. Bana göre iyi bir ürün kendini anlatmak zorunda kalmaz. Hızlı açılır, rahat okunur, kullanana ne yapacağını söyler ve doğru bilgi verir. Ben de tam olarak bunu yapmaya çalışıyorum.',
+      "Nar Sistem Teknoloji'de enerji sektörüne yönelik Thor ve Lena gibi iki büyük projede görev aldım. Thor, iş emirlerinin, faturaların ve tahakkukların oluşturulup takip edildiği bir sistem. Lena ise akıllı sayaçlardan gelen veriyi toplayıp yöneten bir platform. Bunların dışında Ar-Ge ve TÜBİTAK projelerinde de görev aldım.",
+      "Kendi tarafımda da birkaç ürün geliştirdim. Açılış Zili, ABD borsalarını Türkçe takip eden bir site. Derinay, bir psikoloğun danışanlarını takip ettiği bir panel. Bir de Ramazan Vakitleri ve arkadaşlarımla oynamak için yaptığım çok oyunculu oyun Dungeon Mates var. Bunları çoğunlukla Next.js, TypeScript ve PostgreSQL ile yapıyorum.",
+      "İşin büyük kısmını artık yapay zeka ajanlarıyla birlikte yürütüyorum. Araştırma, tasarım kontrolü, test ve metin düzeltme gibi işleri kendi kurduğum ajanlara bırakıyorum. Neyin yapılacağına ve neyin yayına çıkacağına ise ben karar veriyorum. Açılış Zili'ndeki bültenleri ve bilanço analizlerini de her gün bu ajanlar yazıyor.",
+      'İş hayatı dışında saatlere meraklıyım. Bir kadranın neden kolay okunduğunu düşünmek, bir ekranın neden kolay okunduğunu düşünmekten pek farklı değil. Oyun oynamayı severim, Fenerbahçeliyim. Gezmeyi, yeni yerler görmeyi ve o gezileri önceden en ince ayrıntısına kadar planlamayı severim. İyi bir yemek için yol yapmaya da her zaman varım.',
     ],
   },
   experience: {

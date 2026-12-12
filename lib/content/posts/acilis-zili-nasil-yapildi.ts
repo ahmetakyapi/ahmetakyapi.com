@@ -9,42 +9,38 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'acilis-zili-nasil-yapildi',
   tag: 'Ürün',
-  title: 'Açılış Zili’nde Fiyatları Nasıl Kontrol Ediyorum?',
+  title: 'Açılış Zili’nin Altyapısı ve Veri Kaynakları',
   excerpt:
-    'Bir hissenin fiyatı sayfanın başında 1.212 dolardı. Hemen altındaki F/K oranından geriye doğru hesaplayınca 1.144 dolar buldum. İki sayı aynı sayfaya nasıl girdi?',
+    'Farklı kaynaklardan aldığım piyasa verilerini sunucuda nasıl işlediğimi ve günlük bülteni hazırlarken Claude’u nasıl kullandığımı anlattım.',
   date: '2026-08-12',
   updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Açılış Zili’ni yazmadan önce sabahları bir sekmede bilanço takvimini, bir başkasında endeksleri, bir diğerinde de günün ekonomi haberlerini açıyordum. Hepsini Türkçe ve Türkiye saatiyle tek sayfada toplamak istedim.',
+      text: 'Açılış Zili, ABD borsalarını Türkçe takip etmek isteyenler için geliştirdiğim açık kaynaklı bir site. Ana sayfada seans saatlerini, endeksleri, o gün bilanço açıklayacak şirketleri ve günün ekonomi haberlerini bir araya getirdim.',
     },
     {
       type: 'p',
-      text: 'Siteye adını veren geri sayımın altında bugün de o sekmelerin içeriği var. Kaynak kodunu da paylaştım. Kodu yazarken en çok uğraştığım işlerden biri, farklı yerlerden aldığım rakamların birbirini tutup tutmadığını anlamaktı.',
+      text: 'Siteyi Next.js ve TypeScript ile yazdım. Hisse fiyatlarını, şirket haberlerini ve ekonomik verileri farklı kaynaklardan alıp sunucuda bir araya getiriyorum. Aynı verileri hem şirket sayfalarında hem de günlük bülten ve analizleri hazırlarken kullanıyorum.',
     },
 
-    { type: 'h2', text: 'Neden böyle bir şey yaptım?' },
+    { type: 'h2', id: 'neden-boyle-bir-sey-yaptim', text: 'Açılış Zili’ni neden yaptım?' },
     {
       type: 'p',
-      text: 'Bir şirketin sonuçlarını “kapanıştan sonra” açıklayacağını okuyunca aklımdan hep aynı soru geçiyordu. O akşam saat kaçta bilgisayarın başına dönmeliyim? Bilanço takvimindeki saat New York’a, telefondaki hatırlatma İstanbul’a göreydi. Aradaki fark da yıl içinde değişiyordu.',
+      text: 'Sabahları bir sekmede bilanço takvimini, bir başkasında endeksleri, bir diğerinde de günün haberlerini açıyordum. Bir şirketin sonuçlarını ne zaman açıklayacağını öğrenince New York’la aramızdaki saat farkını hesaplamam gerekiyordu.',
     },
     {
       type: 'p',
-      text: 'İlk iş olarak takvimi açılış ve kapanış saatlerinin yanına koydum. Sonra şirketin adından bilanço beklentilerine giden bir bağlantı ekledim. Sonuçlar açıklandığında ne kadar kâr beklendiğini ve şirketin ne kadar kâr ettiğini aynı yerde görebiliyordum.',
+      text: 'İlk olarak takvimi seans saatlerinin yanına koydum ve bütün saatleri Türkiye saatine çevirdim. Ardından takvimdeki şirketleri kendi sayfalarına bağladım. Böylece bilanço açıklandığında şirketin ne kadar kâr ettiğini ve analistlerin ne beklediğini aynı yerde karşılaştırabiliyorum.',
     },
 
     { type: 'h2', text: 'Sitede neler var?' },
-    {
-      type: 'p',
-      text: 'Şimdi sabahları ana sayfadan başlayıp o gün neyi beklediğime göre başka bir bölüme geçiyorum.',
-    },
     {
       type: 'steps',
       items: [
         {
           title: 'Bugün',
-          text: 'Açılışa ne kadar kaldığını, endekslerin durumunu ve günün takvimini burada görüyorum. Seans başlayınca gözüm en çok yükselen ve düşen hisselere kayıyor.',
+          text: 'Ana sayfada seansın açılışına ya da kapanışına kalan süre, endeksler, en çok yükselen ve düşen hisseler ile günün takvimi var.',
         },
         {
           title: 'Şirketler',
@@ -60,7 +56,7 @@ export const post: BlogPost = {
         },
         {
           title: 'Yazılar',
-          text: 'Günlük bültenle gündemi gözden geçiriyorum. Mercek’te her yazı tek bir konuyu ele alıyor. Terimler için de bir sözlük var.',
+          text: 'Günlük bültende piyasa haberlerinin özeti var. Mercek yazılarında ise her seferinde tek bir konu daha ayrıntılı ele alınıyor.',
         },
         {
           title: 'Takip Listesi ve Portföy',
@@ -72,7 +68,7 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Nasıl kurdum?' },
     {
       type: 'p',
-      text: 'Fiyatları sunucuda alıp kontrol ediyorum. Aynı hisseye aynı anda bakan iki kişi için veri sağlayıcısına iki ayrı istek göndermem gerekmiyor. İkisi de sunucudaki önbellekten yararlanıyor.',
+      text: 'Veri sağlayıcılarına sunucudan bağlanıyorum. Bir hisse için aldığım yanıtı kısa süreliğine önbellekte tutuyorum. Aynı sayfayı bu süre içinde açan herkes için tek bir sorgu yeterli oluyor.',
     },
     {
       type: 'table',
@@ -88,7 +84,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Önbellekteki fiyatı ne kadar süreyle kullanacağımı seansa göre belirliyorum. Açılış öncesinde bir dakika bekleyebilirim. Ama açılışa otuz saniye kaldıysa bu bir dakikanın yarısı normal seansa taşar. Aşağıdaki `boundedTtl` o durumda bekleme süresini kısaltıyor.',
+      text: 'Fiyatların ne kadar süreyle önbellekte kalacağını seansa göre belirliyorum. Normal seansta fiyatlar daha sık değiştiği için bu süreyi kısa tutuyorum.',
     },
     {
       type: 'code',
@@ -110,10 +106,25 @@ export const post: BlogPost = {
 }`,
     },
 
-    { type: 'h2', text: 'Ekranda uydurma sayı yok' },
+    { type: 'h2', id: 'sayilarla', text: 'Önbellek süreleri' },
+    {
+      type: 'stats',
+      label: 'Fiyatlar için belirlediğim en uzun önbellek süreleri',
+      items: [
+        { value: '15 sn', note: 'Normal seans' },
+        { value: '1 dk', note: 'Açılış öncesi ve kapanış sonrası' },
+        { value: '15 dk', note: 'Piyasa kapalıyken' },
+      ],
+    },
     {
       type: 'p',
-      text: 'Diyelim ki on beş saniyede bir yeni fiyat istiyorum. Kaynak bana her seferinde on beş dakika önceki işlemi gönderiyorsa “az önce güncellendi” yazmak çok yanıltıcı olur.',
+      text: 'Ön seansta fiyatı bir dakika saklayabilirim. Açılışa otuz saniye kalmışsa bu süreyi `boundedTtl` ile otuz saniyeye indiriyorum. Alt sınırı on beş saniye tuttum. Böylece seans değişirken son birkaç saniyede gelen her istek için sağlayıcıyı yeniden sorgulamıyorum.',
+    },
+
+    { type: 'h2', id: 'ekranda-uydurma-sayi-yok', text: 'Fiyatın kaynağı ve işlem saati' },
+    {
+      type: 'p',
+      text: 'Sunucunun sağlayıcıdan yanıt aldığı saatle borsada işlemin gerçekleştiği saat farklı olabiliyor. On beş saniyede bir sorgu yapsam bile veri sağlayıcısı bana on beş dakika önceki işlemi gönderebilir.',
     },
     {
       type: 'ul',
@@ -126,7 +137,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Sağlayıcı bazen istek kotasını doldurduğumu söylüyor, bazen de hiç yanıt vermiyor. Bu iki durumu kodda ayrı ayrı tanımak istiyorum. Fakat fiyatı gösteren bileşenin ilk bilmesi gereken şey daha basit. Elimde kullanabileceğim bir veri var mı?',
+      text: 'Bütün sağlayıcıların yanıtlarını aynı TypeScript tipine dönüştürüyorum. Başarılı yanıtta veriyle birlikte kaynağını ve sunucunun veriyi aldığı saati tutuyorum. İstek başarısız olursa kota aşımı ve yanıt alınamaması gibi durumları ayrı ayrı kaydediyorum.',
     },
     {
       type: 'code',
@@ -151,38 +162,38 @@ export type ProviderResult<T> = ProviderOk<T> | ProviderFail;`,
     },
     {
       type: 'p',
-      text: '`ok` değeri `false` ise hatanın nedenine bakıp varsa yedek kaynağı deniyorum. Peki veri tabanında dünün fiyatını bulursam? Bu kez elimde bir değer var, dolayısıyla `ok` alanı `true`. Fiyatın eski olduğunu `stale` alanından anlıyorum. Kartta fiyatın yanında tarihini ve uyarıyı da gösteriyorum.',
+      text: 'İstek hata verirse (`ok: false`) aynı veriyi başka bir sağlayıcıdan almaya çalışıyorum. Yalnızca önceki işlem gününün fiyatına ulaşabildiysem bu kez `ok: true` ile birlikte `stale: true` dönüyorum. Arayüz bu bilgiyi kullanarak fiyatı tarihiyle birlikte gösteriyor.',
     },
 
     { type: 'h3', text: 'Brent kartını neden kaldırdım?' },
     {
       type: 'p',
-      text: 'Brent petrol için bulduğum ücretsiz kaynaktaki fiyat bazen günlerce geriden geliyordu. Daha sık güncellenen bir fonu denedim. Ekrana bakınca “Brent” başlığının altında bir varil petrolün fiyatını okumayı bekliyordum. Oysa yazdığım rakam fondaki bir payın fiyatıydı. Kartı kaldırdım.',
+      text: 'Brent petrol için bulduğum ücretsiz kaynaktan bazen birkaç gün önceki fiyat geliyordu. Denediğim diğer kaynak ise Brent’i takip eden bir fonun fiyatını veriyordu. Bir varil petrolün fiyatı ile fondaki bir payın fiyatı farklı olduğu için Brent kartını kaldırdım.',
     },
     {
       type: 'p',
-      text: 'Şimdi emtia bölümünde altını izleyen fonu kendi sembolüyle, GLD olarak gösteriyorum. Böylece bir payın fiyatını bir ons altının fiyatıyla karıştırmak daha zor.',
+      text: 'Altını takip eden fonu ise kendi sembolüyle, GLD olarak gösteriyorum. Karttaki tutar bir fon payının fiyatı.',
     },
 
-    { type: 'h2', text: 'Oranı değil, girdisini saklamak' },
+    { type: 'h2', id: 'orani-degil-girdisini-saklamak', text: 'Fiyat/kazanç oranını nasıl hesaplıyorum?' },
     {
       type: 'p',
-      text: '8 Ağustos’ta SNDK için gelen fiyat/kazanç oranını hisse başına kârla çarptım. Sonuç 1.144 dolardı. Aynı anda sayfanın üstünde 1.212 dolar yazıyordu. Sağlayıcı F/K oranını hesaplarken daha eski bir fiyat kullanmıştı.',
+      text: 'SNDK sayfasını kontrol ederken sağlayıcıdan aldığım fiyat/kazanç oranını hisse başına kârla çarptım. Sonuç 1.144 dolardı. Sayfada ise hissenin fiyatı 1.212 dolardı. Sağlayıcının oranı hesaplarken kullandığı fiyat daha eskiydi.',
     },
     {
       type: 'p',
-      text: 'Bu yüzden son on iki ayın hisse başına kârını saklıyorum. F/K oranını göstereceğim zaman sayfanın tepesindeki fiyatı bu sayıya bölüyorum. Şirket zarar etmişse ya da kârı sıfırsa oranı göstermiyorum.',
+      text: 'Artık son on iki ayın hisse başına kârını veri tabanında saklıyorum. Sayfada gösterdiğim fiyatı bu değere bölerek F/K oranını kendim hesaplıyorum. Şirket zarar etmişse ya da kârı sıfırsa oranı göstermiyorum.',
     },
     {
       type: 'callout',
       variant: 'tip',
-      text: 'Hesabı ekranda da kontrol edebilirsin. F/K oranıyla hisse başına kârı çarptığında, yuvarlama farkı dışında, sayfanın başındaki fiyatı bulman gerekir.',
+      text: 'Bu hesabı kontrol etmek için F/K oranıyla hisse başına kârı çarpıyorum. Yuvarlama farkı dışında sayfanın başındaki fiyatı elde etmem gerekiyor.',
     },
 
     { type: 'h2', text: 'Yazıları kim yazıyor?' },
     {
       type: 'p',
-      text: 'Günlük bülteni, Mercek yazılarını ve bilanço analizlerini Claude hazırlıyor. Bunun için claude.ai üzerinde belirli saatlerde çalışan görevler tanımladım. Her görev günün verilerini siteden alıyor, yazıyı hazırlayıp geri gönderiyor. İki işlem de kimlik doğrulaması gerektiriyor. Sen bülteni açtığında sunucu veri tabanına kaydedilmiş yazıyı getiriyor.',
+      text: 'Günlük bülteni, Mercek yazılarını ve bilanço analizlerini Claude hazırlıyor. Bunun için claude.ai üzerinde farklı saatlerde çalışan görevler tanımladım. Her görev siteden o günün verilerini alıyor, metni hazırlayıp siteye geri gönderiyor. Yazıları PostgreSQL’e kaydedip okura bu kayıtları gösteriyorum.',
     },
     {
       type: 'table',
@@ -196,51 +207,11 @@ export type ProviderResult<T> = ProviderOk<T> | ProviderFail;`,
     },
     {
       type: 'p',
-      text: 'Teknik analizde hareketli ortalamaları kendi fiyat verilerimden hesaplayıp Claude’a veriyorum. Claude bu değerleri yorumluyor. Yanıtta eksik bir alan varsa yazıyı kaydetmeden önce bunu saptayıp görevin yeniden denemesini sağlayabiliyorum. Bir ortalamaya gereğinden fazla ağırlık verilip verilmediğini anlamak içinse metni okumam gerekiyor.',
+      text: 'Örneğin teknik analizde hareketli ortalamaları sunucuda fiyat geçmişinden hesaplayıp Claude’a gönderiyorum. Claude bu değerleri yorumluyor. Yanıtta eksik bir alan varsa yazıyı kaydetmeden önce görevi tekrar çalıştırabiliyorum.',
     },
     {
       type: 'p',
-      text: 'Grafikleri de sitede çiziyorum. Yazıyla birlikte karşılaştırılacak değerleri almam yeterli. Aynı grafik böylece telefonun genişliğine sığıyor ve koyu temada da sayfanın renklerini kullanıyor.',
-    },
-
-    { type: 'h2', text: 'Bir de saatler vardı' },
-    {
-      type: 'p',
-      text: 'Normal seans New York’ta 09.30’da açılıyor. İstanbul’dan bakınca aynı geri sayım yazın 16.30’da, kışın 17.30’da sona eriyor.',
-    },
-    {
-      type: 'callout',
-      variant: 'warning',
-      text: 'Ekim ayında kasım sonu için bir hatırlatma kurduğunu düşün. O günkü açılışı ekim ayındaki saat farkıyla hesaplarsan bilgisayarın başına bir saat erken oturursun.',
-    },
-    {
-      type: 'p',
-      text: 'Bu yüzden saati çevirirken takvimdeki etkinliğin tarihini kullanıyorum. Borsa erken kapanacaksa geri sayımı da o güne özel kapanış saatine göre kuruyorum.',
-    },
-
-    { type: 'h2', text: 'Sayılarla' },
-    {
-      type: 'stats',
-      label: 'Fiyatlar için belirlediğim en uzun önbellek süreleri',
-      items: [
-        { value: '15 sn', note: 'Normal seans' },
-        { value: '1 dk', note: 'Açılış öncesi ve kapanış sonrası' },
-        { value: '15 dk', note: 'Piyasa kapalıyken' },
-      ],
-    },
-    {
-      type: 'p',
-      text: 'Açılışa otuz saniye kaldığı örneğe dönersek, `boundedTtl` ön seans için ayırdığım bir dakikayı otuz saniyeye indiriyor. Son saniyelerde her istek doğrudan kaynağa gitmesin diye alt sınırı on beş saniye tuttum.',
-    },
-
-    { type: 'h2', text: 'Geriye dönüp bakınca' },
-    {
-      type: 'p',
-      text: 'SNDK sayfasında iki sayıyı çarparak bulduğum o 68 dolarlık fark aklımda kaldı. Şimdi bir şirketin sayfasına yeni bir oran eklerken önce hesabı ekranda gördüğüm rakamlarla tekrarlamaya çalışıyorum.',
-    },
-    {
-      type: 'p',
-      text: 'Yükselen hisseler listesinde ise bütün yüzdeler doğru olduğu hâlde bir önceki günün hareketlerini gösterdiğim olmuştu. Açılış Zili’nde “bugün” derken hangi günü kastettiğimi o hatadan sonra ayrı bir yazıda anlattım.',
+      text: 'Grafiği çizerken kullanacağım değerleri yazıyla birlikte saklıyorum. Grafiği sayfa açıldığında bu değerlerden çiziyorum. Böylece aynı grafik telefonda ekranın genişliğine, koyu temada da sitenin renklerine uyum sağlıyor.',
     },
   ],
 }

@@ -10,6 +10,9 @@ import { foldTr } from '@/lib/search'
  * pakete girmesin).
  */
 
+export const BLOG_DESCRIPTION =
+  'Geliştirdiğim web uygulamalarını ve oyunları nasıl tasarladığımı, hangi araçları neden seçtiğimi ve karşılaştığım sorunları nasıl çözdüğümü kod örnekleriyle anlatıyorum.'
+
 /**
  * Yazılar YENİDEN ESKİYE. Sıralama tek yerde, `lib/content/posts/index.ts`;
  * dizin, RSS ve "diğer yazılar" sırayı bu addan okur.
@@ -75,7 +78,7 @@ export function postSections(post: BlogPost): { sections: PostSection[]; byIndex
 
   post.content.forEach((block, index) => {
     if (block.type !== 'h2') return
-    const base = slugify(block.text) || 'bolum'
+    const base = slugify(block.id ?? block.text) || 'bolum'
     let id = base
     for (let n = 2; used.has(id); n++) id = `${base}-${n}`
     used.add(id)

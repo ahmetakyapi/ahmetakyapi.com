@@ -3,25 +3,21 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'firebase-realtime-chat-uygulamasi',
   tag: 'Gerçek Zamanlı',
-  title: 'İlk Sohbet Uygulamamdan Karalama’ya Beş Yıl',
+  title: 'Socket.IO ve Firebase’de Gönderenin Kimliği',
   excerpt:
-    '2021’de mesajı kimin yazdığını tarayıcıya soruyordum. Karalama’da aynı sorunun cevabı, bir oyuncunun puan alıp alamayacağını ve mesajını kimin okuyacağını belirliyor.',
+    'Bir sohbette, Firestore’a yazdığım gönderilerde ve Karalama’daki tahminlerde mesajı kimin yazdığını nasıl belirlediğimi karşılaştırdım.',
   date: '2026-05-16',
   updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Haziran 2021’de ilk sohbet uygulamamı iki sekme açarak denedim. Birine yazdığım mesaj ötekinde belirince iş tamam diye düşündüm. Beş yıl sonra aynı kodu açtığımda gözüme sohbet balonlarının yerini belirleyen bir satır takıldı.',
-    },
-    {
-      type: 'p',
-      text: 'Kendi yazdıklarım sağda, bana gelenler solda duruyordu. Peki iki sekme, hangi mesajın bana ait olduğunu nereden biliyordu?',
+      text: 'İlk sohbet uygulamamda kendi mesajlarımı sağda, gelenleri solda göstermek istiyordum. Bunun için her mesajın yanına gönderenin bağlantı kimliğini ekledim. Karalama’da aynı bilgiyi puan hesaplarken ve bir mesajı kimlerin görebileceğine karar verirken kullanıyorum.',
     },
 
-    { type: 'h2', text: 'Sunucu yalnızca yankı yapıyordu' },
+    { type: 'h2', text: 'İlk sohbet uygulamamda mesaj akışı', id: 'sunucu-yalnizca-yanki-yapiyordu' },
     {
       type: 'p',
-      text: 'Uygulamayı React, Express ve Socket.IO ile yazmıştım. Sunucuda sohbeti yürüten kodun tamamı altı satırdı.',
+      text: 'Haziran 2021’de yazdığım uygulamada arayüzü React ile hazırladım. Express sunucusuna bağladığım Socket.IO, her yeni bağlantı için bir `socket.id` üretiyor. Sunucudaki sohbet kodunun tamamı bu altı satırdan oluşuyordu.',
     },
     {
       type: 'code',
@@ -36,7 +32,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Sunucu her bağlantıya bir kimlik veriyor. Bir mesaj geldiğinde içeriğine dokunmadan, gönderen de dâhil olmak üzere herkese iletiyor. `body` adını verdiğim şeyin içinde ne olduğunu görmek için tarayıcıdaki koda bakmak gerekiyor.',
+      text: 'Bağlantı kurulduğunda tarayıcı kendi kimliğini `your id` olayıyla alıyor. `send message` olayında gelen nesneyi ise sunucu, gönderen de dahil olmak üzere bağlı bütün tarayıcılara iletiyor.',
     },
     {
       type: 'code',
@@ -51,13 +47,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Mesajı gönderirken sunucunun bana verdiği kimliği de geri yolluyormuşum. Sunucu hangi bağlantıdan mesaj aldığını zaten biliyordu. Yine de tarayıcının gönderdiği kimliği kullanmışım. Yanlış bir `id` gelseydi başkasının yazdığını kendi ekranımda sağ tarafta görebilirdim.',
+      text: 'Burada mesajın yanına `id` alanını tarayıcı ekliyor. Mesaj geri geldiğinde bu alanı `yourID` ile karşılaştırıp mesajın hangi tarafta görüneceğini belirliyorum.',
     },
-
-    { type: 'h2', text: 'Bir ay önce, Firebase' },
     {
       type: 'p',
-      text: 'Bir ay önce yaptığım küçük bir Twitter kopyasında da benzer bir tercih var. Orada React ve Tailwind kullanmış, gönderileri doğrudan tarayıcıdan Firestore’a yazmıştım.',
+      text: 'Bu tasarımda yanlış bir `id` gönderen istemci, diğer ekranlarda mesajın başka birine ait görünmesine yol açabiliyor. Bugün aynı uygulamayı yazsam istemciden yalnızca mesaj metnini alırım. Sunucu mesajı dağıtırken gönderenin kimliğini bağlantıdan okuyup metnin yanına ekleyebilir.',
+    },
+
+    { type: 'h2', text: 'Firestore’da kalıcı bir gönderi', id: 'bir-ay-once-firebase' },
+    {
+      type: 'p',
+      text: 'Mayıs 2021’de React ve Tailwind ile küçük bir sosyal ağ arayüzü hazırlamıştım. O projede gönderilerin sayfayı kapattıktan sonra da saklanması gerekiyordu. Formdaki metni doğrudan Firestore’daki `feed` koleksiyonuna yazıyordum.',
     },
     {
       type: 'code',
@@ -72,17 +72,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Gönderinin tarihini sunucudan almayı akıl etmişim. Yazarın adına gelince, uygulamayı benden başka kimse açmayacakmış gibi kendi adımı ve kullanıcı adımı yazıp bırakmışım.',
-    },
-    {
-      type: 'p',
-      text: 'Depoda o gün kullandığım Firestore kurallarını bulamadım. Dolayısıyla kimlerin gönderi yayımlayabildiğini bilmiyorum. Bu formu kim doldurursa doldursun, tarayıcının göndermeye çalıştığı isim belli.',
+      text: 'Bu örnekte `serverTimestamp()` gönderinin kayıt zamanını belirliyor. Kullanıcı adı ve görünen ad ise formun kodunda sabit. Formu kim doldurursa doldursun aynı adla kayıt isteği gönderiyor. O dönemde kullandığım Firestore kuralları depoda olmadığı için hangi isteklerin kabul edildiğini bu koddan çıkaramıyorum.',
     },
 
-    { type: 'h2', text: 'Beş yıl sonra, Karalama' },
+    { type: 'h2', text: 'Karalama’da bir tahminin işlenmesi', id: 'bes-yil-sonra-karalama' },
     {
       type: 'p',
-      text: 'Karalama’da bir oyuncu kelimeyi çiziyor, diğerleri sohbet kutusuna tahminlerini yazıyor. Diyelim ki cevap “güneş”. Çizen kişi, kelimeyi henüz bulamayan biri ve az önce doğru cevabı veren oyuncu aynı kutuya “güneş” yazarsa üçüne de ayrı davranmam gerekiyor.',
+      text: 'Karalama’da bir oyuncu kelimeyi çizerken diğerleri tahminlerini sohbet kutusuna yazıyor. Herkes aynı metni yazsa bile sunucunun yapacağı işlem, yazan kişinin o turdaki rolüne ve daha önce doğru cevap verip vermediğine bağlı.',
     },
     {
       type: 'code',
@@ -92,40 +88,36 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'İlk sohbetle aradaki farkı en iyi bu satır anlatıyor. `trimmed` oyuncunun yazdığı metin. Yanındaki `socket.id` ise mesajı aldığım bağlantının kimliği. Odadaki oyuncuyu bu kimlikle buluyorum.',
+      text: '`trimmed` mesajın başındaki ve sonundaki boşlukları temizledikten sonra kalan metin. `socket.id` ile odadaki oyuncuyu buluyorum. Örneğin cevap “güneş” ise aynı kelimeyi yazan üç farklı oyuncu için sonuçlar şöyle değişiyor.',
     },
     {
       type: 'table',
-      head: ['“Güneş” yazan kim?', 'Sunucu ne yapıyor?'],
+      head: ['“Güneş” yazan oyuncu', 'Sunucu ne yapıyor?'],
       rows: [
         ['Çizen kişi', 'Tahmini işleme almıyor.'],
         ['Cevabı ilk kez bulan oyuncu', 'Puanı hesaplıyor. Odaya kimin bildiğini duyuruyor, kelimeyi gizli tutuyor.'],
         ['Daha önce bilen oyuncu', 'Mesajı yalnızca o turda cevabı bulmuş oyunculara gönderiyor.'],
       ],
     },
+
+    { type: 'h2', text: 'Firebase’de yazar bilgisini doğrulamak', id: 'firebase-de-aynisi-nasil-olurdu' },
     {
       type: 'p',
-      text: 'Bağlantı kimliği bana o anda hangi oyuncunun yazdığını söylüyor. Tarayıcıyı kapatıp yarın geri gelen kişinin aynı kişi olduğunu bu bilgiden çıkaramam. Oyun odasındaki bir tahminle, bir hesaba bağlı kalıcı bir gönderi arasındaki fark da burada.',
+      text: 'Gönderi formunu birden fazla kişinin kullanacağı bir uygulamaya dönüştürsem her kayıtta oturum açan kullanıcının hesap kimliğini saklarım. Firestore kurallarında, yeni kayıttaki yazar kimliğinin oturumdaki kimlikle eşleşmesini şart koşarım. Görünen adı da profilden okuyabilirim.',
+    },
+    {
+      type: 'p',
+      text: 'Bağlantı ile hesap arasındaki fark özellikle sayfa yenilendiğinde ortaya çıkıyor. Yeni bir Socket.IO bağlantısı farklı bir kimlik alabilir. Kalıcı bir gönderinin hangi hesaba ait olduğunu yıllar sonra da bulabilmek için bağlantı kimliği yeterli olmaz.',
     },
 
-    { type: 'h2', text: 'Firebase’de aynısı nasıl olurdu?' },
+    { type: 'h2', text: 'Ortak bir liste ile oyun odası arasındaki fark', id: 'bugun-hangisini-secerdim' },
     {
       type: 'p',
-      text: 'Bugün o gönderi formunu yeniden yazsam, kaydın üzerindeki yazar kimliğini oturum açan kullanıcının kimliğiyle karşılaştırırdım. Bu kontrolü Firestore’un yazma kurallarına eklerdim. Ekranda görünecek adı da kullanıcının profilinden alırdım.',
+      text: 'Birkaç kişinin düzenlediği ortak bir listede Firestore ile başlayabilirim. Listeyi okuma ve değiştirme yetkilerini tanımladıktan sonra her istemci aynı kayıtları dinleyebilir.',
     },
     {
       type: 'p',
-      text: 'Karalama’da ise doğru cevabı, oyuncuların okuyabildiği bir belgeye yazmak bütün oyunu bozar. Kelimeyi sunucuda tutar, tahminleri orada değerlendirir, ortak akışa yalnızca tur sırasında açıklanabilecek bilgileri yazardım.',
-    },
-
-    { type: 'h2', text: 'Bugün hangisini seçerdim?' },
-    {
-      type: 'p',
-      text: 'Bir ekip listesini birkaç kişinin ekranında güncel tutmak istesem Firestore ile başlardım. Karalama için yine Socket.IO’yu seçerdim. Turun süresini, çizim sırasını ve puanları zaten sunucuda tutuyorum. Bir tahmin geldiğinde onu kimlerin okuyabileceğini de aynı yerde belirlemek işimi kolaylaştırıyor.',
-    },
-    {
-      type: 'p',
-      text: 'İlk sohbet uygulamamı düzeltmek içinse bu kadarına ihtiyacım yok. Tarayıcıdan yalnızca mesajı alıp yanına `socket.id` eklemem yeterli. Beş yıl sonra dönüp dolaşıp aynı altı satıra geldim.',
+      text: 'Karalama’da ise tur boyunca çizilecek kelimeyi gizli tutmam gerekiyor. Oyuncuların sırasını, kalan zamanı ve puanları zaten sunucuda takip ediyorum. Bir mesaj geldiğinde aynı verileri kullanarak tahmini değerlendirebiliyor, ardından her oyuncuya yalnızca görebileceği bilgileri gönderebiliyorum.',
     },
   ],
 }

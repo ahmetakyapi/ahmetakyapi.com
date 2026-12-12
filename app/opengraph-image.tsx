@@ -7,8 +7,8 @@ export const contentType = OG_CONTENT_TYPE
 export default async function Image() {
   return renderOgCard({
     eyebrow: 'Portfolyo',
-    title: 'Web uygulamaları ve oyunlar geliştiriyorum.',
-    subtitle: 'Açılış Zili’nin piyasa takviminden Sek-Sek’in sokaklarına, projelerimi nasıl tasarladığımı ve geliştirdiğimi anlatıyorum.',
+    title: 'Ölçerek geliştirilmiş, hızlı ve okunaklı arayüzler.',
+    subtitle: 'Next.js, TypeScript, Postgres ve Claude API ile ürün geliştiriyorum. Projeler, teknik yazılar ve kararların gerekçeleri burada.',
     badges: ['Next.js', 'TypeScript', 'PostgreSQL', 'Claude API'],
   })
 }

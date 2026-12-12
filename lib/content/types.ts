@@ -52,7 +52,8 @@ export type Block =
   | { type: 'p'; text: string }
   /** Videolu örneklerde aynı boyuttaki sabit görsel yükleme öncesi kapaktır. */
   | { type: 'figure'; src: string; video?: string; width: number; height: number; alt: string; caption: string }
-  | { type: 'h2'; text: string }
+  /** Başlık düzenlendiğinde daha önce paylaşılmış bölüm adresini korur. */
+  | { type: 'h2'; text: string; id?: string }
   | { type: 'h3'; text: string }
   | { type: 'code'; lang: string; text: string; file?: string }
   | { type: 'ul'; items: string[] }

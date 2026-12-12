@@ -1,5 +1,5 @@
 import { postDate } from '@/lib/reading-time'
-import { postsByDate } from '@/components/blog/posts'
+import { BLOG_DESCRIPTION, postsByDate } from '@/components/blog/posts'
 import { FEED_GUID_ORIGIN, SITE_NAME, SITE_URL } from '@/lib/seo'
 
 function escapeXml(value: string) {
@@ -40,7 +40,7 @@ export function GET() {
     <title>${escapeXml(`Blog · ${SITE_NAME}`)}</title>
     <link>${SITE_URL}/blog</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>Geliştirdiğim uygulamaların ve oyunların tasarım hikâyeleri.</description>
+    <description>${escapeXml(BLOG_DESCRIPTION)}</description>
     <language>tr-TR</language>
     <lastBuildDate>${lastBuild.toUTCString()}</lastBuildDate>${items}
   </channel>

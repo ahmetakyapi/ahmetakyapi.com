@@ -3,29 +3,25 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'bilmedigim-meslege-arac-yazmak',
   tag: 'Ürün',
-  title: 'Mimio’da Bir Not Kutusu Neden Dört Alana Dönüştü?',
+  title: 'Mimio ile Ergoterapi Seanslarını Takip Etmek',
   excerpt:
-    '“Bu hafta daha kolay yaptı.” Bunu evde ailesi mi fark etti, seansta terapist mi? Bir ergoterapistle çalışırken, haftalar sonra yeniden okunacak bir notu nasıl saklayacağımı düşünmeye başladım.',
+    'Mimio’da her oyunun sonucu danışanın dosyasına kaydediliyor. Oyun sonuçlarıyla seans notlarını nasıl bir araya getirdiğimi anlattım.',
   date: '2026-08-06',
   updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Mimio’nun ilk sürümünde seans notu için kocaman bir metin kutusu açmıştım. Veritabanında da tek sütun. Terapist ne kadar uzun yazarsa yazsın, notu rahatça saklayabilecektim.',
+      text: 'Mimio’yu çocuklarla ve yetişkinlerle çalışan ergoterapistler için geliştirdim. Terapist aynı panelde haftalık programını hazırlıyor, seans sırasında bir oyun açıyor ve oyun bittiğinde sonucu danışanın dosyasında görebiliyor.',
     },
     {
       type: 'p',
-      text: 'Şimdi o kutuda “Bu hafta daha kolay yaptı” yazdığını düşün. Bunu evde ailesi mi fark etti, seansta terapist mi? Oyunu daha kısa sürede mi tamamladı, daha az yardım mı istedi? Notu yazarken cevabını bildiğin bu soruları, bir ay sonra aynı dosyayı açtığında yeniden sorman gerekebilir.',
-    },
-    {
-      type: 'p',
-      text: 'Bir ergoterapistle konuşup Mimio’yu yazmaya başladığımda mesleği hakkında çok az şey biliyordum. İlk hedefimiz, seansta oynanan oyunun sonucunu doğrudan danışanın dosyasına kaydetmekti. Not kutusuna dönmem, terapistin o dosyayı nasıl tuttuğunu öğrenince oldu.',
+      text: 'Fikir bir ergoterapistle konuşurken ortaya çıktı. Seansta kullanılan oyunların sonuçlarını her seferinde elle kaydetmek yerine doğrudan danışanın dosyasına aktarmak istiyorduk. Benim için işin en önemli kısmı, terapistin bir sonraki seansa hazırlanırken bu kayıtlardan nasıl yararlandığını anlamaktı.',
     },
 
     { type: 'h2', text: 'Panelde neler var?' },
     {
       type: 'p',
-      text: 'Terapist, danışanın dosyasına yaş grubunu, hedeflerini ve hangi işleri ne kadar yardımla yapabildiğini yazıyor. Haftalık planda etkinlikleri günlere dağıtıyor. Bir oyun seçtiğinde de o dosyadan ayrılmadan seansı başlatabiliyor.',
+      text: 'Terapist her danışan için bir profil oluşturuyor. Bu profile yaş grubunu, çalışmak istediği becerileri ve danışanın hangi işleri ne kadar yardımla yapabildiğini yazıyor. Haftalık planda etkinlikleri günlere dağıtıyor. Oyunları da aynı dosyadan açıyor.',
     },
     {
       type: 'table',
@@ -42,23 +38,23 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Sıra Hafızası’nı tasarlarken Corsi blok testinden esinlendim. Oyun, danışanın o turda hangi uzunluktaki diziyi tekrarlayabildiğini kaydedebiliyor. Bunu yaparken terapistten yardım isteyip istemediğini ise ekrana bakarak anlayamam. Seans notu tam burada işe yarıyor.',
+      text: 'Örneğin Sıra Hafızası’nda ekrandaki bloklar sırayla yanıyor. Oyuncu aynı sırayı tekrarlamaya çalışıyor. Oyun, oyuncunun ne kadar uzun bir diziyi doğru tekrarladığını kaydediyor. Terapist de danışanın o sırada yardım alıp almadığını seans notuna ekleyebiliyor.',
     },
 
     { type: 'h2', text: 'Nasıl kurdum?' },
     {
       type: 'p',
-      text: 'Paneli Next.js 15 ve TypeScript ile yazdım. Arayüzde Tailwind CSS 4 ve Framer Motion kullandım. Seansları Neon’daki PostgreSQL veritabanına kaydediyorum.',
+      text: 'Paneli Next.js 15 ve TypeScript ile yazdım. Arayüzde Tailwind CSS 4 ve Framer Motion kullandım. Danışan profillerini, seans notlarını ve oyun sonuçlarını Neon üzerinde çalışan PostgreSQL veri tabanında tutuyorum.',
     },
     {
       type: 'p',
-      text: 'Bir hata olduğunda bana hangi bilgilerin ulaşacağını da düşünmem gerekti. Formun içeriği bir hata raporuna eklenirse danışanın adı ya da seans notu da o rapora girebilirdi. Bu sürüme üçüncü taraf analiz ve hata izleme araçları eklemedim.',
+      text: 'Formlarda danışan adları ve seans notları yer alıyor. Bir hata raporuna form içeriğinin de eklenmesi ihtimalini göz önünde bulundurarak bu sürümde üçüncü taraf analiz ve hata izleme araçları kullanmadım.',
     },
 
-    { type: 'h2', text: 'Mesleğin kendi dili vardı (SOAP)' },
+    { type: 'h2', id: 'meslegin-kendi-dili-vardi-soap', text: 'SOAP formatında seans notları' },
     {
       type: 'p',
-      text: 'Terapistin kullandığı SOAP biçimini öğrenince ilk kutuya sığdırmaya çalıştığım notu dört parçaya ayırdım. Her harf, notu okurken akla gelen başka bir soruya karşılık geliyor.',
+      text: 'İlk sürümde seans notu için tek bir metin kutusu vardı. Terapistin notlarını nasıl tuttuğunu öğrenince panele SOAP formatını da ekledim. Bu formatta bir seans kaydı dört bölümden oluşuyor.',
     },
     {
       type: 'table',
@@ -72,17 +68,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Baştaki örneğe dönersek, oyunun evde daha kolay geldiğini aile söylediyse bu cümlenin yeri ilk alan. Terapistin seansta saydığı denemeler ikinci alana giriyor. Haftalar sonra dosyayı açınca hangi bilginin nereden geldiğini ayırt etmek kolaylaşıyor.',
+      text: 'Örneğin aile, çocuğun evde bir etkinliği artık tek başına yapabildiğini söylüyorsa terapist bunu ilk alana yazıyor. Seansta aynı etkinliği kaç denemede tamamladığını ise ikinci alana kaydediyor. Bir ay sonra dosyayı açtığında ailenin aktardıklarıyla kendi gözlemlerini ayrı ayrı okuyabiliyor.',
     },
     {
       type: 'p',
-      text: 'İlk kutuyu silmedim. Kendine kısa bir hatırlatma bırakmak isteyen terapist hâlâ serbestçe yazabiliyor. Daha ayrıntılı bir kayıt tutacağı zaman SOAP biçimine geçiyor.',
+      text: 'Kısa bir hatırlatma yazmak için dört alanı da açmaya gerek yok. Terapist isterse ilk sürümdeki serbest metin alanını kullanabiliyor.',
     },
 
-    { type: 'h2', text: 'Her oyun bir kayıt bırakıyor' },
+    { type: 'h2', id: 'her-oyun-bir-kayit-birakiyor', text: 'İlerleme raporunu nasıl hazırlıyorum?' },
     {
       type: 'p',
-      text: 'Bir oyunun sonuçlarını özetlerken son puanla en iyi puanı ayrı ayrı saklıyorum. Yanlarında oyunun kaç kez ve en son ne zaman oynandığı da var.',
+      text: 'Bir danışanın dosyasında her oyun için en iyi puanı, son puanı, toplam seans sayısını ve oyunun en son ne zaman oynandığını gösteriyorum. Sunucudan gelen bu özetin TypeScript’teki karşılığı `RemoteScoreSummary`.',
     },
     {
       type: 'code',
@@ -98,29 +94,25 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'İlerleme raporunda ise oyunların farklı puan ölçekleriyle uğraşıyorum. Kart Eşle’de 280 puan alan biri bir sonraki seansta Sıra Hafızası’nda 9 puan alabilir. Bu iki sayıyı doğrudan karşılaştırırsam rapora yüzde 97 düşüş yazarım. Bu yüzden raporda her oyunun puanını önce kendi ölçeğine göre 100 üzerinden hesaplıyorum.',
+      text: 'Raporu hazırlarken her oyunun kendi puanlama sistemini dikkate almam gerekti. Örneğin Kart Eşle’de 280, Sıra Hafızası’nda 9 puan alınabiliyor. Grafiği çizerken her oyunun sonucunu kendi ölçeğine göre 100 üzerinden hesaplıyorum.',
     },
     {
       type: 'p',
-      text: 'Diyelim ki bir danışan aynı oyundan üç seansta sırasıyla 60, 85 ve 70 puan aldı. En yüksek puan 85, son puan 70. Peki puanlar artıyor mu, düşüyor mu?',
+      text: 'Seçilen dönemde en az üç kayıt varsa raporda ilk ve son puanı karşılaştırıyorum. Aradaki artış 4 puanı geçtiğinde grafik yukarı yönlü bir ok gösteriyor.',
     },
     {
       type: 'p',
-      text: 'Rapora yazdığım kural, seçilen dönemde en az üç kayıt varsa ilk ve son puanı karşılaştırıyor. Aradaki artış 4 puanı geçiyorsa “artıyor” yazıyor. Örnekte 60’tan 70’e çıkıldığı için ok yukarıyı gösteriyor. Son iki seansa bakan biri ise 15 puanlık düşüş görüyor.',
-    },
-    {
-      type: 'quote',
-      text: '“İlk seanstan bu yana 10 puan arttı” desem hangi iki sayıyı karşılaştırdığım anlaşılırdı. “Artıyor” deyince aradaki 85’i de hesaba katmışım gibi okunuyor.',
+      text: 'Bu hesabın bir sınırı var. Üç seansta sırasıyla 60, 85 ve 70 puan alan birinin son puanı ilkine göre 10 puan yüksek, bir önceki seansa göre ise 15 puan düşük. Ok yalnızca dönemin başıyla sonunu karşılaştırıyor. Aradaki değişimi görmek için tek tek seanslara bakmak gerekiyor.',
     },
 
-    { type: 'h2', text: 'Şema her hafta değişti, migration yazmadım' },
+    { type: 'h2', id: 'sema-her-hafta-degisti-migration-yazmadim', text: 'Veri tabanına yeni alanlar eklemek' },
     {
       type: 'p',
-      text: 'Danışan tablosuna daha ilk hafta doğum tarihi, etiketler, zorluk düzeyi ve arşivleme tarihi ekledim. Her değişiklik için ayrı bir geçiş dosyası hazırlamak yerine, şemayı kuran SQL komutlarını tekrar çalıştırabileceğim bir listede topladım.',
+      text: 'İlk haftalarda danışan tablosuna doğum tarihi, etiketler, zorluk düzeyi ve arşivleme tarihi gibi alanlar ekledim. Yeni bir veri tabanı kurarken de mevcut bir kurulumu güncellerken de çalıştırabileceğim SQL komutlarını tek listede topladım.',
     },
     {
       type: 'p',
-      text: 'Terapistin uzmanlık alanı iyi bir örnek. Aşağıdaki kodda `specialty` iki kez geçiyor. İlk satırlarda yeni bir tablo kuruyorum. Son satır ise eski sürümden kalan bir tabloda bu sütun eksikse onu ekliyor.',
+      text: 'Terapist profilindeki uzmanlık alanı (`specialty`) bu yüzden aşağıdaki listede iki kez geçiyor. Yeni bir tablo oluştururken bu sütunu baştan ekliyorum. Son satır ise önceki sürümden kalan bir tabloda sütun eksikse onu ekliyor.',
     },
     {
       type: 'code',
@@ -148,11 +140,7 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Ne öğrendim?' },
     {
       type: 'p',
-      text: 'Bir sütunu sonradan ekleyebiliyorum. Aylar önce kaydettiğim “Bu hafta daha kolay yaptı” cümlesinin kime ait olduğunu ise hiçbir SQL sorgusu söyleyemez.',
-    },
-    {
-      type: 'p',
-      text: 'Bugün o ilk sohbete dönebilsem terapistle birlikte örnek bir seans notu okurdum. Sonra “Bir sonraki görüşmeye hazırlanırken bu sayfada ilk nereye bakıyorsun?” diye sorardım.',
+      text: 'Mimio’yu yazarken oyun sonuçlarını kaydetmek kadar seans notlarını o sonuçlarla ilişkilendirmenin de önemli olduğunu öğrendim. Bir danışan aynı oyundan iki hafta üst üste aynı puanı almış olabilir. İkinci seferde oyunu yardım almadan tamamladıysa bu farkı ancak o günün notunu okuyunca görebiliyorum.',
     },
   ],
 }

@@ -23,7 +23,7 @@ export const TWITTER = '@ahmetakyapi'
 /** Site adı ve başlık şablonunun soneki (`%s · Ahmet Akyapı`). */
 export const SITE_NAME = AUTHOR
 export const SITE_DESCRIPTION =
-  'Ahmet Akyapı’nın kişisel sitesi. Açılış Zili, Sek-Sek ve DigyNotes’un hikâyeleri, web uygulamaları ve oyun tasarımı üzerine yazılar.'
+  'Full-Stack & AI Developer. Next.js, TypeScript, Postgres ve Claude API ile uçtan uca web ürünleri geliştiriyorum; yaptıklarımın nasıl yapıldığını da yazıyorum.'
 
 /*
  * Metadata TABANLARI. Next metadata'yı üst anahtar bazında sığ birleştirir:

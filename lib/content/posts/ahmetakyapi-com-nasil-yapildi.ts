@@ -1,57 +1,48 @@
 import type { BlogPost } from '../types'
 
-/*
- * 4 Ekim 2026'da baştan yazıldı (hata avından sitenin ne için var olduğuna);
- * 9 Ekim 2026'da dili yumuşatıldı ve "sitede ne var" bölümü genişletildi.
- * Eski adresler next.config.ts'te buraya yönleniyor.
- */
 export const post: BlogPost = {
   slug: 'ahmetakyapi-com-nasil-yapildi',
   tag: 'Ürün',
-  title: 'ahmetakyapi.com’u Nasıl Kurdum?',
+  title: 'ahmetakyapi.com’u Nasıl Geliştirdim?',
   excerpt:
-    'Mimio’yu açınca yanındaki proje niye sayfanın altına doğru uçuyordu? Kendi sitemi yazarken en çok uğraştığım ayrıntılardan biri bu geçiş oldu.',
+    'Kişisel sitemi Next.js ve TypeScript ile yazdım. Bir projeyi siteye eklerken izlediğim adımlardan başlayıp sayfaları nasıl oluşturduğumu ve blogla nasıl ilişkilendirdiğimi anlatıyorum.',
   date: '2026-10-04',
   updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: '“Bu aralar ne yapıyorsun?” diye soran birine cevap vermek için bazen GitHub’ı, bazen not defterimi, bazen de telefonun galerisini açıyordum. ahmetakyapi.com’u kurarken aklımda o kişiye tek bir adres gönderebilmek vardı.',
+      text: 'Kendi sitemde bir projeyi hem kullanacak kişiye hem de nasıl çalıştığını merak eden bir geliştiriciye anlatmak istedim. Proje sayfasına uygulamanın kısa bir tanıtımını ve ekran görüntülerini koydum. Teknik kararları ve kod örneklerini ise o sayfadan bağlantı verdiğim blog yazısında ele alıyorum.',
     },
 
     { type: 'h2', text: 'Neden kendim yazdım?' },
     {
       type: 'p',
-      text: 'Sek-Sek’te Nevşehir bölümünden birkaç saniyelik bir kayıt göstersem balonun nasıl yükseldiğini görürsün. Peki oyuncu, balonu havalandırmak için sepette beklemesi gerektiğini nasıl anlıyor? Oyunu yaparken kafama takılan böyle soruları anlatabilmek için biraz daha yer lazım.',
+      text: 'Bir uygulamayı denemek isteyen biri doğrudan projeyi açabilsin, nasıl çalıştığını merak eden biri de aynı sayfadan ilgili yazıya geçebilsin istedim. Bu yüzden proje arşivini ve blogu birlikte tasarladım.',
     },
     {
       type: 'p',
-      text: 'Bu sitede oyunun ekran görüntülerine bakıp oradan Nevşehir bölümünü nasıl tasarladığımı anlattığım yazıya geçebiliyorsun. Sayfayı kurcalamak da en az yazıyı yazmak kadar hoşuma gidiyor. Bir kartın tıklanınca nasıl genişleyeceğine, tablonun telefona nasıl sığacağına kendim karar verebiliyorum.',
+      text: 'Siteyi kendim geliştirmek bana yeni tarayıcı özelliklerini gerçek sayfalarda deneme imkânı da verdi. Örneğin bir projeyi açarken önizlemenin büyüyüp yeni sayfanın kapağına yerleşmesi için View Transitions API’yi kullandım.',
     },
 
-    { type: 'h2', text: 'Sitede neler var?' },
+    { type: 'h2', text: 'Siteye yeni bir proje eklemek', id: 'sitede-neler-var' },
+    {
+      type: 'p',
+      text: 'Yeni bir proje için önce `lib/content/projects.ts` dosyasına bir kayıt ekliyorum. Kaydın `slug` alanı hem sayfanın adresinde hem ekran görüntülerinin bulunduğu klasörün adında geçiyor. Örneğin bu sitenin proje adresi `/projeler/ahmetakyapi-com`.',
+    },
     {
       type: 'steps',
       items: [
         {
-          title: 'Ana Sayfa',
-          text: 'İstanbul’a dönük bir dünya küresiyle karşılaşıyorsun. Aşağıda seçtiğim projeler, çalıştığım yerler ve son yazılar var.',
+          title: 'Proje listesi',
+          text: 'Kayda projenin başlığını, açıklamasını ve kullandığım teknolojileri ekliyorum. Böylece hem proje arşivinde hem komut paletinde uygulamanın adına ya da bir teknolojiye göre arama yapılabiliyor.',
         },
         {
-          title: 'Projeler',
-          text: 'Oyunları, platformları ve araçları ayrı ayrı inceleyebilirsin. Her projenin sayfasında nasıl göründüğünü ve hangi araçlarla yaptığımı anlatıyorum. Kaynak kodu açıksa bağlantısı da orada.',
+          title: 'Ekran görüntüleri',
+          text: 'Masaüstü ve telefon görüntülerini projenin klasörüne kaydediyorum. Uygulama iki temayı da destekliyorsa açık ve koyu temada ayrı görüntüler hazırlıyorum.',
         },
         {
-          title: 'Yazılar',
-          text: 'Bir başlığın yanındaki simgeden o bölümün bağlantısını kopyalayabilirsin. Uzun bir yazıyı yarıda bıraktığında bloga dönüp kaldığın bölümden devam edebilirsin.',
-        },
-        {
-          title: 'Komut Paleti',
-          text: '⌘K veya Ctrl+K ile açılıyor. Bir projenin adını hatırlamıyorsan kullandığım teknolojiyi yazarak da arayabilirsin.',
-        },
-        {
-          title: 'Paylaşım Kartları',
-          text: 'Birine yazı bağlantısı gönderdiğimde önizlemede yazının başlığı ve özeti çıkıyor. Her yazı için ayrı bir görsel hazırlamak zorunda kalmıyorum.',
+          title: 'Ana sayfa',
+          text: 'Projeyi ana sayfada göstermek istersem kısa adını ve özetini `selectedWork` listesine ekliyorum. Arşivde üst sıralarda görünmesi için de proje kaydında `featured` alanını işaretliyorum.',
         },
       ],
     },
@@ -59,15 +50,15 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Kullandığım teknolojiler' },
     {
       type: 'table',
-      head: ['Bölüm', 'Kullandığım araçlar', 'Neden seçtim?'],
+      head: ['Bölüm', 'Kullandığım araçlar', 'Sitedeki işlevi'],
       rows: [
         ['Arayüz', 'Next.js 16, React 19, TypeScript', 'Sayfaların çoğunu derleme sırasında hazırlıyorum.'],
         ['Tasarım', 'Tailwind CSS v4', 'Tema değişince kartların renklerini tek yerden ayarlayabiliyorum.'],
         ['Geçişler', 'View Transitions', 'Proje önizlemesi sayfa değişirken büyüyüp kapağa yerleşiyor.'],
-        ['Animasyon', 'CSS', 'Kartların ekrana girişini kaydırma hızına bağlayabiliyorum.'],
+        ['Animasyon', 'CSS', 'Hareketi öğenin ekrandaki konumuna bağlıyorum.'],
         ['İçerik', 'TypeScript', 'Yazılarda ve proje bilgilerinde unuttuğum alanları editörde görebiliyorum.'],
         ['Paylaşım görselleri', 'Satori', 'Her yazının ve projenin görselini siteyi derlerken oluşturuyorum.'],
-        ['Yorumlar', 'Giscus', 'Yorumları GitHub Discussions üzerinden takip edebiliyorum.'],
+        ['Yorumlar', 'Giscus', 'Yorumlar etkin olduğunda onları GitHub Discussions üzerinden takip edebiliyorum.'],
         ['Yayın', 'Vercel', 'Ana dala gönderdiğim değişiklikler otomatik olarak yayımlanıyor.'],
       ],
     },
@@ -75,15 +66,29 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Sayfalar neden statik?' },
     {
       type: 'p',
-      text: 'Sen bu yazıyı açık temada, ben koyu temada okuyabilirim. İkimizin de önünde aynı paragraflar, aynı kod örnekleri var. Bu yüzden sayfanın HTML’ini derleme sırasında bir kez hazırlıyorum.',
+      text: 'Bir projenin açıklaması ve ekran görüntüleri ziyaretçiye göre değişmiyor. Bu yüzden proje ve yazı sayfalarını derleme sırasında bir kez hazırlayıp herkese aynı HTML dosyasını gönderiyorum.',
     },
     {
       type: 'p',
-      text: 'İlk başta tema tercihini sunucuda, bütün sayfaların kullandığı ana bileşende çerezden okuyordum. Derleme çıktısına baktığımda her sayfanın yanında dinamik olarak üretildiğini gösteren `ƒ` işaretini gördüm. Sırf arka planın rengine karar vermek için her istekte yazının tamamını yeniden hazırlıyordum.',
+      text: 'Proje sayfası için kullandığım `generateStaticParams` fonksiyonu Next.js’e hangi adresleri hazırlayacağını bildiriyor.',
+    },
+    {
+      type: 'code',
+      lang: 'ts',
+      file: 'app/(site)/projeler/[slug]/page.tsx',
+      text: `export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }))
+}
+
+export const dynamicParams = false`,
     },
     {
       type: 'p',
-      text: 'Çerez zaten tarayıcıdaydı. Sayfanın başına, tarayıcı henüz ekrana bir şey çizmeden çalışan kısa bir betik koydum. Tercihi okuyan kısmı şöyle.',
+      text: '`dynamicParams` değerini `false` yaptığım için listede olmayan bir proje adresi 404 döndürüyor. Blogda da aynı yöntemi kullanıyorum. Orada adresleri yazı listesinden alıyorum.',
+    },
+    {
+      type: 'p',
+      text: 'Ziyaretçiye göre değişen bilgilerden biri tema tercihi. Önce bu tercihi bütün sayfaların ortak düzeninde, sunucuda çerezden okuyordum. Bu durumda Next.js her istekte çereze bakmak zorunda kalıyordu. Şimdi `<head>` içine eklediğim kısa bir betik, tarayıcı sayfayı ekrana çizmeden önce çalışıyor. Tercihi okuyan kısmı sadeleştirince geriye iki satır kalıyor.',
     },
     {
       type: 'code',
@@ -93,10 +98,10 @@ export const post: BlogPost = {
 document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
 
-    { type: 'h2', text: 'Geçişler — sayfa değişirken kopukluk olmasın' },
+    { type: 'h2', text: 'Proje listesinden detay sayfasına geçiş', id: 'gecisler-sayfa-degisirken-kopukluk-olmasin' },
     {
       type: 'p',
-      text: 'Bir projeyi açarken küçük önizlemenin büyüyüp yeni sayfanın kapağına yerleşmesini istedim. React’in `ViewTransition` bileşenine iki sayfada da aynı adı verince tarayıcı hangi görselleri eşleştireceğini biliyor. Örneğin Mimio’nun kapağına `project-mimio` adını verdim.',
+      text: 'Proje listesindeki küçük görselle detay sayfasının başındaki büyük görseli aynı `ProjectCover` bileşeniyle gösteriyorum. React’in `ViewTransition` bileşenine iki sayfada da aynı adı verdiğimde tarayıcı bu iki görseli eşleştirebiliyor.',
     },
     {
       type: 'code',
@@ -108,81 +113,88 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Mimio’ya tıklayınca yanında duran One Piece Hub kartı da hareket ediyordu. Üstelik aşağı doğru kayıp ekrandan çıkıyordu. Açılan sayfanın sonunda, sıradaki proje olarak One Piece Hub’ın küçük bir görseli daha vardı. Tarayıcı aynı adı taşıyan o iki görseli de eşleştirmişti.',
+      text: 'Örneğin Mimio için geçiş adı `project-mimio`. Listede yan yana birkaç projenin görseli bulunabiliyor. Detay sayfasının altında da komşu projelerin kapakları var. Listedeki bütün görsellere baştan ad verdiğimde tıklamadığım projelerin kapakları da eşleşip sayfanın altına doğru hareket ediyordu.',
     },
     {
       type: 'p',
-      text: 'Artık proje listesindeki önizleme, geçişte kullanacağı adı ancak ona tıklandığında alıyor. Böylece Mimio’yu açarken yanındaki kart yerinde kalıyor.',
+      text: 'Bunu `ArmedMorph` bileşeninde çözdüm. Proje bağlantısına tıklandığında önizleme görünüyorsa yalnızca o görsele geçiş adını veriyorum. Bağlantı yeni sekmede açılıyorsa bu adımı atlıyorum.',
     },
 
-    { type: 'h2', text: 'Animasyonlar neden CSS?' },
+    { type: 'h2', text: 'Kaydırmaya bağlı animasyonlar', id: 'animasyonlar-neden-css' },
     {
       type: 'p',
-      text: 'İlk sürümde ana sayfadaki hareketler için `framer-motion` kullanıyordum. Nerelerde çağırdığıma bakınca çoğu kez yaptığım işin bir kartı aşağıdan biraz yukarı kaydırıp görünür hâle getirmek olduğunu fark ettim.',
+      text: 'Deneyim bölümünde görevleri birbirine bağlayan çizginin uzunluğu sayfayı kaydırdıkça değişiyor. Bu hareketi CSS ile tanımlayıp `animation-timeline: view()` kullanarak görev listesinin ekrandaki konumuna bağladım. Sayfa sabitken animasyon da aynı noktada kalıyor.',
     },
     {
       type: 'p',
-      text: 'Şimdi örneğin deneyimlerimi anlattığım kartlarda `animation-timeline: view()` kullanıyorum. Kartın ne kadarının ekrana girdiği, hareketin ne kadar ilerlediğini belirliyor. Yavaş kaydırınca hareket de yavaşlıyor.',
-    },
-    {
-      type: 'p',
-      text: 'Tarayıcı bu özelliği desteklemiyorsa ya da sistem ayarlarında hareketi azaltmayı seçtiysen kartlar baştan görünür. Bunun için yalnızca animasyonu `@supports` ve `@media` koşullarının içine aldım.',
+      text: 'Bu kuralı yalnızca tarayıcı özelliği desteklediğinde ve ziyaretçi hareketi azaltmayı seçmediğinde uyguluyorum. Diğer durumlarda listeyi ve çizgiyi doğrudan gösteriyorum.',
     },
 
-    { type: 'h2', text: 'Küçük ama benim için önemli parçalar' },
-    { type: 'h3', text: 'Dünya küresi' },
+    { type: 'h2', text: 'Küre, kod örnekleri ve ekran görüntüleri', id: 'kucuk-ama-benim-icin-onemli-parcalar' },
+
+    { type: 'h3', text: 'Ana sayfadaki küre' },
     {
       type: 'p',
-      text: 'Ana sayfadaki küreyi birkaç tur sağa çevirip listeden Tokyo’yu seç. Küre, çevirdiğin turları geri sarmak yerine Tokyo’ya en kısa yoldan gidecek. Bunun için hangi yönde daha az döneceğini hesaplıyorum. Şehri seçtiğin anda Tokyo’da saatin kaç olduğunu da görebiliyorsun.',
+      text: 'Küreyi Canvas ile çiziyorum. Şehirlerin enlem ve boylamlarını küre üzerindeki noktalara dönüştürüyorum. Seçilen şehri öne getirmek için kürenin o anki açısına bakıp en kısa dönüş yönünü hesaplıyorum.',
     },
     {
       type: 'p',
-      text: 'Küreyi `<canvas>` üzerine çiziyorum. Şehirlerin enlem ve boylamlarını ekran koordinatlarına çevirip noktaları yaylarla birleştiriyorum. Küreyi bıraktığın yerde harita sabit kalıyor. Yayların üzerinde ilerleyen ışıkları ayrı çizdiğim için her karede karaları oluşturan noktaların yerini yeniden hesaplamam gerekmiyor.',
+      text: 'Karaları oluşturan noktaları ve bağlantılar üzerinde ilerleyen ışıkları ayrı katmanlarda çiziyorum. Küreyi döndürmeyi bıraktığımda ışıklar hareket etmeye devam edebiliyor. Bu sırada haritadaki bütün noktaların konumunu tekrar hesaplamam gerekmiyor.',
     },
+
+    { type: 'h3', text: 'Kod örnekleri' },
     {
       type: 'p',
-      text: 'Şehir adına ya da kürenin üzerindeki noktaya dokunarak da seçim yapabilirsin. Klavyeyle denemek istersen odağı küreye getir. Ok tuşları küreyi döndürüyor, Page Up ve Page Down şehirler arasında geçiş yapıyor. Home ile İstanbul’a dönüyorsun.',
+      text: 'Kod örneklerini renklendiren `CodeHighlight` bileşeni sunucuda çalışıyor. Metni, anahtar kelimeleri ve yorumları ayırıp sayfanın HTML’ine ekliyorum. Tema değiştiğinde renkleri CSS belirliyor.',
     },
-    { type: 'h3', text: 'İmza' },
-    {
-      type: 'p',
-      text: 'Üst menüdeki imza küçük bir SVG çizimi. Böylece tek bir isim için fazladan yazı tipi yüklemeye gerek kalmıyor.',
-    },
-    { type: 'h3', text: 'Kod örneklerinin renkleri' },
-    {
-      type: 'p',
-      text: 'Bu yazıda gördüğün kod örnekleri için küçük bir renklendirme aracı yazdım. Sunucuda metinleri, anahtar kelimeleri ve yorumları ayırıyorum. Hangi rengin kullanılacağını sayfanın teması belirliyor.',
-    },
+
     { type: 'h3', text: 'Ekran görüntüleri' },
     {
       type: 'p',
-      text: 'Açılış Zili’ni hem açık hem koyu temada görüntüleyip iki ayrı dosyaya kaydettim. Burada temayı değiştirince projenin kapağı da değişiyor. Küçük önizleme için aynı görselin daha düşük çözünürlüklü bir kopyası var.',
+      text: 'Bir projenin masaüstü görüntüsünü listede küçük bir önizleme, detay sayfasında ise tam genişlikte bir kapak olarak gösteriyorum. Bu yüzden aynı dosyanın farklı genişliklerde kopyalarını hazırlıyorum. Tarayıcı `srcset` ve `sizes` bilgilerini kullanarak ekran için uygun dosyayı seçiyor.',
     },
 
-    { type: 'h2', text: 'İçerik nasıl yazılıyor?' },
+    { type: 'h2', text: 'Proje ve yazı bağlantıları', id: 'icerik-nasil-yaziliyor' },
     {
       type: 'p',
-      text: 'Bu yazının da bir TypeScript dosyası var. Giriş paragrafı, başlıklar, tablolar ve kod örnekleri dosyadaki sırayla karşına çıkıyor. Yukarıdaki teknoloji tablosuna `rows` eklemeyi unutursam editör hangi alanın eksik olduğunu gösteriyor.',
+      text: 'Yazının `project` alanına ilgili projenin kısa adını giriyorum. Örneğin Sek-Sek yazısındaki `project` değeri `sek-sek`. Böylece blogdaki kapak görselini ve proje bağlantısını aynı kayıttan alabiliyorum.',
     },
     {
       type: 'p',
-      text: 'Yazının başlığını bir kez giriyorum. Blog listesi, RSS akışı ve paylaşım görseli başlığı aynı dosyadan okuyor. Okuma süresini hesaplarken metindeki kelimeleri ve örneklerdeki kod satırlarını ayrı ayrı sayıyorum.',
-    },
-
-    { type: 'h2', text: 'Telefonda da rahat olsun' },
-    {
-      type: 'p',
-      text: 'Yukarıdaki tabloda en sağdaki sütunu okumak için ekranı yana kaydırınca hangi araçtan söz ettiğimi unutuyordum. Telefonda her satırı ayrı bir kart hâline getirip sütun başlıklarını hücrelerin yanına taşıdım.',
-    },
-    {
-      type: 'p',
-      text: 'Küredeyse sorun parmağın nereye denk geldiğiydi. Sayfayı aşağı kaydırırken küreye dokununca bir anda dünyayı çevirmek istemiyorum. Bu yüzden hızlı bir dikey harekette sayfa kayıyor. Parmağını yana doğru sürüklersen küre dönüyor.',
+      text: 'Bir proje hakkında birden fazla yazı yazabiliyorum. Proje sayfasında hangisine bağlantı vereceğimi projenin `postSlug` alanında belirliyorum. Bu alan, kendi `project` değeri olmayan eski yazılarda ilgili projeyi bulmak için de kullanılıyor.',
     },
 
-    { type: 'h2', text: 'Sırada ne var?' },
+    { type: 'h2', text: 'Telefon ekranına uyarladığım iki ayrıntı', id: 'telefonda-da-rahat-olsun' },
     {
       type: 'p',
-      text: 'Bu yazıyı İngilizceye de çevirmek istiyorum. Önce bölüm bağlantılarını çözmem gerekiyor. Şu anda her bölümün adresini Türkçe başlığından türetiyorum. Diyelim ki birine doğrudan bu yazının son bölümünü gönderdim. Dili değiştirince “Sırada ne var?” başlığı da değişecek. Bağlantının yine buraya gelmesini istiyorum.',
+      text: 'Yukarıdaki teknoloji tablosu masaüstünde üç sütundan oluşuyor. Telefonda satırları ayrı kartlar olarak gösterip sütun başlıklarını ilgili değerlerin yanına taşıyorum. Böylece bir satırın tamamını okumak için tabloyu yana kaydırmak gerekmiyor.',
+    },
+    {
+      type: 'p',
+      text: 'Ana sayfadaki küre de telefonda sayfanın geniş bir bölümünü kaplıyor. Bu alanın üzerinden başlayan hızlı bir dikey hareketle sayfayı kaydırabilmek için sürüklemenin yönünü kontrol ediyorum. Yatay harekette küreyi döndürüyorum.',
+    },
+
+    { type: 'h2', text: 'Başlık değişince bağlantıyı korumak', id: 'sirada-ne-var' },
+    {
+      type: 'p',
+      text: 'Yazının içindekiler bölümünü ve ara başlıkların bağlantılarını aynı `postSections` fonksiyonuyla hazırlıyorum. Türkçe karakterleri dönüştürüp kelimeleri tireyle birleştiriyorum. Örneğin “Kullandığım teknolojiler” başlığının bağlantısı `#kullandigim-teknolojiler` oluyor.',
+    },
+    {
+      type: 'p',
+      text: 'Bir başlığı düzenlerken eski bağlantının çalışmaya devam etmesi için başlığa sabit bir `id` verebiliyorum. Bu son bölümün önceki başlığı “Sırada ne var?” idi. Şimdi başlık değişti, ancak adresi aynı kaldı.',
+    },
+    {
+      type: 'code',
+      lang: 'ts',
+      text: `const section: Block = {
+  type: 'h2',
+  text: 'Başlık değişince bağlantıyı korumak',
+  id: 'sirada-ne-var',
+}`,
+    },
+    {
+      type: 'p',
+      text: 'Böylece daha önce paylaştığım `#sirada-ne-var` bağlantısı yine bu bölüme geliyor. Aynı sekmede blog arşivine dönüldüğünde okumaya devam edilebilsin diye son okunan bölümün adresini de `sessionStorage` içinde saklıyorum.',
     },
   ],
 }

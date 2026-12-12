@@ -2,7 +2,7 @@
 
 [Portfolyo](https://www.ahmetakyapi.com/) · [Projeler](https://www.ahmetakyapi.com/projeler) · [Yazılar](https://www.ahmetakyapi.com/blog) · [RSS](https://www.ahmetakyapi.com/rss.xml)
 
-Web uygulamaları ve oyunlar geliştiriyorum. Bu sitede yaptığım işleri gösteriyor, geliştirirken karşılaştığım sorunları ve aldığım kararları yazıyorum. Bir oyunda zıplama tuşuna biraz erken basınca ne olacağı da New York’taki borsa açılışının İstanbul’da hangi saate denk geldiği de ilgimi çekiyor.
+Geliştirdiğim web uygulamalarını, oyunları ve açık kaynak araçlarını [kişisel sitemde](https://www.ahmetakyapi.com/) paylaşıyorum. Blogda bu projeleri nasıl tasarladığımı ve yazdığımı kaynak kodundan örneklerle anlatıyorum.
 
 ## Öne çıkan projeler
 
@@ -16,7 +16,7 @@ Web uygulamaları ve oyunlar geliştiriyorum. Bu sitede yaptığım işleri gös
     <td width="33%" valign="top">
       <a href="https://www.ahmetakyapi.com/projeler/sek-sek"><img src="public/projects/sek-sek/desktop-light.w640.webp" width="100%" alt="Sek-Sek başlık ekranı"></a>
       <h3><a href="https://www.ahmetakyapi.com/projeler/sek-sek">Sek-Sek</a></h3>
-      105 şehirde geçen bir platform oyunu. Nevşehir’de balona binip Mardin’de damdan dama atlayarak Gezgin’in defterini tamamlıyorsun.
+      Tek başına veya aynı ekranda iki kişi oynanabilen 105 bölümlük bir platform oyunu. Fizik motorunu TypeScript ile yazdım, çizim için Canvas kullandım.
     </td>
     <td width="33%" valign="top">
       <a href="https://www.ahmetakyapi.com/projeler/digynotes"><img src="public/projects/digynotes/desktop-light.w640.webp" width="100%" alt="DigyNotes kişisel arşivi"></a>
@@ -26,9 +26,9 @@ Web uygulamaları ve oyunlar geliştiriyorum. Bu sitede yaptığım işleri gös
   </tr>
 </table>
 
-[**Sek-Sek’te Bir Şehir Nasıl Oyuna Dönüşür?**](https://www.ahmetakyapi.com/blog/sek-sek-sehirleri-oyuna-cevirmek)
+[**Sek-Sek’i Nasıl Geliştirdim?**](https://www.ahmetakyapi.com/blog/sek-sek-sehirleri-oyuna-cevirmek)
 
-Gaziantep’te bir tokmağın gölgesi, Nevşehir’de bir balon sepeti, Mardin’de iki dam arasındaki boşluk. Oyundan görüntülerle, bu üç bölümde oyuncuya ne zaman beklemesi ve ne zaman zıplaması gerektiğini nasıl anlattığımı yazdım.
+İlk bölümün haritasından başlayıp platformların yerleşimini, zıplama mekaniğini ve oyun döngüsünü anlatıyorum. Son bölümde de parkurların geçilebildiğini oyunun fizik motoruyla nasıl test ettiğimi gösteriyorum.
 
 ## Günlük araçlar
 
