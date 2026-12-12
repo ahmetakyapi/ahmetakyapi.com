@@ -167,15 +167,16 @@ export function ShotViewer({ shots }: { shots: ViewerShot[] }) {
     <dialog
       ref={dialogRef}
       className="shot-dialog"
-      aria-label="Ekran görüntüsü"
+      aria-label="Proje görseli"
       aria-describedby={instructionsId}
       onClose={onClose}
       onKeyDown={onKeyDown}
       onClick={closeOnBackdrop}
     >
       <p id={instructionsId} className="sr-only">
-        Artı tuşuyla yakınlaştırın, eksi tuşuyla ekrana sığdırın. Ok tuşlarıyla görüntü değiştirin
-        veya yakınlaştırılmış görüntüyü kaydırın. Escape ile kapatın.
+        Artı tuşuyla yakınlaştır, eksi tuşuyla ekrana sığdır.
+        {shots.length > 1 && ' Sağ ve sol oklarla görsel değiştir.'}
+        {' '}Yakınlaştırdığında oklarla görüntüyü kaydır. Esc ile kapat.
       </p>
       <figure className="shot-figure" aria-labelledby={captionId} onClick={closeOnBackdrop}>
         <div

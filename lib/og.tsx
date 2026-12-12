@@ -174,6 +174,7 @@ export function OgFrame({ eyebrow, title, subtitle, badges = [] }: OgFrameProps)
           style={{
             display: 'flex',
             fontSize: titleSize,
+            textWrap: 'balance',
             fontWeight: 700,
             lineHeight: 1.06,
             letterSpacing: '-0.03em',
@@ -183,7 +184,7 @@ export function OgFrame({ eyebrow, title, subtitle, badges = [] }: OgFrameProps)
           {title}
         </div>
         {subtitle ? (
-          <div style={{ display: 'flex', fontSize: 26, lineHeight: 1.45, color: C.body, marginTop: 24, maxWidth: 920 }}>
+          <div style={{ display: 'flex', fontSize: 26, textWrap: 'pretty', lineHeight: 1.45, color: C.body, marginTop: 24, maxWidth: 920 }}>
             {subtitle}
           </div>
         ) : null}

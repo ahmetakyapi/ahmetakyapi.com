@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { FILTER_PARAM, GROUP_LABELS, LIST_ID, projectMatcher, projectSearchUrl } from '@/components/projects/project-text'
 import { buttonClass } from '@/components/ui/Button'
-import { useArchiveFilters } from '@/components/ui/useArchiveFilters'
+import { focusResult, useArchiveFilters } from '@/components/ui/useArchiveFilters'
 import { PROJECT_GROUPS, type ProjectGroup } from '@/lib/content/types'
 
 type Row = {
@@ -118,7 +118,7 @@ export function ProjectFilter({ rows }: { rows: Row[] }) {
                 reset('', selected)
               } else if (event.key === 'Enter' && visible.length) {
                 event.preventDefault()
-                list.current?.querySelector<HTMLAnchorElement>(FIRST_LINK)?.focus()
+                focusResult(list.current?.querySelector<HTMLAnchorElement>(FIRST_LINK))
               }
             }}
           />
@@ -153,8 +153,8 @@ export function ProjectFilter({ rows }: { rows: Row[] }) {
             <h2 className="text-title font-semibold text-strong">Proje bulunamadı</h2>
             <p>
               {hits.length
-                ? `Diğer kategorilerde aramanızla eşleşen ${hits.length} proje var.`
-                : 'Başka bir proje adı, kategori veya teknoloji deneyin.'}
+                ? `Diğer kategorilerde aramanla eşleşen ${hits.length} proje var.`
+                : 'Başka bir proje adı, kategori veya teknoloji dene.'}
             </p>
             <button type="button" className={buttonClass()} onClick={() => reset(hits.length ? query : '', 0)}>
               {hits.length ? 'Tüm Kategorilerde Ara' : 'Tüm Projeleri Göster'}

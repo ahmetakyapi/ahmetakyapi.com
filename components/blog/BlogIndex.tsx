@@ -38,7 +38,7 @@ export function BlogIndex({ posts }: { posts: readonly BlogPost[] }) {
         </h1>
         <div>
           <p className="page-lead">
-            Bir oyun ne zaman adil hissettirir? Bir fiyat ne zaman eskir? Ürün geliştirirken karşıma çıkan sorular ve koda nasıl yansıdıkları.
+            Bir oyuncu zıplama tuşuna geç basarsa ne kadar süre tanımalı? Borsada “bugün” hangi saatte başlar? Projelerimde karşıma çıkan soruları ve denediğim çözümleri yazıyorum.
           </p>
           <p className="mt-2 flex flex-wrap items-center gap-x-4 text-sm text-muted">
             <span>{posts.length} Yazı</span>

@@ -5,38 +5,38 @@ export const post: BlogPost = {
   tag: 'Gerçek Zamanlı',
   title: 'İlk Sohbet Uygulamamdan Karalama’ya Beş Yıl',
   excerpt:
-    '2021’de yazdığım sohbette mesajın sahibini tarayıcı söylüyordu. Beş yıl sonra Karalama’da tek bir kelimeyi gizli tutmak, sunucuya bakışımı değiştirdi.',
+    '2021’de mesajı kimin yazdığını tarayıcıya soruyordum. Karalama’da aynı sorunun cevabı, bir oyuncunun puan alıp alamayacağını ve mesajını kimin okuyacağını belirliyor.',
   date: '2026-05-16',
   updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Haziran 2021’de React, Express ve Socket.IO ile ilk sohbet uygulamamı yazdım. Bir sekmeye mesaj yazıp ötekinde belirdiğini görünce iş tamam sanmıştım. Yıllar sonra kodu açtığımda gözüme bir satır takıldı. Sunucu her tarayıcıya bağlantı kimliğini gönderiyor, ardından mesajı kimin yazdığını öğrenmek için aynı kimliği tarayıcıdan geri istiyordu.',
+      text: 'Haziran 2021’de ilk sohbet uygulamamı iki sekme açarak denedim. Birine yazdığım mesaj ötekinde belirince iş tamam diye düşündüm. Beş yıl sonra aynı kodu açtığımda gözüme sohbet balonlarının yerini belirleyen bir satır takıldı.',
     },
     {
       type: 'p',
-      text: 'Karalama’yı yazarken benzer bir soruyla tekrar karşılaştım. Bu kez mesajın kime ait olduğunu doğru belirlemek, oyunun puanını da etkiliyordu.',
+      text: 'Kendi yazdıklarım sağda, bana gelenler solda duruyordu. Peki iki sekme, hangi mesajın bana ait olduğunu nereden biliyordu?',
     },
 
-    { type: 'h2', text: 'Sunucu Yalnızca Yankı Yapıyordu' },
+    { type: 'h2', text: 'Sunucu yalnızca yankı yapıyordu' },
     {
       type: 'p',
-      text: 'Eski projede sunucunun sohbetle ilgili kısmı altı satıra sığıyordu.',
+      text: 'Uygulamayı React, Express ve Socket.IO ile yazmıştım. Sunucuda sohbeti yürüten kodun tamamı altı satırdı.',
     },
     {
       type: 'code',
       lang: 'js',
       file: 'server.js',
       text: `io.on("connection", socket => {
-    socket.emit("your id", socket.id);
-    socket.on("send message", body => {
-        io.emit("message", body)
-    })
-})`,
+  socket.emit("your id", socket.id);
+  socket.on("send message", body => {
+    io.emit("message", body);
+  });
+});`,
     },
     {
       type: 'p',
-      text: 'Yeni bağlantıya `socket.id` değerini veriyorum. Sonra o bağlantıdan gelen mesajı olduğu gibi herkese iletiyorum. Sıra tarayıcıdaki `sendMessage` fonksiyonuna gelince işin tuhaflığı ortaya çıkıyor.',
+      text: 'Sunucu her bağlantıya bir kimlik veriyor. Bir mesaj geldiğinde içeriğine dokunmadan, gönderen de dâhil olmak üzere herkese iletiyor. `body` adını verdiğim şeyin içinde ne olduğunu görmek için tarayıcıdaki koda bakmak gerekiyor.',
     },
     {
       type: 'code',
@@ -51,88 +51,81 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Mesaj balonunun sağda mı solda mı görüneceği `id` alanına bağlıydı. Bu alan yanlışsa bir başkasının yazdığı mesaj benim ekranımda kendi mesajım gibi görünebilirdi. Sunucu hangi bağlantıdan mesaj aldığını zaten biliyordu. O bilgiyi yayınladığım mesaja eklemeyi düşünmemiştim.',
+      text: 'Mesajı gönderirken sunucunun bana verdiği kimliği de geri yolluyormuşum. Sunucu hangi bağlantıdan mesaj aldığını zaten biliyordu. Yine de tarayıcının gönderdiği kimliği kullanmışım. Yanlış bir `id` gelseydi başkasının yazdığını kendi ekranımda sağ tarafta görebilirdim.',
     },
 
-    { type: 'h2', text: 'Bir Ay Önce: Firebase' },
+    { type: 'h2', text: 'Bir ay önce, Firebase' },
     {
       type: 'p',
-      text: 'Mayıs 2021’de de React, Tailwind ve Firebase ile küçük bir Twitter kopyası yapmıştım. Tarayıcı doğrudan Firestore’a yazıyor, yeni gönderileri de oradan dinliyordu.',
+      text: 'Bir ay önce yaptığım küçük bir Twitter kopyasında da benzer bir tercih var. Orada React ve Tailwind kullanmış, gönderileri doğrudan tarayıcıdan Firestore’a yazmıştım.',
     },
     {
       type: 'code',
       lang: 'js',
       file: 'src/components/TweetBox.js',
       text: `db.collection('feed').add({
-    displayName: "Ahmet Akyapı",
-    username: "@Ahmetakyapi",
-    content,
-    timestamp: firebase.firestore.FieldValue.serverTimestamp(),
-})`,
+  displayName: "Ahmet Akyapı",
+  username: "@Ahmetakyapi",
+  content,
+  timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+});`,
     },
     {
       type: 'p',
-      text: 'Bu kez adımı ve kullanıcı adımı doğrudan koda yazmışım. Depoda Firestore kurallarına ait bir dosya bulamadım, dolayısıyla o gün kimlerin yazma izni olduğunu bu koda bakarak söyleyemiyorum. Tarih konusunda ise çok daha dikkatli davranmışım.',
+      text: 'Gönderinin tarihini sunucudan almayı akıl etmişim. Yazarın adına gelince, uygulamayı benden başka kimse açmayacakmış gibi kendi adımı ve kullanıcı adımı yazıp bırakmışım.',
     },
     {
-      type: 'quote',
-      text: 'Gönderinin saatini sunucudan almışım. Yazarın adınıysa daha uygulama açılmadan ben doldurmuşum.',
+      type: 'p',
+      text: 'Depoda o gün kullandığım Firestore kurallarını bulamadım. Dolayısıyla kimlerin gönderi yayımlayabildiğini bilmiyorum. Bu formu kim doldurursa doldursun, tarayıcının göndermeye çalıştığı isim belli.',
     },
 
-    { type: 'h2', text: 'Beş Yıl Sonra: Karalama' },
+    { type: 'h2', text: 'Beş yıl sonra, Karalama' },
     {
       type: 'p',
-      text: 'Karalama’da bir kişi çiziyor, diğerleri sohbet kutusuna tahminlerini yazıyor. Her mesajda önce turun hangi aşamada olduğuna, sonra da tahmini yapan kişinin o turda çizim yapıp yapmadığına bakıyorum.',
+      text: 'Karalama’da bir oyuncu kelimeyi çiziyor, diğerleri sohbet kutusuna tahminlerini yazıyor. Diyelim ki cevap “güneş”. Çizen kişi, kelimeyi henüz bulamayan biri ve az önce doğru cevabı veren oyuncu aynı kutuya “güneş” yazarsa üçüne de ayrı davranmam gerekiyor.',
     },
     {
       type: 'code',
       lang: 'ts',
-      file: 'apps/server/src/game/Room.ts',
-      text: `handleGuess(playerId: string, text: string) {
-  if (this.phase !== 'DRAWING') return null;
-  if (playerId === this.currentDrawerId) return null;
-
-  const normalized = normalizeGuess(text);
-  const answer = normalizeGuess(this.currentWord);
-
-  if (normalized === answer) {
-    const score = calculateGuesserScore({ /* ... */ });
-    // ...
-  }
-}`,
+      file: 'apps/server/src/socket/handlers.ts',
+      text: `const msg = room.handleGuess(socket.id, trimmed);`,
     },
     {
       type: 'p',
-      text: 'Sunucu, tahmini gönderen bağlantıyı odadaki oyuncuyla eşleştirip `playerId` değerini bu fonksiyona geçiriyor. Tahmin yapanlar ipucunu ve harf sayısını görebiliyor. Asıl kelimeyi çizene yolluyorum. Tahminle cevabı karşılaştıran ve doğruysa puanı hesaplayan kod sunucuda kalıyor.',
-    },
-
-    { type: 'h2', text: "Firebase'de Aynısı Nasıl Olurdu" },
-    {
-      type: 'p',
-      text: 'Bugün o ilk akışı Firebase ile kursam önce oturum açan kullanıcıyla gönderinin yazarını nasıl eşleştireceğimi düşünürdüm. Karalama için bir adım daha gerekirdi. Tahminleri karşılaştıran ve puanı hesaplayan kodu sunucuda çalıştırır, oyuncuların dinlediği akışa sadece görmeleri gereken sonucu yazardım.',
-    },
-
-    { type: 'h2', text: 'Bugün Hangisini Seçerdim' },
-    {
-      type: 'p',
-      text: 'Seçim yaparken önce bir mesajın izlediği yolu çiziyorum. Kimler görebilir, kimler değiştirebilir ve yayınlanmadan önce hangi kararların verilmesi gerekir?',
+      text: 'İlk sohbetle aradaki farkı en iyi bu satır anlatıyor. `trimmed` oyuncunun yazdığı metin. Yanındaki `socket.id` ise mesajı aldığım bağlantının kimliği. Odadaki oyuncuyu bu kimlikle buluyorum.',
     },
     {
-      type: 'steps',
-      items: [
-        {
-          title: 'Ortak veriyi güncel tutmak',
-          text: 'Bir ekip listesindeki değişiklikleri yetkili kişilere anında göstermek istiyorsam gerçek zamanlı bir veritabanıyla başlardım.',
-        },
-        {
-          title: 'Oyun kurallarını uygulamak',
-          text: 'Karalama’da süre, gizli kelime, çizen oyuncu ve puan hesabı birbirine bağlı. Bu kararları odanın durumunu yöneten aynı sınıfta takip etmek bana daha kolay geliyor.',
-        },
+      type: 'table',
+      head: ['“Güneş” yazan kim?', 'Sunucu ne yapıyor?'],
+      rows: [
+        ['Çizen kişi', 'Tahmini işleme almıyor.'],
+        ['Cevabı ilk kez bulan oyuncu', 'Puanı hesaplıyor. Odaya kimin bildiğini duyuruyor, kelimeyi gizli tutuyor.'],
+        ['Daha önce bilen oyuncu', 'Mesajı yalnızca o turda cevabı bulmuş oyunculara gönderiyor.'],
       ],
     },
     {
       type: 'p',
-      text: 'İlk sohbeti yeniden yazsam tarayıcıdan yalnızca mesaj metnini alırdım. Mesajın yanına kimin gönderdiğini eklemek, sunucunun o altı satırda atladığı işti.',
+      text: 'Bağlantı kimliği bana o anda hangi oyuncunun yazdığını söylüyor. Tarayıcıyı kapatıp yarın geri gelen kişinin aynı kişi olduğunu bu bilgiden çıkaramam. Oyun odasındaki bir tahminle, bir hesaba bağlı kalıcı bir gönderi arasındaki fark da burada.',
+    },
+
+    { type: 'h2', text: 'Firebase’de aynısı nasıl olurdu?' },
+    {
+      type: 'p',
+      text: 'Bugün o gönderi formunu yeniden yazsam, kaydın üzerindeki yazar kimliğini oturum açan kullanıcının kimliğiyle karşılaştırırdım. Bu kontrolü Firestore’un yazma kurallarına eklerdim. Ekranda görünecek adı da kullanıcının profilinden alırdım.',
+    },
+    {
+      type: 'p',
+      text: 'Karalama’da ise doğru cevabı, oyuncuların okuyabildiği bir belgeye yazmak bütün oyunu bozar. Kelimeyi sunucuda tutar, tahminleri orada değerlendirir, ortak akışa yalnızca tur sırasında açıklanabilecek bilgileri yazardım.',
+    },
+
+    { type: 'h2', text: 'Bugün hangisini seçerdim?' },
+    {
+      type: 'p',
+      text: 'Bir ekip listesini birkaç kişinin ekranında güncel tutmak istesem Firestore ile başlardım. Karalama için yine Socket.IO’yu seçerdim. Turun süresini, çizim sırasını ve puanları zaten sunucuda tutuyorum. Bir tahmin geldiğinde onu kimlerin okuyabileceğini de aynı yerde belirlemek işimi kolaylaştırıyor.',
+    },
+    {
+      type: 'p',
+      text: 'İlk sohbet uygulamamı düzeltmek içinse bu kadarına ihtiyacım yok. Tarayıcıdan yalnızca mesajı alıp yanına `socket.id` eklemem yeterli. Beş yıl sonra dönüp dolaşıp aynı altı satıra geldim.',
     },
   ],
 }

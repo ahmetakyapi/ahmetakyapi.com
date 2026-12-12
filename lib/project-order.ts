@@ -12,14 +12,16 @@ import type { Project } from '@/lib/content/types'
  */
 const ORDER = [
   'acilis-zili',
-  'digynotes',
   'sek-sek',
+  'digynotes',
+  'nimbstia',
   'derinay',
   'dev-starter',
   'elevenforge',
   'mimio',
   'onepiece-hub',
   'harfiyen',
+  'ehliyet-kampi',
   'karalama',
   'dungeon-mates',
   'keskealsaydim',

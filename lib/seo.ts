@@ -23,7 +23,7 @@ export const TWITTER = '@ahmetakyapi'
 /** Site adı ve başlık şablonunun soneki (`%s · Ahmet Akyapı`). */
 export const SITE_NAME = AUTHOR
 export const SITE_DESCRIPTION =
-  'Ahmet Akyapı’nın kişisel sitesi. Açılış Zili, DigyNotes ve Sek-Sek’i keşfet. Web uygulamaları, yapay zekâ ve oyun tasarımı üzerine yazıları oku.'
+  'Ahmet Akyapı’nın kişisel sitesi. Açılış Zili, Sek-Sek ve DigyNotes’un hikâyeleri, web uygulamaları ve oyun tasarımı üzerine yazılar.'
 
 /*
  * Metadata TABANLARI. Next metadata'yı üst anahtar bazında sığ birleştirir:
@@ -102,7 +102,7 @@ export function personJsonLd() {
     jobTitle: JOB_TITLE,
     description: SITE_DESCRIPTION,
     email: `mailto:${EMAIL}`,
-    knowsAbout: ['React', 'Next.js', 'TypeScript', 'Angular', 'PostgreSQL', 'Tailwind CSS', 'Claude API', 'Yapay Zeka'],
+    knowsAbout: ['React', 'Next.js', 'TypeScript', 'Angular', 'PostgreSQL', 'Tailwind CSS', 'Claude API', 'Yapay Zekâ'],
     sameAs: SOCIAL_LINKS.map((link) => link.href),
   }
 }

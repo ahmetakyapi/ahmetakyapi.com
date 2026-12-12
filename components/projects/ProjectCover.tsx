@@ -22,7 +22,7 @@ import { cx } from '@/lib/utils'
  *
  * İki durum, envantere göre (lib/content/project-shots.ts):
  *  · ekran görüntüsü var: masaüstü görünümü, çekim oranında, temaya göre
- *  · görsel yok (ahmetakyapi.com): adın kendisinden tipografik kapak.
+ *  · görsel yok: adın kendisinden tipografik kapak.
  *    Uydurma bir ekran çizilmez.
  */
 type ProjectCoverProps = {
@@ -76,7 +76,7 @@ export function ProjectCover({
         >
           <ThemedImage
             {...shot}
-            alt={alt ?? `${project.title} ana ekranı`}
+            alt={alt ?? `${project.title} proje görseli`}
             sizes={sizes}
             priority={priority}
             theme={theme}

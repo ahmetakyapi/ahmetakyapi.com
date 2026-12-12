@@ -16,6 +16,13 @@ function subscribe(refresh: () => void) {
   }
 }
 
+// İlk Enter odağı taşır. İkincisi bağlantıyı açtığında önceki sayfanın
+// kaydırma animasyonu yeni sayfaya taşınmasın.
+export function focusResult(link?: HTMLAnchorElement | null) {
+  link?.focus({ preventScroll: true })
+  link?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+}
+
 function key(label: string) {
   return foldTr(label.trim()).replace(/\s+/g, '-')
 }

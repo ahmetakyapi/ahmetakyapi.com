@@ -3,45 +3,45 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'typescript-ile-daha-iyi-react-bilesenleri',
   tag: 'TypeScript',
-  title: 'Bu Blogu Neden TypeScript Dosyalarına Yazıyorum?',
+  title: 'Blog Yazılarım Neden TypeScript’te?',
   excerpt:
-    'Bir tabloda satırları unutursam TypeScript beni uyarıyor. Peki okuma süresi yanlışsa? Blogun içerik yapısını iki gerçek hata üzerinden anlatıyorum.',
+    '287 kelimelik bir yazının başında “11 dakika” yazıyordu. TypeScript, tablodaki tek bir eksik alanı bile bulurken bu hatayı nasıl atladı?',
   date: '2026-08-14',
   updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Şu an okuduğun paragraf bir TypeScript dosyasında, `type` alanı “lead” olan bir nesnenin içinde duruyor. Bir sonraki paragraf da aynı dizinin ikinci elemanı. Evet, bazen yazı yazarken cümleden çok virgülle ve süslü parantezle uğraşıyorum.',
+      text: 'Bu paragrafı bir TypeScript dosyasına yazıyorum. Sonuna nokta koyunca işim bitmiyor. Tırnağı kapatıp virgülü koyacağım, ardından bir sonraki paragraf için yeni bir nesne açacağım.',
     },
     {
       type: 'p',
-      text: 'Karşılığında editör, yazıya tablo eklediğimde hangi alanları dolduracağımı söylüyor. Yeni bir içerik türü ekleyip onu sayfada gösterecek kodu unutursam da derleme sırasında haberim oluyor.',
+      text: 'Birkaç cümle yazacaksam Markdown’ın rahatlığını özlüyorum. Ama bir kartın eski ve yeni görünümünü anlatırken iki paragrafın arasına bir karşılaştırma koymak, biraz aşağıya da bir tablo eklemek istiyorum. İşte o zaman bu zahmete değiyor.',
     },
 
-    { type: 'h2', text: 'Bir Yazı Nasıl Duruyor' },
+    { type: 'h2', text: 'Bir yazı nasıl duruyor?' },
     {
       type: 'p',
-      text: 'Dosyanın başına adresi, etiketi, başlığı, özeti ve yayın tarihini yazıyorum. Ardından `content` dizisi geliyor. Sayfa o dizideki blokları sırayla çiziyor. İçindekiler listesi de aynı dizideki başlıklardan çıkıyor. Örneğin iki değeri yan yana göstermek için kullandığım blok şöyle görünüyor.',
+      text: 'Dosyaya önce yazının adını, özetini ve yayın tarihini giriyorum. Altındaki `content` dizisinde paragraflar, ara başlıklar ve örnekler sırayla yer alıyor. Mesela sitenin koyu temasını anlattığım yazıda bir kartın renk tanımını nasıl kısalttığımı şöyle gösterdim.',
     },
     {
       type: 'code',
       lang: 'ts',
-      text: `{
+      text: `const card: Block = {
   type: 'compare',
-  label: 'İlk Yükleme',
-  before: { label: 'framer-motion ile', value: '181 KB' },
-  after: { label: 'CSS ile', value: '104 KB' },
+  label: 'Kartın zemin rengi',
+  before: { label: 'Önce', value: 'bg-white dark:bg-[#0c0e17]' },
+  after: { label: 'Sonra', value: 'bg-surface' },
 }`,
     },
     {
       type: 'p',
-      text: 'Buradaki sayılar eski bir karşılaştırmadan. Yazıya eklerken yalnızca iki etiketi ve değerlerini girmişim. Dar ekranda alt alta mı duracaklar, renkleri nasıl olacak, bunlara tek bir React bileşeninde karar veriyorum. Aynı düzeni Markdown içinde kurmak için her defasında HTML yazmak veya ek bir söz dizimi tanımlamak istemedim.',
+      text: 'İki satırın yan yana mı, alt alta mı görüneceğine tek bir React bileşeninde karar veriyorum. Böylece Sek-Sek’te zıplamak için oyuncuya ne kadar zaman tanıdığımı anlatırken de aynı düzeni kullanabiliyorum. Yalnızca etiketleri ve sayıları değiştiriyorum.',
     },
 
-    { type: 'h2', text: 'Tipi Ortak Alan Söylüyor' },
+    { type: 'h2', text: 'Tipi ortak alan söylüyor' },
     {
       type: 'p',
-      text: 'Bütün blokları aynı arayüzle tanımlamayı denesem muhtemelen şöyle bir şey yazardım.',
+      text: 'Bir paragraf için bana metin yeter. Tabloda ise sütun adlarına ve satırlara ihtiyacım var. Bütün alanları tek bir yerde topladığımı düşünelim.',
     },
     {
       type: 'code',
@@ -52,66 +52,67 @@ export const post: BlogPost = {
   items?: string[]
   head?: string[]
   rows?: string[][]
-}`,
+}
+
+const table: Block = { type: 'table' }`,
     },
     {
       type: 'p',
-      text: 'Bu tanımla sadece `type` alanını doldurarak boş bir tablo oluşturabiliyorum. Tabloyu çizen bileşen de satırların gerçekten var olup olmadığını kontrol etmek zorunda kalıyor. Her blok türünü ayrı tanımlayıp ortak `type` alanıyla birbirinden ayırdım. TypeScript’te buna “discriminated union” deniyor. Tanımın kısaltılmış hâli şöyle.',
+      text: 'Son satırda sütun adları da satırlar da eksik. Yine de TypeScript’in bu koda itirazı yok. İki alanın yanına da soru işareti koyup “Bunları yazmasam da olur” diyen benim.',
+    },
+    {
+      type: 'p',
+      text: 'Gerçek dosyada her bloğu ayrı ayrı tanımladım. Hepsinde ortak bir alan var. Hangi tanımın geçerli olduğunu `type` değerinden anlıyorum. TypeScript’te buna “discriminated union” deniyor. Örneği kısa tutmak için burada üç türü bıraktım.',
     },
     {
       type: 'code',
       lang: 'ts',
       file: 'lib/content/types.ts',
       text: `export type Block =
-  | { type: 'lead';    text: string }
-  | { type: 'p';       text: string }
-  | { type: 'h2';      text: string }
-  | { type: 'code';    lang: string; text: string; file?: string }
-  | { type: 'ul';      items: string[] }
-  | { type: 'table';   head: string[]; rows: string[][] }
-  | { type: 'stats';   label?: string; items: { value: string; note: string }[] }
-  | { type: 'compare'; before: { label: string; value: string }; after: { label: string; value: string } }
-  | { type: 'steps';   items: { title: string; text: string }[] }
-  // ... callout, quote, ol, h3`,
+  | { type: 'p'; text: string }
+  | { type: 'ul'; items: string[] }
+  | { type: 'table'; head: string[]; rows: string[][] }`,
     },
     {
       type: 'p',
-      text: '`switch` içinde `case "table"` dalına geldiğim anda TypeScript artık bir tabloyla uğraştığımı biliyor. `block.rows` ve `block.head` doğrudan kullanılabiliyor. Aynı yerde `block.text` okumaya kalkarsam editör uyarıyor.',
+      text: 'Şimdi `type` alanına `table` yazdığım anda editör `head` ve `rows` alanlarını da istiyor. Tabloyu sayfaya yerleştiren kodda da işim kolaylaşıyor. `case "table"` içinde `block.rows` değerini doğrudan okuyabiliyorum. Yanlışlıkla `block.text` yazarsam editör o satırı işaretliyor.',
     },
 
-    { type: 'h3', text: 'Unuttuğunu Derleyici Söylesin' },
+    { type: 'h3', text: 'Unuttuğunu derleyici söylesin' },
     {
       type: 'p',
-      text: 'Başta `switch` sonunda tanımadığım bir blok gelirse `null` döndürüyordum. Yeni türler eklerken bunun nasıl bir sorun çıkaracağını fark ettim. Örneğin karşılaştırma bloğunun tipini tanımlayıp sayfada göstermeyi unutsam yazımda iki paragrafın arasından koca bir bölüm eksilecekti.',
+      text: 'Başlangıçta `switch` içinde tanımadığım bir blokla karşılaşınca `null` döndürüyordum. Diyelim ki yeni bir video bloğu ekledim ama sayfada göstermeyi unuttum. O hâliyle kod çalışacak, yazı yayımlanacak, okur da “Aşağıdaki videoya bak” cümlesinin altında bir sonraki paragrafı bulacaktı.',
+    },
+    {
+      type: 'p',
+      text: 'Bu yüzden yazı gövdesini oluşturan bileşende `assertNever` kullanıyorum. Aynı kontrolü yukarıdaki üç blokla denemek için her birini kısa bir metne çevirelim.',
     },
     {
       type: 'code',
-      lang: 'tsx',
-      file: 'components/blog/PostBody.tsx',
+      lang: 'ts',
       text: `function assertNever(value: never): never {
-  throw new Error(\`Bilinmeyen blok: \${JSON.stringify(value)}\`)
+  throw new Error(\`Bilinmeyen blok tipi: \${JSON.stringify(value)}\`)
 }
 
-switch (block.type) {
-  case 'p':      /* ... */
-  case 'table':  /* ... */
-  // ... diğer durumlar
-  default:
-    /* Yeni bir Block türü eklenip burada ele alınmazsa TypeScript
-       bu satırda hata verir; blok sessizce kaybolmasın. */
-    return assertNever(block)
+function summary(block: Block): string {
+  switch (block.type) {
+    case 'p':     return block.text
+    case 'ul':    return block.items.join(', ')
+    case 'table': return block.head.join(' | ')
+    default:      return assertNever(block)
+  }
 }`,
     },
     {
       type: 'callout',
       variant: 'tip',
-      text: 'Bütün durumlar ele alındıysa `default` dalına ulaşabilecek bir tip kalmıyor. Tek bir dalı eksik bıraktığımda ise `block` hâlâ o tipte olabiliyor. `assertNever` sadece `never` kabul ettiği için derleyici tam bu satırda itiraz ediyor.',
+      text: 'Bu üç ihtimali de ele aldığım için `default` dalına ulaşabilecek bir değer kalmıyor. TypeScript o noktada `block` için `never` tipini çıkarıyor. Örnekteki `case "table"` satırını silersen tablo da o dala ulaşabiliyor. Derleyici bu kez `assertNever(block)` satırında hata veriyor.',
     },
 
-    { type: 'h2', text: 'Veriyi Tipe Çevirmek' },
+    { type: 'h2', text: 'Veriyi tipe çevirmek' },
     {
       type: 'p',
-      text: 'Üst menüde de veriden yararlanıyorum. `as const` sayesinde TypeScript, aşağıdaki listedeki adreslerin her birini kendi yazıldığı biçimde hatırlıyor.',
+      text: 'Sitenin üst menüsünde bir adresi değiştirince komut paletinin de güncel kalmasını istiyorum. Menüdeki adresleri bir kez yazdım. Paletin hangi adreslere simge ataması gerektiğini o listeden çıkarıyorum.',
     },
     {
       type: 'code',
@@ -121,41 +122,49 @@ switch (block.type) {
   { href: '/', label: 'Ana Sayfa', shortcut: 'G H' },
   { href: '/projeler', label: 'Projeler', shortcut: 'G P' },
   { href: '/blog', label: 'Blog', shortcut: 'G B' },
-] as const
+] as const`,
+    },
+    {
+      type: 'p',
+      text: 'Buradaki `as const` sayesinde TypeScript her adresi yazıldığı hâliyle koruyor. `(typeof NAV_ITEMS)[number]` dizideki herhangi bir öğenin tipini veriyor. Sonuna `["href"]` ekleyince elimde yalnızca üç olasılık kalıyor.',
+    },
+    {
+      type: 'code',
+      lang: 'ts',
+      text: `type Address = (typeof NAV_ITEMS)[number]['href']
+// '/' | '/projeler' | '/blog'`,
+    },
+    {
+      type: 'p',
+      text: 'Komut paletinde her adresin simgesini ve kimliğini bir `Record` içinde tutuyorum. Anahtar olarak bu üç adresi kullanıyorum. Menüye dördüncü bir adres eklersem TypeScript palette hangi kaydın eksik olduğunu da gösteriyor.',
+    },
 
-export type NavItem = (typeof NAV_ITEMS)[number]`,
+    { type: 'h2', text: 'Tip sisteminin yakalayamadığı şey' },
+    {
+      type: 'p',
+      text: 'Eskiden proje kartlarında küçük çizimler vardı. İlk kartta bir not listesi, ikincisinde bir çubuk grafik gösteriyordum. Projelerin sırasını değiştirince not listesi ilk kartta kaldı. Hangi çizimin hangi projeye ait olduğunu proje bilgilerinin arasına ekledim.',
     },
     {
       type: 'p',
-      text: '`NavItem` dizinin herhangi bir öğesinin tipini veriyor. `NavItem["href"]` ise yalnızca `/`, `/projeler` veya `/blog` olabiliyor. Komut paletindeki simgeleri bu adreslere göre eşleştirdim. Menüye yeni bir adres ekleyip simgesini unutursam TypeScript eksik anahtarı gösteriyor.',
-    },
-
-    { type: 'h2', text: 'Tip Sisteminin Yakalayamadığı Şey' },
-    {
-      type: 'p',
-      text: 'Proje kartlarında bir dönem küçük çizimler vardı. İlk kartta bir not listesi, ikincisinde çubuk grafik gösteriyordum. Projelerin sırasını değiştirince çizimler eski yerlerinde kaldı. Her projeye hangi çizimi kullanacağını söyleyen bir alan ekleyerek sorunu çözdüm.',
-    },
-    {
-      type: 'p',
-      text: 'Sonra bu çizimlerin yerine gerçek ekran görüntüleri koydum. Çizimin adını tutan alan ise proje tipinde öylece kaldı. Yeni proje eklediğimde hâlâ bu alanı dolduruyordum.',
+      text: 'Bir süre sonra çizimlerin yerine ekran görüntüleri koydum. Çizim adını tuttuğum alanı proje tanımından çıkarmayı ise unutmuşum.',
     },
     {
       type: 'quote',
-      text: 'Derleyici eksik bıraktığım her çizim adını buluyordu. O adı artık hiçbir yerde kullanmadığımı fark eden ben oldum.',
+      text: 'Sayfada tek bir çizim kalmamıştı. Proje eklemek için hâlâ bir çizim adı yazmam gerekiyordu.',
     },
     {
       type: 'p',
-      text: 'Okuma süresinde de benzer bir hata vardı. Kısa bir yazının üstünde “11 dakika” yazıyordu. Bu değer `string` tipine gayet uygundu. Metni kısalttığımda süreyi güncellemeyi unutmuştum. Sonunda o alanı silip okuma süresini içeriğin kendisinden hesapladım.',
+      text: 'Benzer bir durum yazıların okuma süresinde de başıma geldi. Bir yazıyı kısaltmıştım. Geriye 287 kelime kalmıştı ama başında hâlâ “11 dakika” yazıyordu. Süreyi `string` olarak tanımlamıştım. “11 dakika” da gayet geçerli bir metindi.',
     },
 
-    { type: 'h2', text: 'Nerede Duruyorum' },
+    { type: 'h2', text: 'Nerede duruyorum?' },
     {
       type: 'p',
-      text: 'Yalnızca birkaç paragraf yazacağım zaman Markdown’ın rahatlığını özlüyorum. Ama araya bir tablo veya karşılaştırma eklediğim anda bu düzenin bana ne kazandırdığını hatırlıyorum.',
+      text: 'Artık yazının uzunluğunu hesaplarken bir dakika için 180 kelimeyi esas alıyorum. Kod örneklerinde ise her 22 satıra bir dakika ayırıyorum. Sonuç hâlâ bir tahmin ama yazıyı kısalttığımda süre de ona göre değişiyor.',
     },
     {
       type: 'p',
-      text: 'Bugün yeni bir alan eklemeden önce iki şeye bakıyorum. Bu bilgiyi hangi bileşen okuyacak? Zaten elimdeki veriden hesaplayabilir miyim? Okuma süresini elle yazmaktan ikinci soru sayesinde kurtuldum.',
+      text: 'Yazı başlığını seçmek, giriş cümlesini beğenmeyip bir daha yazmak bana kalıyor. Girişten üç satır sildiğimde okuma süresini düzeltmeyi artık siteye bırakabiliyorum.',
     },
   ],
 }

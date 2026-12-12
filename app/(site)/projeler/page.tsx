@@ -15,7 +15,7 @@ import './projects.css'
 export const metadata: Metadata = {
   title: 'Projeler',
   description:
-    'Açılış Zili, DigyNotes ve Sek-Sek dâhil geliştirdiğim uygulamaları ve oyunları incele. Projelerin ekran görüntülerini, kaynak kodlarını ve hikâyelerini keşfet.',
+    'Açılış Zili, Sek-Sek, DigyNotes ve Nimbstia dâhil geliştirdiğim uygulamalar ve oyunlar. Projelerin görselleri, teknik ayrıntıları ve ilgili yazılar.',
   alternates: { ...ALTERNATES_BASE, canonical: '/projeler' },
   openGraph: {
     ...OPEN_GRAPH_BASE,
@@ -65,7 +65,7 @@ export default function ProjectsPage() {
             </span>
           </h1>
           <p className="page-lead">
-            Geliştirdiğim uygulamalar, oyunlar ve araçlar. Her projeyi deneyebilir, ekranlarını inceleyebilir ve kaynak koduna göz atabilirsin.
+            Burada geliştirdiğim uygulamaları ve oyunları bir araya getirdim. Her projenin sayfasında nasıl çalıştığını ve hangi teknolojileri kullandığımı anlatıyorum.
           </p>
         </header>
 

@@ -2,7 +2,7 @@
 
 [Portfolyo](https://www.ahmetakyapi.com/) · [Projeler](https://www.ahmetakyapi.com/projeler) · [Yazılar](https://www.ahmetakyapi.com/blog) · [RSS](https://www.ahmetakyapi.com/rss.xml)
 
-Kendi ürünlerimi geliştirirken aldığım kararları burada anlatıyorum. Bir borsa takviminde günün hangi saatte başladığı, bir oyunda zıplama tuşunun ne kadar erken kabul edildiği gibi küçük ayrıntılarla ilgileniyorum.
+Web uygulamaları ve oyunlar geliştiriyorum. Bu sitede yaptığım işleri gösteriyor, geliştirirken karşılaştığım sorunları ve aldığım kararları yazıyorum. Bir oyunda zıplama tuşuna biraz erken basınca ne olacağı da New York’taki borsa açılışının İstanbul’da hangi saate denk geldiği de ilgimi çekiyor.
 
 ## Öne çıkan projeler
 
@@ -14,21 +14,26 @@ Kendi ürünlerimi geliştirirken aldığım kararları burada anlatıyorum. Bir
       ABD piyasalarını Türkiye saatiyle takip etmek için bilanço takvimi, şirket sayfaları ve günlük bülten.
     </td>
     <td width="33%" valign="top">
+      <a href="https://www.ahmetakyapi.com/projeler/sek-sek"><img src="public/projects/sek-sek/desktop-light.w640.webp" width="100%" alt="Sek-Sek başlık ekranı"></a>
+      <h3><a href="https://www.ahmetakyapi.com/projeler/sek-sek">Sek-Sek</a></h3>
+      105 şehirde geçen bir platform oyunu. Nevşehir’de balona binip Mardin’de damdan dama atlayarak Gezgin’in defterini tamamlıyorsun.
+    </td>
+    <td width="33%" valign="top">
       <a href="https://www.ahmetakyapi.com/projeler/digynotes"><img src="public/projects/digynotes/desktop-light.w640.webp" width="100%" alt="DigyNotes kişisel arşivi"></a>
       <h3><a href="https://www.ahmetakyapi.com/projeler/digynotes">DigyNotes</a></h3>
       Filmlerden, kitaplardan, oyunlardan ve yolculuklardan aklında kalanları saklayabileceğin kişisel bir defter.
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://www.ahmetakyapi.com/projeler/sek-sek"><img src="public/projects/sek-sek/desktop-light.w640.webp" width="100%" alt="Sek-Sek başlık ekranı"></a>
-      <h3><a href="https://www.ahmetakyapi.com/projeler/sek-sek">Sek-Sek</a></h3>
-      İstanbul’dan Semerkant’a 105 şehirde geçen bir platform oyunu. Gezgin’in yol defterinde 315 hatıraya yer var.
     </td>
   </tr>
 </table>
 
 [**Sek-Sek’te Bir Şehir Nasıl Oyuna Dönüşür?**](https://www.ahmetakyapi.com/blog/sek-sek-sehirleri-oyuna-cevirmek)
 
-Gaziantep’te bakırcı tokmağı inmeden önce neden titriyor? Nevşehir’de aynı yerde beklemek seni bazen gökyüzüne, bazen yerin altına nasıl götürüyor? Oyunun içinden görüntülerle bölüm tasarımı ve hareket üzerine bir yazı.
+Gaziantep’te bir tokmağın gölgesi, Nevşehir’de bir balon sepeti, Mardin’de iki dam arasındaki boşluk. Oyundan görüntülerle, bu üç bölümde oyuncuya ne zaman beklemesi ve ne zaman zıplaması gerektiğini nasıl anlattığımı yazdım.
+
+## Günlük araçlar
+
+- [Nimbstia](https://www.ahmetakyapi.com/projeler/nimbstia) ile Mac’te pano geçmişinde arama yapabilir, ekran kaydı alabilir ve uygulama pencerelerini klavye kısayollarıyla düzenleyebilirsin.
+- [Ehliyet Kampı](https://www.ahmetakyapi.com/projeler/ehliyet-kampi) ile çıkmış sorulardan oluşan denemeleri çözebilir, yanlış yaptığın konulara tekrar çalışabilirsin.
 
 ## Siteyi gezmek
 
@@ -57,9 +62,9 @@ npm run dev
 | Ekran görüntüleri ve gerçek ölçüleri | `public/projects/`, `lib/content/project-shots.ts` |
 | Sosyal paylaşım kartlarının kapakları | `assets/project-og/` |
 
-Bir projeyi öne çıkarmak için proje kaydını, sırasını ve ana sayfa özetini birlikte güncelle. Bir yazıdaki `project` alanı ilgili projenin adres adını, projedeki `postSlug` ise önerilen yazının adres adını taşır. Yazılar tarihe göre sıralanır. Ana sayfa, blog ve RSS aynı sırayı kullanır.
+Bir projeyi öne çıkarmak için proje kaydını, sırasını ve ana sayfa özetini birlikte güncelle. Bir yazıyı projeye bağlamak için `project` alanına projenin `slug` değerini yaz. Proje sayfasında önereceğin yazıyı `postSlug` ile seçebilirsin. Yazılar tarihe göre sıralanır. Ana sayfa, blog ve RSS aynı sırayı kullanır.
 
-Görselleri özgün en boy oranında sakla. Yatay telefon görüntüsü de desteklenir. Bir ekranı yenilediğinde envanterdeki ölçüleri ve gerekiyorsa paylaşım kapağını güncelle. Ardından `npm run shots` ile küçük WebP dosyalarını üret.
+Görselleri özgün en boy oranında sakla. Galeride ikinci masaüstü görünümünün yanına bir telefon ekranı (dikey veya yatay) ya da üçüncü bir masaüstü görüntüsü ekleyebilirsin. Bir ekranı yenilediğinde envanterdeki ölçüleri ve gerekiyorsa paylaşım kapağını güncelle. Ardından `npm run shots` ile küçük WebP dosyalarını üret.
 
 ### Yayın öncesi kontroller
 

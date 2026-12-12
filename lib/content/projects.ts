@@ -7,9 +7,9 @@ export const projects: Project[] = [
     slug: 'acilis-zili',
     group: 'platform',
     description:
-      'ABD borsalarını Türkiye saatiyle izlemek isteyenler için hazırladığım Türkçe piyasa rehberi. Bir şirketin sayfasında fiyat hareketlerini, son bilançosunu ve yaklaşan açıklamaları yan yana görebilirsin. Takip listene eklediğin şirketlerin bilanço tarihleri kişisel takvimine de yansır.',
+      'ABD borsalarını Türkiye saatiyle izlemek isteyenler için hazırladığım Türkçe piyasa rehberi. Şirket sayfasında fiyat grafiğini, son bilançoyu ve yaklaşan açıklamaları bir arada görebilirsin. Takip listene eklediğin şirketlerin bilanço tarihleri kişisel takvimine de yansır.',
     detail:
-      'New York’ta seans hep aynı saatte başlar. Türkiye’deyse açılış saati yıl içinde değişir. Bu yüzden tatilleri, erken kapanışları ve yaz saati geçişlerini New York takvimine göre hesaplayıp İstanbul saatine çeviriyorum. Her verinin yanında kaynağını ve ne zaman güncellendiğini gösteriyorum.',
+      'New York’ta seans hep aynı saatte başlar. Türkiye’deyse açılış saati yıl içinde değişir. Bu yüzden tatilleri, erken kapanışları ve yaz saati geçişlerini New York takvimine göre hesaplayıp İstanbul saatine çeviriyorum. Fiyatların hangi kaynaktan geldiğini ve ne zaman güncellendiğini de gösteriyorum.',
     tags: ['Next.js 16', 'React 19', 'Tailwind v4', 'Drizzle', 'Neon', 'next-auth v5'],
     link: 'https://aciliszili.com',
     explore: [
@@ -35,9 +35,9 @@ export const projects: Project[] = [
     slug: 'sek-sek',
     group: 'oyun',
     description:
-      'Gezgin’in yarım kalan defterini tamamlamak için 105 şehri dolaştığın bir platform oyunu. Nevşehir’de bir balonun sepetine biniyor, Mardin’de damdan dama atlıyor, Gaziantep’te bakırcı tokmaklarının arasından geçiyorsun. Türkiye’nin 81 ilinden sonra Avrupa, Amerika ve Asya defterlerinde 24 şehir daha var.',
+      'Gezgin’in yarım kalan defterini tamamlamak için 105 şehri dolaştığın bir platform oyunu. Nevşehir’de bir balonun sepetine biniyor, Mardin’de damdan dama atlıyor, Gaziantep’te bakırcı tokmaklarının arasından geçiyorsun. Türkiye’nin 81 ilinin yanı sıra Avrupa, Amerika ve Asya defterlerinde 24 şehir daha var.',
     detail:
-      'Her şehirde bulduğun üç hatıra, o yere özgü birer bilgi kartı açıyor. İstersen sokaklarda oyalanıp şehir sakinleriyle konuşabilir, istersen bir arkadaşınla aynı ekranda yarışabilirsin. Oyunun fizik motorunu TypeScript ile yazdım. El boyaması görünümlü manzaraların üzerine karakterleri ve hareketli parçaları Canvas ile çiziyorum.',
+      'Her şehirde üç hatıra gizli. Bulduğun her hatıra o şehirle ilgili bir bilgi kartı açıyor. Hikâye Gezisi’nde şehir sakinleriyle sohbet edebilir, Düello’da ise bir arkadaşınla bölünmüş ekranda yarışabilirsin. Oyunun fizik motorunu TypeScript ile yazdım. Karakterleri ve hareketli nesneleri her şehre özgü bir manzaranın üzerine Canvas ile çiziyorum.',
     tags: ['TypeScript', 'Canvas', 'Next.js 16', 'React 19', 'Capacitor', 'Drizzle', 'Neon', 'Vitest'],
     link: 'https://sek-sek.vercel.app',
     github: 'https://github.com/ahmetakyapi/sek-sek',
@@ -53,14 +53,54 @@ export const projects: Project[] = [
     ],
   },
   {
-    category: 'Klinik SaaS',
+    category: 'macOS Aracı',
+    title: 'Nimbstia',
+    slug: 'nimbstia',
+    group: 'arac',
+    description:
+      'Mac’te pano geçmişine, ekran kayıtlarına ve pencere düzenlerine kısayollarla ulaşmak için geliştirdiğim araç seti. Bir saat önce kopyaladığın kodu bulabilir, son iki pencereyi yan yana getirebilir ya da üzerinde çalıştığın projeyi doğrudan editörde açabilirsin.',
+    detail:
+      'Bir hatayı tarif ederken ekranın ilgili kısmını seçip okla işaretliyorum. Görüntüde bir isim varsa onu da bulanıklaştırıyorum. Nimbstia’da bunların hepsini görüntüyü kaydetmeden yapabiliyorum. Hammerspoon üzerinde çalışan panelleri Lua ve JavaScript ile yazdım. Pano geçmişi Mac’te saklanıyor.',
+    tags: ['macOS', 'Hammerspoon', 'Lua', 'JavaScript', 'HTML', 'CSS'],
+    link: 'https://github.com/ahmetakyapi/Nimbstia',
+    github: 'https://github.com/ahmetakyapi/Nimbstia',
+    explore: [
+      { title: 'Türkçe Kullanım Kılavuzu', path: '/ahmetakyapi/Nimbstia/blob/main/README.tr.md' },
+      { title: 'Klavye Kısayolları', path: '#all-shortcuts' },
+    ],
+    accent: '#2563eb',
+    badge: 'GitHub',
+    featured: false,
+  },
+  {
+    category: 'Eğitim',
+    title: 'Ehliyet Kampı',
+    slug: 'ehliyet-kampi',
+    group: 'arac',
+    description:
+      'Ehliyet sınavına önceki yıllarda çıkmış sorularla hazırlanabileceğin bir uygulama. Deneme sınavında 50 soru için 45 dakikan var. Kısa bir molada pratik yapmak istersen rastgele seçilen 20 soruyla başlayabilirsin.',
+    detail:
+      'Deneme sınavında cevaplar süre bitince ya da sınavı tamamlayınca açılıyor. Pratik yaparken ise her cevabın ardından açıklamayı hemen okuyabiliyorsun. Yanlış yaptığın sorular ayrı bir listede birikiyor. Böylece bir sonraki çalışmaya nereden başlayacağını görebiliyorsun.',
+    tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind v4', 'Neon'],
+    link: 'https://ehliyet-kampi.vercel.app',
+    explore: [
+      { title: 'Deneme Sınavları', path: '/deneme' },
+      { title: 'Konu Özetleri', path: '/konular' },
+      { title: 'Rastgele Sorular', path: '/rastgele' },
+    ],
+    accent: '#214dba',
+    badge: 'Canlı',
+    featured: false,
+  },
+  {
+    category: 'Klinik Yazılım',
     title: 'Mimio',
     slug: 'mimio',
     group: 'platform',
     description:
       'Ergoterapistlerin haftalık programlarını hazırlayıp seansları kaydedebildikleri bir çalışma alanı. Terapist, danışanın dosyasından yedi oyundan birini açabiliyor. Oyun sonuçları aynı dosyada biriktiği için bir sonraki görüşmede önceki seanslara dönmek kolaylaşıyor.',
     detail:
-      'Seans notlarını iki biçimde tutmak mümkün. Terapist isterse serbestçe yazıyor, isterse gözlemlerini, değerlendirmesini ve bir sonraki adımı SOAP formatında ayrı ayrı kaydediyor. İlerleme raporunda oyun sonuçlarıyla bu notları birlikte inceleyebiliyor.',
+      'Terapist seans notlarını serbestçe yazabiliyor ya da danışanın anlattıklarını, kendi gözlemlerini, değerlendirmesini ve planını SOAP formatında ayrı ayrı kaydedebiliyor. O gün oynanan oyunun sonucu da seans notuna bağlanıyor. Böylece terapist bir puanı yorumlarken o seansta neler olduğunu da hatırlayabiliyor.',
     tags: ['Next.js 15', 'TypeScript', 'Tailwind v4', 'Neon', 'Framer Motion'],
     link: 'https://mimios.vercel.app',
     explore: [
@@ -75,14 +115,14 @@ export const projects: Project[] = [
     postSlug: 'bilmedigim-meslege-arac-yazmak',
   },
   {
-    category: 'Fan Platformu',
+    category: 'Anime Rehberi',
     title: 'One Piece Hub',
     slug: 'onepiece-hub',
     group: 'platform',
     description:
-      'One Piece izlerken hikâyenin ilerisini öğrenmeden başvurabileceğin Türkçe bir rehber. İzlediğin bölümü işaretlediğinde karakterler, karşılaşmalar ve ilişkiler kaldığın yere göre görünür. Ana hikâyeyi takip etmek istersen ek bölümleri atlayabilirsin.',
+      'One Piece bölümlerini takip edebileceğin, karakterlere ve hikâyedeki önemli olaylara göz atabileceğin Türkçe bir rehber. Hikâyenin hangi kısmında olduğunu seçerek ileride yaşanacak olayların bir bölümünü gizleyebilirsin.',
     detail:
-      'Bir karakterin ileride kiminle karşılaşacağını bilmek bile bazen bütün sürprizi kaçırır. Bu yüzden ilerideki olaylara ait kartları bulanıklaştırdım. Merak ettiğin bir kartı açtığında geri kalanlar kapalı kalıyor.',
+      'Bazen bir karşılaşmanın başlığı bile sürprizi kaçırmaya yetiyor. Bu yüzden henüz izlemediğin kısımlara ait bilgileri korumalı kartlarda bulanık gösteriyorum. Merak ettiğin kartı tek başına açabiliyorsun.',
     tags: ['Next.js 14', 'TypeScript', 'Drizzle', 'Neon', 'JWT'],
     link: 'https://onepiece-hub.vercel.app',
     explore: [
@@ -102,7 +142,7 @@ export const projects: Project[] = [
     slug: 'harfiyen',
     group: 'oyun',
     description:
-      'Her sabah saat 09.00’da üç yeni Türkçe kare bulmaca yayımlayan bir kelime oyunu. Altıya altı küçük bir kareyle başlayabilir, kahve molasında orta boy bulmacayı çözebilir ya da doğrudan günün en zor sorularına geçebilirsin. Kaçırdığın günler arşivde seni bekler.',
+      'Her sabah saat 09.00’da üç yeni Türkçe kare bulmaca yayımlayan bir kelime oyunu. Altı satır ve altı sütundan oluşan küçük bulmacayla başlayabilir, kahve molasında orta boy bulmacayı çözebilir ya da doğrudan günün en zor sorularına geçebilirsin. Kaçırdığın günler arşivde seni bekler.',
     detail:
       'Süreyi sunucu tutuyor ve cevaplar da orada kalıyor. Böylece sıralamaya giren herkes aynı saatle yarışıyor. Bir bulmacayı bitirdiğinde süreni ve günlük serini birlikte görüyorsun.',
     tags: ['Next.js', 'TypeScript', 'Drizzle', 'Neon', 'Vitest'],
@@ -123,9 +163,9 @@ export const projects: Project[] = [
     slug: 'elevenforge',
     group: 'oyun',
     description:
-      'Arkadaşlarınla bir lig kurup kendi takımını yönettiğin Türkçe futbol menajerlik oyunu. İki ligde 36 kulüp var. Kadronu kuruyor, transfer yapıyor, taktiğini belirliyorsun. Maçlar her akşam ligin seçtiği saatte başlıyor. Canlı anlatımdan pozisyonları dakika dakika takip edebiliyorsun.',
+      'Arkadaşlarınla bir lig kurup kendi takımını yönettiğin Türkçe futbol menajerlik oyunu. İki ligdeki 36 kulüpten birini seçiyor, transfer yapıyor ve maç öncesi taktiğini belirliyorsun. Maçlar her akşam ligin seçtiği saatte başlıyor. Canlı anlatımdan pozisyonları dakika dakika takip edebiliyorsun.',
     detail:
-      'Bir maçı yeniden hesaplarken aynı koşullarda aynı sonucun çıkması gerekiyor. Maç motorunun kullandığı rastgele sayı dizisini bu yüzden fikstürdeki maç kimliğinden üretiyorum. Bir pozisyonu incelerken o maçı baştan sona yeniden oynatabiliyorum.',
+      'Bir maçın 83. dakikasındaki golü incelemek için o maçı aynı pozisyonlarla yeniden oynatabilmem gerekiyor. Bu yüzden maç motorundaki rastgele sayı dizisinin başlangıç değerini her maçın fikstürdeki kimliğinden alıyorum.',
     tags: ['Next.js 16', 'React 19', 'Drizzle', 'TypeScript', 'Cron'],
     link: 'https://elevenforge.vercel.app',
     explore: [
@@ -170,7 +210,7 @@ export const projects: Project[] = [
     description:
       'Bir arkadaşının çizdiği kelimeyi süre dolmadan bulmaya çalıştığın çok oyunculu bir oyun. Oda bağlantısını paylaşman yeterli. Her turda bir kişi çiziyor, diğerleri tahminlerini yazıyor. Kelimeyi erken bulan daha çok puan kazanıyor. İstersen kendi kelimelerini ekleyebilir veya odaya bir bot çağırabilirsin.',
     detail:
-      'Bir harfle kaçırdığın cevabı sohbette herkes görse kelimeyi bir başkası hemen bulurdu. Sunucu bu yüzden yakın tahminleri yalnızca yazan kişiye gösteriyor. Çizim yapan kişi dışında kimseye cevabı göndermiyor.',
+      'Doğru kelimeyi tek harfle kaçırdığında tahminini gören biri kolayca puanı kapabilir. Sunucu bu yüzden yakın tahminleri yalnızca yazan kişiye gösteriyor. Tur başında kelimeyi yalnızca çizecek kişiye gönderiyor.',
     tags: ['Next.js 16', 'Socket.io', 'Node.js', 'React 19', 'Zustand', 'TypeScript', 'Monorepo'],
     link: 'https://karalama.vercel.app',
     explore: [
@@ -190,7 +230,7 @@ export const projects: Project[] = [
     group: 'oyun',
     onlyDark: true,
     description:
-      'Tek başına ya da dört kişilik bir ekiple oynayabileceğin, her seferinde haritası değişen bir zindan oyunu. Altı sınıftan birini seçip Zephara’nın on katına iniyorsun. Yol boyunca tılsımlar topluyor, gizli odalar buluyor ve ekibinle birlikte dokuz bölüm sonu düşmanıyla karşılaşıyorsun.',
+      'Tek başına ya da en fazla üç arkadaşınla oynayabileceğin, her seferinde haritası değişen bir zindan oyunu. Altı sınıftan birini seçip Zephara’nın on katına iniyorsun. Yol boyunca tılsımlar topluyor, gizli odalar buluyor ve ekibinle birlikte dokuz bölüm sonu düşmanıyla karşılaşıyorsun.',
     detail:
       'Sunucu, dövüşün durumunu saniyede yirmi kez hesaplıyor. Tarayıcı ise sen tuşa basar basmaz kahramanını hareket ettiriyor. Sunucudan yeni bilgiler geldiğinde konumları eşleştiriyor. Aynı odada oynayan dört kişi böylece tek bir dövüşü paylaşıyor.',
     tags: ['Next.js 16', 'Socket.io', 'Node.js', 'React 19', 'Canvas', 'Web Audio', 'TypeScript'],

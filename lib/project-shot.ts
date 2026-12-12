@@ -12,7 +12,7 @@ import type { Theme } from '@/lib/theme'
  * Bu modül saf: sunucu ve istemci bileşenlerinden okunabilir, veri
  * import etmez.
  */
-export const SHOT_VIEWS = ['desktop', 'desktop-2', 'mobile'] as const
+export const SHOT_VIEWS = ['desktop', 'desktop-2', 'desktop-3', 'mobile'] as const
 export type ShotView = (typeof SHOT_VIEWS)[number]
 
 export function projectShot(slug: string, view: ShotView, theme: Theme): string {

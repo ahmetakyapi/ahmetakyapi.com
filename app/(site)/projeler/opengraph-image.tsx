@@ -6,11 +6,10 @@ export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
 
 export default async function Image() {
-
   return renderOgCard({
     eyebrow: 'Projeler',
-    title: 'Yazdığım, yayınladığım ve hala uğraştığım işler.',
-    subtitle: 'Açılış Zili, Mimio, One Piece Hub, Harfiyen, ElevenForge ve diğerleri. Hepsinin kodu açık.',
+    title: 'Uygulamalarım, oyunlarım ve araçlarım',
+    subtitle: 'Açılış Zili, Sek-Sek, DigyNotes ve Nimbstia’yı nasıl geliştirdim? Her projenin kendi sayfasında görselleri ve teknik ayrıntıları bulabilirsin.',
     badges: [`${projects.length} Proje`, 'Next.js', 'TypeScript'],
   })
 }

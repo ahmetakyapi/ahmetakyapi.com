@@ -112,7 +112,7 @@ export function SelectedWork({ home, projects }: { home: HomeContent; projects: 
                     Projeyi İncele
                     <ArrowRight aria-hidden="true" className="size-4" />
                   </Link>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="tint-card-link" aria-label={`${liveLabel(project)}, ${project.title} (yeni sekme)`}>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="tint-card-link" aria-label={`${liveLabel(project)}, ${project.title} (yeni sekmede açılır)`}>
                     {liveLabel(project)}
                     <ArrowUpRight aria-hidden="true" className="size-4" />
                   </a>

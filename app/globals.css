@@ -674,6 +674,12 @@
   max-height: calc(100dvh - 5.25rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
 }
 .footer-small-signature { height: clamp(1.35rem, 7vw, 2rem); }
+/* Ana sayfada aynı bağlantılar hemen üstteki iletişim bölümünde var. */
+body:has(.home-close) .footer-socials { display: none; }
+@media (max-width: 360px) {
+  .site-footer nav { column-gap: 0.625rem; }
+  .site-footer nav a { font-size: 0.875rem; }
+}
 @media (max-width: 350px) {
   .site-footer .footer-small-signature { height: 1.25rem; }
 }

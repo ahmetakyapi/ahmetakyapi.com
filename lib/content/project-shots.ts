@@ -1,37 +1,10 @@
 import { projectShot, shotRendition, type ShotView } from '@/lib/project-shot'
+import HASHES from '../../scripts/shot-renditions.lock.json'
 import RENDITIONS from './shot-renditions.json'
 
 /**
- * Ekran görüntüsü envanteri: hangi projenin hangi görünümü var, iki temalı
- * mı ve kaç piksel. `public/projects/<slug>/` ile BİREBİR; dosya eklenir ya
- * da silinirse burası da değişir.
- *
- * - Tam set (desktop + desktop-2 + mobile, 2160×1350 / 780×1688): 10 Ekim
- *   2026'da HER proje canlı sitesinden yeniden çekildi (başlık üstü
- *   künyeler kaldırıldıktan, açılışlar yenilendikten sonra). Masaüstü
- *   1080×675 ve telefon 390×844, ikisi de 2x; WebP q80. OG kartının
- *   kaynağı `assets/project-og/<slug>.jpg` masaüstü koyu görselden.
- * - karalama, dungeon-mates ve ramazan-vakitleri yalnız KOYU temalı
- *   uygulamalar: iki dosya da koyu, o yüzden `themed: false` (tek görsel,
- *   ikisini indirmeye gerek yok).
- * - dev-starter: 18 Kasım 2026'da Storybook kataloğundan yeniden çekildi (kapak ikinci kez:
- *   yeni Tanıtım kahramanı, 1440×900 görünümden 1,5 yoğunlukla; 1080 genişlikte
- *   yüzen bileşen numuneleri gizleniyordu; son çekim Fener kahramanı, imleç sol sütunda)
- *   (dev-starter-storybook.vercel.app; masaüstü Tanıtım sayfası, ikinci
- *   masaüstü ve telefon Pusula panosu, Signature paleti). 2 Kasım'daki
- *   çekimde masaüstü Giriş sayfasıydı; eskiden README afişi kapaktı.
- * - dungeon-mates: 11 Aralık 2026'da yeniden çekildi: masaüstü ve telefon canlı
- *   açılış sayfası (yeni "Arkadaşlarınla Zindana İn" açılışı), ikinci masaüstü yerel
- *   derlemede dört kişilik dövüş (Minotor hücum hattı, ağır saldırı işareti).
- * - ahmetakyapi-com: henüz yok (yeni site bitince çekilecek); tipografik kapak.
- * - Küçük kopyalar (srcset adayları): her asıl dosyanın yanında
- *   `<görünüm>-<tema>.w<genişlik>.webp`, genişlikler shot-renditions.json'da.
- *   `npm run shots` üretir; prebuild'deki `--check` eksik ya da eski kopyada
- *   derlemeyi kırar (scripts/shot-renditions.mjs). Çekim yenilenince
- *   `npm run shots` yeniden çalıştırılır.
- *
- * Eski düz dosyalar (`public/projects/<slug>.webp`) faz 2 bitince silinecek;
- * yeni kod onları KULLANMAZ.
+ * Ölçüler asıl WebP dosyasına aittir. Küçük kopyaları ve sürüm anahtarlarını
+ * npm run shots üretir. Tek temalı çekimlerde dosya adı "-light" ile biter.
  */
 type Size = { width: number; height: number }
 
@@ -56,17 +29,31 @@ const ALL_VIEWS = ['desktop', 'desktop-2', 'mobile'] as const
 
 export const PROJECT_SHOTS = {
   'acilis-zili': { views: ALL_VIEWS, themed: true, size: FULL },
-  // Oyunun kendi başlık ve bölüm sonu ekranları. Telefon yatay oynanıyor.
+  // İstanbul'da oyun içi görünüm ve yatay telefon kontrolleri.
   'sek-sek': {
     views: ALL_VIEWS,
     themed: false,
     size: {
-      desktop: { width: 1280, height: 720 },
-      'desktop-2': { width: 1280, height: 720 },
-      mobile: { width: 2250, height: 1026 },
+      desktop: { width: 2560, height: 1440 },
+      'desktop-2': { width: 2560, height: 1440 },
+      mobile: { width: 1688, height: 780 },
     },
   },
   digynotes: { views: ALL_VIEWS, themed: true, size: FULL },
+  nimbstia: {
+    views: ['desktop', 'desktop-2', 'desktop-3'],
+    themed: true,
+    size: {
+      desktop: { width: 2400, height: 1470 },
+      'desktop-2': { width: 2120, height: 1320 },
+      'desktop-3': { width: 1960, height: 1360 },
+    },
+  },
+  'ehliyet-kampi': {
+    views: ALL_VIEWS,
+    themed: true,
+    size: { ...FULL, desktop: { width: 1600, height: 1000 } },
+  },
   derinay: { views: ALL_VIEWS, themed: true, size: FULL },
   mimio: { views: ALL_VIEWS, themed: true, size: FULL },
   /* Açık temanın görselinde başlık altın rengi ve parlak bir resmin üstünde
@@ -79,6 +66,7 @@ export const PROJECT_SHOTS = {
   'dungeon-mates': { views: ALL_VIEWS, themed: false, size: FULL, darkInk: true },
   'ramazan-vakitleri': { views: ALL_VIEWS, themed: false, size: FULL, darkInk: true },
   'dev-starter': { views: ALL_VIEWS, themed: true, size: FULL },
+  'ahmetakyapi-com': { views: ALL_VIEWS, themed: true, size: FULL },
 } as const satisfies Record<string, ShotSet>
 
 export type ShotSlug = keyof typeof PROJECT_SHOTS
@@ -94,11 +82,19 @@ export type ShotSources = {
 
 const WIDTHS: Readonly<Partial<Record<ShotView, readonly number[]>>> = RENDITIONS
 
+// Aynı dosya adıyla güncellenen bir görselin eski sürümü tarayıcıda kalmasın.
+// Küçük kopyalar da aynı asıl dosyanın özetiyle sürümlenir.
+function versioned(src: string, width?: number) {
+  const hash = (HASHES as Record<string, string>)[`public${src}`]
+  const path = width ? shotRendition(src, width) : src
+  return hash ? `${path}?v=${hash.slice(0, 10)}` : path
+}
+
 /** Asıl dosya ve küçük kopyaları: `… 640w, … 1280w, <asıl> 2160w`. Yalnız küçültülür. */
 function srcSetOf(src: string, view: ShotView, width: number): string | undefined {
   const smaller = (WIDTHS[view] ?? []).filter((w) => w < width)
   if (smaller.length === 0) return undefined
-  return [...smaller.map((w) => `${shotRendition(src, w)} ${w}w`), `${src} ${width}w`].join(', ')
+  return [...smaller.map((w) => `${versioned(src, w)} ${w}w`), `${versioned(src)} ${width}w`].join(', ')
 }
 
 /**
@@ -116,8 +112,8 @@ export function shotSources(slug: string, view: ShotView): ShotSources | null {
   const dark = set.themed && !set.alwaysDark ? projectShot(slug, view, 'dark') : undefined
   const lightSet = srcSetOf(light, view, size.width)
   return {
-    light,
-    dark,
+    light: versioned(light),
+    dark: dark && versioned(dark),
     width: size.width,
     height: size.height,
     srcSet: lightSet ? { light: lightSet, dark: dark && srcSetOf(dark, view, size.width) } : undefined,

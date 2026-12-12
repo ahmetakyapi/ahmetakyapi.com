@@ -49,33 +49,33 @@ export type SiteContent = {
 export const defaultHomeContent: HomeContent = {
   firstName: 'Ahmet',
   lastName: 'Akyapı',
-  intro: 'Web uygulamaları ve oyunlar geliştiriyorum. Enerji sektöründe akıllı sayaçlardan gelen verilerle çalışıyorum. Kendi projelerimde ise borsa takibinden oyun tasarımına uzanan farklı alanları keşfediyorum.',
+  intro: 'Web uygulamaları ve oyunlar geliştiriyorum. İşimde akıllı sayaç verileriyle çalışıyorum. Kendi projelerimde ise bazen bir borsa takvimi hazırlıyor, bazen İstanbul’un çatılarında geçen bir oyun tasarlıyorum.',
   role: JOB_TITLE,
   selectedWork: [
     {
       slug: 'acilis-zili',
       summary:
-        'New York’ta açıklanacak bir bilanço İstanbul’da saat kaça denk geliyor? ABD piyasalarını Türkçe ve Türkiye saatiyle takip etmek için Açılış Zili’ni kurdum.',
-    },
-    {
-      slug: 'digynotes',
-      summary:
-        'Bir filmden aklında kalan sahneyi, bitirdiğin kitaptaki bir cümleyi ya da bir sonraki gezinde uğramak istediğin yeri saklayabileceğin kişisel bir defter.',
+        'New York’ta açıklanacak bir bilanço İstanbul’da saat kaça denk geliyor? Açılış Zili’nde şirketlerin bilanço takvimini, seans saatlerini ve günlük piyasa haberlerini bir araya getirdim.',
     },
     {
       slug: 'sek-sek',
       summary:
-        'Nevşehir’de balona bin, Mardin’de damdan dama atla. Gezgin’in yarım kalan defterini tamamlamak için İstanbul’dan Semerkant’a uzanan bir yolculuğa çık.',
+        'Gezgin’in yarım kalan defterini tamamlamak için 105 şehri dolaşıyorsun. Nevşehir’de bir balonun sepetine biniyor, Mardin’de damdan dama atlıyorsun.',
+    },
+    {
+      slug: 'digynotes',
+      summary:
+        'Bir filmden aklında kalan sahneyi, bir kitapta altını çizdiğin satırları ya da yeniden görmek istediğin bir şehri not edebileceğin kişisel bir arşiv.',
     },
   ],
   about: {
     title: 'Merhaba, Ben Ahmet',
     paragraphs: [
-      'Bir kol saatine baktığımda ilk dikkat ettiğim şey kadranı. Saati bir bakışta okuyabiliyor muyum? Yazılım geliştirirken de sık sık aynı soruya dönüyorum. Ekrana bakan kişi aradığı bilgiyi ne kadar çabuk bulabiliyor?',
-      '2021’den beri Nar Sistem Teknoloji’de enerji sektörüne yönelik yazılımlar geliştiriyorum. Thor’da iş emirleri, faturalar ve tahakkuklar üzerinde çalıştım. Bugün Lena’da akıllı sayaçlardan gelen verilerle çalışıyorum. Bu süreçte Ar-Ge ve TÜBİTAK destekli projelerde de görev aldım.',
-      'Kendi ürünlerimde bir fikrin ilk çiziminden yayına kadar her aşamasıyla ilgileniyorum. Açılış Zili’nde bir şirketin bilançosunu, Derinay’da bir danışanın seans geçmişini okumayı kolaylaştırmaya çalıştım. Arkadaşlarımla oynamak için Dungeon Mates’i yaptım. Seyahat merakımın izlerini de Sek-Sek’in şehirlerinde bulabilirsin.',
-      'Araştırma, tasarım incelemesi, test ve metin düzenleme işlerinde kendi kurduğum yapay zekâ ajanlarıyla çalışıyorum. Açılış Zili’nin günlük bültenlerini ve bilanço analizlerini de bu ajanlar hazırlıyor. Ne geliştireceğime ve neyi yayımlayacağıma ben karar veriyorum.',
-      'Fenerbahçeliyim. Oyun oynamayı, yeni şehirler görmeyi ve daha yola çıkmadan o şehirlerin sokaklarında harita üzerinde gezinmeyi seviyorum. İyi bir yemek için yolumu uzatmaya da her zaman varım.',
+      'Kol saatlerinde önce kadrana bakarım. Üzerinde ne kadar çok ayrıntı olursa olsun, saati bir bakışta okuyabilmek isterim. Bir ekran tasarlarken de aynı şeyi düşünüyorum. O ekranı her sabah açan biri ilk olarak neyi görmek ister?',
+      '2021’de Nar Sistem Teknoloji’ye katıldım. Önce sayaç takibi ve enerji yönetimi için arayüzler geliştirdim. Ardından Thor’da iş emirleri, faturalama ve tahakkuk üzerine çalıştım. Şimdi Lena’da akıllı sayaçlardan gelen verilerle ilgileniyorum.',
+      'Kendi projelerimin çoğu günlük bir ihtiyaçtan çıkıyor. ABD borsalarının Türkiye saatiyle ne zaman açıldığını takip etmek için Açılış Zili’ni, Mac’te sık yaptığım işleri birkaç tuşla halletmek için Nimbstia’yı geliştirdim. Arkadaşlarımla oynamak için de Dungeon Mates’i yaptım.',
+      'Araştırma yaparken, tasarımları gözden geçirirken ve test yazarken kendi kurduğum yapay zekâ ajanlarından yararlanıyorum. Açılış Zili’nin günlük bültenlerini ve bilanço analizlerini de Claude’da zamanladığım görevlerle hazırlıyorum.',
+      'Fenerbahçeliyim. Oyun oynamayı ve yeni şehirler görmeyi seviyorum. Yolculuk daha başlamadan haritayı açıp sokak sokak gezerim. Sek-Sek’in şehirlerinde de bu merakın payı var. İyi bir yemek içinse yolumu uzatmaya her zaman varım.',
     ],
   },
   experience: {
@@ -102,7 +102,7 @@ export const defaultHomeContent: HomeContent = {
   },
   closing: {
     title: 'İletişim',
-    text: 'Üzerinde çalıştığın bir fikri konuşmak ya da bir yazım hakkında soru sormak istersen bana e-posta gönderebilirsin.',
+    text: 'Birlikte çalışmak, bir fikri paylaşmak ya da bir yazım hakkında konuşmak istersen bana yazabilirsin.',
   },
 }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, BookOpen, Command, Home, Layers, Mail, Menu, Search, X } from 'lucide-react'
+import { ArrowRight, BookOpen, Home, Layers, Mail, Menu, Search, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
@@ -200,7 +200,7 @@ export function Header() {
             <Search className="size-5 sm:size-4" aria-hidden="true" />
             <span className="hidden sm:inline">Ara</span>
             <kbd className="hidden items-center gap-0.5 border-l border-line-strong pl-2 font-mono text-micro text-muted sm:pointer-fine:flex" aria-hidden="true">
-              <Command className="size-3.5" />K
+              /
             </kbd>
           </button>
 

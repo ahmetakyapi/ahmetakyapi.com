@@ -8,9 +8,9 @@ export const contentType = OG_CONTENT_TYPE
 export default async function Image() {
   return renderOgCard({
     eyebrow: 'Blog',
-    title: 'Projelerden çıkan notlar, hatalar ve gerekçeler.',
+    title: 'Bir projeyi geliştirirken tuttuğum notlar',
     subtitle:
-      'Saat dilimleri, gerçek zamanlı oyunlar, prosedürel üretim ve arayüz kararları; çalışmayan halleriyle birlikte.',
+      'Bir oyunda zıplama tuşuna erken basarsan ne olur? Borsada bir gün ne zaman biter? Kod yazarken karşıma çıkan sorular ve bulduğum cevaplar.',
     badges: [`${blogPosts.length} Yazı`, 'Türkçe', 'RSS'],
   })
 }

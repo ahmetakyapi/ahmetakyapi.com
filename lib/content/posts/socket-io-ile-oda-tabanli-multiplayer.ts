@@ -5,58 +5,58 @@ export const post: BlogPost = {
   tag: 'Gerçek Zamanlı',
   title: 'Karalama’da “İSTANBUL” Neden Yanlış Sayıldı?',
   excerpt:
-    'Çizim oyununda doğru cevabı bir nokta yüzünden kaçırdım. Türkçe harfleri, yakın tahminleri ve puanlamayı Socket.IO sunucusunda nasıl ele aldım?',
+    'İstanbul sekiz harfli. JavaScript dokuz karakter sayınca çizim oyununda doğru cevabı yazan oyuncu puan alamadı. Sebebini bulmak için tek harfe bakmak yetti.',
   date: '2026-05-15',
   updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Ekranda “istanbul” yazıyor. Oyuncu “İSTANBUL” diyor. İki kelimeyi de küçük harfe çevirip karşılaştırıyorum ve sonuç yanlış çıkıyor. Karalama’yı yazarken Türkçe kelimelerle oynamanın en ince ayrıntısı, bir türlü göremediğim o ikinci noktaydı.',
+      text: 'Cevap “istanbul”, oyuncunun tahmini “İSTANBUL”. İkisini de küçük harfe çevirdim. Ekranda yan yana okuyunca aynı görünüyorlardı. JavaScript’e göre birinin uzunluğu sekiz, ötekinin dokuzdu.',
     },
     {
       type: 'p',
-      text: 'Karalama, arkadaşlarınla tarayıcıda oynayabileceğin bir çizim oyunu. Odayı açıp bağlantıyı gruba gönderiyorsun. Sırası gelen kişi bir kelimeyi çiziyor. Diğerleri tahminlerini sohbet kutusuna yazıyor. Telefonda hızlı yazan birinin hangi hatasını hoş göreceğime karar vermek de bana kaldı.',
+      text: 'Karalama’da bir kişi çiziyor, diğerleri süre dolmadan kelimeyi bulmaya çalışıyor. Tahminini herkesin kullandığı sohbet kutusuna yazıyorsun. Burada yanlış cevapla doğru cevap arasında puandan başka bir fark daha var. Yanlış saydığım bir kelimeyi sohbete gönderirsem cevabı odadaki herkese ben söylemiş olabilirim.',
     },
 
-    { type: 'h2', text: 'Oyun Nasıl İşliyor' },
+    { type: 'h2', text: 'Oyun nasıl işliyor?' },
     {
       type: 'table',
-      head: ['Aşama', 'Oyuncunun gördüğü'],
+      head: ['Aşama', 'Odada neler oluyor?'],
       rows: [
-        ['Lobi', 'Oda kurucusu çizim süresini seçiyor, isterse bot ekliyor.'],
-        ['Kelime seçimi', 'Çizecek oyuncuya üç seçenek geliyor. Süre dolarsa oyun birini seçiyor.'],
-        ['Çizim', 'Tahmin edenler kelimenin harf sayısını ve çizimi görüyor.'],
-        ['İpuçları', 'Tur ilerledikçe bazı harfler açılıyor.'],
-        ['Tur sonu', 'Kelime ve kazanılan puanlar açıklanıyor.'],
+        ['Lobi', 'Odayı kuran kişi çizim süresini seçiyor. İsterse kelime listesini kendisi hazırlıyor ya da odaya bot ekliyor.'],
+        ['Kelime seçimi', 'Seçenekleri yalnızca çizecek kişi görüyor. Süre dolarsa oyun içlerinden birini seçiyor.'],
+        ['Çizim', 'Diğer oyuncular çizimi izleyip boşluklardan kelimenin kaç harfli olduğunu öğreniyor.'],
+        ['İpuçları', 'Süre azaldıkça bazı harfler açılıyor.'],
+        ['Tur sonu', 'Herkes cevabı ve o turda kazandığı puanı görüyor.'],
       ],
     },
     {
       type: 'p',
-      text: 'Seçenekleri mümkün olduğunca farklı zorluklardan getiriyorum. “Merdiven” birkaç çizgiyle anlatılabiliyor. “Özgürlük” için biraz daha düşünmek gerekiyor. Zor kelimeyi seçmenin bir karşılığı olsun diye puana bir çarpan ekledim.',
+      text: 'Merdiven çizmek için iki uzun çizginin arasına birkaç basamak eklemek yeter. Peki özgürlüğü nasıl çizersin? Kelime havuzu elverdiğince çizecek kişiye farklı zorluklarda seçenekler sunuyorum. Zor bir kelimeyi bilen oyuncu daha çok puan alıyor.',
     },
 
-    { type: 'h2', text: 'Nasıl Kurdum' },
+    { type: 'h2', text: 'Nasıl kurdum?' },
     {
       type: 'p',
-      text: 'İlk sürümde Next.js arayüzünü Vercel’e, Socket.IO sunucusunu Railway’e yerleştirdim. İkisi de odanın, oyuncunun ve çizimin nasıl göründüğünü bilmek zorunda. Bir tarafta alan adı değişince ötekinde unutmayayım diye bunları aynı depodaki ortak pakete taşıdım.',
+      text: 'İlk sürümde arayüzü Vercel’de, Socket.IO sunucusunu Railway’de yayımladım. Bir çizgiye ait noktaları tarayıcıda nasıl kaydedersem sunucunun da öyle okuması gerekiyordu. İki yerde ayrı ayrı tip tanımlamakla uğraşmamak için ortak bir paket hazırladım.',
     },
     {
       type: 'steps',
       items: [
-        { title: 'apps/web', text: 'Çizim tuvali, sohbet, lobi ve skor ekranlarını Next.js ile yazdım. Durumu Zustand ile yönetiyorum.' },
-        { title: 'apps/server', text: 'Socket.IO sunucusu odaları, turları, puanlamayı ve botları yönetiyor.' },
-        { title: 'packages/shared', text: 'İki tarafın kullandığı tipler, sabitler ve puan formülü burada.' },
+        { title: 'apps/web', text: 'Lobi, tuval, sohbet ve puan tablosu burada. Arayüzde Next.js 16 ve React 19, odanın durumunu takip etmek için Zustand kullanıyorum.' },
+        { title: 'apps/server', text: 'Socket.IO sunucusu odaları yönetiyor, süreyi tutuyor, tahminleri değerlendiriyor ve botları oynatıyor.' },
+        { title: 'packages/shared', text: 'Bir çizgiyi tarif eden veri tipinden puan hesabına kadar iki tarafın kullandığı kodu burada tutuyorum.' },
       ],
     },
     {
       type: 'p',
-      text: 'Oda kodunu anahtar olarak kullanıp odaları sunucunun belleğinde bir `Map` içinde tutuyordum. Bir süredir kimsenin uğramadığı odaları siliyordum. Bu ilk sürümde sunucu yeniden başladığında süren oyunlar da kayboluyordu.',
+      text: 'İlk odaları sunucunun belleğindeki bir `Map` içinde tutuyordum. Oda koduyla aradığım oyuna hemen ulaşabiliyordum. Sunucuyu yeniden başlatınca da devam eden bütün oyunlar siliniyordu.',
     },
 
-    { type: 'h2', text: 'Kararları Sunucu Veriyor' },
+    { type: 'h2', text: 'Kararları sunucu veriyor' },
     {
       type: 'p',
-      text: 'Sohbetten bir tahmin geldiğinde sunucu, bağlantıyı odadaki oyuncuyla eşleştiriyor. Tur boyunca cevabı yalnızca çizene gönderiyor. Tahmin doğruysa kalan süreye, kelimenin zorluğuna ve kaçıncı sırada bildiğine bakarak oyuncunun puanını hesaplıyor.',
+      text: 'Diyelim ki 60 saniyelik bir turda tam 30 saniye kala kelimeyi ilk sen bildin. Doğru cevap için 100, kalan süre için 75, ilk bildiğin için de 50 puan alıyorsun. Kelime orta zorluktaysa sunucu bu toplamı 1,2 ile çarpıyor. Puan tablosuna 270 yazılıyor.',
     },
     {
       type: 'code',
@@ -73,20 +73,24 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Sıra sayacını sıfırdan başlatınca ilk doğru tahmin 50, ikincisi 35, üçüncüsü 20, dördüncüsü 5 ek puan getiriyor. Beşinciden itibaren sıra bonusu bitiyor. Süre bonusu ise devam ediyor. Çizenin puanı da kaç kişinin bildiğine bağlı.',
+      text: '`guessOrder` sıfırdan başlıyor. İlk dört oyuncuya sırasıyla 50, 35, 20 ve 5 ek puan veriyorum. Beşinci oyuncuysa yalnızca kalan süre için ek puan alıyor. Çizenin puanıysa kelimeyi bilenlerin oranına bağlı. Dört kişiden ikisi bilirse 100, dördü de bilirse 200 puan alıyor.',
     },
 
-    { type: 'h2', text: 'Türkçe Harf Tuzağı' },
+    { type: 'h2', text: 'Türkçe harf tuzağı' },
     {
       type: 'p',
-      text: 'İlk denememde tahmini ve cevabı `toLowerCase()` ile küçültüp karşılaştırdım. “İ” harfi bu işlemden sonra “i” ve hemen ardından gelen bir birleştirici noktaya dönüşüyor. Öte yandan “I” da “i” oluyor. Yani “İSTANBUL” fazladan bir işaretle, “ISPARTA” ise yanlış bir harfle başlıyor.',
+      text: 'Gelelim İstanbul’un dokuzuncu karakterine. `toLowerCase()` büyük “İ” harfini küçük “i” ve hemen arkasına eklenen bir noktayla yazıyor. Bu iki işareti ekranda ayırt etmek zor. Tek harfle deneyince fazladan gelen noktayı görebiliyorum.',
     },
     {
-      type: 'compare',
-      label: 'Oyuncu "İSTANBUL" Yazdı, Cevap "istanbul"',
-      before: { label: 'toLowerCase()', value: 'Eşleşmiyor' },
-      after: { label: 'Önce Harf Değişimi', value: 'Eşleşiyor' },
-      note: '“İ” küçülünce ortaya çıkan ikinci karakteri ekranda seçmek zor. İki metnin uzunluğuna bakınca farkı görebiliyorsun.',
+      type: 'code',
+      lang: 'js',
+      text: `"İSTANBUL".toLowerCase().length // 9
+"İ".toLowerCase().charCodeAt(1).toString(16) // "307" (U+0307)
+"ISPARTA".toLowerCase() // "isparta"`,
+    },
+    {
+      type: 'p',
+      text: 'Isparta’da başka bir sorun çıkıyor. “I” küçülünce “ı” beklerken “i” elde ediyorum. Bu yüzden Karalama’da önce iki harfi de tek tek dönüştürüyor, sonra kelimenin kalanını küçük harfe çeviriyorum. Cevabı ve tahmini aynı fonksiyondan geçiriyorum.',
     },
     {
       type: 'code',
@@ -97,43 +101,39 @@ export const post: BlogPost = {
     .replace(/İ/g, 'i')
     .replace(/I/g, 'ı')
     .toLowerCase()
-    .replace(/[^a-zçğıöşüaiu\\s]/g, '')
-    .trim()
+    .replace(/[^a-zçğıöşüâîû\\s]/g, '')
+    .trim();
 }`,
     },
     {
       type: 'p',
-      text: 'Büyük harfleri dönüştürmek için bugün `toLocaleLowerCase("tr-TR")` kullanırdım. Bir ayrıntıyı daha düzeltirdim. Son satırlardaki filtre noktalama ve rakamlarla birlikte â, î ve û harflerini de siliyor. “Rüzgâr” kelimesi bu yüzden “rüzgr” oluyor. Bu kelimeleri havuza eklerken hem cevabı hem oyuncunun yazabileceği biçimleri test etmek gerek.',
+      text: 'İlk yazdığım filtrede â, î ve û harflerini unutmuşum. “Rüzgâr” yazan birinin cevabını “rüzgr” diye okuyordum. Şimdi üç harf de listede. Yine de “rüzgar” ve “rüzgâr” iki ayrı tahmin sayılıyor.',
     },
 
-    { type: 'h3', text: 'Yakın Tahmin' },
+    { type: 'h3', text: 'Yakın tahmin' },
     {
       type: 'p',
-      text: '“Bisiklet” yerine “bisklet” yazdığında bunu doğru saymıyorum. Ama kelimeye çok yaklaştığını yalnızca sana söylüyorum. Bu tahmin sohbete düşse cevabı herkese göstermiş olurdum. İlk sürümde iki harfe kadar farkı kabul ettim. Kısa kelimelerde bu kontrolü kapattım. “At” ile “el” arasında da iki harf fark var.',
+      text: '“Bisiklet” yerine “bisklet” yazdığında eksik bir “i” yüzünden puan alamıyorsun. Ama tahminin sohbete düşmüyor. O kadarını gören biri senden önce davranabilir. Sunucu yalnızca sana, cevaba yaklaştığını haber veriyor.',
+    },
+    {
+      type: 'p',
+      text: 'Yakınlığı ölçerken bir kelimeyi ötekine çevirmek için en az kaç harf eklemek, silmek ya da değiştirmek gerektiğini sayıyorum. Buna Levenshtein uzaklığı deniyor. En fazla iki işlem gerekiyorsa uyarı veriyorum. Üç harfli ve daha kısa cevaplarda bu kuralı kapattım. “At” ile “el” de birbirinden iki işlem uzakta.',
     },
 
-    { type: 'h2', text: 'Çizimi Nasıl Gönderiyorum' },
+    { type: 'h2', text: 'Çizimi nasıl gönderiyorum?' },
     {
       type: 'p',
-      text: 'Fareyi hareket ettirdiğim her an ayrı bir mesaj göndermek yerine çizim olaylarının sıklığını sınırladım. Her noktayı tuvalin enine ve boyuna oranlayıp 0 ile 1 arasında iki sayı olarak gönderiyorum. Böylece telefonda tam ortaya koyduğum nokta masaüstündeki tuvalin de ortasına düşüyor.',
+      text: 'Telefonda 300 piksel genişliğindeki tuvalin tam ortasına bir nokta koyduğumu düşün. Karşımdakinin tuvali 900 piksel genişliğindeyse, ona 150 gönderdiğimde nokta epey solda kalır. Bu yüzden konumu tuvalin genişliğine ve yüksekliğine bölüyorum. Tam orta, iki ekranda da `(0.5, 0.5)`.',
     },
     {
       type: 'p',
-      text: 'İlk botlar da aynı biçimde koordinat gönderiyordu. Yalnız şekli rastgele seçiyorlardı. Cevap “merdiven” iken bir balık çizebilen botlarım vardı. Oyuna insanlarla devam etmenin iyi bir sebebi.',
+      text: 'Botlar da aynı biçimde çiziyor. Yalnız onların küçük bir kusuru var. Hazır şekillerden birini rastgele seçiyorlar. Kelime “merdiven” olsa da pekâlâ bir ağaç çizebiliyorlar.',
     },
 
-    { type: 'h2', text: 'Bugün Olsa Neyi Değiştirirdim' },
+    { type: 'h2', text: 'Bugün olsa neyi değiştirirdim?' },
     {
       type: 'p',
-      text: 'Socket.IO oda yönetimini ve yeniden bağlanmayı kolaylaştırdı. Daha küçük bir istemci için düz WebSocket’i denersem önce kopan oyuncuyu aynı odaya geri döndürmenin maliyetine bakarım.',
-    },
-    {
-      type: 'p',
-      text: 'Önceliğim tur akışını bir durum makinesine taşımak olurdu. Çizen oyuncu kelimeyi seçmeden çıkarsa sıra devredilebilir. Çizim başladıktan sonra çıkarsa kelimenin gösterilmesi ve turun kapanması gerekebilir. Hangi aşamada hangi olayın geçerli olduğunu tek yerde tutmak, bu iki durumu ayrı ayrı test etmeyi kolaylaştırır.',
-    },
-    {
-      type: 'p',
-      text: 'İlk yazacağım testin girdileri ise belli. “İSTANBUL”, “ISPARTA” ve “rüzgâr”.',
+      text: 'Harf dönüşümünü bugün `toLocaleLowerCase("tr-TR")` ile yazardım. “İSTANBUL” ve “KIŞ” için zaten birer testim var. Yanlarına “rüzgâr” ve “rüzgar” örneğini de eklerdim. Telefonda şapka işaretini atlayan birine, kelimeyi bildiği hâlde “yaklaştın” demek hâlâ içime sinmiyor.',
     },
   ],
 }

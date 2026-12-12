@@ -58,7 +58,7 @@ export function CopyButton({
         <span>{message ?? children}</span>
       </button>
       <span className="sr-only" aria-live="polite">
-        {message}
+        {state === 'error' ? 'Kopyalanamadı. Tekrar dene.' : message}
       </span>
     </>
   )

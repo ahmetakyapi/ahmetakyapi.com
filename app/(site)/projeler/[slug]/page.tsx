@@ -20,7 +20,7 @@ import { shotSources, type ShotSources } from '@/lib/content/project-shots'
 import { getProjectBySlug, projects } from '@/lib/content/projects'
 import type { Project } from '@/lib/content/types'
 import { getOrderedProjects } from '@/lib/project-order'
-import type { ShotView } from '@/lib/project-shot'
+import { SHOT_VIEWS, type ShotView } from '@/lib/project-shot'
 import { formatPostDate, readingTime } from '@/lib/reading-time'
 import {
   ALTERNATES_BASE,
@@ -82,29 +82,51 @@ export async function generateMetadata({ params }: PageProps<'/projeler/[slug]'>
   }
 }
 
-/** Galeri ve pencere sırası: kahraman (0), ikinci ekran, telefon. */
-const VIEWS = ['desktop', 'desktop-2', 'mobile'] as const satisfies readonly ShotView[]
+const SECOND_SCREENS: Record<string, string> = {
+  'acilis-zili': 'Sektörler ve Temalar',
+  'sek-sek': 'İstanbul · Boğaz Kıyısı',
+  digynotes: 'Tanıtım Sayfası',
+  'ehliyet-kampi': 'Deneme Sınavları',
+  'ahmetakyapi-com': 'Proje Arşivi',
+  nimbstia: 'Pastia · Pano Geçmişi',
+  derinay: 'Klinik Paneli',
+  mimio: 'Günlük Seans Programı',
+  'onepiece-hub': 'Grand Line Rotası',
+  elevenforge: 'Canlı Maç Anlatımı',
+  keskealsaydim: 'Günün Piyasa Özeti',
+  harfiyen: 'Günlük Sıralama',
+  karalama: 'Oyunun Hikâyesi',
+  'ramazan-vakitleri': 'Günün Tüm Vakitleri',
+  'dungeon-mates': 'Minotor Karşılaşması',
+  'dev-starter': 'Pusula · Pano',
+}
 
 function shotText(project: Project, view: ShotView, src: ShotSources) {
   const { title, slug } = project
   if (view === 'mobile') {
-    if (slug === 'sek-sek') return { label: 'Mardin · Yatay Telefon', alt: 'Mardin’de oyun kontrollerinin arasında açılan konuşma penceresi' }
+    if (slug === 'ehliyet-kampi') return { label: 'Telefonda Sınav', alt: 'Ehliyet Kampı’nda deneme sınavının ilk sorusu ve cevap seçenekleri' }
+    if (slug === 'sek-sek') return { label: 'Yatay Telefon', alt: 'İstanbul bölümünde yön, hızlanma ve zıplama düğmeleri' }
     return src.width > src.height
       ? { label: 'Yatay Telefon', alt: `${title} telefonda yatay görünüm` }
       : { label: 'Telefon', alt: `${title} telefonda` }
   }
-  if (slug === 'sek-sek') {
-    return view === 'desktop'
-      ? { label: 'Başlık Ekranı', alt: `${title} başlık ekranı` }
-      : { label: 'Bölüm Sonu', alt: `${title} bölüm sonu ekranı` }
+  if (slug === 'nimbstia' && view === 'desktop-3') {
+    return { label: 'Panestia · Pencere Düzenleri', alt: 'Panestia’da uygulama pencerelerini yan yana yerleştirme seçenekleri' }
   }
-  return view === 'desktop'
-    ? { label: 'Ana Ekran', alt: `${title} ana ekranı` }
-    : { label: 'İkinci Ekran', alt: `${title} arayüzünden ikinci görünüm` }
+  if (view === 'desktop-2') {
+    if (slug === 'sek-sek') return { label: SECOND_SCREENS[slug], alt: 'Galata Kulesi’nin önünde Uktun ve simit arabası' }
+    const label = SECOND_SCREENS[slug] ?? 'Uygulama Detayı'
+    return { label, alt: `${title} · ${label}` }
+  }
+  if (slug === 'sek-sek') return { label: 'Yolculuğa Başla', alt: 'Sek-Sek’in açılışında İstanbul manzarası ve dört yolculuk defteri' }
+  if (slug === 'digynotes') return { label: 'Not Defteri', alt: 'DigyNotes’ta Perfect Days filminin ve son notların yer aldığı kişisel arşiv' }
+  if (slug === 'nimbstia') return { label: 'macOS Panelleri', alt: 'Nimbstia’nın pano geçmişi ve menü çubuğundaki durum paneli' }
+  if (slug === 'ehliyet-kampi') return { label: 'Tanıtım', alt: 'Ehliyet Kampı tanıtımı. Deneme sınavı 50 soru ve 45 dakika.' }
+  return { label: 'Ana Ekran', alt: `${title} ana ekranı` }
 }
 
 /**
- * Galeri ızgarasında masaüstü ve telefon görüntüsü AYNI YÜKSEKLİKTE bitsin:
+ * Masaüstü, telefon ve uygulama panelleri yan yana aynı yükseklikte bitsin:
  * sütun oranı iki görüntünün en-boy oranlarının oranı.
  * 2160×1350 (0,625) ve 780×1688 (2,164) → 3,46 : 1.
  */
@@ -125,7 +147,7 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
   const { lead, rest } = splitLead(project.description)
   const post = project.postSlug ? blogPosts.find((p) => p.slug === project.postSlug) : undefined
 
-  const shots = VIEWS.flatMap((view) => {
+  const shots = SHOT_VIEWS.flatMap((view) => {
     const src = shotSources(project.slug, view)
     if (!src) return []
     const { alt, label } = shotText(project, view, src)
@@ -134,10 +156,9 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
   /* Büyütülen görüntü asıl dosya: küçük kopyalar (srcSet) pencereye gitmez. */
   const viewerShots: ViewerShot[] = shots.map(({ src: { light, dark, width, height }, alt, caption }) => ({ light, dark, width, height, alt, caption }))
   const hasHeroShot = shots[0]?.view === 'desktop'
-  const second = shots.find((s) => s.view === 'desktop-2')
-  const phone = shots.find((s) => s.view === 'mobile')
-  const widePhone = phone && phone.src.width > phone.src.height
-  const indexOf = (view: ShotView) => shots.findIndex((s) => s.view === view)
+  const gallery = shots.slice(1)
+  const [left, right] = gallery
+  const pair = !!right && right.src.width > right.src.height
   const site = liveUrl(project)
 
   return (
@@ -237,7 +258,7 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
                 {rest ? <p>{rest}</p> : null}
                 {project.detail ? <p>{project.detail}</p> : null}
                 {project.explore && (
-                  <nav aria-label={`${project.title} içinde keşfet`} className="flex flex-wrap gap-x-5 gap-y-1">
+                  <nav aria-label={`${project.title} bağlantıları`} className="flex flex-wrap gap-x-5 gap-y-1">
                     {project.explore.map(({ title, path }) => (
                       <a
                         key={path}
@@ -246,7 +267,7 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {title}<span className="sr-only"> (yeni sekme)</span>
+                        {title}<span className="sr-only"> (yeni sekmede açılır)</span>
                         <ArrowUpRight className="size-4" aria-hidden="true" />
                       </a>
                     ))}
@@ -276,17 +297,23 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
 
         {slug === 'sek-sek' && <CityRoutes url={project.link} />}
 
-        {second || phone ? (
+        {gallery.length > 0 ? (
           <Container as="section" size="default" aria-labelledby="ekran-goruntuleri" className="mt-16 sm:mt-24">
             <h2 id="ekran-goruntuleri" className="project-subhead ink">
               Ekran Görüntüleri
             </h2>
             <div
               className="pgallery mt-6 grid items-start gap-4 sm:gap-6"
-              style={second && phone ? { ['--gallery-cols' as string]: galleryColumns(second.src, phone.src) } : undefined}
+              style={left && right ? { ['--gallery-cols' as string]: galleryColumns(left.src, right.src) } : undefined}
             >
-              {second ? <GalleryShot index={indexOf('desktop-2')} shot={second} layout={widePhone ? 'pair' : 'desktop'} /> : null}
-              {phone ? <GalleryShot index={indexOf('mobile')} shot={phone} layout={widePhone ? 'pair' : 'portrait'} /> : null}
+              {gallery.map((shot, index) => (
+                <GalleryShot
+                  key={shot.view}
+                  index={index + 1}
+                  shot={shot}
+                  layout={pair ? 'pair' : shot.view === 'mobile' ? 'portrait' : 'desktop'}
+                />
+              ))}
             </div>
           </Container>
         ) : null}
@@ -403,7 +430,7 @@ function GalleryShot({
       type="button"
       data-shot={index}
       aria-label={`${shot.alt}, büyüt`}
-      className={layout === 'portrait' ? 'shot-zoom group relative mx-auto max-w-[15rem] sm:max-w-none' : 'shot-zoom group relative'}
+      className={layout === 'portrait' ? 'shot-zoom group relative mx-auto max-w-[15rem] sm:not-only:max-w-none' : 'shot-zoom group relative'}
     >
       <span className="shot-reveal relative block overflow-hidden rounded-card border border-line bg-surface-sunken shadow-raised">
         <ThemedImage {...shot.src} alt={shot.alt} sizes={GALLERY_SIZES[layout]} />

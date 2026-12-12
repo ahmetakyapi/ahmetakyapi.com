@@ -69,7 +69,7 @@ export function Closing({ closing }: { closing: HomeContent['closing'] }) {
                 className="social-link inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-3 text-sm font-medium text-body hover:border-primary-soft hover:text-primary-ink"
               >
                 <BrandIcon name={link.id} />
-                {link.label}
+                {link.label}<span className="sr-only"> (yeni sekmede açılır)</span>
               </a>
             </li>
           ))}

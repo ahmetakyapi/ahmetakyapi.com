@@ -59,10 +59,10 @@ export function Footer() {
             </a>
           </nav>
 
-          <ul className="flex flex-wrap items-center gap-2" aria-label="Bağlantılar">
+          <ul className="footer-socials flex flex-wrap items-center gap-2" aria-label="Bağlantılar">
             {SOCIAL_LINKS.map((link) => (
               <li key={link.id}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label} className={ICON_LINK}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} (yeni sekmede açılır)`} className={ICON_LINK}>
                   <BrandIcon name={link.id} />
                 </a>
               </li>
@@ -77,7 +77,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line py-4 sm:py-5">
           <p className="text-small font-medium text-muted">
-            © {year} Ahmet Akyapı · {JOB_TITLE}
+            © {year} Ahmet Akyapı<span className="max-[360px]:hidden"> · </span><span className="max-[360px]:block">{JOB_TITLE}</span>
           </p>
           <BackToTop className="max-lg:hidden" />
         </div>

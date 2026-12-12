@@ -29,10 +29,11 @@ import type { HomeContent } from '@/lib/site-content'
  */
 const DOMAINS = {
   Finans: ['Finansal Takip', 'Finans'],
-  Sağlık: ['Klinik SaaS', 'Klinik Panel'],
+  Sağlık: ['Klinik Yazılım', 'Klinik Panel'],
   Oyun: ['Platform Oyunu', 'Günlük Oyun', 'Çok Oyunculu Oyun'],
-  Araçlar: ['Üretkenlik', 'Geliştirici Aracı', 'Yardımcı Araç'],
-  İçerik: ['Fan Platformu', 'Portfolyo'],
+  Araçlar: ['Üretkenlik', 'Geliştirici Aracı', 'Yardımcı Araç', 'macOS Aracı'],
+  Eğitim: ['Eğitim'],
+  İçerik: ['Anime Rehberi', 'Portfolyo'],
 } as const satisfies Record<string, readonly string[]>
 
 type Domain = keyof typeof DOMAINS | 'Diğer'

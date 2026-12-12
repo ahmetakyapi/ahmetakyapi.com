@@ -3,7 +3,7 @@
 import { ArrowRight, Bookmark, Search, SearchX, X } from 'lucide-react'
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { buttonClass } from '@/components/ui/Button'
-import { useArchiveFilters } from '@/components/ui/useArchiveFilters'
+import { focusResult, useArchiveFilters } from '@/components/ui/useArchiveFilters'
 import { matchesTokens, queryTokens } from '@/lib/search'
 import { ArticleLink } from './ArchiveLinks'
 import { lastSection, onRestore } from './reading'
@@ -90,7 +90,7 @@ export function BlogArchive({ tags, entries }: { tags: string[]; entries: Entry[
                 clear()
               } else if (event.key === 'Enter' && visible.length) {
                 event.preventDefault()
-                event.currentTarget.closest('.bl-scope')?.querySelector<HTMLAnchorElement>('.bl-featured, .bl-row-link')?.focus()
+                focusResult(event.currentTarget.closest('.bl-scope')?.querySelector<HTMLAnchorElement>('.bl-featured, .bl-row-link'))
               }
             }}
           />

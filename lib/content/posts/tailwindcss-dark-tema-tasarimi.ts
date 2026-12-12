@@ -11,34 +11,38 @@ export const post: BlogPost = {
   tag: 'Tasarım',
   title: 'Koyu Temada Bembeyaz Bir Çizginin Peşinde',
   excerpt:
-    'Tailwind sınıfı HTML’de duruyordu, CSS dosyasında ise yoktu. İnce bir ayırıcıyı düzeltirken bu sitenin renklerini ve tema tercihini nasıl düzenledim?',
+    'Koyu temada belli belirsiz görünmesi gereken bir çizgi gözüme batıyordu. HTML’de doğru yere bakıyordum. Asıl ipucu tarayıcıya giden CSS dosyasındaydı.',
   date: '2026-08-17',
   updated: '2026-12-13',
   content: [
     {
       type: 'lead',
-      text: 'Koyu temada ana sayfayı açınca gözüme ilk çarpan şey ince, bembeyaz bir çizgiydi. Sayfanın iki bölümünü hafifçe ayırsın diye eklemiştim. Opaklığını azaltmak için yazdığım sınıf da yerli yerindeydi. En azından HTML’de.',
+      text: 'Ana sayfada iki bölümün arasına, ortası biraz aydınlık, uçları saydam bir çizgi koymuştum. Koyu temaya geçince çizginin ortası bembeyaz parlıyordu. Tarayıcıda öğeyi seçip sınıflarına baktım. Beyazı yüzde sekiz opaklıkta gösteren `dark:via-white/8` tam bıraktığım yerdeydi.',
     },
 
-    { type: 'h2', text: 'Tema Bugün Nasıl Çalışıyor' },
+    { type: 'h2', text: 'Tema bugün nasıl çalışıyor?' },
+    {
+      type: 'p',
+      text: 'Şimdi aynı ayırıcıyı yazsam rengi iki tema için tek bir yerden ayarlarım. Nasıl çalıştığını görmek için bu sayfanın temasını değiştirip yenilemek yeterli.',
+    },
     {
       type: 'steps',
       items: [
         {
           title: 'Tema tercihi',
-          text: 'Düğmeye bastığında tarayıcı hem sayfanın temasını değiştiriyor hem de tercihini bir çereze kaydediyor.',
+          text: 'Üst menüdeki düğmeyle koyu temaya geçtiğinde seçimin tarayıcıda bir çereze kaydediliyor.',
         },
         {
-          title: 'İlk çizim',
-          text: 'Sayfanın başındaki küçük betik çerezi okuyup `<html>` etiketine `data-theme` değerini yazıyor.',
+          title: 'Sayfayı yeniden açtığında',
+          text: 'Tarayıcı sayfayı ekrana çizmeden önce kısa bir betik çerezi okuyup `<html>` etiketine `data-theme="dark"` yazıyor.',
         },
         {
           title: 'Renkler',
-          text: 'Zemin, kart, çizgi ve metin için ayrı CSS değişkenleri tanımladım. Temayı değiştirince her değişken karşılık gelen rengini alıyor.',
+          text: '`data-theme` değişince sayfanın zemini, metinler ve çizgiler için tanımladığım CSS değişkenleri yeni değerlerini alıyor.',
         },
         {
           title: 'Proje görselleri',
-          text: 'Bir projenin iki temada da ekran görüntüsü varsa sayfada hangisinin görüneceğini CSS belirliyor. Tek temalı projelerde aynı görseli kullanıyorum.',
+          text: 'Projenin koyu temada da ekran görüntüsü varsa CSS onu gösteriyor. Tek görünümü olan projelerde ise kapak aynı kalıyor.',
         },
       ],
     },
@@ -46,12 +50,12 @@ export const post: BlogPost = {
       type: 'code',
       lang: 'css',
       file: 'app/globals.css',
-      text: `:root {
-  --page-bg: #e3e9f0;      /* zemin */
-  --surface: #edf1f6;      /* kart: zeminden açık, masadaki kağıt */
+      text: `/* app/globals.css dosyasından seçilmiş satırlar */
+:root {
+  --page-bg: #e3e9f0;
+  --surface: #edf1f6;
   --surface-sunken: #dce5ef;
   --line: rgb(16 32 52 / 0.11);
-  --text-strong: #0e1a28;
   --text-body: #3a4a5c;
 }
 
@@ -60,92 +64,96 @@ export const post: BlogPost = {
   --surface: rgb(255 255 255 / 0.045);
   --surface-sunken: rgb(0 0 0 / 0.3);
   --line: rgb(255 255 255 / 0.11);
-  --text-strong: #eaf1f8;
-  --text-body: #94a7ba;
+  --text-body: #a8bacc;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-body: var(--text-body);
+  --color-line: var(--line);
 }`,
     },
     {
       type: 'p',
-      text: 'Kartta `bg-surface`, açıklamasında `text-body` yazıyorum. Örneğin koyu temadaki kartları biraz açacaksam `--surface` değerinin koyu temaya ait satırını değiştiriyorum.',
+      text: 'İlk iki bölümde tema renklerini, sondaki `@theme inline` içinde de Tailwind CSS v4’te kullanacağım adları tanımlıyorum. Böylece karta `bg-surface`, açıklamasına `text-body` yazabiliyorum. Koyu temada metni biraz açmak istersem değiştireceğim yer `--text-body` satırı.',
     },
 
-    { type: 'h2', text: 'Hata: Hiç CSS Üretmeyen Sınıflar' },
+    { type: 'h2', text: 'Hata — hiç CSS üretmeyen sınıflar' },
     {
       type: 'p',
-      text: 'Sitenin ilk sürümünü Tailwind v3 ile yazmıştım. O çizginin ortasındaki beyaz rengin yüzde sekiz opaklıkta görünmesi gerekiyordu. Derlenmiş CSS dosyasında ilgili kuralı arayınca neden görmediğimi anladım.',
+      text: 'O beyaz çizgi sitenin ilk sürümünden, Tailwind CSS v3 kullandığım dönemden kalma. O zamanlar koyu temada rengi değişecek her öğeye ayrı bir `dark:` sınıfı yazıyordum.',
     },
     {
       type: 'p',
-      text: 'Kullandığım yapılandırmada `bg-white/10` için bir kural üretiliyordu. `bg-white/8` içinse tanımlı bir opaklık değeri yoktu. Derleme bu eksikliği bildirmeden tamamlanıyordu. Ayırıcıdaki `dark:via-white/8` sınıfının başına da bu gelmişti.',
+      text: 'Çizgiyi seçtiğimde HTML’de gördüğüm `dark:via-white/8` için tarayıcının stil panelinde tek satır bulamadım. Derlenmiş CSS dosyasını açtım. Orada da yoktu.',
     },
     {
       type: 'code',
       lang: 'tsx',
-      text: `// Koyu tema sınıfı hiç CSS üretmiyordu
-<div className="bg-gradient-to-r from-transparent dark:via-white/8 via-slate-200 to-transparent" />
-
-// Sonuç: koyu temada via rengi açık temanın via-slate-200'üne düşüyor,
-// yani neredeyse beyaz, tam opak bir çizgi.`,
+      text: `<div className="
+  h-px bg-gradient-to-r from-transparent to-transparent
+  via-slate-200 dark:via-white/8
+" />`,
     },
     {
       type: 'p',
-      text: 'Degradenin ortasındaki rengi `via-slate-200` belirliyordu. Koyu temada onu değiştirecek kural hiç üretilmediğinden açık gri yerinde kalıyordu. Başka bileşenleri taradığımda benzer opaklık değerlerine tekrar rastladım.',
+      text: 'Kullandığım ayarlarda `bg-white/10` için yüzde onluk bir opaklık değeri tanımlıydı. `bg-white/8` içinse karşılığı yoktu. Tailwind aynı nedenle `dark:via-white/8` kuralını da üretmemişti. Geriye yalnızca açık temadaki `via-slate-200` kalmıştı. Koyu zeminde bembeyaz gördüğüm şey aslında o açık griydi.',
     },
     {
       type: 'callout',
       variant: 'info',
-      text: 'Bu örnek sitenin eski Tailwind v3 kurulumundan kaldı. v4’e geçtikten sonra da renk beklediğim gibi görünmüyorsa önce tarayıcıya giden CSS’te ilgili sınıfı arıyorum.',
+      text: 'Eski v3 kurulumunda yüzde sekizlik opaklığı `dark:via-white/[0.08]` yazarak verebilirdim. Burada anlattığım hata o zamanki ayarlarıma özgü. Bugün sitede v4 kullanıyorum.',
     },
 
-    { type: 'h2', text: 'Asıl Sorun Daha Derindeydi' },
+    { type: 'h2', text: 'Asıl sorun daha derindeydi' },
     {
       type: 'p',
-      text: 'Diğer bileşenleri tararken neredeyse aynı işi yapan kartlara ayrı ayrı koyu renk kodları verdiğimi fark ettim. Ana sayfadan bir yazıya geçtiğinde sayfanın zemini bile değişiyordu.',
+      text: 'Başka nerede aynı hatayı yaptığımı görmek için `dark:` ile başlayan sınıfları aradım. Birbirinin neredeyse aynısı olan kartlarda bile farklı lacivertler kullanmışım. Ana sayfadan bir yazıya geçince zemin de renk değiştiriyordu.',
     },
     {
       type: 'p',
-      text: 'Önce hangi yüzeylere ihtiyaç duyduğumu yazdım. Sayfanın zemini, kart, kartın üstünde duran küçük bir kutu ve kartın içine gömülü alan. Her birine iki temada da kullanabileceğim bir isim verdim.',
+      text: 'Bir kartı düzeltince diğerlerini tek tek hatırlamam gerekiyordu. O yüzden renkleri nerede kullandığıma göre adlandırdım. Sayfanın zemini `--page-bg`, kartın kendisi `--surface`, içine oturan görselin arkası `--surface-sunken` oldu.',
     },
     {
       type: 'compare',
-      label: 'Bir Kartın Zemin Tanımı',
+      label: 'Kartın zemin rengi',
       before: { label: 'Önce', value: 'bg-white dark:bg-[#0c0e17]' },
       after: { label: 'Sonra', value: 'bg-surface' },
-      note: '`bg-surface` kullanan kartlar aynı renk değişkenini izliyor.',
+      note: 'İkinci örnekte renk seçimini sayfanın teması belirliyor.',
     },
 
-    { type: 'h2', text: 'Açık Temada Kenarlar Kaybolmuştu' },
+    { type: 'h2', text: 'Açık temada kenarlar kaybolmuştu' },
     {
       type: 'p',
-      text: 'Koyu temadaki çizgiyi inceltmeye uğraşırken açık temada tam tersiyle karşılaştım. Kartın sınırı zeminle neredeyse birleşiyordu. Alt bilgideki simgeleri de seçmek zordu. Aynı opaklık değerinin iki zeminde ne kadar farklı göründüğünü en iyi bu simgelerde fark ettim.',
+      text: 'Koyu temada biraz önce anlattığım çizgi gözüme batarken açık temada kartların nerede bittiğini güçlükle seçiyordum. Aynı sorun sayfanın sonundaki simgelerde de vardı. İki temada aynı opaklığı kullanınca arka planın rengi sonucu sandığımdan çok daha fazla etkiliyordu.',
     },
     {
       type: 'p',
-      text: 'Açık tema için zeminde soğuk bir kırık beyaz, kartlarda daha açık bir ton seçtim. Görsel çerçevelerini de hafifçe maviye çektim. Varsayılan tema olarak bu paleti kullanıyorum.',
+      text: 'Açık temada sayfanın zeminine biraz mavi kattım. Kartları zeminden bir ton açık, görsellerin oturduğu alanı ise bir ton koyu yaptım. Bir kartın sınırlarını görmek için artık yalnızca incecik bir çizgiye bakmam gerekmiyor.',
     },
 
-    { type: 'h2', text: 'Titremeyi Önlemek' },
+    { type: 'h2', text: 'Titremeyi önlemek' },
     {
       type: 'p',
-      text: 'Bir de renk değişiminin zamanlaması var. Derlemede hazırladığım HTML’de açık tema seçili. Koyu temayı tercih ettiysen ve ben bu tercihi React çalıştıktan sonra okursam önce açık sayfayı görebilirsin. O yüzden çerezi okuyan betiği `<head>` içine aldım.',
+      text: 'Koyu temayı seçip sayfayı yenilediğini düşün. Sitenin hazır HTML’inde açık tema seçili. Tercihini okumak için React’i beklersem tarayıcı açık renkli sayfayı çoktan çizmiş olabilir. Ekranda bir anlık parlama görürsün.',
     },
     {
       type: 'code',
       lang: 'ts',
       file: 'lib/theme.ts',
-      text: `// <head> içinde, her şeyden önce çalışır (sadeleştirilmiş hali).
-const m = document.cookie.match(/(?:^|; )theme=(dark|light)/)
-document.documentElement.dataset.theme = m ? m[1] : 'light'`,
+      text: `// Betiğin tema tercihini okuyan kısmı
+const match = document.cookie.match(/(?:^|; )theme=(dark|light)/)
+document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Üst menüdeki düğme ve komut paleti aynı `data-theme` değerini izliyor. Birinden temayı değiştirince ötekinin de yeni seçimi göstermesi için iki ayrı durum tutmam gerekmiyor.',
+      text: 'Bu yüzden betiği `<head>` içine yerleştirdim. Sayfa açıldıktan sonra da üst menüdeki düğme ve komut paleti aynı `data-theme` değerini okuyor. Birinden temayı değiştirirsen diğerinde de yeni seçimi görüyorsun.',
     },
 
-    { type: 'h2', text: 'Baştan Yapsam' },
+    { type: 'h2', text: 'Baştan yapsam' },
     {
       type: 'p',
-      text: 'Bugün bu siteye baştan başlasam ilk iş bir kart, bir ayırıcı ve bir simgeyi iki zeminde de yan yana koyardım. Bunları çoğaltmadan önce kontrastlarını ölçer, sonra renklerini ortak değişkenlere bağlardım. O beyaz çizgiyi bulmak için sitenin tamamını yazmış olmama gerek yoktu.',
+      text: 'Bir kartı, bir ayırıcıyı ve bir simgeyi iki zeminde yan yana denerdim. Önce kontrastlarını ölçer, sonra sayfaları kurmaya başlardım. Bir renk yine beklediğimden parlak çıkarsa sınıfın adını HTML’de aramadan önce tarayıcının o öğeye gerçekte hangi rengi verdiğine bakarım.',
     },
   ],
 }

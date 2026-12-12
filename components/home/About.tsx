@@ -29,7 +29,7 @@ import type { HomeContent } from '@/lib/site-content'
  */
 const PRODUCT_LINKS = [
   { name: 'Açılış Zili', slug: 'acilis-zili' },
-  { name: 'Derinay', slug: 'derinay' },
+  { name: 'Nimbstia', slug: 'nimbstia' },
   { name: 'Sek-Sek', slug: 'sek-sek' },
   { name: 'Dungeon Mates', slug: 'dungeon-mates' },
 ] as const

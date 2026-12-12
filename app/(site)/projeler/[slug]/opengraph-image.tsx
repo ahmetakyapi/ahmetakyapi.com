@@ -159,6 +159,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 display: 'flex',
                 marginTop: 14,
                 fontSize: titleSize,
+                textWrap: 'balance',
                 fontWeight: 700,
                 lineHeight: 1,
                 letterSpacing: '-0.04em',
@@ -167,7 +168,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               {title}
             </div>
             {lead ? (
-              <div style={{ display: 'flex', marginTop: 22, fontSize: 24, lineHeight: 1.4, color: C.body }}>{lead}</div>
+              <div style={{ display: 'flex', marginTop: 22, fontSize: 24, textWrap: 'pretty', lineHeight: 1.4, color: C.body }}>{lead}</div>
             ) : null}
           </div>
 

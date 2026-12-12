@@ -24,14 +24,19 @@ export function projectSearchUrl(query: string, group: ProjectGroup | null = nul
   return params.size ? `/projeler?${params}` : '/projeler'
 }
 
-/** Nokta ve tire isteğe bağlıdır (Socket.io, socketio, next-auth, NextAuth). */
-export function projectSearchText(project: Project) {
-  const fields = [project.title, project.slug, project.category, GROUP_LABELS[project.group], ...project.tags]
+/** Arşiv ve komut paleti aynı kategori ve teknoloji adlarını tanısın. */
+export function projectKeywords(project: Project) {
+  const fields = [project.slug, GROUP_LABELS[project.group], ...project.tags]
   if (project.tags.includes('Drizzle')) fields.push('Drizzle ORM')
   if (project.tags.some((tag) => tag.startsWith('Tailwind'))) fields.push('Tailwind CSS')
   if (project.tags.includes('Neon')) fields.push('PostgreSQL')
   if (project.link.includes('.vercel.app')) fields.push('Vercel')
-  return foldTr(fields.join(' ')).replace(/[.-]/g, '')
+  return fields
+}
+
+/** Nokta ve tire isteğe bağlıdır (Socket.io, socketio, next-auth, NextAuth). */
+export function projectSearchText(project: Project) {
+  return foldTr([project.title, project.category, ...projectKeywords(project)].join(' ')).replace(/[.-]/g, '')
 }
 
 export function projectMatcher(query: string) {

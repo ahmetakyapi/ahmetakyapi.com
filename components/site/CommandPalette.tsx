@@ -310,8 +310,8 @@ export default function CommandPalette({
               ref={inputRef}
               value={query}
               onChange={(event) => updateQuery(event.target.value)}
-              placeholder="Proje, teknoloji, yazı ara"
-              aria-label="Komut ara"
+              placeholder="Proje, teknoloji veya yazı ara"
+              aria-label="Proje, teknoloji, yazı veya komut ara"
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
@@ -350,7 +350,7 @@ export default function CommandPalette({
               <p className="px-4 py-8 text-center text-sm text-muted" aria-hidden="true">
                 <SearchX className="mx-auto mb-3 size-7 text-primary-ink" />
                 <strong className="mb-1 block text-base font-semibold text-strong">Sonuç bulunamadı</strong>
-                Proje adı, teknoloji veya yazı konusuyla tekrar dene.
+                Proje adı, teknoloji ya da yazı başlığıyla tekrar dene.
               </p>
             ) : (
               [...groups].map(([category, matches]) => (
