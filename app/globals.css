@@ -72,10 +72,9 @@
   --vt-move: 380ms;
   /* Paylaşılan öğe morfu (kart ↔ vaka/kapak). */
   --vt-morph: 440ms;
-  /* Perde silme: rotalar arası. 460 ms sayfa ölçeği (hareket rehberi
-     400-600); başı ve sonu yavaş, ortası hızlı: çizgi "çekilen" bir
+  /* Perde silme: rotalar arası. 390 ms, başı ve sonu yavaş, ortası hızlı: çizgi "çekilen" bir
      perde gibi okunur, sabit hızla kayan bir tarayıcı gibi değil. */
-  --vt-wipe: 460ms;
+  --vt-wipe: 390ms;
   --ease-wipe: cubic-bezier(0.7, 0, 0.2, 1);
 
   /* Açılış perdesi (components/site/IntroCurtain.tsx). Açık temada TERS:
@@ -160,7 +159,7 @@
   --text-strong: #0e1a28;
   --text-body: #3a4a5c;
   --text-soft: #3a4a5c;
-  --text-muted: #536477;
+  --text-muted: #4c6075;
 
   /* Kağıt kartlar zeminden açık olduğu için kenarı biraz daha belirgin. */
   --line: rgb(16 32 52 / 0.11);
@@ -172,7 +171,7 @@
   --primary-soft: #3a93d6;
   --primary-wash: rgb(13 116 196 / 0.1);
   /* Metin olarak mavi: çukur yüzeyde de AA (5,2:1). */
-  --primary-ink: #0b66ae;
+  --primary-ink: #095d9f;
   --on-primary: #ffffff;
 
   /* Başlık mürekkebi (3 Ekim 2026: "başlıklar hep degrade olsun, düz siyah
@@ -194,9 +193,9 @@
   --ink-3: #1a7fd8;
   --inkb-1: #0b3f86;
   --inkb-2: #0f5fb4;
-  --inkb-3: #1a7fd8;
-  --acc-1: #1270d0;
-  --acc-2: #2b8fe6;
+  --inkb-3: #0c65b3;
+  --acc-1: #105aa6;
+  --acc-2: #0e65bb;
   /* Hero ismi, dikey: üst satır koyu, alt satır mavi uçta biter.
      En açık uç #0d74c4 / #e9eff6 ≈ 4,4:1, büyük metin için AA (≥ 3). */
   --name-top: #0a1a30;
@@ -213,7 +212,7 @@
   --sig-from: #0a1a30;
   --sig-to: #1a7fd8;
   /* Birincil CTA: aynı ailenin koyu yarısı, beyaz metinle her noktada AA. */
-  --cta-gradient: linear-gradient(150deg, #1673c4 0%, #0b3f86 100%);
+  --cta-gradient: linear-gradient(150deg, #1167b4 0%, #0b3f86 100%);
 
   /* Sözdizimi boyası: kod blokları. Vurgu ailesi + durum renkleri; mor yok.
      Çukur yüzeyde (#dce5ef) hepsi ≥ 4,5:1; sayı (#a4720f, 3,3:1) ve tip
@@ -237,9 +236,9 @@
   --surface-sunken: rgb(0 0 0 / 0.3);
 
   --text-strong: #eaf1f8;
-  --text-body: #94a7ba;
-  --text-soft: #94a7ba;
-  --text-muted: #8497a9;
+  --text-body: #a8bacc;
+  --text-soft: #a8bacc;
+  --text-muted: #91a5ba;
 
   --line: rgb(255 255 255 / 0.11);
   --line-soft: rgb(255 255 255 / 0.07);
@@ -436,6 +435,11 @@
     touch-action: manipulation;
   }
 
+  button:enabled,
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   ::selection {
     background: var(--primary-wash);
     color: var(--text-strong);
@@ -592,6 +596,42 @@
    -------------------------------------------------------------------------- */
 
 /* ── Gezinme göstergesi: ölçülen konum + CSS geçişi ──────────────────── */
+.site-gutters {
+  --gutter: 1rem;
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+@media (min-width: 40rem) {
+  .site-gutters { --gutter: 1.5rem; }
+}
+@media (min-width: 48rem) {
+  .site-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+}
+@media (min-width: 48rem) and (max-width: 56rem) {
+  .site-header-inner .header-signature { height: 1.95rem; }
+}
+@media (min-width: 64rem) {
+  .site-gutters { --gutter: 2rem; }
+}
+.site-nav,
+.site-search {
+  box-shadow: var(--shadow-sm);
+}
+.site-nav a {
+  min-height: 2.125rem;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.site-nav [aria-current] {
+  font-weight: 600;
+}
+@media (pointer: coarse) {
+  .site-nav a { min-height: 2.75rem; }
+}
 .nav-pill {
   position: absolute;
   top: 0.25rem;
@@ -599,6 +639,7 @@
   left: 0;
   border-radius: 999px;
   background: var(--primary-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 12%, transparent);
   transform: translateX(var(--pill-x, 0));
   width: var(--pill-w, 0);
   transition:
@@ -609,6 +650,32 @@
 
 .nav-pill[data-first] {
   transition: none;
+}
+
+.site-theme svg {
+  grid-area: 1 / 1;
+  transition: rotate 320ms var(--ease-brand), opacity 200ms, transform 420ms var(--ease-brand);
+}
+:root[data-theme="light"] .site-theme svg:first-child,
+:root[data-theme="dark"] .site-theme svg:last-child {
+  opacity: 0;
+  transform: scale(0.5) rotate(-70deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-theme:hover svg { rotate: 15deg; }
+  .mobile-link {
+    animation: page-head-rise 300ms var(--ease-brand) backwards;
+  }
+  .mobile-link:nth-child(3) { animation-delay: 30ms; }
+  .mobile-link:nth-child(4) { animation-delay: 60ms; }
+  .mobile-link:nth-child(5) { animation-delay: 90ms; }
+}
+.mobile-nav {
+  max-height: calc(100dvh - 5.25rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+.footer-small-signature { height: clamp(1.35rem, 7vw, 2rem); }
+@media (max-width: 350px) {
+  .site-footer .footer-small-signature { height: 1.25rem; }
 }
 
 /* ── Katman geçişleri (komut paleti, mobil menü) ───────────────────── */
@@ -629,7 +696,7 @@
   animation: overlay-in 0.15s ease both;
 }
 .panel-in {
-  animation: panel-in 0.18s var(--ease-brand) both;
+  animation: panel-in 0.28s var(--ease-brand) both;
 }
 
 /* --------------------------------------------------------------------------
@@ -651,7 +718,6 @@
    kurallar sayfa CSS'indeyken blog 380, projeler 460 ms veriyordu ve
    morfun süresi okuyucunun nereden geldiğine göre değişiyordu. Sayfa
    CSS'i gezinme sırasında morf bitmeden de kalkabiliyordu.
-   Uçuşun ortasında hafif bulanıklık, büyüyen piksellerin pürüzünü örter.
    Eski ve yeni görüntü aynı kutuda, üstten kırpılır (ekran görüntüleri
    sayfanın tepesini gösteriyor). Hareketi azaltan okuyucuda aşağıdaki
    reduced-motion bloğu süreleri sıfırlar: morf hiç oynamaz. */
@@ -660,7 +726,7 @@
   animation-timing-function: var(--ease-brand);
 }
 ::view-transition-image-pair(.morph) {
-  animation: var(--vt-morph) var(--ease-brand) both vt-morph-blur;
+  isolation: isolate;
 }
 ::view-transition-old(.morph),
 ::view-transition-new(.morph) {
@@ -668,11 +734,7 @@
   object-fit: cover;
   object-position: top;
 }
-@keyframes vt-morph-blur {
-  35% {
-    filter: blur(2px);
-  }
-}
+
 
 /* Türsüz gezinme (başlıktaki bağlantılar, kartlar): PERDE SİLME.
    Yeni sayfa başlığın altından aşağı doğru açılır; açılan kenarda 2
@@ -833,7 +895,7 @@ html.theme-switching::view-transition-new(root) {
 
 /* --------------------------------------------------------------------------
    Açılış perdesi (components/site/IntroCurtain.tsx, karar lib/intro.ts).
-   Varsayılan YOK; yalnız `<html data-intro>` varken. Toplam 1180 ms.
+   Varsayılan YOK; yalnız `<html data-intro>` varken. Toplam 1320 ms.
    Hareket azaltılmışsa betik özniteliği hiç koymaz; yine de koyulmuşsa
    aşağıdaki reduced-motion kuralı perdeyi gizler.
    -------------------------------------------------------------------------- */
@@ -848,9 +910,9 @@ html.theme-switching::view-transition-new(root) {
   display: grid;
   place-items: center;
   pointer-events: none;
-  background: var(--intro-bg);
+  background: radial-gradient(ellipse at 50% 58%, color-mix(in oklab, var(--intro-edge) 12%, var(--intro-bg)), var(--intro-bg) 64%);
   color: var(--intro-ink);
-  animation: intro-lift 460ms var(--ease-wipe) 1500ms both;
+  animation: intro-lift 400ms var(--ease-wipe) 920ms both;
 }
 
 /* Kalkan perdenin alt kenarı: rota geçişindeki silmeyle aynı mavi çizgi,
@@ -868,7 +930,7 @@ html.theme-switching::view-transition-new(root) {
   display: flex;
   align-items: center;
   gap: 1rem;
-  animation: intro-stage-out 320ms var(--ease-brand) 1440ms both;
+  animation: intro-stage-out 260ms var(--ease-brand) 880ms both;
 }
 
 .intro-tile {
@@ -876,14 +938,14 @@ html.theme-switching::view-transition-new(root) {
   stroke-width: 1.25;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: intro-draw 340ms var(--ease-brand) both;
+  animation: intro-draw 260ms var(--ease-brand) both;
 }
 
 .intro-fill {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: intro-fill 280ms var(--ease-brand) 300ms both;
+  animation: intro-fill 230ms var(--ease-brand) 180ms both;
 }
 
 .intro-a {
@@ -891,7 +953,7 @@ html.theme-switching::view-transition-new(root) {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: intro-fill 320ms var(--ease-brand) 360ms both;
+  animation: intro-fill 250ms var(--ease-brand) 220ms both;
 }
 
 .intro-tail {
@@ -901,7 +963,7 @@ html.theme-switching::view-transition-new(root) {
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: intro-draw 360ms var(--ease-brand) 520ms both;
+  animation: intro-draw 320ms var(--ease-brand) 340ms both;
 }
 
 /* Perdedeki imza: perdenin kendi mürekkep rengiyle, soldan sağa yazılır.
@@ -914,11 +976,11 @@ html.theme-switching::view-transition-new(root) {
 .signature.intro-signature {
   --sig-from: var(--intro-ink);
   --sig-to: var(--intro-edge);
-  height: 1.6em;
+  height: min(1.6em, 15vw);
   /* İmza tamamen yazılır ve bir an durur; perde ancak ondan sonra kalkar
      (4 Ekim 2026: "Ahmet Akyapı yazısı dolmadan site yükleniyor"). Yazım
-     300 → 1200 ms, duruş 1200 → 1440 ms, perde 1500'de kalkar. */
-  animation: signature-write 900ms cubic-bezier(0.45, 0, 0.25, 1) 300ms both;
+     140 → 780 ms, duruş 780 → 880 ms, perde 920'de kalkar. */
+  animation: signature-write 640ms cubic-bezier(0.45, 0, 0.25, 1) 140ms both;
 }
 
 .intro-name {
@@ -1045,6 +1107,7 @@ html.theme-switching::view-transition-new(root) {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -1497,12 +1560,12 @@ html.theme-switching::view-transition-new(root) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .page-title {
-    animation: page-head-rise 760ms var(--ease-brand) both;
+    animation: page-head-rise 560ms var(--ease-brand) both;
   }
   .page-lead,
   .page-top .tabs,
   .page-top .bl-filter {
-    animation: page-head-rise 760ms var(--ease-brand) 120ms both;
+    animation: page-head-rise 560ms var(--ease-brand) 120ms both;
   }
   .page-top .tabs,
   .page-top .bl-filter {
@@ -1662,7 +1725,7 @@ html.theme-switching::view-transition-new(root) {
   transition:
     background-color 380ms var(--ease-brand),
     color 380ms var(--ease-brand),
-    gap 300ms var(--ease-brand);
+    box-shadow 300ms var(--ease-brand);
 }
 .tint-card-btn {
   background: var(--tint-ink);
@@ -1676,9 +1739,8 @@ html.theme-switching::view-transition-new(root) {
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tint) 35%, transparent);
 }
 @media (hover: hover) and (pointer: fine) {
-  .tint-card-btn:hover,
-  .tint-card-link:hover {
-    gap: 0.75rem;
+  .tint-card-btn:hover {
+    box-shadow: 0 6px 18px -8px var(--tint-ink);
   }
   .tint-card-link:hover {
     background: color-mix(in oklab, var(--tint) 12%, transparent);
@@ -1865,7 +1927,7 @@ html.theme-switching::view-transition-new(root) {
    görüş kutusu alta inen harfleri (y, p) de taşıdığı için büyük harflerin
    ortası kutunun ortasından yukarıda; 2px aşağı itiliyor (ölçüldü). */
 .header-signature {
-  height: 2.6rem;
+  height: clamp(1.5rem, 8.3vw, 2.6rem);
   translate: 0 0.2rem;
 }
 

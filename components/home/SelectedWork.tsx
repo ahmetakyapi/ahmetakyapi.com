@@ -2,6 +2,8 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { MaskTitle } from '@/components/home/MaskTitle'
+import { BrowserFrame } from '@/components/projects/BrowserFrame'
+import { ButtonLink } from '@/components/ui/Button'
 import { titleCaseTr } from '@/components/projects/project-text'
 import { Container } from '@/components/ui/Container'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -49,7 +51,13 @@ export function SelectedWork({ home, projects }: { home: HomeContent; projects: 
         id="secili-isler"
         title={<MaskTitle accentLast>Öne Çıkan Projeler</MaskTitle>}
         size="home"
-        className="home-work-head mb-8 sm:mb-10"
+        action={
+          <ButtonLink href="/projeler" variant="ghost" className="-mx-4">
+            Tüm Projeler
+            <ArrowRight aria-hidden="true" />
+          </ButtonLink>
+        }
+        className="mb-8 sm:mb-10"
       />
 
       <ol className="home-stack">
@@ -61,16 +69,23 @@ export function SelectedWork({ home, projects }: { home: HomeContent; projects: 
             >
               <span aria-hidden="true" className="tint-card-glow" />
               <PointerLight />
-              <div className="home-stack-media tint-card-media">
-                <div className="overflow-hidden rounded-button">
-                  <ThemedImage {...desktop} alt={`${project.title} masaüstü ekranı`} sizes={DESKTOP_SIZES} />
-                </div>
+              <Link
+                href={`/projeler/${project.slug}`}
+                className="home-stack-media tint-card-media"
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <BrowserFrame url={project.link}>
+                  <div className="overflow-hidden">
+                    <ThemedImage {...desktop} alt="" sizes={DESKTOP_SIZES} />
+                  </div>
+                </BrowserFrame>
                 {mobile ? (
                   <div className="home-stack-phone overflow-hidden">
-                    <ThemedImage {...mobile} alt={`${project.title} telefon ekranı`} sizes={PHONE_SIZES} />
+                    <ThemedImage {...mobile} alt="" sizes={PHONE_SIZES} />
                   </div>
                 ) : null}
-              </div>
+              </Link>
 
               <div className="home-card-text flex min-w-0 flex-col px-2 pb-3 sm:px-1 lg:py-2 lg:pr-4">
                 <p className="tint-card-kicker">{project.category}</p>
@@ -86,14 +101,18 @@ export function SelectedWork({ home, projects }: { home: HomeContent; projects: 
                       </div>
                     ))}
                   </dl>
-                ) : null}
+                ) : (
+                  <ul className="home-card-tech tint-card-stats mt-5 pt-4" aria-label="Teknolojiler">
+                    {project.tags.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                )}
 
                 <div className="flex flex-wrap items-center gap-3 pt-6">
-                  <Link href={`/projeler/${project.slug}`} className="tint-card-btn">
+                  <Link href={`/projeler/${project.slug}`} className="tint-card-btn" aria-label={`Projeyi İncele, ${project.title}`}>
                     Projeyi İncele
                     <ArrowRight aria-hidden="true" className="size-4" />
                   </Link>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="tint-card-link">
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="tint-card-link" aria-label={`Siteyi Aç, ${project.title} (yeni sekme)`}>
                     Siteyi Aç
                     <ArrowUpRight aria-hidden="true" className="size-4" />
                   </a>

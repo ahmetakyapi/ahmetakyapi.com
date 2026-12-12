@@ -21,32 +21,35 @@ import { EMAIL, JOB_TITLE, NAV_ITEMS, SOCIAL_LINKS } from '@/lib/nav'
  * Kontrast: künye `text-muted` (açıkta #536477 / zemin ≈ 5,4:1).
  */
 const ICON_LINK =
-  'inline-grid size-11 place-items-center rounded-full border border-line text-body transition-colors hover:border-primary-soft hover:bg-primary-wash hover:text-primary-ink pointer-fine:size-10'
+  'social-link inline-grid size-11 place-items-center rounded-full border border-line text-body transition-colors hover:border-primary-soft hover:bg-primary-wash hover:text-primary-ink pointer-fine:size-10'
 
 export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative mt-16 overflow-clip border-t border-line pb-[env(safe-area-inset-bottom)] sm:mt-20">
-      <div className="mx-auto w-full max-w-[88rem] px-[max(1rem,env(safe-area-inset-left))] sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between">
+    <footer className="site-footer relative mt-16 overflow-clip border-t border-line pb-[env(safe-area-inset-bottom)] sm:mt-20">
+      <div className="site-gutters mx-auto w-full max-w-[88rem]">
+        <div className="flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between">
           {/* Telefonda Başa Dön imzanın hizasında, en sağda: alttaki künye
               satırına sığmayıp sola, tek başına bir satıra düşüyordu
               (4 Ekim 2026). Geniş ekranda künye satırının sağında. */}
           <div className="flex items-center justify-between gap-4">
-            <Link href="/" aria-label="Ahmet Akyapı, ana sayfa" className="flex min-h-11 w-fit items-center gap-3">
+            <Link href="/" aria-label="Ahmet Akyapı, ana sayfa" className="flex min-h-11 w-fit items-center gap-2">
               <Logo size={36} />
-              <Signature className="h-8" />
+              <Signature className="footer-small-signature" />
             </Link>
-            <BackToTop className="md:hidden" />
+            <BackToTop className="lg:hidden" />
           </div>
 
-          <nav aria-label="Alt gezinme" className="flex flex-wrap items-center gap-x-7 gap-y-2">
+          <nav aria-label="Alt gezinme" className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {NAV_ITEMS.map((item) => (
               <Link key={item.href} href={item.href} className="tap-y text-[0.9375rem] font-medium text-body transition-colors hover:text-strong">
                 {item.label}
               </Link>
             ))}
+            <Link href="/#iletisim" className="tap-y text-[0.9375rem] font-medium text-body transition-colors hover:text-strong">
+              İletişim
+            </Link>
             <a
               href="/rss.xml"
               className="tap-y inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-body transition-colors hover:text-strong"
@@ -76,7 +79,7 @@ export function Footer() {
           <p className="text-small font-medium text-muted">
             © {year} Ahmet Akyapı · {JOB_TITLE}
           </p>
-          <BackToTop className="max-md:hidden" />
+          <BackToTop className="max-lg:hidden" />
         </div>
       </div>
 

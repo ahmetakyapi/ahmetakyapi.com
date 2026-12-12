@@ -2,8 +2,10 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { ArmedMorph } from '@/components/projects/ArmedMorph'
+import { BrowserFrame } from '@/components/projects/BrowserFrame'
 import { ProjectCover } from '@/components/projects/ProjectCover'
 import { badgeLabel, liveUrl, splitLead } from '@/components/projects/project-text'
+import { PointerLight } from '@/components/site/PointerLight'
 import type { Project } from '@/lib/content/types'
 
 /**
@@ -44,34 +46,41 @@ export function FeaturedRow({ project, priority = false }: { project: Project; p
         coverClassName="pfeat-cover"
         coverHidden
         content={
-          <div className="pfeat-text">
+          <>
             <span aria-hidden="true" className="tint-card-glow" />
-            <p className="tint-card-kicker">
-              {project.category}
-              {project.badge !== 'Canlı' ? <span> · {badgeLabel(project.badge)}</span> : null}
-            </p>
-            <h3 className="pfeat-title tint-card-title mt-4">
-              <Link href={`/projeler/${project.slug}`} transitionTypes={['nav-forward']} className={FEATURED_LINK}>
-                {project.title}
-              </Link>
-            </h3>
-            <p className="pfeat-lead">{lead}</p>
-            <div className="pfeat-more flex flex-wrap gap-2">
-              <span className="tint-card-btn" aria-hidden="true">
-                Projeyi İncele
-                <ArrowRight className="size-4" />
-              </span>
-              {site ? (
-                <a href={site} {...EXTERNAL} className="tint-card-link relative z-20">
-                  Siteyi Aç
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                  <span className="sr-only"> ({project.title}, yeni sekmede açılır)</span>
-                </a>
-              ) : null}
+            <PointerLight />
+            <div className="pfeat-text">
+              <p className="tint-card-kicker">
+                {project.category}
+                {project.badge !== 'Canlı' ? <span> · {badgeLabel(project.badge)}</span> : null}
+              </p>
+              <h3 className="pfeat-title tint-card-title mt-4">
+                <Link href={`/projeler/${project.slug}`} transitionTypes={['nav-forward']} className={FEATURED_LINK}>
+                  {project.title}
+                </Link>
+              </h3>
+              <p className="pfeat-lead">{lead}</p>
+              <div className="pfeat-more flex flex-wrap gap-2">
+                <span className="tint-card-btn" aria-hidden="true">
+                  Projeyi İncele
+                  <ArrowRight className="size-4" />
+                </span>
+                {site ? (
+                  <a href={site} {...EXTERNAL} className="tint-card-link relative z-20">
+                    Siteyi Aç
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                    <span className="sr-only"> ({project.title}, yeni sekmede açılır)</span>
+                  </a>
+                ) : null}
+              </div>
             </div>
-          </div>
+          </>
         }
-        cover={<ProjectCover project={project} morph="armed" priority={priority} alt="" />}
+        cover={
+          <BrowserFrame url={site ?? project.github}>
+            <ProjectCover project={project} morph="armed" priority={priority} alt="" className="rounded-none! border-0!" />
+          </BrowserFrame>
+        }
       />
     </li>
   )
@@ -93,7 +102,7 @@ export function ProjectRow({ project }: { project: Project }) {
   const { lead } = splitLead(project.description)
   const site = liveUrl(project)
   return (
-    <li className="prow" data-group={project.group}>
+    <li className="prow" data-group={project.group} style={{ '--card-tint': project.tint ?? project.accent } as CSSProperties}>
       <ArmedMorph
         name={`project-${project.slug}`}
         className="prow-in row-sweep group relative"
@@ -122,11 +131,19 @@ export function ProjectRow({ project }: { project: Project }) {
               ) : null}
             </p>
             <span className="prow-arrow" aria-hidden="true">
+              <span>Projeyi İncele</span>
               <ArrowRight />
             </span>
           </>
         }
-        cover={<ProjectCover project={project} morph="armed" alt="" />}
+        cover={
+          <ProjectCover
+            project={project}
+            morph="armed"
+            alt=""
+            sizes="(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) 22rem, 9rem"
+          />
+        }
       />
     </li>
   )

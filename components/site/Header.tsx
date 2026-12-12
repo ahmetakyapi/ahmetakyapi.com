@@ -1,6 +1,6 @@
 'use client'
 
-import { Command, Menu, Search, X } from 'lucide-react'
+import { ArrowRight, BookOpen, Command, Home, Layers, Mail, Menu, Search, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
@@ -12,6 +12,7 @@ import { cx } from '@/lib/utils'
 
 /** Bu kadar kaydırınca başlık cam yüzeye geçer; en üstte zemin saydam. */
 const SCROLL_GLASS_AT = 8
+const MENU_ICONS = { '/': Home, '/projeler': Layers, '/blog': BookOpen }
 
 /** /blog/bir-yazi da "Blog" sekmesini işaretlesin. */
 function isActive(pathname: string, href: string) {
@@ -113,8 +114,16 @@ export function Header() {
       if (menuRef.current?.contains(target) || menuButtonRef.current?.contains(target)) return
       closeMenu(false)
     }
+    const wide = window.matchMedia('(min-width: 48rem)')
+    const onLayout = () => {
+      if (wide.matches) closeMenu(false)
+    }
     document.addEventListener('pointerdown', onPointer)
-    return () => document.removeEventListener('pointerdown', onPointer)
+    wide.addEventListener('change', onLayout)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      wide.removeEventListener('change', onLayout)
+    }
   }, [menuOpen, closeMenu])
 
   function onMenuKeyDown(event: ReactKeyboardEvent<HTMLElement>) {
@@ -143,13 +152,13 @@ export function Header() {
     <header
       className={cx(
         'vt-header sticky top-0 z-50 border-b pt-[env(safe-area-inset-top)] transition-[background-color,border-color]',
-        scrolled ? 'glass' : 'border-transparent bg-page',
+        scrolled ? 'glass' : 'border-transparent',
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[88rem] items-center justify-between gap-4 px-[max(1rem,env(safe-area-inset-left))] sm:px-6 lg:px-8">
+      <div className="site-header-inner site-gutters mx-auto flex h-16 w-full max-w-[88rem] items-center justify-between gap-4">
         <Link
           href="/"
-          className="group flex min-h-11 min-w-11 items-center gap-3 rounded-button pointer-fine:min-h-9 pointer-fine:min-w-9"
+          className="group flex min-h-11 w-fit min-w-11 items-center gap-2.5 rounded-button pointer-fine:min-h-9 pointer-fine:min-w-9"
           aria-label="Ahmet Akyapı, ana sayfa"
         >
           <Logo size={36} className="transition-transform group-hover:scale-105" />
@@ -161,7 +170,7 @@ export function Header() {
         <nav
           ref={navRef}
           aria-label="Ana gezinme"
-          className="relative hidden items-center rounded-full border border-line bg-surface p-1 md:flex"
+          className="site-nav relative hidden items-center rounded-full border border-line bg-surface p-1 md:flex"
         >
           <span ref={pillRef} className="nav-pill" data-first aria-hidden="true" />
           {NAV_ITEMS.map((item) => {
@@ -173,7 +182,7 @@ export function Header() {
                 aria-current={currentOf(pathname, item.href)}
                 className={cx(
                   'relative z-10 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
-                  active ? 'text-strong' : 'text-body hover:text-strong',
+                  active ? 'text-primary-ink' : 'text-body hover:text-strong',
                 )}
               >
                 {item.label}
@@ -182,16 +191,19 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center justify-self-end gap-1 sm:gap-2">
           <button
             type="button"
             onClick={() => openPalette()}
-            className="hidden h-9 items-center gap-1.5 rounded-full border border-line px-3 font-mono text-small text-body transition-colors hover:border-line-strong hover:text-strong sm:inline-flex"
-            aria-label="Komut paletini aç"
+            className="site-search hidden min-h-11 items-center gap-2 rounded-full border border-line px-3 text-sm font-medium text-body transition-colors hover:border-primary-soft hover:text-strong pointer-fine:min-h-9 sm:inline-flex"
+            aria-label="Ara, komut paletini aç" aria-haspopup="dialog"
             aria-keyshortcuts="Meta+K Control+K"
           >
-            <Command className="size-3.5" aria-hidden="true" />
-            <span>K</span>
+            <Search className="size-4" aria-hidden="true" />
+            Ara
+            <kbd className="hidden items-center gap-0.5 border-l border-line-strong pl-2 font-mono text-micro text-muted pointer-fine:flex" aria-hidden="true">
+              <Command className="size-3.5" />K
+            </kbd>
           </button>
 
           <ThemeToggle />
@@ -216,11 +228,11 @@ export function Header() {
           id="mobil-menu"
           ref={menuRef}
           onKeyDown={onMenuKeyDown}
-          className="panel-in absolute inset-x-0 top-full px-4 pt-2 md:hidden"
+          className="site-gutters panel-in absolute inset-x-0 top-full pt-2 md:hidden"
         >
           <nav
             aria-label="Mobil gezinme"
-            className="overflow-hidden rounded-card border border-line bg-surface-solid p-2 shadow-floating"
+            className="mobile-nav overflow-y-auto overscroll-contain rounded-card border border-line bg-surface-solid p-2 shadow-modal"
           >
             {/* Arama kutusu görünümünde buton: dokununca menü kapanır, ⌘K
                 paleti açılır (yazmaya hazır). Metin paletin kendi arama
@@ -235,6 +247,7 @@ export function Header() {
             </button>
             {NAV_ITEMS.map((item) => {
               const active = isActive(pathname, item.href)
+              const Icon = MENU_ICONS[item.href]
               return (
                 <Link
                   key={item.href}
@@ -242,14 +255,26 @@ export function Header() {
                   aria-current={currentOf(pathname, item.href)}
                   onClick={() => closeMenu(false)}
                   className={cx(
-                    'flex min-h-12 items-center rounded-button px-4 text-base font-medium transition-colors',
+                    'mobile-link flex min-h-12 items-center gap-3 rounded-button px-4 text-base font-medium transition-colors',
                     active ? 'bg-primary-wash text-strong' : 'text-body hover:bg-surface-raised hover:text-strong',
                   )}
                 >
+                  <Icon className="size-[1.125rem] text-primary-ink" aria-hidden="true" />
                   {item.label}
+                  {active && <span className="ml-auto size-1.5 rounded-full bg-primary" aria-hidden="true" />}
                 </Link>
               )
             })}
+            <Link
+              href="/#iletisim"
+              onClick={() => closeMenu(false)}
+              onNavigate={() => document.getElementById('iletisim')?.focus({ preventScroll: true })}
+              className="mobile-link flex min-h-12 items-center gap-3 rounded-button px-4 text-base font-medium text-body hover:bg-surface-raised"
+            >
+              <Mail className="size-[1.125rem] text-primary-ink" aria-hidden="true" />
+              İletişim
+              <ArrowRight className="ml-auto size-4" aria-hidden="true" />
+            </Link>
           </nav>
         </div>
       ) : null}

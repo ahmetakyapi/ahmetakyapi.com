@@ -121,6 +121,9 @@ export function RouteProgress() {
   useEffect(() => {
     if (pathname === settled.current) return
     settled.current = pathname
+    if (pathname === '/' && ['#iletisim', '#hakkimda'].includes(location.hash)) {
+      document.getElementById(location.hash.slice(1))?.focus({ preventScroll: true })
+    }
     window.clearTimeout(timers.current.show)
     window.clearTimeout(timers.current.brake)
   }, [pathname])

@@ -48,6 +48,7 @@ export function CommandPaletteLauncher({ projects, posts }: { projects: PaletteL
     let lastKeyAt = 0
 
     function onKey(e: KeyboardEvent) {
+      if (e.isComposing || e.defaultPrevented || document.querySelector('dialog[open]')) return
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setOpen((v) => !v)
@@ -57,7 +58,7 @@ export function CommandPaletteLauncher({ projects, posts }: { projects: PaletteL
 
       const target = e.target as HTMLElement | null
       const tag = target?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable) return
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return
       if (e.metaKey || e.ctrlKey || e.altKey) return
 
       const now = Date.now()

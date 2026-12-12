@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { Istanbul } from '@/components/home/Istanbul'
 import { MaskTitle } from '@/components/home/MaskTitle'
 import { Container } from '@/components/ui/Container'
 import type { HomeContent } from '@/lib/site-content'
@@ -34,7 +35,7 @@ const PRODUCT_LINKS = [
 ] as const
 
 const LINK =
-  'underline decoration-line-strong decoration-1 underline-offset-[0.22em] transition-colors hover:text-primary-ink hover:decoration-primary-ink'
+  'font-medium text-primary-ink underline decoration-primary/40 decoration-1 underline-offset-[0.22em] transition-colors hover:decoration-primary-ink'
 
 /** Paragrafı düz metin + bağlantı parçalarına böler; her ad yalnız bir kez bağlanır. */
 function linkify(text: string, used: Set<string>): ReactNode[] {
@@ -67,25 +68,26 @@ export function About({ about }: { about: HomeContent['about'] }) {
   const aside = about.paragraphs.at(-1)
 
   return (
-    <section id="hakkimda" aria-labelledby="hakkimda-baslik" className="home-about">
-      <Container size="wide" className="home-about-recede pb-4 pt-10 sm:pb-8 sm:pt-16 lg:pt-20">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-          <div>
-            <h2 id="hakkimda-baslik" className="home-title lg:sticky lg:top-28">
+    <section id="hakkimda" tabIndex={-1} aria-labelledby="hakkimda-baslik" className="home-about">
+      <Container size="wide" className="pb-8 pt-16 sm:pb-12 sm:pt-20 lg:pt-28">
+        <div className="home-bio">
+          <div className="home-bio-intro">
+            <h2 id="hakkimda-baslik" className="home-title">
               <MaskTitle accentLast>{about.title}</MaskTitle>
             </h2>
+            <Istanbul />
           </div>
 
-          <div className="max-w-[30em] text-[clamp(1.1875rem,0.95rem+0.55vw,1.3125rem)] leading-[1.7] text-strong">
+          <div className="home-bio-text max-w-[30em] text-[clamp(1.1875rem,0.95rem+0.55vw,1.3125rem)] leading-[1.7] text-strong">
             {body.map((paragraph, i) => (
               <p key={i} className="home-about-p mt-[1.1em] first:mt-0">
                 {linkify(paragraph, used)}
               </p>
             ))}
-            {aside ? (
-              <p className="home-about-p mt-12 border-t border-line pt-8 text-read text-body">{linkify(aside, used)}</p>
-            ) : null}
           </div>
+          {aside ? (
+            <p className="home-about-p home-bio-aside border-t border-line pt-7 text-read text-body">{linkify(aside, used)}</p>
+          ) : null}
         </div>
       </Container>
     </section>

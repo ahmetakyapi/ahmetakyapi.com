@@ -8,7 +8,7 @@ import { projects } from '@/lib/content/projects'
 export const metadata: Metadata = { title: 'Sayfa Bulunamadı' }
 
 /**
- * 404: sade ve markalı, iki bağlantı. Eski sürümdeki "glitch" animasyonu
+ * 404: ana sayfa, projeler ve blog bağlantıları. Eski sürümdeki "glitch" animasyonu
  * istemci bileşeniydi ve yalnızca süs için JavaScript yüklüyordu.
  *
  * Bu sayfa (site) kabuğunun DIŞINDA çizilir (kök not-found), o yüzden
@@ -25,19 +25,21 @@ const SUGGEST_TARGETS: SuggestTarget[] = [
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="mx-auto grid min-h-dvh max-w-xl place-items-center px-4 py-16 text-center">
-      <div className="relative">
-        <Logo size={48} className="mx-auto" />
-        <p className="mt-8 font-mono text-small text-muted">404</p>
-        <h1 className="mt-2 text-display font-semibold tracking-[-0.03em]">Sayfa Bulunamadı</h1>
+    <main id="main-content" tabIndex={-1} className="site-status mx-auto grid min-h-dvh max-w-2xl place-items-center px-4 py-16 text-center">
+      <div className="relative min-w-0">
+        <div className="missed-route" aria-hidden="true">
+          <span>4</span>
+          <span className="missed-orbit"><Logo size={48} /></span>
+          <span>4</span>
+        </div>
+        <h1 className="mt-6 text-display font-semibold tracking-[-0.04em]">
+          <span className="sr-only">404 </span>Sayfa Bulunamadı
+        </h1>
         <p className="mt-4 text-base text-body">Aradığın adres taşınmış ya da hiç var olmamış olabilir.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/" variant="primary">
-            Ana Sayfa
-          </ButtonLink>
-          <ButtonLink href="/blog" variant="secondary">
-            Yazıları Oku
-          </ButtonLink>
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          <ButtonLink href="/" variant="primary">Ana Sayfa</ButtonLink>
+          <ButtonLink href="/projeler">Projeler</ButtonLink>
+          <ButtonLink href="/blog" variant="ghost">Blog</ButtonLink>
         </div>
         <NotFoundSuggest targets={SUGGEST_TARGETS} />
       </div>

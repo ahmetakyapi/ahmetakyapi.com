@@ -1,104 +1,37 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { camera, flightPath, graticule, landPoints, radians, spherePoint, TAU, type Point } from './globe-geometry'
 
 /**
- * Hero'nun sağ yarısı: sitenin ilk sürümündeki etkileşimli küre, geri döndü.
- *
- * Geçmişi: ilk sürümde (8c6e2e8) şehirler, aralarında veri paketi akan
- * yaylar, nabız halkaları ve tıklayınca saçılan kıvılcımlarla mor/camgöbeği
- * bir küreydi. Yeniden tasarımda önce sadeleşip ismin ARKASINA geçti, orada
- * anlamsız bir harita gibi okundu ve kaldırıldı. 3 Ekim 2026'da sahibi
- * "Gece Mavisi" yönünü seçerken sağ yarıya Açılış Zili ekranı yerine
- * "eski tarzda" bu küreyi istedi: hero tek bir projeyi öne çıkarmamalı.
- *
- * Yapı ilk sürümle aynı; değişenler:
- *   - Renkler token'dan (`--globe-*`, globals.css), mor yok. Şehirler
- *     markanın mavi ailesinde, İstanbul sıcak vurguyla (`--accent-warm`).
- *   - Şehir adları Türkçe, etiket fontu sitenin fontu.
- *   - Dokunmatikte dikey kaydırma küreye takılmaz (`touch-action: pan-y`);
- *     ilk sürümde `none` idi ve küreye denk gelen parmak sayfayı
- *     kaydıramıyordu. Küre yine iki eksende döner: ayrıntı sürükleme
- *     işleyicilerinin üstündeki yorumda.
- *   - Açılışta İstanbul'a dönük (`FOCUS`): ev şehri ön yüzde, ortanın
- *     biraz üstünde.
- *   - Küre artık ayna görüntüsü değil (4 Ekim 2026): `project()` x'i ters
- *     işaretle basıyordu, doğu solda kalıyordu (Londra İstanbul'un sağında,
- *     Dubai solunda). İstanbul'a odaklanınca göze batıyordu. Aynı düzeltme
- *     sürüklemeyi de doğal yöne çevirdi: yüzey parmağın gittiği yere gider.
- *   - React durumu yok: boyut, görünürlük ve hareket tercihi tek efektte,
- *     her kare doğrudan tuvale.
- *
- * Bütçe: 60 kare/sn, DPR en çok 2; ekrandan çıkınca ve sekme gizliyken
- * durur. Yay geometrisi bir kez hesaplanır (aşağıda). Hareketi azaltan
- * okuyucuya tek kare, kıvılcım yok.
+ * İstanbul'a dönük ilk açı. Küre yalnız kullanıcı müdahalesiyle döner ve
+ * sürükleme bittiği yerde durur. Bağlantılar, nabızlar ve yörüngedeki ışık
+ * ayrı bir katmanda ilerler. Açı sabitken harita yeniden hesaplanmaz.
  */
+const FOCUS = { lat: 41.01, lng: 28.98 }
+const HOME_YAW = -radians(FOCUS.lng)
+const HOME_TILT = 0.55
+const TILT_LIMIT = 1.1
+const RADIUS_RATIO = 0.375
+const FRAME_INTERVAL = 1000 / 60
+const MAX_DPR = 2
+const MAX_SIZE = 560
+const TAP_SLOP = 6
+const LOCK_SLOP = 8
+const HOLD_MS = 220
 
 type Rgb = readonly [number, number, number]
-
 type City = {
   name: string
   lat: number
   lng: number
-  /** Renk sırası: 0 sıcak vurgu (ev), 1-4 mavi ailesi. */
+  /** İlk ton İstanbul'a, diğerleri mavi ailesine ayrıldı. */
   tone: 0 | 1 | 2 | 3 | 4
   size?: number
-  labelDir?: 'above' | 'below' | 'left' | 'right'
+  labelDir?: 'above' | 'below'
 }
-
-type Particle = { x: number; y: number; vx: number; vy: number; life: number; maxLife: number; tone: number; size: number }
-type Ripple = { x: number; y: number; radius: number; maxRadius: number; life: number; tone: number }
-
-/*
- * Küre YALNIZ basılı tutup sürükleyince döner (3 Ekim 2026 gecesi, sahibinin
- * isteği). Kendiliğinden dönüş, bırakınca süren atalet ve eğimin geri
- * dönmesi kaldırıldı: bıraktığın yerde durur. Sahne yine canlı; yaylarda
- * paketler akar, şehirler nabız gibi atar. Kare hızı 60, adımlar süreye
- * bağlı (ilk sürüm 30 kare/sn'de kare başına sabit adım atıyordu).
- */
-/** Sürüklemede piksel başına dönüş (radyan). */
-const DRAG_SENSITIVITY = 0.0062
-/**
- * Açılış açısı: küre İstanbul'a dönük başlar (4 Ekim 2026, sahibinin
- * isteği; önceden rotY 0.5 ile Atlantik ortadaydı). Boylam tam ortaya
- * gelir; eğim enlemin tamamı değil: tam eğimde ekvator alt kenara iner ve
- * küre "kuzey kutbundan bakış" gibi okunur, 0.55 ile İstanbul ortanın biraz
- * üstünde ve güney yarım küre de görünür.
- */
-const FOCUS = { lat: 41.01, lng: 28.98 }
-const FOCUS_TILT = 0.55
-/** Bu kadar pikselden kısa hareket "dokunma" sayılır: kıvılcım çıkar. */
-const TAP_SLOP = 6
-/** Dokunmatikte yön kararı için gereken hareket (piksel). */
-const LOCK_SLOP = 8
-/** Dokunmatikte küre üstünde bu kadar basılı tutunca iki eksen serbest (ms). */
-const HOLD_MS = 220
-/** Şehir noktası ve etiketi bu ölçüye göre ölçeklenir (4 Ekim 2026: 480'den, %14 büyük). */
-const CITY_SCALE_BASE = 420
-/** Sahne saati, saniyede bu kadar ilerler (nabız ve titreşim hızları buna göre). */
-const TIME_RATE = 0.48
-/** Kıvılcım ve dalga adımları ilk sürümde 30 kare/sn'lik karelerdi. */
-const LEGACY_FRAME_MS = 1000 / 30
-const TARGET_FPS = 60
-const FRAME_INTERVAL = 1000 / TARGET_FPS
-/**
- * Kare sınırı aralığın bu kadar altında: rAF zaman damgası yuvarlanıyor ve
- * 60 Hz'de iki kare arası 16,6 da ölçülüyor; sınır tam aralıktayken her
- * yedinci kare düşüyor, 120 Hz'de kareler 8/17/25 ms aralıkla geliyordu.
- */
-const FRAME_SLACK_MS = 2
-/** Sekme uzun süre arkada kaldıysa tek karede zıplamasın. */
-const MAX_STEP_MS = 64
-const MAX_DPR = 2
-const MIN_SIZE = 240
-const MAX_SIZE = 560
-const RADIUS_RATIO = 0.375
-const ROT_X_LIMIT = 1.1
-const STAR_COUNT = 140
-const BURST_COUNT = 100
-const RIPPLE_COUNT = 4
-/** Kıvılcım ancak kürenin bu kadar dışına kadar tetiklenir (CSS piksel). */
-const BURST_REACH = 40
+type Label = { x: number; y: number; w: number; h: number }
+type Marker = Point & { city: City; dot: number; label?: Label }
 
 const CITIES: City[] = [
   { name: 'İstanbul', lat: FOCUS.lat, lng: FOCUS.lng, tone: 0, size: 6, labelDir: 'above' },
@@ -132,71 +65,11 @@ const ARCS = [
   { from: 11, to: 12 }, // Johannesburg-Lagos
 ] as const
 
-function toRad(deg: number) {
-  return (deg * Math.PI) / 180
-}
-
-function slerp(lat1: number, lng1: number, lat2: number, lng2: number, t: number): [number, number] {
-  const p1 = toRad(90 - lat1)
-  const t1 = toRad(lng1)
-  const p2 = toRad(90 - lat2)
-  const t2 = toRad(lng2)
-  const x1 = Math.sin(p1) * Math.cos(t1)
-  const y1 = Math.cos(p1)
-  const z1 = Math.sin(p1) * Math.sin(t1)
-  const x2 = Math.sin(p2) * Math.cos(t2)
-  const y2 = Math.cos(p2)
-  const z2 = Math.sin(p2) * Math.sin(t2)
-  const omega = Math.acos(Math.max(-1, Math.min(1, x1 * x2 + y1 * y2 + z1 * z2)))
-  if (omega < 0.001) return [lat1 + (lat2 - lat1) * t, lng1 + (lng2 - lng1) * t]
-  const sinO = Math.sin(omega)
-  const a = Math.sin((1 - t) * omega) / sinO
-  const b = Math.sin(t * omega) / sinO
-  const x = a * x1 + b * x2
-  const y = a * y1 + b * y2
-  const z = a * z1 + b * z2
-  const norm = Math.sqrt(x * x + y * y + z * z)
-  return [90 - (Math.acos(y / norm) * 180) / Math.PI, (Math.atan2(z, x) * 180) / Math.PI]
-}
-
-/**
- * Yay geometrisi bir kez hesaplanıyor: iki şehir arasındaki büyük daire
- * yolu hiç değişmiyor, değişen yalnız dönüş açısı. Dönüş açı toplama
- * formülüyle uygulanıyor; nokta başına trigonometri kalmıyor.
- */
-const ARC_STEPS = 41
-/** Yayın ortası küreden bu oranda yükselir. */
-const ARC_LIFT = 0.09
-const ARC_GEOMETRY = ARCS.map((arc) => {
-  const a = CITIES[arc.from]
-  const b = CITIES[arc.to]
-  return Array.from({ length: ARC_STEPS }, (_, i) => {
-    const st = i / (ARC_STEPS - 1)
-    const [lat, lng] = slerp(a.lat, a.lng, b.lat, b.lng, st)
-    const phi = toRad(90 - lat)
-    const theta0 = toRad(lng)
-    return {
-      sinPhi: Math.sin(phi),
-      cosPhi: Math.cos(phi),
-      cosT0: Math.cos(theta0),
-      sinT0: Math.sin(theta0),
-      rFactor: 1 + Math.sin(st * Math.PI) * ARC_LIFT,
-    }
-  })
-})
-const ARC_SCREEN = ARC_GEOMETRY.map((points) => points.map(() => ({ x: 0, y: 0, z: 0 })))
-/** Paketlerin yay üstündeki hızı, tur/ms. */
-const PACKET_SPEED = 0.00015
-const PACKET_TAIL = 7
-
-function project(lat: number, lng: number, rotY: number, cosRx: number, sinRx: number, radius: number, center: number) {
-  const phi = toRad(90 - lat)
-  const theta = toRad(lng) + rotY
-  const x = -radius * Math.sin(phi) * Math.cos(theta)
-  const y = radius * Math.cos(phi)
-  const z0 = radius * Math.sin(phi) * Math.sin(theta)
-  return { x: center + x, y: center - (y * cosRx - z0 * sinRx), z: y * sinRx + z0 * cosRx }
-}
+const cities = CITIES.map((city) => spherePoint(city.lat, city.lng))
+const routes = ARCS.map(({ from, to }) => ({
+  ...flightPath(cities[from], cities[to]),
+  tone: CITIES[from].tone,
+}))
 
 type Palette = {
   tones: Rgb[]
@@ -233,393 +106,378 @@ function readPalette(): Palette {
 }
 
 const rgba = (c: Rgb, a: number) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a)).toFixed(3)})`
+const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value))
+const point = (): Point => ({ x: 0, y: 0, z: 0 })
+
+function circle(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number) {
+  ctx.beginPath()
+  ctx.arc(x, y, radius, 0, TAU)
+}
+
+/** Ufka yakın etiketler şehir işaretlerini ya da öncelikli adları örtemez. */
+function placeLabels(markers: Marker[], ctx: CanvasRenderingContext2D, size: number, fontSize: number) {
+  const occupied: Label[] = []
+  for (const { x, y, z, dot } of markers) {
+    if (z <= 0.08) continue
+    const r = dot + 2
+    occupied.push({ x: x - r, y: y - r, w: 2 * r, h: 2 * r })
+  }
+  for (const marker of markers) {
+    const { x, y, city, z, dot } = marker
+    marker.label = undefined
+    if (z <= 0.28 || (size < 220 && city.tone !== 0)) continue
+    const w = Math.ceil(ctx.measureText(city.name).width) + 14
+    const h = fontSize + 9
+    const gap = dot * 1.7 + (city.tone === 0 ? 6 : 4)
+    // Dar ekranda Londra noktası İstanbul adının sol kenarına denk
+    // gelebilir. Etiketi, şehir hâlâ altında kalacak kadar yana al.
+    const offsets = city.tone === 0 ? [0, w / 4, -w / 4] : [0]
+    for (const offset of offsets) {
+      const left = x - w / 2 + offset
+      for (const below of [city.labelDir === 'below', city.labelDir !== 'below']) {
+        const top = below ? y + gap : y - gap - h
+        if (left < 2 || top < 2 || left + w > size - 2 || top + h > size - 2) continue
+        const blocked = occupied.some(
+          (b) => left < b.x + b.w + 2 && left + w + 2 > b.x && top < b.y + b.h + 2 && top + h + 2 > b.y,
+        )
+        if (blocked) continue
+        marker.label = { x: left, y: top, w, h }
+        occupied.push(marker.label)
+        break
+      }
+      if (marker.label) break
+    }
+  }
+}
+
+/** Dış ölçek, atmosfer ve yüzey ışığı tek bir merkezden türetilir. */
+function drawSphere(ctx: CanvasRenderingContext2D, center: number, radius: number, palette: Palette) {
+  const { ring, core, tones } = palette
+  const halo = ctx.createRadialGradient(center, center, radius, center, center, radius * 1.25)
+  halo.addColorStop(0, rgba(tones[1], 0.34))
+  halo.addColorStop(0.22, rgba(ring, 0.17))
+  halo.addColorStop(1, rgba(ring, 0))
+  circle(ctx, center, center, radius * 1.25)
+  ctx.fillStyle = halo
+  ctx.fill()
+
+  const outer = radius * 1.23
+  circle(ctx, center, center, outer)
+  ctx.strokeStyle = rgba(ring, 0.27)
+  ctx.lineWidth = 0.8
+  ctx.stroke()
+  ctx.beginPath()
+  for (let i = 0; i < 120; i++) {
+    const angle = (TAU * i) / 120
+    const dx = Math.cos(angle)
+    const dy = Math.sin(angle)
+    const length = i % 10 === 0 ? 0.056 : i % 5 === 0 ? 0.032 : 0.016
+    ctx.moveTo(center + dx * (outer + 3), center + dy * (outer + 3))
+    ctx.lineTo(center + dx * (outer + 3 + radius * length), center + dy * (outer + 3 + radius * length))
+  }
+  ctx.strokeStyle = rgba(ring, 0.48)
+  ctx.stroke()
+
+  const ocean = ctx.createRadialGradient(center - radius * 0.45, center - radius * 0.55, 0, center, center, radius)
+  ocean.addColorStop(0, rgba(core[0], 1))
+  ocean.addColorStop(0.67, rgba(core[1], 1))
+  ocean.addColorStop(1, rgba(core[2], 1))
+  circle(ctx, center, center, radius)
+  ctx.fillStyle = ocean
+  ctx.fill()
+
+  const edge = ctx.createRadialGradient(center, center, radius * 0.75, center, center, radius)
+  edge.addColorStop(0, rgba(ring, 0))
+  edge.addColorStop(0.72, rgba(ring, 0.12))
+  edge.addColorStop(0.96, rgba(tones[1], 0.37))
+  edge.addColorStop(1, rgba(tones[2], 0.68))
+  ctx.fillStyle = edge
+  ctx.fill()
+  ctx.strokeStyle = rgba(tones[2], 0.83)
+  ctx.lineWidth = 1.3
+  ctx.stroke()
+}
+
+function drawMap(
+  ctx: CanvasRenderingContext2D,
+  project: ReturnType<typeof camera>,
+  land: Point[],
+  size: number,
+  palette: Palette,
+) {
+  const p = point()
+  for (const { points, equator } of graticule) {
+    let started = false
+    ctx.beginPath()
+    for (const sample of points) {
+      project(sample, p)
+      if (p.z > 0) {
+        if (started) ctx.lineTo(p.x, p.y)
+        else ctx.moveTo(p.x, p.y)
+      }
+      started = p.z > 0
+    }
+    ctx.strokeStyle = rgba(palette.grid, equator ? 0.36 : 0.19)
+    ctx.lineWidth = equator ? 1 : 0.65
+    ctx.stroke()
+  }
+
+  // Noktalar tek bir yol, parlaklık sol üstten sağ alta düşer.
+  const ink = ctx.createLinearGradient(0, 0, size, size)
+  ink.addColorStop(0, rgba(palette.tones[2], 0.88))
+  ink.addColorStop(0.47, rgba(palette.tones[1], 0.62))
+  ink.addColorStop(1, rgba(palette.grid, 0.22))
+  const dot = clamp(size * 0.00265, 0.82, 1.34)
+  ctx.beginPath()
+  for (const sample of land) {
+    project(sample, p)
+    if (p.z < 0.055) continue
+    const r = dot * Math.sqrt(p.z)
+    ctx.moveTo(p.x + r, p.y)
+    ctx.arc(p.x, p.y, r, 0, TAU)
+  }
+  ctx.fillStyle = ink
+  ctx.fill()
+}
+
+/** Kare hızından bağımsız konum. Kesirli adımları komşu örnekler arasında
+ * hesaplarız. Önceden bir paket saniyede yalnız altı konuma uğruyordu. */
+function along(points: Point[], t: number, out: Point) {
+  const index = clamp(t) * (points.length - 1)
+  const i = Math.min(points.length - 2, Math.floor(index))
+  const a = points[i]
+  const b = points[i + 1]
+  const u = index - i
+  out.x = a.x + (b.x - a.x) * u
+  out.y = a.y + (b.y - a.y) * u
+  out.z = a.z + (b.z - a.z) * u
+}
+
+function drawPacket(ctx: CanvasRenderingContext2D, points: Point[], phase: number, color: Rgb) {
+  const head = point()
+  along(points, phase, head)
+  if (head.z <= 0) return
+  const tail = point()
+  along(points, phase - 0.19, tail)
+  ctx.globalAlpha = clamp(head.z * 5) * clamp(Math.min(phase, 1 - phase) * 12)
+  const streak = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y)
+  streak.addColorStop(0, rgba(color, 0))
+  streak.addColorStop(1, rgba(color, 0.95))
+  ctx.strokeStyle = streak
+  ctx.lineWidth = 1.9
+  ctx.beginPath()
+  ctx.moveTo(head.x, head.y)
+  for (let j = 1; j <= 9; j++) {
+    along(points, phase - (0.19 * j) / 9, tail)
+    if (tail.z <= 0) break
+    ctx.lineTo(tail.x, tail.y)
+  }
+  ctx.stroke()
+  circle(ctx, head.x, head.y, 2)
+  ctx.fillStyle = rgba(color, 1)
+  ctx.fill()
+  ctx.globalAlpha = 1
+}
+
+function drawMarkers(ctx: CanvasRenderingContext2D, markers: Marker[], palette: Palette, time: number) {
+  for (const { city, dot, x, y, z } of markers) {
+    if (z <= 0) continue
+    const color = palette.tones[city.tone]
+    const home = city.tone === 0
+    ctx.globalAlpha = clamp(z * 3)
+    const pulse = (time / 3.1 + city.lat / 180 + 1) % 1
+    circle(ctx, x, y, dot * (1.6 + pulse * (home ? 3 : 2)))
+    ctx.strokeStyle = rgba(color, (1 - pulse) * (home ? 0.95 : 0.66))
+    ctx.lineWidth = home ? 1.3 : 0.9
+    ctx.stroke()
+    circle(ctx, x, y, dot)
+    ctx.fillStyle = rgba(color, 1)
+    ctx.fill()
+    ctx.strokeStyle = rgba(palette.star, home ? 0.86 : 0.55)
+    ctx.stroke()
+    circle(ctx, x, y, dot * 0.36)
+    ctx.fillStyle = rgba(palette.star, 1)
+    ctx.fill()
+  }
+  for (const { label, city, z } of markers) {
+    if (!label) continue
+    const { x, y, w, h } = label
+    const home = city.tone === 0
+    ctx.globalAlpha = clamp((z - 0.28) * 5)
+    ctx.beginPath()
+    ctx.roundRect(x, y, w, h, 7)
+    ctx.fillStyle = rgba(palette.labelBg, home ? 0.98 : 0.87)
+    ctx.fill()
+    ctx.strokeStyle = rgba(palette.tones[city.tone], home ? 0.95 : 0.4)
+    ctx.lineWidth = home ? 1.3 : 0.8
+    ctx.stroke()
+    ctx.fillStyle = rgba(palette.labelInk, 1)
+    ctx.fillText(city.name, x + w / 2, y + h / 2)
+  }
+  ctx.globalAlpha = 1
+}
 
 export default function HeroGlobe() {
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const statusRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const box = boxRef.current
     const canvas = canvasRef.current
     const ctx = canvas?.getContext('2d')
-    if (!box || !canvas || !ctx) return
+    const base = document.createElement('canvas')
+    const bg = base.getContext('2d')
+    if (!box || !canvas || !ctx || !bg) return
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let still = motionQuery.matches
+    const reduced = () => motionQuery.matches || document.documentElement.dataset.motion === 'paused'
+    let still = reduced()
     let palette = readPalette()
     let size = 0
     let dpr = 1
     let visible = false
     let raf = 0
     let lastFrame = 0
-    
-    const s = {
-      // project(): ön yüz theta = π/2; boylam + rotY = π/2.
-      rotY: Math.PI / 2 - toRad(FOCUS.lng),
-      rotX: FOCUS_TILT,
-      dragging: false,
-      /**
-       * Dokunmatikte yön kilidi: karar yok, küre (yatay başladı ya da basılı
-       * tutuldu; iki eksen döner), sayfa (dikey başladı, tarayıcı kaydırır).
-       */
-      lock: 'none' as 'none' | 'globe' | 'page',
-      holdTimer: 0,
-      touch: false,
-      /** Basılı bir işaretçi var mı: yalnız basılıyken döner. */
-      pressed: false,
-      startX: 0,
-      startY: 0,
-      lastX: 0,
-      lastY: 0,
-      moved: false,
-      time: 0,
-      particles: [] as Particle[],
-      ripples: [] as Ripple[],
-      stars: Array.from({ length: STAR_COUNT }, () => ({
-        lat: Math.random() * 180 - 90,
-        lng: Math.random() * 360 - 180,
-        brightness: 0.3 + Math.random() * 0.7,
-      })),
-      packets: ARCS.map(() => Math.random()),
-      /** Son karenin süresi (ms); kare başına adımlar bununla ölçeklenir. */
-      step: FRAME_INTERVAL,
-    }
+    let time = 0
+    let announce = false
+    let yaw = HOME_YAW
+    let tilt = HOME_TILT
+    let dirty = true
+    let rows = 0
+    let land: Point[] = []
+    let tween: { startY: number; startX: number; endY: number; endX: number; start: number; duration: number } | null = null
+    let tap: { x: number; y: number; start: number } | null = null
+    const markers: Marker[] = CITIES.map((city) => ({ city, dot: 0, ...point() }))
+    const paths = routes.map(({ samples }) => samples.map(point))
 
-    /*
-     * Atmosfer, çekirdek, parlama ve dış çizgi dönüşten bağımsız: boyut ya da
-     * tema değişince bir kez ekran dışı tuvale çizilir, her karede yalnız
-     * `drawImage` ile basılır. Önceden her karede üç radyal degrade yeniden
-     * kuruluyordu (14 Ekim 2026, animasyon denetimi).
-     */
-    const base = document.createElement('canvas')
+    // Harita, ışık, siluet, yaylar, şehir konumları ve etiket kutuları
+    // yalnızca açı, tema, yazı tipi ya da tuval boyutu değiştiğinde yenilenir.
     const buildBase = () => {
-      const bctx = base.getContext('2d')
-      if (!size || !bctx) return
-      base.width = canvas.width
-      base.height = canvas.height
-      const sz = size
-      const CENTER = sz / 2
-      const RADIUS = sz * RADIUS_RATIO
-      const tone = (i: number) => palette.tones[i] ?? palette.tones[1]
-      bctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      bctx.clearRect(0, 0, sz, sz)
-      const atmos = bctx.createRadialGradient(CENTER, CENTER, RADIUS - 4, CENTER, CENTER, RADIUS + sz * 0.08)
-      atmos.addColorStop(0, rgba(palette.ring, 0))
-      atmos.addColorStop(0.35, rgba(palette.ring, 0.14))
-      atmos.addColorStop(0.65, rgba(tone(1), 0.07))
-      atmos.addColorStop(1, rgba(palette.ring, 0))
-      bctx.beginPath()
-      bctx.arc(CENTER, CENTER, RADIUS + sz * 0.08, 0, Math.PI * 2)
-      bctx.fillStyle = atmos
-      bctx.fill()
+      const center = size / 2
+      const radius = size * RADIUS_RATIO
+      const project = camera(yaw, tilt, radius, center)
+      bg.setTransform(dpr, 0, 0, dpr, 0, 0)
+      bg.clearRect(0, 0, size, size)
+      drawSphere(bg, center, radius, palette)
+      drawMap(bg, project, land, size, palette)
 
-      // Çekirdek: sol üstten ışık alan koyu lacivert küre.
-      const core = bctx.createRadialGradient(CENTER - RADIUS * 0.3, CENTER - RADIUS * 0.3, 0, CENTER, CENTER, RADIUS)
-      core.addColorStop(0, rgba(palette.core[0], 1))
-      core.addColorStop(0.55, rgba(palette.core[1], 1))
-      core.addColorStop(1, rgba(palette.core[2], 1))
-      bctx.beginPath()
-      bctx.arc(CENTER, CENTER, RADIUS, 0, Math.PI * 2)
-      bctx.fillStyle = core
-      bctx.fill()
+      for (const [index, { samples, tone }] of routes.entries()) {
+        let started = false
+        bg.beginPath()
+        for (let i = 0; i < samples.length; i++) {
+          const p = project(samples[i], paths[index][i])
+          // Ufkun gerisine geçen yüksek yay, küre diskinin dışındayken
+          // hâlâ görünür. Paketin kuyruğu da aynı derinliği kullanır.
+          if (p.z < 0) {
+            const rim = Math.hypot(p.x - center, p.y - center) / radius
+            p.z = Math.max(p.z, (rim - 1) * 5)
+          }
+          if (p.z > 0) {
+            if (started) bg.lineTo(p.x, p.y)
+            else bg.moveTo(p.x, p.y)
+          }
+          started = p.z > 0
+        }
+        bg.lineWidth = tone === 0 ? 1.5 : 1
+        bg.strokeStyle = rgba(palette.tones[tone], tone === 0 ? 0.84 : 0.56)
+        bg.stroke()
+      }
 
-      const spec = bctx.createRadialGradient(
-        CENTER - RADIUS * 0.38,
-        CENTER - RADIUS * 0.38,
-        0,
-        CENTER - RADIUS * 0.2,
-        CENTER - RADIUS * 0.2,
-        RADIUS * 0.65,
-      )
-      spec.addColorStop(0, rgba(palette.star, 0.05))
-      spec.addColorStop(1, rgba(palette.star, 0))
-      bctx.fillStyle = spec
-      bctx.fill()
-
-      bctx.beginPath()
-      bctx.arc(CENTER, CENTER, RADIUS, 0, Math.PI * 2)
-      bctx.strokeStyle = rgba(palette.ring, 0.55)
-      bctx.lineWidth = 1.5
-      bctx.stroke()
+      for (const [index, marker] of markers.entries()) {
+        project(cities[index], marker)
+        if (marker.z <= 0) continue
+        marker.dot = (marker.city.size ?? 3) * Math.max(0.76, size / 480)
+        const { dot, x, y, city } = marker
+        const color = palette.tones[city.tone]
+        const halo = bg.createRadialGradient(x, y, 0, x, y, dot * 5)
+        halo.addColorStop(0, rgba(color, 0.48 * clamp(marker.z * 3)))
+        halo.addColorStop(1, rgba(color, 0))
+        circle(bg, x, y, dot * 5)
+        bg.fillStyle = halo
+        bg.fill()
+      }
+      const labelSize = Math.max(12, size * 0.025)
+      ctx.font = `600 ${labelSize}px ${palette.font}`
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      placeLabels(markers, ctx, size, labelSize)
+      if (announce && !tween && statusRef.current) {
+        const names = markers.filter((marker) => marker.z > 0.08).map(({ city }) => city.name)
+        statusRef.current.textContent = names.length
+          ? `Görünen şehirler arasında ${names.join(', ')} var.`
+          : 'Bu açıda şehir görünmüyor.'
+        announce = false
+      }
+      dirty = false
     }
-
-    /** Etiket genişlikleri: yazı tipi ve punto değişmedikçe aynı, kare başına ölçülmez. */
-    const labelWidths = new Map<string, number>()
-    let labelFont = ''
-    // Site yazı tipi ilk karelerden sonra yüklenirse yedek yazı tipiyle
-    // ölçülen genişlikler atılır.
-    const onFontsLoaded = () => labelWidths.clear()
-    document.fonts?.addEventListener('loadingdone', onFontsLoaded)
 
     const draw = () => {
       if (!size) return
-      const sz = size
-      const t = s.time
-      const CENTER = sz / 2
-      const RADIUS = sz * RADIUS_RATIO
-      const cosRx = Math.cos(s.rotX)
-      const sinRx = Math.sin(s.rotX)
-      const cosRotY = Math.cos(s.rotY)
-      const sinRotY = Math.sin(s.rotY)
-      const tone = (i: number) => palette.tones[i] ?? palette.tones[1]
-
+      if (dirty) buildBase()
+      const center = size / 2
+      const outer = size * RADIUS_RATIO * 1.23
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.clearRect(0, 0, sz, sz)
+      ctx.clearRect(0, 0, size, size)
+      ctx.drawImage(base, 0, 0, size, size)
 
-      // Dış halkalar: nabız gibi genişleyip daralır.
-      const ringTones = [palette.ring, tone(1), palette.ring]
-      for (let i = 0; i < 3; i++) {
-        const pulse = Math.sin(t * 1.2 + i * 2.1) * 0.5 + 0.5
-        const ringR = RADIUS + sz * 0.05 + i * sz * 0.03 + pulse * sz * 0.012
-        ctx.beginPath()
-        ctx.arc(CENTER, CENTER, ringR, 0, Math.PI * 2)
-        ctx.strokeStyle = rgba(ringTones[i], 0.1 + pulse * 0.07)
-        ctx.lineWidth = i === 1 ? 1.5 : 1
-        ctx.stroke()
-      }
-
-      // En dış halkada dönen yay parçaları.
-      const outerR = RADIUS + sz * 0.11
-      for (let seg = 0; seg < 8; seg++) {
-        const startA = (seg / 8) * Math.PI * 2 + t * 0.15
-        const len = 0.18 + Math.sin(t * 0.8 + seg) * 0.05
-        ctx.beginPath()
-        ctx.arc(CENTER, CENTER, outerR, startA, startA + len)
-        ctx.strokeStyle = rgba(tone(1), 0.25 + Math.sin(t * 1.2 + seg * 0.7) * 0.1)
-        ctx.lineWidth = 2
-        ctx.stroke()
-      }
-
-      // Atmosfer, çekirdek, parlama ve dış çizgi: dönmeyen katman, önbellekten.
-      if (base.width) ctx.drawImage(base, 0, 0, sz, sz)
-
-      // Izgara, kürenin içine kırpılmış.
-      ctx.save()
+      // Tek bir yörünge ışığı. Çemberin sabit çentikleri dönüşü gösterir.
+      const angle = time * 0.19 - 0.76
       ctx.beginPath()
-      ctx.arc(CENTER, CENTER, RADIUS, 0, Math.PI * 2)
-      ctx.clip()
+      ctx.arc(center, center, outer, angle - 0.32, angle)
+      ctx.strokeStyle = rgba(palette.ring, 0.91)
+      ctx.lineWidth = 1.8
+      ctx.stroke()
+      circle(ctx, center + outer * Math.cos(angle), center + outer * Math.sin(angle), 3)
+      ctx.fillStyle = rgba(palette.tones[1], 1)
+      ctx.fill()
+      ctx.strokeStyle = rgba(palette.ring, 1)
+      ctx.lineWidth = 1
+      ctx.stroke()
 
-      for (let lat = -80; lat <= 80; lat += 20) {
-        const equator = lat === 0
-        ctx.beginPath()
-        let started = false
-        for (let lng = -180; lng <= 180; lng += 4) {
-          const p = project(lat, lng, s.rotY, cosRx, sinRx, RADIUS, CENTER)
-          if (p.z > 0) {
-            if (started) ctx.lineTo(p.x, p.y)
-            else {
-              ctx.moveTo(p.x, p.y)
-              started = true
-            }
-          } else started = false
-        }
-        ctx.strokeStyle = rgba(palette.grid, equator ? 0.32 : 0.11)
-        ctx.lineWidth = equator ? 1 : 0.5
-        ctx.stroke()
+      for (let i = 0; i < routes.length; i++) {
+        const { tone, duration } = routes[i]
+        const phase = (time / duration + i * 0.618 + 0.32) % 1
+        drawPacket(ctx, paths[i], phase, palette.tones[tone])
       }
 
-      for (let lng = -180; lng < 180; lng += 20) {
-        const facing = Math.max(0, project(0, lng, s.rotY, cosRx, sinRx, RADIUS, CENTER).z / RADIUS)
-        if (facing < 0.04) continue
-        ctx.beginPath()
-        let started = false
-        for (let lat = -90; lat <= 90; lat += 4) {
-          const p = project(lat, lng, s.rotY, cosRx, sinRx, RADIUS, CENTER)
-          if (p.z > 0) {
-            if (started) ctx.lineTo(p.x, p.y)
-            else {
-              ctx.moveTo(p.x, p.y)
-              started = true
-            }
-          } else started = false
-        }
-        ctx.strokeStyle = rgba(palette.grid, 0.05 + facing * 0.14)
-        ctx.lineWidth = 0.5
-        ctx.stroke()
-      }
-      ctx.restore()
-
-      // Yüzeydeki yıldız tozu.
-      for (const star of s.stars) {
-        const p = project(star.lat, star.lng, s.rotY, cosRx, sinRx, RADIUS, CENTER)
-        if (p.z <= RADIUS * 0.08) continue
-        const alpha = (p.z / RADIUS) * star.brightness * (0.6 + Math.sin(t * 2.2 + star.lat) * 0.4)
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, 0.7, 0, Math.PI * 2)
-        ctx.fillStyle = rgba(palette.star, alpha * 0.45)
-        ctx.fill()
-      }
-
-      // Yaylar ve üzerlerinde akan veri paketleri.
-      for (let ai = 0; ai < ARCS.length; ai++) {
-        const color = tone(CITIES[ARCS[ai].from].tone)
-        const geometry = ARC_GEOMETRY[ai]
-        const points = ARC_SCREEN[ai]
-        ctx.beginPath()
-        let started = false
-        for (let i = 0; i < geometry.length; i++) {
-          const g = geometry[i]
-          const cosT = g.cosT0 * cosRotY - g.sinT0 * sinRotY
-          const sinT = g.sinT0 * cosRotY + g.cosT0 * sinRotY
-          const r = RADIUS * g.rFactor
-          const x = -r * g.sinPhi * cosT
-          const yBase = r * g.cosPhi
-          const zBase = r * g.sinPhi * sinT
-          const slot = points[i]
-          slot.x = CENTER + x
-          slot.y = CENTER - (yBase * cosRx - zBase * sinRx)
-          slot.z = yBase * sinRx + zBase * cosRx
-          if (slot.z > 0) {
-            if (started) ctx.lineTo(slot.x, slot.y)
-            else {
-              ctx.moveTo(slot.x, slot.y)
-              started = true
-            }
-          } else started = false
-        }
-        ctx.strokeStyle = rgba(color, 0.2)
-        ctx.lineWidth = 1
-        ctx.stroke()
-
-        if (!still) s.packets[ai] = (s.packets[ai] + PACKET_SPEED * s.step) % 1
-        const phase = s.packets[ai]
-        for (let ti = 0; ti < PACKET_TAIL; ti++) {
-          const tp = phase - ti * 0.022
-          if (tp < 0 || tp > 1) continue
-          const pt = points[Math.floor(tp * (points.length - 1))]
-          if (!pt || pt.z <= 0) continue
-          ctx.beginPath()
-          ctx.arc(pt.x, pt.y, Math.max(0.4, ti === 0 ? 2.2 : 1.4 - ti * 0.1), 0, Math.PI * 2)
-          ctx.fillStyle = rgba(color, ti === 0 ? 1 : (1 - ti / PACKET_TAIL) * 0.75)
-          ctx.fill()
-        }
-      }
-
-      // Şehirler: hale, nabız halkaları, nokta ve etiket.
-      const labelSize = Math.max(10, sz * 0.025)
-      const font = `600 ${labelSize}px ${palette.font}`
-      ctx.font = font
-      if (font !== labelFont) {
-        labelFont = font
-        labelWidths.clear()
-      }
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      for (const city of CITIES) {
-        const p = project(city.lat, city.lng, s.rotY, cosRx, sinRx, RADIUS, CENTER)
-        const visibility = p.z / RADIUS
-        if (visibility <= 0) continue
-        const color = tone(city.tone)
-        const alpha = Math.min(1, visibility * 1.6)
-        const dotR = (city.size ?? 3) * (sz / CITY_SCALE_BASE)
-
-        ctx.globalAlpha = alpha
-        const haloR = dotR * 5
-        const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR)
-        halo.addColorStop(0, rgba(color, 0.32))
-        halo.addColorStop(1, rgba(color, 0))
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2)
-        ctx.fillStyle = halo
-        ctx.fill()
-
-        for (let ri = 0; ri < 2; ri++) {
-          const pulse = (Math.sin(t * 2.8 + city.lat * 0.1 + ri * Math.PI) + 1) / 2
-          ctx.beginPath()
-          ctx.arc(p.x, p.y, dotR + pulse * dotR * 2.5 + ri * dotR * 1.2, 0, Math.PI * 2)
-          ctx.strokeStyle = rgba(color, 0.35 - pulse * 0.2)
-          ctx.lineWidth = 0.8
+      // Dokunuş karşılığı iki kısa dalga. Bir öncekini yenisi devralır.
+      if (tap) {
+        const t = (time - tap.start) / 0.65
+        for (const progress of [t, t - 0.2]) {
+          if (progress < 0 || progress >= 1) continue
+          circle(ctx, tap.x, tap.y, 2 + size * 0.12 * (1 - (1 - progress) ** 2))
+          ctx.strokeStyle = rgba(palette.tones[2], 0.9 * (1 - progress))
+          ctx.lineWidth = 1.4
           ctx.stroke()
         }
-
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, dotR, 0, Math.PI * 2)
-        ctx.fillStyle = rgba(color, 1)
-        ctx.fill()
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, dotR * 0.38, 0, Math.PI * 2)
-        ctx.fillStyle = rgba(palette.star, 1)
-        ctx.fill()
-
-        if (visibility > 0.3 && sz >= MIN_SIZE) {
-          ctx.globalAlpha = Math.min(1, (visibility - 0.3) * 3.5) * alpha
-          let tw = labelWidths.get(city.name)
-          if (tw === undefined) {
-            tw = ctx.measureText(city.name).width
-            labelWidths.set(city.name, tw)
-          }
-          const pw = tw + 12
-          const ph = labelSize * 1.9
-          const dir = city.labelDir ?? 'above'
-          const gap = dotR * 2.8
-          const lx = dir === 'left' ? p.x - pw - gap : dir === 'right' ? p.x + gap : p.x - pw / 2
-          const ly = dir === 'below' ? p.y + gap : dir === 'above' ? p.y - gap - ph : p.y - ph / 2
-          ctx.beginPath()
-          ctx.roundRect(lx, ly, pw, ph, ph / 2)
-          ctx.fillStyle = rgba(palette.labelBg, 0.88)
-          ctx.fill()
-          ctx.strokeStyle = rgba(color, 0.4)
-          ctx.lineWidth = 0.7
-          ctx.stroke()
-          ctx.fillStyle = rgba(palette.labelInk, 1)
-          ctx.fillText(city.name, lx + pw / 2, ly + ph / 2)
-        }
-        ctx.globalAlpha = 1
+        if (t > 1.2) tap = null
       }
-
-      // Kıvılcımlar ve dalgalar (tıklama).
-      for (let i = s.particles.length - 1; i >= 0; i--) {
-        const p = s.particles[i]
-        const k = s.step / LEGACY_FRAME_MS
-        p.x += p.vx * k
-        p.y += p.vy * k
-        p.vx *= 0.97 ** k
-        p.vy *= 0.97 ** k
-        p.life -= k
-        if (p.life <= 0) {
-          s.particles.splice(i, 1)
-          continue
-        }
-        const a = p.life / p.maxLife
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.size * a, 0, Math.PI * 2)
-        ctx.fillStyle = rgba(tone(p.tone), a * 0.82)
-        ctx.fill()
-      }
-      for (let i = s.ripples.length - 1; i >= 0; i--) {
-        const r = s.ripples[i]
-        const k = s.step / LEGACY_FRAME_MS
-        r.radius += 2.8 * k
-        r.life -= k
-        if (r.life <= 0 || r.radius > r.maxRadius) {
-          s.ripples.splice(i, 1)
-          continue
-        }
-        ctx.beginPath()
-        ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2)
-        ctx.strokeStyle = rgba(tone(r.tone), (r.life / 55) * 0.75)
-        ctx.lineWidth = 1.8
-        ctx.stroke()
-      }
+      drawMarkers(ctx, markers, palette, time)
     }
 
-    // Süre son ÇİZİLEN kareden ölçülür. Önceden 60 kare/sn ızgarasından
-    // ölçülüyordu ve her adıma rastgele bir artık (0-16 ms) ekleniyordu:
-    // sahne her açılışta 1 ile 2 kat arası bir hızda dönüyordu.
+    // 60 Hz'de zaman damgası yuvarlaması yüzünden kare düşmesin.
     const loop = (now: number) => {
-      raf = requestAnimationFrame(loop)
-      if (document.hidden) return
+      raf = 0
+      if (!visible || document.hidden) return
+      if (!still) raf = requestAnimationFrame(loop)
       const elapsed = now - lastFrame
-      if (elapsed < FRAME_INTERVAL - FRAME_SLACK_MS) return
+      if (!still && elapsed < FRAME_INTERVAL - 2) return
       lastFrame = now
-      const dt = Math.min(elapsed, MAX_STEP_MS)
-      s.step = dt
-      s.time += (dt / 1000) * TIME_RATE
+      if (!still) time += Math.min(elapsed, 64) / 1000
+      if (tween) {
+        const f = clamp((time - tween.start) / tween.duration)
+        const eased = 1 - (1 - f) ** 3
+        yaw = tween.startY + (tween.endY - tween.startY) * eased
+        tilt = tween.startX + (tween.endX - tween.startX) * eased
+        if (f === 1) tween = null
+        dirty = true
+      }
       draw()
     }
 
     const run = () => {
-      if (still || !visible || raf) return
+      if (!visible || document.hidden || raf || (still && !dirty)) return
       lastFrame = performance.now()
       raf = requestAnimationFrame(loop)
     }
@@ -627,17 +485,27 @@ export default function HeroGlobe() {
       if (raf) cancelAnimationFrame(raf)
       raf = 0
     }
+    const invalidate = () => {
+      dirty = true
+      run()
+    }
 
     const resize = () => {
-      const next = Math.round(Math.min(MAX_SIZE, Math.max(MIN_SIZE, box.clientWidth)))
-      if (!next || next === size) return
+      const next = Math.min(MAX_SIZE, box.clientWidth)
+      const nextDpr = Math.min(window.devicePixelRatio || 1, MAX_DPR)
+      if (!next || (next === size && dpr === nextDpr)) return
       size = next
-      dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR)
-      canvas.width = Math.round(size * dpr)
-      canvas.height = Math.round(size * dpr)
-      canvas.style.width = `${size}px`
-      canvas.style.height = `${size}px`
-      buildBase()
+      dpr = nextDpr
+      canvas.width = base.width = Math.round(size * dpr)
+      canvas.height = base.height = Math.round(size * dpr)
+      canvas.style.width = '100%'
+      canvas.style.height = '100%'
+      const nextRows = size >= 430 ? 136 : 96
+      if (nextRows !== rows) {
+        rows = nextRows
+        land = landPoints(rows)
+      }
+      dirty = true
       draw()
       canvas.dataset.ready = ''
     }
@@ -645,39 +513,90 @@ export default function HeroGlobe() {
     const ro = new ResizeObserver(resize)
     ro.observe(box)
     resize()
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting
-        if (visible) run()
-        else pause()
-      },
-      { rootMargin: '120px' },
-    )
-    io.observe(box)
-
-    const themeWatch = new MutationObserver(() => {
-      palette = readPalette()
-      buildBase()
-      draw()
+    const onVisibility = () => {
+      if (visible && !document.hidden) run()
+      else pause()
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      onVisibility()
     })
-    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    io.observe(box)
+    document.addEventListener('visibilitychange', onVisibility)
+    document.fonts?.addEventListener('loadingdone', invalidate)
 
-    // Hareketi azalt tercihi sayfa açıkken de değişebilir: küre hemen durur
-    // ya da yeniden döner (önceden yalnız açılışta okunuyordu).
     const onMotionChange = () => {
-      still = motionQuery.matches
+      still = reduced()
       if (still) {
         pause()
-        draw()
-      } else run()
+        if (tween) {
+          yaw = tween.endY
+          tilt = tween.endX
+          tween = null
+        }
+        tap = null
+      }
+      invalidate()
     }
     motionQuery.addEventListener('change', onMotionChange)
+    const themeWatch = new MutationObserver((records) => {
+      if (records.some((entry) => entry.attributeName === 'data-theme')) {
+        palette = readPalette()
+        invalidate()
+      }
+      if (reduced() !== still) onMotionChange()
+    })
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-motion'] })
+
+    const moveTo = (endY: number, endX: number, duration: number) => {
+      announce = true
+      if (still) {
+        yaw = endY
+        tilt = endX
+        invalidate()
+      } else {
+        tween = { startY: yaw, startX: tilt, endY, endX, start: time, duration }
+        run()
+      }
+    }
+    const reset = () => {
+      // Kullanıcı kaç tur çevirmiş olursa olsun İstanbul'a kısa yönden dön.
+      const delta = HOME_YAW - yaw
+      const turn = Math.atan2(Math.sin(delta), Math.cos(delta))
+      const distance = Math.hypot(turn, HOME_TILT - tilt)
+      if (distance < 0.001 && !still && !tween) {
+        tap = { x: markers[0].x, y: markers[0].y, start: time }
+        return
+      }
+      moveTo(yaw + turn, HOME_TILT, 0.28 + 0.15 * distance)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return
+      const dx = Number(event.key === 'ArrowRight') - Number(event.key === 'ArrowLeft')
+      const dy = Number(event.key === 'ArrowDown') - Number(event.key === 'ArrowUp')
+      if (!dx && !dy && event.key !== 'Home') return
+      event.preventDefault()
+      if (event.key === 'Home') return reset()
+      const nextX = (tween?.endX ?? tilt) + dy * radians(10)
+      moveTo((tween?.endY ?? yaw) + dx * radians(15), clamp(nextX, -TILT_LIMIT, TILT_LIMIT), 0.23)
+    }
+
+    const s = {
+      dragging: false,
+      lock: 'none' as 'none' | 'globe' | 'page',
+      holdTimer: 0,
+      touch: false,
+      pressed: false,
+      startX: 0,
+      startY: 0,
+      lastX: 0,
+      lastY: 0,
+      moved: false,
+    }
 
     // Sürükle-döndür. Fareyle iki eksen. Dokunmatikte önce yön kararı:
     //  · yatay başlayan hareket küreyi tutar;
     //  · küre diskinin üstünde HOLD_MS basılı tutan parmak da küreyi tutar
-    //    (ipucu metni zaten "basılı tutup sürükle" diyor);
     //  · hızlı dikey kaydırma sayfanındır, küre kıpırdamaz (`touch-action:
     //    pan-y`, home.css).
     // Küre tutulduktan sonra İKİ eksen döner. 4 Ekim 2026'ya kadar
@@ -689,7 +608,7 @@ export default function HeroGlobe() {
     // Yalnız birincil işaretçi: ikinci parmak başlangıç noktasının üstüne
     // yazıyor ve her harekette küre iki parmak arası kadar sıçrıyordu.
     const onDown = (event: PointerEvent) => {
-      if (!event.isPrimary) return
+      if (!event.isPrimary || event.button !== 0) return
       s.pressed = true
       s.touch = event.pointerType !== 'mouse'
       s.lock = s.touch ? 'none' : 'globe'
@@ -716,6 +635,8 @@ export default function HeroGlobe() {
       s.holdTimer = 0
     }
     const startDrag = (pointerId: number) => {
+      tween = null
+      announce = false
       s.dragging = true
       try {
         canvas.setPointerCapture(pointerId)
@@ -725,7 +646,7 @@ export default function HeroGlobe() {
       canvas.dataset.dragging = ''
     }
     const onTouchMove = (event: TouchEvent) => {
-      if (s.dragging && event.cancelable) event.preventDefault()
+      if (s.dragging && event.touches.length === 1 && event.cancelable) event.preventDefault()
     }
     const onMove = (event: PointerEvent) => {
       // Basılı değilken hareket yok sayılır. Önceden fareyle yalnız üzerine
@@ -745,13 +666,13 @@ export default function HeroGlobe() {
       if (!s.dragging) return
       const dx = event.clientX - s.lastX
       const dy = event.clientY - s.lastY
-      s.rotY += dx * DRAG_SENSITIVITY
-      // Sınır burada: hareketi azaltan okuyucuda döngü hiç çalışmıyor ve
-      // küre kutbun ötesine, baş aşağı dönebiliyordu.
-      s.rotX = Math.max(-ROT_X_LIMIT, Math.min(ROT_X_LIMIT, s.rotX + dy * DRAG_SENSITIVITY))
+      // Merkezdeki yüzey, ekranın boyutundan bağımsız olarak parmağı izler.
+      const radius = size * RADIUS_RATIO
+      yaw += dx / (radius * Math.max(0.7, Math.cos(tilt)))
+      tilt = clamp(tilt + dy / radius, -TILT_LIMIT, TILT_LIMIT)
       s.lastX = event.clientX
       s.lastY = event.clientY
-      if (still) draw()
+      invalidate()
     }
     const onUp = (event: PointerEvent) => {
       if (!event.isPrimary) return
@@ -763,31 +684,16 @@ export default function HeroGlobe() {
       delete canvas.dataset.dragging
     }
     const onClick = (event: MouseEvent) => {
-      // Sürüklemenin sonundaki tıklama kıvılcım çıkarmaz.
       if (still || s.moved) return
       const rect = canvas.getBoundingClientRect()
       const x = event.clientX - rect.left
       const y = event.clientY - rect.top
-      if (Math.hypot(x - size / 2, y - size / 2) > size * RADIUS_RATIO + BURST_REACH) return
-      for (let i = 0; i < BURST_COUNT; i++) {
-        const angle = (Math.PI * 2 * i) / BURST_COUNT + Math.random() * 0.25
-        const speed = 1.2 + Math.random() * 4.5
-        s.particles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 45 + Math.random() * 35,
-          maxLife: 80,
-          tone: Math.floor(Math.random() * palette.tones.length),
-          size: 1.5 + Math.random() * 2.8,
-        })
-      }
-      for (let i = 0; i < RIPPLE_COUNT; i++) {
-        s.ripples.push({ x, y, radius: 0, maxRadius: 70 + i * 28, life: 55 + i * 8, tone: (i % 4) + 1 })
-      }
+      if (Math.hypot(x - size / 2, y - size / 2) > size * RADIUS_RATIO) return
+      tap = { x, y, start: time }
     }
 
+    canvas.addEventListener('keydown', onKey)
+    canvas.addEventListener('globe:reset', reset)
     canvas.addEventListener('pointerdown', onDown)
     canvas.addEventListener('pointermove', onMove)
     canvas.addEventListener('pointerup', onUp)
@@ -801,10 +707,13 @@ export default function HeroGlobe() {
     return () => {
       pause()
       motionQuery.removeEventListener('change', onMotionChange)
-      document.fonts?.removeEventListener('loadingdone', onFontsLoaded)
+      document.fonts?.removeEventListener('loadingdone', invalidate)
+      document.removeEventListener('visibilitychange', onVisibility)
       ro.disconnect()
       io.disconnect()
       themeWatch.disconnect()
+      canvas.removeEventListener('keydown', onKey)
+      canvas.removeEventListener('globe:reset', reset)
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointermove', onMove)
       canvas.removeEventListener('pointerup', onUp)
@@ -821,10 +730,13 @@ export default function HeroGlobe() {
     <div ref={boxRef} className="size-full">
       <canvas
         ref={canvasRef}
-        role="img"
-        aria-label="Şehirleri ve aralarındaki bağlantıları gösteren dekoratif dünya küresi"
+        tabIndex={0}
+        role="application"
+        aria-label="Şehir bağlantılarını gösteren dünya küresi. Ok tuşlarıyla döndür, Home tuşuyla İstanbul’a dön."
+        aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Home"
         className="home-globe-canvas"
       />
+      <span ref={statusRef} role="status" className="sr-only" />
     </div>
   )
 }

@@ -2,55 +2,68 @@
 
 import { useEffect } from 'react'
 
-/**
- * İçindekilerin "şu an buradasın" işareti. Çizim yapmaz (null döner):
- * bağlantılar sunucuda basılı, bu adacık yalnızca etkin olana
- * `aria-current="location"` yazar. JavaScript yoksa içindekiler yine
- * çalışır, yalnızca işaret olmaz.
- *
- * Kare başına kaydırma dinleyicisi yok; IntersectionObserver başlıkların ekranın üst
- * bandına girip çıkmasını haber verir, etkin bölüm her seferinde baştan
- * hesaplanır: üst çizgiyi (ekranın %30'u) geçmiş SON başlık. Hiçbiri
- * geçmediyse işaret yok.
- *
- * Önceki sürüm etkin bölümü olayın kendisinden çıkarıyordu ("banda giren
- * başlık etkin, bandın altına inen bir öncekine devreder"). Sayfa ilk
- * açıldığında bütün başlıklar bandın altında olduğu için her biri bir
- * öncekini işaretliyor ve en sonuncusu kazanıyordu: okur yazının en
- * başındayken içindekilerde sondan ikinci bölüm seçili duruyordu.
- */
-const LINE = 0.3
-
+/** İçindekiler sunucuda basılır. Gözlemci yalnızca masaüstünde, başlıklar
+ * pencerenin üst üçte birine girip çıkarken çalışır. Kaydırma başına bir
+ * son kontrol de hızlı atlayışları ve yumuşak kaydırma sonunu yakalar. */
 export function TocSpy({ ids }: { ids: string[] }) {
   useEffect(() => {
     const headings = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null)
     const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc] a[href^="#"]'))
     if (headings.length === 0 || links.length === 0) return
 
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    let observer: IntersectionObserver | undefined
+    let line = 0
+
     function update() {
-      const line = window.innerHeight * LINE
+      if (!desktop.matches) return
       let current: string | null = null
       for (const heading of headings) {
         if (heading.getBoundingClientRect().top <= line) current = heading.id
         else break
       }
+
       for (const link of links) {
-        if (current !== null && link.hash === `#${current}`) link.setAttribute('aria-current', 'location')
-        else link.removeAttribute('aria-current')
+        if (current && link.hash === `#${current}`) {
+          if (link.hasAttribute('aria-current')) continue
+          link.setAttribute('aria-current', 'location')
+
+          // Alçak pencerelerde yalnız listenin kendi kaydırma alanını taşı.
+          const nav = link.closest<HTMLElement>('[data-toc]')
+          if (nav && nav.scrollHeight > nav.clientHeight && !nav.contains(document.activeElement)) {
+            const top = link.offsetTop
+            const bottom = top + link.offsetHeight
+            if (top < nav.scrollTop) nav.scrollTop = top
+            else if (bottom > nav.scrollTop + nav.clientHeight) nav.scrollTop = bottom - nav.clientHeight
+          }
+        } else {
+          link.removeAttribute('aria-current')
+        }
       }
     }
 
-    const observer = new IntersectionObserver(update, { rootMargin: `0px 0px -${(1 - LINE) * 100}% 0px` })
-    headings.forEach((heading) => observer.observe(heading))
-    /* Gözlemci başlık çizgiyi GEÇERKEN haber veriyor; yumuşak kaydırmada
-       (içindekilerden bir bölüme atlama) o an başlık henüz çizginin
-       birkaç piksel altında olabiliyor ve işaret bir önceki bölümde
-       kalıyordu (ölçüldü). Kaydırma bitince bir kez daha hesaplanır;
-       `scrollend` kare başına değil, hareket başına bir kez ateşlenir. */
+    function observe() {
+      observer?.disconnect()
+      if (!desktop.matches) return
+
+      // Yüzde cinsinden rootMargin bazı motorlarda kökün genişliğine göre
+      // hesaplanır. Çizgi yükseklikten türesin ve çapa payının altına insin.
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+      const margin = parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0
+      line = Math.round(Math.max(window.innerHeight * 0.3, padding + margin + 2))
+      if (typeof IntersectionObserver !== 'undefined') {
+        observer = new IntersectionObserver(update, { rootMargin: `0px 0px ${line - window.innerHeight}px 0px` })
+        headings.forEach((heading) => observer?.observe(heading))
+      }
+      update()
+    }
+
+    window.addEventListener('resize', observe)
     window.addEventListener('scrollend', update, { passive: true })
-    update()
+    observe()
     return () => {
-      observer.disconnect()
+      observer?.disconnect()
+      window.removeEventListener('resize', observe)
       window.removeEventListener('scrollend', update)
     }
   }, [ids])

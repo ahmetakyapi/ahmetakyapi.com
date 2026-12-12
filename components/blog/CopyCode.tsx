@@ -30,7 +30,7 @@ export function CopyCode() {
   }
 
   return (
-    <button ref={ref} type="button" onClick={handleClick} className={buttonClass({ variant: 'ghost', size: 'sm' })}>
+    <button ref={ref} type="button" onClick={handleClick} data-copy={state} className={buttonClass({ variant: 'ghost', size: 'sm' })}>
       {state === 'copied' ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
       <span aria-live="polite">{state === 'copied' ? 'Kopyalandı' : state === 'error' ? 'Tekrar Dene' : 'Kopyala'}</span>
     </button>

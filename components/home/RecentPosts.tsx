@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Clock3 } from 'lucide-react'
 import Link from 'next/link'
 import { Inline } from '@/components/blog/Inline'
 import { MaskTitle } from '@/components/home/MaskTitle'
@@ -31,7 +31,7 @@ export function RecentPosts({ posts }: { posts: BlogPost[] }) {
   const recent = posts.slice(0, COUNT)
 
   return (
-    <Container as="section" size="wide" aria-labelledby="son-yazilar" className="pt-24 sm:pt-32">
+    <Container as="section" size="wide" aria-labelledby="son-yazilar" className="pt-16 sm:pt-24">
       <SectionHeading
         id="son-yazilar"
         title={<MaskTitle accentLast>Son Yazılar</MaskTitle>}
@@ -65,8 +65,10 @@ export function RecentPosts({ posts }: { posts: BlogPost[] }) {
                 >
                   <span id={`${id}-kunye`} className="home-post-meta">
                     <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-                    <span aria-hidden="true">·</span>
-                    <span>{readingTime(post)}</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock3 className="size-3.5" aria-hidden="true" />
+                      {readingTime(post)}
+                    </span>
                   </span>
                   <span className="home-post-main row-sweep-shift">
                     <span id={id} className="home-post-title ink ink-hover">{post.title}</span>

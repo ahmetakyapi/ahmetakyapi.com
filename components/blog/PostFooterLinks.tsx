@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { splitLead } from '@/components/projects/project-text'
 import { CoverArt } from '@/components/ui/CoverArt'
@@ -7,6 +7,7 @@ import { shotSources } from '@/lib/content/project-shots'
 import type { BlogPost, Project } from '@/lib/content/types'
 import { formatPostDate, readingTime } from '@/lib/reading-time'
 import { Inline } from './Inline'
+import { PostCover } from './PostCover'
 
 /**
  * Yazının bitişi: anlattığı projenin kartı (varsa) ve diğer yazılar.
@@ -27,7 +28,7 @@ export function RelatedProject({ project }: { project: Project }) {
       <h2 id="ilgili-proje" className="post-end-title">
         İlgili Proje
       </h2>
-      <Link href={`/projeler/${project.slug}`} className="group post-project">
+      <Link href={`/projeler/${project.slug}`} className="group post-project edge-lit" aria-label={`${project.title} projesini incele`}>
         <div className="post-project-shot">
           {shot ? (
             <ThemedImage {...shot} alt="" sizes="(min-width: 640px) 15rem, 100vw" className="size-full object-cover object-top" />
@@ -43,7 +44,7 @@ export function RelatedProject({ project }: { project: Project }) {
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-body">{splitLead(project.description).lead}</p>
           <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink">
             Projeyi İncele
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            <ArrowRight className="size-4 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
           </span>
         </div>
       </Link>
@@ -59,20 +60,24 @@ export function MorePosts({ posts }: { posts: BlogPost[] }) {
         <h2 id="diger-yazilar" className="post-end-title">
           Diğer Yazılar
         </h2>
-        <Link href="/blog" className="tap-y text-sm font-medium text-body transition-colors hover:text-strong">
+        <Link href="/blog" transitionTypes={['nav-back']} className="tap-y text-sm font-medium text-body transition-colors hover:text-strong">
           Tüm Yazılar
         </Link>
       </div>
       <ol className="post-more-list">
         {posts.map((post) => (
           <li key={post.slug}>
-            <Link href={`/blog/${post.slug}`} className="group">
-              <span className="block text-base font-semibold leading-snug tracking-[-0.01em] text-strong transition-colors group-hover:text-primary-ink sm:text-[1.0625rem]">
-                <Inline text={post.title} />
+            <Link href={`/blog/${post.slug}`} className="group row-sweep" transitionTypes={['nav-forward']} aria-label={post.title}>
+              <PostCover post={post} variant="thumb" morph={false} />
+              <span>
+                <span className="block text-base font-semibold leading-snug tracking-[-0.01em] text-strong transition-colors group-hover:text-primary-ink sm:text-[1.0625rem]">
+                  <Inline text={post.title} />
+                </span>
+                <span className="mt-1 block text-small font-medium tabular-nums text-muted">
+                  <time dateTime={post.date}>{formatPostDate(post.date)}</time> · {readingTime(post)}
+                </span>
               </span>
-              <span className="mt-1 block text-small font-medium tabular-nums text-muted">
-                {formatPostDate(post.date)} · {readingTime(post)}
-              </span>
+              <ArrowUpRight className="hidden size-5 text-muted transition-colors group-hover:text-primary-ink sm:block" aria-hidden="true" />
             </Link>
           </li>
         ))}

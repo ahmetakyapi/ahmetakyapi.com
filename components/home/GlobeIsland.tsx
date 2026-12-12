@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic'
  *
  * `ssr: false` Next 16'da sunucu bileşeninde yazılamıyor; bu ada o yüzden
  * var. Tuval kodu hidrasyondan sonra ayrı bir parça olarak iner; ilk
- * boyamayı ve LCP'yi (isim) beklemez. Yer tutucu yok: kare kutu sunucuda,
+ * boyamayı ve LCP'yi (isim) beklemez. Kare kutu ve yer tutucu sunucuda,
  * adanın dışında (HomeHero → `.home-globe-box`). Kutu önceden adanın
  * içindeydi; küre inince hero boy atıyor, altındaki her şey kayıyordu
  * (CLS 0,10-0,34; ölçüldü, 21 Ekim 2026).

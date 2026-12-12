@@ -20,11 +20,8 @@ import { cx } from '@/lib/utils'
  * aynı projeyi iki kez gösteren sayfa yalnız birine `morph` verir.
  * `"armed"`: ad yalnız çevreleyen ArmedMorph tıklanınca takılır.
  *
- * Üç durum, envantere göre (lib/content/project-shots.ts):
+ * İki durum, envantere göre (lib/content/project-shots.ts):
  *  · ekran görüntüsü var: masaüstü görünümü, 16/10, temaya göre
- *  · dev-starter: README afişi. Morf eden kutu AFİŞİN KENDİSİ (3,5:1);
- *    kartta 16/10 bir yüzeyin ortasında durur, detayda tam genişlik.
- *    Kutu morf etseydi 16/10'dan geniş şeride geçerken görüntü esnerdi.
  *  · görsel yok (ahmetakyapi.com): adın kendisinden tipografik kapak.
  *    Uydurma bir ekran çizilmez.
  */
@@ -36,15 +33,13 @@ type ProjectCoverProps = {
   className?: string
   /** Görselin alt metni; verilmezse projenin adından kurulur. */
   alt?: string
-  /** Yuvanın genişliği (srcset seçimi); morf etmeyen küçük yuvalar için. */
+  /** Yuvanın genişliği (srcset seçimi); küçük önizlemeler için. */
   sizes?: string
 }
 
-/* Morf eden her kapak (dizin, Sıradaki Proje) kahramanın `sizes`ını taşır:
-   aynı cihazda kart, satır ve kahraman aynı kopyayı seçer, tıklanan kapağın
-   görseli kahramanda önbellekten gelir. React geçişi yeni görsel inene
-   kadar bekletiyor; ayrı kopya her tıklamada bir indirme ve gecikme olurdu.
-   Kahraman en çok kap genişliği (72rem), telefonda ekran genişliği. */
+/* Öne çıkanlar ve Sıradaki Proje, kahramanla aynı kopyayı önbelleğe alır.
+   Küçük satırlar ise kendi ölçülerini verir. Onlarca önizleme için bütün
+   tam boy görüntüleri indirmek yerine yalnız açılan detayda büyütülür. */
 const HERO_SIZES = '(min-width: 72rem) 72rem, 100vw'
 
 const FRAME = 'relative overflow-hidden rounded-card border border-line bg-surface-sunken'

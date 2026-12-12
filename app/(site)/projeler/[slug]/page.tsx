@@ -1,12 +1,13 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lock, Maximize2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react'
 import type { Metadata } from 'next'
-import type { ReactNode } from 'react'
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArmedMorph } from '@/components/projects/ArmedMorph'
+import { BrowserFrame } from '@/components/projects/BrowserFrame'
 import { ProjectCover } from '@/components/projects/ProjectCover'
 import { ShotViewer, type ViewerShot } from '@/components/projects/ShotViewer'
-import { liveUrl, splitLead, titleCaseTr } from '@/components/projects/project-text'
+import { badgeLabel, liveUrl, splitLead, titleCaseTr } from '@/components/projects/project-text'
 import { BrandIcon } from '@/components/site/BrandIcon'
 import { PageTransition } from '@/components/site/PageTransition'
 import { buttonClass } from '@/components/ui/Button'
@@ -113,7 +114,9 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
   if (!project) notFound()
 
   const ordered = getOrderedProjects(projects)
-  const next = ordered[(ordered.findIndex((p) => p.slug === project.slug) + 1) % ordered.length]
+  const position = ordered.findIndex((p) => p.slug === project.slug)
+  const next = ordered[(position + 1) % ordered.length]
+  const previous = ordered[(position + ordered.length - 1) % ordered.length]
   const { lead, rest } = splitLead(project.description)
   const post = project.postSlug ? blogPosts.find((p) => p.slug === project.postSlug) : undefined
 
@@ -147,24 +150,35 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
 
       {/* `.phero-scope` kahramanın DOĞRUDAN ebeveyni ve sayfanın tamamını
           kaplıyor: geçiş sürerken kahraman burada yapışkan (projects.css). */}
-      <div className="phero-scope">
-        <Container size="default" className="pt-6 sm:pt-10">
-          <Link
-            href="/projeler"
-            transitionTypes={['nav-back']}
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-body transition-colors hover:text-strong pointer-fine:min-h-9"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            Tüm Projeler
-          </Link>
+      <div className="phero-scope" style={{ '--project-tone': project.tint ?? project.accent } as CSSProperties}>
+        <Container size="default" className="pt-4 sm:pt-5">
+          <nav aria-label="Projeler arasında gezin" className="phero-frame project-nav">
+            <Link href="/projeler" transitionTypes={['nav-back']} className="project-back">
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              Tüm Projeler
+            </Link>
+            {ordered.length > 1 ? (
+              <div className="project-neighbors">
+                <Link href={`/projeler/${previous.slug}`} transitionTypes={['nav-back']} aria-label={`Önceki proje, ${previous.title}`} title={previous.title}>
+                  <ChevronLeft aria-hidden="true" />
+                </Link>
+                <span className="project-position">
+                  {String(position + 1).padStart(2, '0')} <span>/</span> {String(ordered.length).padStart(2, '0')}
+                </span>
+                <Link href={`/projeler/${next.slug}`} transitionTypes={['nav-forward']} aria-label={`Sonraki proje, ${next.title}`} title={next.title}>
+                  <ChevronRight aria-hidden="true" />
+                </Link>
+              </div>
+            ) : null}
+          </nav>
         </Container>
 
         {/* Kahraman: dizinden morf eden görsel, LCP. Genişliği ekran
             yüksekliğine bağlı (projects.css → .phero-frame): ad ilk ekranda. */}
-        <Container size="default" className="phero mt-4 sm:mt-6">
+        <Container size="default" className="phero mt-3 sm:mt-4">
           <div className="phero-frame">
             {hasHeroShot ? (
-              <BrowserFrame host={hostOf(site ?? project.link ?? project.github)}>
+              <BrowserFrame url={site ?? project.link ?? project.github}>
                 <button type="button" data-shot={0} className="shot-zoom group relative block w-full" aria-label={`${VIEW_ALT.desktop(project.title)}, büyüt`}>
                   <ProjectCover project={project} morph priority className="rounded-none! border-0!" />
                   <ZoomHint />
@@ -182,20 +196,17 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
               başlığın ALTINDA iki geniş sütundu, başlığın yanı boş kalıyordu
               (18 Kasım 2026, sahibinin itirazı). Dar ekranda alt alta. */}
           {/* Genişlik kahraman görselle aynı (.phero-frame: ekran yüksekliğine bağlı); künyenin sağ kenarı görselin kenarında biter. */}
-          <header className="phero-frame mt-8 grid gap-10 sm:mt-12 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <header className="phero-frame psummary mt-7 grid gap-7 sm:mt-10 lg:grid-cols-12 lg:items-center lg:gap-8">
             <div className="min-w-0 lg:col-span-7">
               <h1
                 id="proje-adi"
                 // Boşluksuz uzun ad ("ahmetakyapi.com") yedi sütunluk alana sığmıyor, satıra da kırılamıyor: bir kademe küçük.
-                className={`display-ink leading-[0.98] font-semibold tracking-[-0.045em] text-balance ${
-                  project.title.length > 13 && !project.title.includes(' ')
-                    ? 'text-[clamp(2.5rem,4.6vw,4rem)]'
-                    : 'text-[clamp(2.75rem,6.4vw,5.25rem)]'
-                }`}
+                className="display-ink pdetail-title"
+                data-long={isLongTitle(project.title) || undefined}
               >
                 {project.title}
               </h1>
-              <p className="mt-5 max-w-[46ch] text-lead text-body sm:text-[1.375rem] sm:leading-[1.55]">{lead}</p>
+              <p className="mt-4 max-w-[46ch] text-read text-body sm:text-lead">{lead}</p>
               <ProjectLinks project={project} />
             </div>
             <ProjectFacts project={project} live={Boolean(site)} />
@@ -204,11 +215,11 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
 
         {rest || project.detail || project.stats?.length ? (
           <Container as="section" size="default" aria-labelledby="hakkinda" className="mt-16 sm:mt-24">
-            <div className="max-w-[68ch]">
-              <h2 id="hakkinda" className="text-heading font-semibold tracking-[-0.03em] text-strong">
+            <div className="project-story">
+              <h2 id="hakkinda" className="project-subhead ink">
                 Proje Hakkında
               </h2>
-              <div className="mt-5 space-y-5 text-read text-body">
+              <div className="max-w-[68ch] space-y-5 text-read text-body">
                 {rest ? <p>{rest}</p> : null}
                 {project.detail ? <p>{project.detail}</p> : null}
                 {project.onlyDark ? (
@@ -218,11 +229,11 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
                 ) : null}
               </div>
               {project.stats?.length ? (
-                <dl className="mt-10 grid grid-cols-3 gap-x-6 border-t border-line pt-6">
+                <dl className="pstats reveal grid grid-cols-3 gap-3">
                   {project.stats.map((stat) => (
                     <div key={stat.label} className="flex min-w-0 flex-col">
                       <dt className="order-2 mt-2 text-sm text-body">{titleCaseTr(stat.label)}</dt>
-                      <dd className="order-1 font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-none font-semibold tracking-[-0.04em] text-strong">
+                      <dd className="order-1 font-mono text-[clamp(2.25rem,5vw,3.5rem)] leading-none font-semibold tracking-[-0.06em] text-primary-ink">
                         {stat.value}
                       </dd>
                     </div>
@@ -235,7 +246,7 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
 
         {second || phone ? (
           <Container as="section" size="default" aria-labelledby="ekran-goruntuleri" className="mt-16 sm:mt-24">
-            <h2 id="ekran-goruntuleri" className="text-heading font-semibold tracking-[-0.03em] text-strong">
+            <h2 id="ekran-goruntuleri" className="project-subhead ink">
               Ekran Görüntüleri
             </h2>
             <div
@@ -250,14 +261,15 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
 
         {post ? (
           <Container as="section" size="default" aria-labelledby="ilgili-yazi" className="mt-16 sm:mt-24">
-            <h2 id="ilgili-yazi" className="text-heading font-semibold tracking-[-0.03em] text-strong">
+            <h2 id="ilgili-yazi" className="project-subhead ink">
               Bu Projeyle İlgili Yazı
             </h2>
-            <div className="group relative mt-6 grid max-w-5xl gap-4 rounded-card border border-line bg-surface p-6 transition-colors hover:border-line-strong sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:p-8">
+            <div className="project-related edge-lit reveal group relative mt-6 grid gap-4 rounded-card border border-line bg-surface p-6 transition-colors hover:border-line-strong sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:p-8">
               <div className="min-w-0">
-                <h3 className="text-title font-semibold tracking-[-0.02em] text-strong sm:text-[1.625rem] sm:leading-[1.2]">
+                <h3 className="ink ink-hover text-title font-semibold tracking-[-0.02em] text-strong sm:text-[1.625rem] sm:leading-[1.2]">
                   <Link
                     href={`/blog/${post.slug}`}
+                    transitionTypes={['nav-forward']}
                     className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-line-focus focus-visible:after:outline-solid"
                   >
                     {post.title}
@@ -281,44 +293,8 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
   )
 }
 
-/** "https://www.ornek.com/yol" → "ornek.com". Pencere çubuğunun adres hapı. */
-function hostOf(url?: string | null) {
-  if (!url) return null
-  try {
-    return new URL(url).host.replace(/^www\./, '')
-  } catch {
-    return null
-  }
-}
-
-/**
- * Kahraman ekran görüntüsünün tarayıcı penceresi. Görüntünün içinde o
- * sitenin kendi butonları var; çerçevesiz durunca hemen altındaki bu
- * sayfanın butonlarıyla karışıyor, tıklanacak gibi okunuyordu (18 Kasım
- * 2026). Pencere çubuğu (üç nokta, adres) "bu bir sitenin resmi" demenin
- * yerleşik yolu. Çubuk süs: bağlantı değil, üstüne gelince değişmez.
- */
-function BrowserFrame({ host, children }: { host: string | null; children: ReactNode }) {
-  return (
-    <div className="pwindow overflow-hidden rounded-card border border-line bg-surface-solid">
-      <div aria-hidden="true" className="grid h-9 grid-cols-[3.5rem_minmax(0,1fr)_3.5rem] items-center border-b border-line px-3.5 select-none sm:h-10">
-        <span className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-line-strong" />
-          <span className="size-2.5 rounded-full bg-line-strong" />
-          <span className="size-2.5 rounded-full bg-line-strong" />
-        </span>
-        {host ? (
-          <span className="mx-auto flex max-w-full min-w-0 items-center gap-1.5 rounded-full bg-surface-sunken px-3 py-1 text-small text-muted">
-            <Lock className="size-3 shrink-0" />
-            <span className="truncate">{host}</span>
-          </span>
-        ) : (
-          <span />
-        )}
-      </div>
-      {children}
-    </div>
-  )
+function isLongTitle(title: string) {
+  return title.length > 13 && !title.includes(' ')
 }
 
 /**
@@ -328,7 +304,7 @@ function BrowserFrame({ host, children }: { host: string | null; children: React
  */
 function ProjectFacts({ project, live }: { project: Project; live: boolean }) {
   return (
-    <dl className="grid gap-6 border-t border-line pt-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pb-1 lg:pl-10">
+    <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-5 border-t border-line pt-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pb-1 lg:pl-8">
       <div className="min-w-0">
         <dt className="text-small font-medium text-muted">Kategori</dt>
         <dd className="mt-1.5 text-base text-strong">{project.category}</dd>
@@ -338,12 +314,12 @@ function ProjectFacts({ project, live }: { project: Project; live: boolean }) {
           <dt className="text-small font-medium text-muted">Durum</dt>
           <dd className="mt-1.5 inline-flex items-center gap-2 text-base text-strong">
             {live ? <span aria-hidden="true" className="size-2 rounded-full bg-success" /> : null}
-            {project.badge}
+            {badgeLabel(project.badge)}
           </dd>
         </div>
       ) : null}
-      <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-        <dt className="text-small font-medium text-muted">Tech Stack</dt>
+      <div className="col-span-2 min-w-0 lg:col-span-1">
+        <dt className="text-small font-medium text-muted">Teknolojiler</dt>
         <dd className="mt-2.5">
           <ul className="flex flex-wrap gap-1.5">
             {project.tags.map((tag) => (
@@ -362,7 +338,7 @@ function ZoomHint() {
   return (
     <span
       aria-hidden="true"
-      className="absolute right-3 bottom-3 inline-flex size-10 items-center justify-center rounded-full border border-line bg-surface-solid text-strong opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:right-4 sm:bottom-4"
+      className="zoom-hint absolute right-3 bottom-3 inline-flex size-9 items-center justify-center rounded-full border border-line bg-surface-solid text-strong shadow-raised sm:right-4 sm:bottom-4 sm:size-10"
     >
       <Maximize2 className="size-4" />
     </span>
@@ -410,7 +386,7 @@ function ProjectLinks({ project }: { project: Project }) {
   const site = liveUrl(project)
   if (!site && !project.github) return null
   return (
-    <div className="mt-8 flex flex-wrap gap-3">
+    <div className="project-actions mt-6 flex flex-wrap gap-3">
       {site ? (
         <a href={site} {...EXTERNAL} className={buttonClass({ variant: 'primary', size: 'lg' })}>
           Siteyi Aç
@@ -439,11 +415,17 @@ function ProjectLinks({ project }: { project: Project }) {
 function NextProject({ project }: { project: Project }) {
   const { lead } = splitLead(project.description)
   return (
-    <Container as="section" size="default" aria-labelledby="sonraki-proje" className="mt-20 pb-20 sm:mt-28 sm:pb-28">
+    <Container
+      as="section"
+      size="default"
+      aria-labelledby="sonraki-proje"
+      style={{ '--project-tone': project.tint ?? project.accent } as CSSProperties}
+      className="mt-16 pb-16 sm:mt-24 sm:pb-24"
+    >
       <ArmedMorph
         name={`project-${project.slug}`}
-        className="pcard group relative grid gap-6 border-t border-line pt-8 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-10"
-        coverClassName="lg:col-span-5"
+        className="pcard edge-lit reveal group relative grid gap-6 rounded-card p-5 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-8"
+        coverClassName="pcard-cover lg:col-span-5"
         content={
           <div className="min-w-0 lg:col-span-7">
             {/* Etiket başlığın içinde de var (gizli): bölge ve başlık listesinde
@@ -451,7 +433,7 @@ function NextProject({ project }: { project: Project }) {
             <p className="text-sm font-medium text-body" aria-hidden="true">
               Sıradaki Proje
             </p>
-            <h2 id="sonraki-proje" className="mt-2 text-[clamp(2.25rem,6vw,4.5rem)] leading-[1] font-semibold tracking-[-0.04em] text-strong">
+            <h2 id="sonraki-proje" className="pdetail-title ink ink-hover mt-2" data-long={isLongTitle(project.title) || undefined}>
               <span className="sr-only">Sıradaki Proje: </span>
               <Link
                 href={`/projeler/${project.slug}`}

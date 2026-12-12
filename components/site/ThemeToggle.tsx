@@ -37,11 +37,12 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={label}
       title={label}
       className={cx(
-        'inline-grid size-11 place-items-center rounded-full text-body transition-colors hover:bg-surface-raised hover:text-strong pointer-fine:size-9 [&_svg]:size-[1.125rem]',
+        'site-theme inline-grid size-11 place-items-center rounded-full text-body transition-colors hover:bg-surface-raised hover:text-strong pointer-fine:size-9 [&_svg]:size-[1.125rem]',
         className,
       )}
     >
-      {theme === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+      <Sun aria-hidden="true" />
+      <Moon aria-hidden="true" />
     </button>
   )
 }

@@ -12,7 +12,73 @@
    hangisinin kazandığını tahmin ettirir.
    ========================================================================== */
 
-/* --- Süzgeç: görünümü ortak (app/globals.css → `.tabs`, `.tab`). -------- */
+/* --- Başlık ve süzgeç ----------------------------------------------------- */
+@media (min-width: 1024px) {
+  .projects-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(2rem, 3.5vw, 4rem);
+    align-items: end;
+  }
+  .projects-heading .page-lead {
+    margin: 0;
+  }
+}
+.projects-jump {
+  display: none;
+}
+@media (min-width: 768px) {
+  .project-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .projects-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--primary-ink);
+  }
+  .projects-jump svg {
+    transition: translate 320ms var(--ease-brand);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .projects-jump:is(:hover, :focus-visible) svg {
+      translate: 0 0.2rem;
+    }
+  }
+}
+/* Dört sekmeyi dar ekranda da bir arada tut. Metin büyütülünce .tabs
+   yatay kaydırılabilir kalır. */
+@media (max-width: 519.98px) {
+  .project-tools .tabs {
+    gap: 0.25rem;
+    mask-image: none;
+  }
+  .project-tools .tab {
+    flex-grow: 1;
+    justify-content: center;
+    gap: 0.25rem;
+    padding-inline: clamp(0.375rem, 2vw, 0.625rem);
+    font-size: 0.875rem;
+  }
+  .project-tools .tab:focus-visible {
+    outline-offset: -2px;
+  }
+}
+@media (max-width: 399.98px) {
+  .project-tools .tab-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
 
 /* --- Süzgecin gizlemesi ---------------------------------------------------
    ProjectFilter listenin kabına `data-filter` yazar; bölümlerin boş kalma
@@ -35,6 +101,9 @@
   @starting-style {
     .pscope[data-live] :is(.pfeat, .prow) {
       opacity: 0;
+    }
+    /* Sabit önizlemeye başka bir koordinat sistemi oluşturma. */
+    .pscope[data-live] .pfeat {
       translate: 0 10px;
     }
   }
@@ -42,7 +111,7 @@
 
 /* --- Öne çıkanlar ----------------------------------------------------------
    Kart: zeminden bir ton farklı, kenarsız (derinlik ton farkıyla).
-   Telefonda görsel üstte, ad altında; 1024+ ad solda, görsel sağda (5/6).
+   Telefonda görsel üstte, ad altında; 800+ ad solda, görsel sağda (5/6).
    3 Ekim 2026: önceden çizgilerle ayrılan satırlardı ve telefonda görsel,
    ad ve açıklama arka arkaya akıp bir sonraki projeye karışıyordu. */
 .pfeat-list {
@@ -68,11 +137,35 @@
 }
 
 .pfeat-text {
+  min-width: 0;
   padding-inline: 0.5rem;
 }
 
 .pfeat-cover {
+  --window-bar-height: 2.125rem;
   order: -1;
+  min-width: 0;
+  border-radius: var(--radius-card);
+}
+.pfeat-in .tint-card-glow {
+  /* Metin sütununda kontrastı koru. */
+  mask-image: radial-gradient(ellipse 70% 90% at 92% 0%, black, transparent 82%);
+}
+.pfeat-in .tint-card-kicker {
+  background: color-mix(in oklab, var(--surface-solid) 75%, transparent);
+}
+@media (max-width: 399.98px) {
+  .pfeat-more > * {
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 349px) {
+  .pfeat-more > * {
+    padding-inline: 0.5rem;
+    gap: 0.25rem;
+  }
 }
 
 @media (min-width: 640px) {
@@ -84,7 +177,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 800px) {
   .pfeat-list {
     gap: 1.25rem;
   }
@@ -95,16 +188,15 @@
     padding: 1.25rem;
   }
   .pfeat-text {
-    padding-inline: 1.5rem 0;
+    padding-inline: clamp(0.5rem, 1.5vw, 1.5rem) 0;
   }
   .pfeat-cover {
     order: 0;
   }
 }
-
-
 .pfeat-title {
   font-size: clamp(2.25rem, 1.1rem + 3.8vw, 4.75rem);
+  overflow-wrap: anywhere;
 }
 
 .pfeat-lead {
@@ -112,7 +204,7 @@
   max-width: 44ch;
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--text-body);
+  color: color-mix(in oklab, var(--text-body) 78%, var(--text-strong));
   text-wrap: pretty;
 }
 
@@ -127,11 +219,12 @@
 }
 
 /* --- Diğer projeler: liste ---------------------------------------------------
-   Telefonda (ve dokunmatik tablette) satırın başında küçük görsel:
-     [görsel] Ad                          (→)
-              Tek cümle
+   Telefonda satırın başında küçük görsel:
+     [görsel] Ad
               Kategori
-   Ince imleçli geniş ekranda görsel satırdan çıkar ve önizlemeye döner:
+     Tek cümle
+     Projeyi İncele →           Siteyi Aç ↗
+   İnce imleçli geniş ekranda görsel satırdan çıkar ve önizlemeye döner:
      Ad                         Kategori   (→)
      Tek cümle                  Teknoloji
 
@@ -208,6 +301,7 @@
 
 .prow-title {
   grid-area: title;
+  overflow-wrap: anywhere;
   align-self: end;
   font-size: 1.375rem;
   line-height: 1.15;
@@ -337,6 +431,9 @@
     translate 320ms var(--ease-brand);
 }
 
+.prow-arrow span {
+  display: none;
+}
 .prow-arrow svg {
   width: 1rem;
   height: 1rem;
@@ -344,6 +441,57 @@
 
 .pprev {
   grid-area: cover;
+}
+
+/* Dar ekranda açıklamayı ve eylemleri küçük görsel ile ok arasına
+   sıkıştırmak yerine alt satırlara yay. */
+@media (max-width: 639.98px) {
+  .prow-in {
+    grid-template-columns: clamp(5rem, 25vw, 7rem) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "cover title title"
+      "cover meta meta"
+      "lead lead lead"
+      "arrow arrow live";
+    column-gap: 0.75rem;
+    padding-block: 1.375rem;
+  }
+  .prow-meta {
+    display: contents;
+  }
+  .prow-cat {
+    grid-area: meta;
+    align-self: start;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+  }
+  .prow-lead {
+    margin-block: 0.875rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    display: block;
+  }
+  .prow-arrow {
+    justify-self: start;
+    display: inline-flex;
+    gap: 0.375rem;
+    width: auto;
+    height: auto;
+    min-height: 2.75rem;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: var(--primary-ink);
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .prow-arrow span {
+    display: inline;
+  }
+  .prow-live {
+    grid-area: live;
+    margin: 0;
+  }
 }
 
 /* Telefonda teknoloji satırı yok: kategoriyle iki küçük satır üst üste
@@ -356,11 +504,11 @@
 
 @media (min-width: 768px) {
   .prow-in {
-    grid-template-columns: 9rem minmax(0, 1fr) minmax(10rem, 15rem) 2.5rem;
+    grid-template-columns: clamp(7rem, 13vw, 9rem) minmax(0, 1fr) clamp(10rem, 21vw, 15rem) 2.5rem;
     grid-template-areas:
       "cover title meta arrow"
       "cover lead meta arrow";
-    column-gap: 2rem;
+    column-gap: clamp(1rem, 2.5vw, 2rem);
     padding-block: 1.25rem;
   }
   .prow-title {
@@ -383,14 +531,10 @@
   }
 }
 
-/* --- Önizleme (ince imleç, 768+) -------------------------------------------
-   Görsel satırdan çıkar. Varsayılan (JavaScript yok ya da hareketi
-   azaltan okur, `data-preview="still"`): satırın sağında, kategori
-   sütununun solunda sabit bir yerde yalnızca solarak belirir. PreviewFollow
-   `data-preview="follow"` yazınca önizleme sabit konuma geçer ve imleci
-   izler (satır içi `translate`). Görseller liste kabına ilk girişe kadar
-   `display: none`: tembel yükleme onları istemez. */
-@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+/* --- Önizleme --------------------------------------------------------------
+   Hareket azaltıldığında ve küçük ekranlarda satırdaki küçük görsel kalır.
+   Hassas işaretçide henüz ziyaret edilmeyen satırların görselleri indirilmez. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .prow-in {
     grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem) 2.5rem;
     grid-template-areas:
@@ -398,107 +542,46 @@
       "lead meta arrow";
     padding-block: 1.4rem;
   }
-
-  .pprev {
-    --ease-pp: cubic-bezier(0.16, 1, 0.3, 1);
-    --pp-width: 22rem;
-    --pp-gap: 2rem;
-    position: absolute;
-    top: 50%;
-    /* kategori sütunu (en çok 15rem) + ok (2,5rem) + iki aralık (2rem)
-       + nefes payı: önizleme kategori metnine değmesin. */
-    right: calc(15rem + 2.5rem + 4rem + 2rem);
-    z-index: 30;
-    width: var(--pp-width);
-    pointer-events: none;
-    opacity: 0;
-    translate: 0 -50%;
-    transition: opacity 320ms var(--ease-brand);
-  }
-
-  .prow .pprev > * {
-    border-radius: var(--radius-card);
-    box-shadow:
-      0 0 0 1px var(--line),
-      0 30px 60px -20px rgb(11 40 80 / 0.45);
-  }
-
-  .pscope:not([data-armed]) .pprev {
+  .pprev:not([data-armed]) {
     display: none;
   }
-
-  .pscope:not([data-preview="follow"]) .prow-in:is(:hover, :focus-within) .pprev,
-  .pscope[data-preview="follow"] .prow-in:hover .pprev {
-    opacity: 1;
-  }
-
-  .pscope[data-preview="follow"] .pprev {
+  .pprev {
     position: fixed;
     top: 0;
     left: 0;
-    right: auto;
-    /* İmlecin SAĞINDA ve dikeyde ortasında. 3 Ekim 2026: önizleme imlecin
-       altında açılıyordu; sebep satıra eklenen kaydırma animasyonuydu
-       (`translate` taşıyan ata `position: fixed`in referansını satıra
-       çeviriyor). Satırda dönüşüm YOK; yeni bir animasyon eklerken bunu
-       koru. Konum ve eğim satır içi stil (PreviewFollow); bu, imleç
-       gelmeden önceki yer. */
-    translate: var(--pp-gap) -50%;
-    scale: 0.9;
+    z-index: 30;
+    width: min(22rem, 32vw, max(8rem, calc((100svh - 7rem) * 1.6)));
+    pointer-events: none;
+    border-radius: var(--radius-card);
+    opacity: 0;
+    scale: 0.93;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--card-tint) 35%, var(--line)),
+      0 24px 48px -20px color-mix(in oklab, var(--card-tint) 40%, var(--scrim));
+    transition: opacity 160ms var(--ease-brand), scale 520ms var(--ease-brand);
   }
-
-  .pscope[data-preview="follow"] .prow-in:hover .pprev {
+  .prow .pprev > * {
+    border-radius: inherit;
+    clip-path: inset(12% 18% round var(--radius-card));
+    transition: clip-path 440ms var(--ease-brand);
+  }
+  .prow-in:hover:not(:has(.prow-live:hover)) .pprev {
+    opacity: 1;
     scale: 1;
   }
-
-  /* Diyafram açılışı (9 Ekim 2026): önizleme yalnız solup belirmiyordu,
-     düz bir kart gibi duruyordu. Şimdi imlecin yanında ortadan, yuvarlak bir
-     kırpmayla açılıyor; içindeki ekran görüntüsü hafif bir yakınlıktan
-     yerine oturuyor. Satırdan satıra geçerken eski önizleme kapanırken yenisi
-     aynı noktada açıldığı için tek bir görsel biçim değiştiriyor gibi okunur.
-     Kırpma çocukta (`> *`); gölge ebeveynde `drop-shadow`: kırpılmış şeklin
-     gölgesi, kutunun değil. Yalnız clip-path / scale / opacity canlanır. */
-  .pscope[data-preview="follow"] .pprev {
-    filter: drop-shadow(0 28px 40px rgb(11 40 80 / 0.32));
-    transition:
-      opacity 260ms var(--ease-brand) 60ms,
-      scale 620ms var(--ease-pp);
+  .prow-in:hover .pprev > * {
+    clip-path: inset(0 round var(--radius-card));
   }
-  .pscope[data-preview="follow"] .prow .pprev > * {
-    box-shadow: 0 0 0 1px var(--line);
-    clip-path: inset(22% 26% 22% 26% round 1.5rem);
-    transition: clip-path 420ms var(--ease-pp);
+  @starting-style {
+    .prow-in:hover:not(:has(.prow-live:hover)) .pprev {
+      opacity: 0;
+      scale: 0.93;
+    }
+    .prow-in:hover .pprev > * {
+      clip-path: inset(12% 18% round var(--radius-card));
+    }
   }
-  .pscope[data-preview="follow"] .pprev .pcover-img {
-    scale: 1.14;
-    transition: scale 900ms var(--ease-pp);
-  }
-  .pscope[data-preview="follow"] .prow-in:hover .pprev {
-    transition:
-      opacity 220ms var(--ease-brand),
-      scale 760ms var(--ease-pp);
-  }
-  .pscope[data-preview="follow"] .prow-in:hover .pprev > * {
-    clip-path: inset(0 0 0 0 round var(--radius-card));
-    transition: clip-path 760ms var(--ease-pp);
-  }
-  .pscope[data-preview="follow"] .prow-in:hover .pprev .pcover-img {
-    scale: 1;
-  }
-
-  /* Üstünde durulan satır öne çıkar, ötekiler bir ton geri çekilir. Geri
-     çekilen adlar hala bağlantı: büyük metnin 3:1'i korunur. 0,45'te açık
-     temada 2,3:1'e düşüyordu; 0,7'de degradenin ilk yarısı (kısa adların
-     tamamı) açıkta 3:1, koyuda 6:1'in üstünde. */
-  .prow-list:hover .prow-in:not(:hover) .prow-title {
-    opacity: 0.7;
-  }
-
-  /* Görünmeyen önizlemenin kapak döngüsü beklesin: `opacity: 0` ekranda
-     sayılıyor, PauseOffscreen durduramıyordu. Seçiciler yukarıdaki
-     görünürlük kurallarının tersi. */
-  .pscope:not([data-preview="follow"]) .prow-in:not(:hover, :focus-within) .pprev :is(.cover-art-orb, .cover-art-rings),
-  .pscope[data-preview="follow"] .prow-in:not(:hover) .pprev :is(.cover-art-orb, .cover-art-rings) {
+  .prow-in:not(:hover) .pprev :is(.cover-art-orb, .cover-art-rings) {
     animation-play-state: paused;
   }
 }
@@ -506,8 +589,8 @@
 /* Üstünde durma: ad markanın mavisine (globals.css → `.ink-hover`), ok
    birincil renge dolar. Yalnız gerçek imleçte; dokunmatikte "hover" ilk
    dokunuşa yapışıyor. Ada dönüşüm VERME (bkz. `.prow-title`). */
-@media (hover: hover) and (pointer: fine) {
-  .prow-in:hover .prow-arrow {
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+  .prow-in:is(:hover, :focus-within) .prow-arrow {
     border-color: var(--primary);
     background: var(--primary);
     color: var(--on-primary);
@@ -516,9 +599,9 @@
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .prow-in:hover .prow-arrow {
-    translate: 0.15rem -0.15rem;
+    translate: 0.15rem 0;
   }
-  .pfeat-in:hover .pfeat-more svg {
+  .pfeat-in:is(:hover, :focus-within) .tint-card-btn svg {
     translate: 0.25rem 0;
   }
   .pfeat-more svg {
@@ -527,30 +610,226 @@
   .pfeat .pcover-img {
     transition: scale 700ms var(--ease-brand);
   }
-  .pfeat-in:hover .pcover-img {
+  .pfeat-in:is(:hover, :focus-within) .pcover-img {
     scale: 1.025;
   }
 }
 
-/* --- Proje detayı: kahraman ------------------------------------------------
-   Görsel ekranın tamamını kaplamasın: genişlik, yüksekliği ekranın %64'ünü
-   geçmeyecek kadar (16/10 oranla). 1440×900'de ad ilk ekranda görünür. */
+/* --- Proje detayı ---------------------------------------------------------
+   Görsel, başlık ve gezinme aynı eksende. Kısa ekranlarda iki sütunlu
+   künyenin de sığabilmesi için pencerenin alt sınırı var. */
 .phero-frame {
-  width: min(100%, calc(64svh * 1.6));
+  width: min(100%, max(43rem, calc(57svh * 1.6)));
+  margin-inline: auto;
+}
+.phero {
+  position: relative;
+  isolation: isolate;
+}
+.phero::before,
+.phero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -2rem 50% -4rem;
+  width: min(100vw, 96rem);
+  translate: -50% 0;
+}
+.phero::before {
+  background: radial-gradient(ellipse closest-side, color-mix(in oklab, var(--project-tone) 28%, transparent), transparent);
+}
+.phero::after {
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--project-tone) 32%, transparent) 1px, transparent 1.4px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse closest-side, black 35%, transparent);
+}
+.phero .pwindow {
+  box-shadow: var(--shadow-md), 0 32px 72px -42px color-mix(in oklab, var(--project-tone) 60%, var(--scrim));
+}
+.project-nav,
+.project-back,
+.project-neighbors,
+.project-neighbors a {
+  display: flex;
+  align-items: center;
+}
+.project-nav {
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.project-back {
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.project-back svg {
+  transition: translate 300ms var(--ease-brand);
+}
+.project-neighbors {
+  gap: 0.375rem;
+}
+.project-neighbors a {
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: color 260ms var(--ease-brand), border-color 260ms var(--ease-brand);
+}
+.project-neighbors svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.project-position {
+  padding-inline: 0.25rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-small);
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+.project-position span {
+  color: var(--text-muted);
+}
+@media (pointer: fine) {
+  .project-neighbors a {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .project-back {
+    min-height: 2.25rem;
+  }
+}
+@media (max-width: 339.98px) {
+  .project-neighbors {
+    gap: 0;
+  }
+  .project-position {
+    font-size: 0.75rem;
+  }
+}
+.project-nav a:is(:hover, :focus-visible) {
+  color: var(--primary-ink);
+  border-color: var(--primary-soft);
+}
+.psummary,
+.pcard {
+  container-type: inline-size;
+}
+.pdetail-title {
+  font-size: clamp(2.5rem, 10cqi, 5rem);
+  line-height: 1.02;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.pdetail-title[data-long] {
+  font-size: clamp(1.75rem, 10cqi, 4rem);
+}
+@media (min-width: 1024px) {
+  .pdetail-title {
+    font-size: clamp(2.5rem, 7.6cqi, 5.25rem);
+  }
+  .pdetail-title[data-long] {
+    font-size: clamp(2rem, 6cqi, 4rem);
+  }
+}
+@media (max-width: 399.98px) {
+  .project-actions a {
+    flex-grow: 1;
+    font-size: 0.9375rem;
+    padding-inline: 0.75rem;
+  }
+}
+.project-story {
+  display: grid;
+  gap: 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(2rem, 4vw, 3.75rem);
+  overflow-wrap: anywhere;
+}
+.project-subhead {
+  font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.pstats {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 1024px) {
+  .project-story {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 2.5rem;
+  }
+  .pstats {
+    grid-column: 2;
+  }
+}
+.project-related {
+  box-shadow: var(--shadow-sm);
+}
+.pcard {
+  background:
+    radial-gradient(ellipse 70% 140% at 100% 0%, color-mix(in oklab, var(--project-tone) 24%, transparent), transparent),
+    var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.pcard-cover {
+  min-width: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-back:is(:hover, :focus-visible) svg {
+    translate: -0.2rem 0;
+  }
+  .project-nav {
+    animation: page-head-rise 480ms var(--ease-brand) both;
+  }
+  .psummary > * {
+    animation: page-head-rise 640ms var(--ease-brand) 70ms both;
+  }
+  .psummary > dl {
+    animation-delay: 150ms;
+  }
+  .pcard-cover {
+    transition: transform 560ms var(--ease-brand);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pcard:is(:hover, :focus-within) .pcard-cover {
+      transform: translateY(-0.25rem) scale(1.015);
+    }
+  }
 }
 
 /* Paylaşılan öğe morfunun süresi, eğrisi ve kırpması ortak:
    app/globals.css → "Paylaşılan Öğe Morfu". */
 
 /* --- Galeri penceresi (ShotViewer) ---------------------------------------- */
+:root:has(.shot-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
 .shot-dialog {
   margin: auto;
-  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  padding:
+    max(0.75rem, env(safe-area-inset-top))
+    max(0.75rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
   border: 0;
   background: transparent;
   max-width: none;
   max-height: none;
-  overflow: visible;
+  overflow: hidden;
   color: var(--text-strong);
 }
 
@@ -558,13 +837,107 @@
   background: color-mix(in srgb, var(--page-bg) 88%, transparent);
 }
 
-@supports (backdrop-filter: blur(1px)) {
+@media (prefers-reduced-transparency: no-preference) {
   .shot-dialog::backdrop {
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(12px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .shot-dialog::backdrop {
+    background: var(--page-bg);
+  }
+}
+
+.shot-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+}
+.shot-stage {
+  display: flex;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  container-type: size;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.shot-image {
+  display: block;
+  flex: none;
+  margin: auto;
+  width: min(100%, calc(100cqh * var(--shot-ratio)), var(--shot-width));
+  aspect-ratio: var(--shot-ratio);
+  overflow: hidden;
+  border-radius: var(--radius-button);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-md);
+  cursor: zoom-in;
+}
+.shot-image:focus-visible {
+  outline-offset: -3px;
+}
+.shot-stage[data-zoomed] {
+  touch-action: auto;
+}
+.shot-stage[data-zoomed] .shot-image {
+  /* 2x çekimin tasarım genişliği alt sınır. Telefon ekranında masaüstü
+     görselinin yazıları gerçek boyutuna gelir. */
+  width: max(calc(var(--shot-width) / 2), min(175cqw, calc(175cqh * var(--shot-ratio))));
+  cursor: zoom-out;
+}
+.shot-tools,
+.shot-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.shot-tools {
+  width: min(100%, 44rem);
+  justify-content: space-between;
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-md);
+}
+.shot-caption {
+  min-width: 0;
+  font-size: 0.875rem;
+}
+.shot-count {
+  flex: none;
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 519.98px) {
+  .shot-tools {
+    gap: 0.375rem;
+  }
+  .shot-caption {
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+    font-size: var(--text-small);
+  }
+  .shot-caption > span {
+    max-width: 100%;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .shot-image img {
+    animation: shot-focus 340ms var(--ease-brand) both;
+  }
+  @keyframes shot-focus {
+    from {
+      opacity: 0.4;
+      transform: scale(1.018);
+    }
+  }
   .shot-dialog[open] {
     transition:
       opacity 260ms var(--ease-brand),
@@ -590,6 +963,30 @@
   width: 100%;
   cursor: zoom-in;
   border-radius: var(--radius-card);
+}
+
+.pwindow .shot-zoom {
+  border-radius: 0;
+}
+.pgallery .shot-zoom {
+  box-shadow: var(--shadow-md);
+}
+@media (hover: hover) and (pointer: fine) {
+  .zoom-hint {
+    opacity: 0;
+  }
+  .shot-zoom:is(:hover, :focus-visible) .zoom-hint {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .zoom-hint {
+      translate: 0 0.375rem;
+      transition: opacity 260ms var(--ease-brand), translate 380ms var(--ease-brand);
+    }
+    .shot-zoom:is(:hover, :focus-visible) .zoom-hint {
+      translate: 0 0;
+    }
+  }
 }
 
 /* Ekranlar: telefonda alt alta, 640+ masaüstü ve telefon görüntüsü yan
@@ -635,8 +1032,8 @@
       0 40px 80px -36px color-mix(in oklab, var(--tint) 65%, var(--scrim) 35%);
     transition: transform 700ms var(--ease-brand);
   }
-  @media (hover: hover) and (pointer: fine) {
-    .pfeat-in:hover .pfeat-cover {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .pfeat-in:is(:hover, :focus-within) .pfeat-cover {
       transform: perspective(1800px) rotateY(0deg) rotateX(0deg) scale(0.97) translateY(-4px);
     }
   }

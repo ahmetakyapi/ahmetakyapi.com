@@ -32,7 +32,7 @@ export function BackToTop({ className }: { className?: string }) {
       href="#main-content"
       onClick={onClick}
       className={cx(
-        'group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line bg-surface py-1.5 pl-4 pr-1.5 text-sm font-semibold text-strong shadow-[var(--shadow-sm)] transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:border-primary-soft hover:shadow-[var(--shadow-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus active:translate-y-0',
+        'group inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-full border border-line bg-surface py-1.5 pl-4 pr-1.5 text-sm font-semibold text-strong shadow-[var(--shadow-sm)] transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:border-primary-soft hover:shadow-[var(--shadow-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus active:translate-y-0',
         className,
       )}
     >

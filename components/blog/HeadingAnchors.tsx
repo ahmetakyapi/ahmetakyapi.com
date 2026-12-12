@@ -26,6 +26,7 @@ export function HeadingAnchors() {
   useEffect(() => {
     let timer: number | undefined
     let active: HTMLElement | null = null
+    let attempt = 0
 
     async function onClick(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -35,25 +36,29 @@ export function HeadingAnchors() {
 
       const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href
       const base = canonical || `${location.origin}${location.pathname}`
+      const current = ++attempt
       const ok = await copyText(`${base}${anchor.hash}`)
+      if (current !== attempt || !anchor.isConnected) return
       /* Durum `null`: Next yönlendiricisi bu çağrıyı kendi adresine işler.
          `history.state` geçilseydi (`__NA` taşıyor) yönlendirici atlanır ve
          sonraki ilk güncellemede (tema değişimi gibi) çapa adresten silinirdi. */
       window.history.replaceState(null, '', anchor.hash)
 
-      active?.removeAttribute('data-copied')
+      active?.removeAttribute('data-copy')
       window.clearTimeout(timer)
       active = anchor
-      if (ok) anchor.setAttribute('data-copied', '')
-      setMessage(ok ? 'Bölümün bağlantısı kopyalandı.' : 'Bağlantı kopyalanamadı; adres çubuğundan kopyalayabilirsin.')
+      anchor.setAttribute('data-copy', ok ? 'done' : 'error')
+      setMessage(ok ? 'Bölümün bağlantısı kopyalandı.' : 'Bağlantı kopyalanamadı. Adres çubuğundan kopyalayabilirsin.')
       timer = window.setTimeout(() => {
-        anchor.removeAttribute('data-copied')
+        anchor.removeAttribute('data-copy')
         setMessage('')
-      }, RESET_MS)
+      }, ok ? RESET_MS : RESET_MS * 2)
     }
 
     document.addEventListener('click', onClick)
     return () => {
+      attempt++
+      active?.removeAttribute('data-copy')
       document.removeEventListener('click', onClick)
       window.clearTimeout(timer)
     }

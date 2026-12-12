@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowDown } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useLayoutEffect } from 'react'
@@ -17,13 +18,12 @@ import { cx } from '@/lib/utils'
  * küçük betik yazar (page.tsx → FILTER_SCRIPT). JavaScript yoksa bütün
  * projeler görünür, hiçbir şey kaybolmaz.
  *
- * Görünüm çip değil METİN SEKMESİ: dört kutu yan yana listenin üstünde
- * ikinci bir başlık gibi duruyordu. Seçili olan koyu ve altı çizili, sayı
- * yanında sessiz tonda. Bilinmeyen değer ("?kategori=xyz") "Tümü" sayılır.
+ * Bilinmeyen değer ("?kategori=xyz") "Tümü" sayılır.
  */
 type Counts = Record<ProjectGroup | 'all', number>
+type FilterProps = { counts: Counts; jump: boolean }
 
-export function ProjectFilter({ counts }: { counts: Counts }) {
+export function ProjectFilter({ counts, jump }: FilterProps) {
   const raw = useSearchParams().get(FILTER_PARAM)
   const active = isProjectGroup(raw) ? raw : null
 
@@ -38,7 +38,7 @@ export function ProjectFilter({ counts }: { counts: Counts }) {
 
   return (
     <>
-      <FilterTabs active={active} counts={counts} />
+      <FilterTabs active={active} counts={counts} jump={jump} />
       <p className="sr-only" aria-live="polite">
         {active ? `${GROUP_LABELS[active]}: ${counts[active]} Proje` : `Tümü: ${counts.all} Proje`}
       </p>
@@ -47,20 +47,28 @@ export function ProjectFilter({ counts }: { counts: Counts }) {
 }
 
 /** Sunucu çiziminde (Suspense yedeği) ve istemcide aynı sekmeler. */
-export function FilterTabs({ active, counts }: { active: ProjectGroup | null; counts: Counts }) {
+export function FilterTabs({ active, counts, jump }: FilterProps & { active: ProjectGroup | null }) {
   return (
-    <nav aria-label="Projeleri süz" className="tabs">
-      <Tab href="/projeler" active={active === null} label="Tümü" count={counts.all} />
-      {PROJECT_GROUPS.map((group) => (
-        <Tab
-          key={group}
-          href={`/projeler?${FILTER_PARAM}=${group}`}
-          active={active === group}
-          label={GROUP_LABELS[group]}
-          count={counts[group]}
-        />
-      ))}
-    </nav>
+    <>
+      <nav aria-label="Projeleri süz" className="tabs">
+        <Tab href="/projeler" active={active === null} label="Tümü" count={counts.all} />
+        {PROJECT_GROUPS.map((group) => (
+          <Tab
+            key={group}
+            href={`/projeler?${FILTER_PARAM}=${group}`}
+            active={active === group}
+            label={GROUP_LABELS[group]}
+            count={counts[group]}
+          />
+        ))}
+      </nav>
+      {jump && !active ? (
+        <a href="#diger-projeler" className="projects-jump">
+          Diğer Projeler
+          <ArrowDown aria-hidden="true" className="size-4" />
+        </a>
+      ) : null}
+    </>
   )
 }
 

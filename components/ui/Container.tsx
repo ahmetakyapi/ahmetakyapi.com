@@ -32,7 +32,7 @@ export function Container<T extends ElementType = 'div'>({
   return (
     <Tag
       className={cx(
-        'mx-auto w-full px-[max(1rem,env(safe-area-inset-left))] sm:px-6 lg:px-8',
+        'site-gutters mx-auto w-full',
         SIZES[size],
         className,
       )}

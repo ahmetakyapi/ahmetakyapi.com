@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, ArrowUp, BookOpen, FileText, Folder, Home, Layers, Mail, Moon, Rss, Search, Sun, X } from 'lucide-react'
+import { ArrowRight, ArrowUp, BookOpen, FileText, Folder, Home, Layers, Mail, Moon, Rss, Search, SearchX, Sun, UserRound, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { BrandIcon } from '@/components/site/BrandIcon'
@@ -73,6 +73,7 @@ export default function CommandPalette({
   const [selected, setSelected] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const fromPointer = useRef(false)
   const router = useRouter()
   const theme = useSyncExternalStore(subscribeTheme, readTheme, () => DEFAULT_THEME)
 
@@ -82,6 +83,7 @@ export default function CommandPalette({
     const go = (href: string) => () => {
       // router.push bir bağlantı tıklaması değil: gezinme göstergesine haber ver.
       window.dispatchEvent(new CustomEvent('route-progress:start', { detail: href }))
+      if (href.startsWith('/#')) document.getElementById(href.slice(2))?.focus({ preventScroll: true })
       router.push(href)
       close()
     }
@@ -99,12 +101,27 @@ export default function CommandPalette({
         shortcut: item.shortcut,
       })),
       {
+        id: 'nav-about',
+        label: 'Hakkımda',
+        icon: <UserRound className={ICON} />,
+        category: 'Gezinme',
+        action: go('/#hakkimda'),
+      },
+      {
+        id: 'nav-contact',
+        label: 'İletişim',
+        icon: <Mail className={ICON} />,
+        category: 'Gezinme',
+        action: go('/#iletisim'),
+      },
+      {
         id: 'nav-top',
         label: 'Başa Dön',
         icon: <ArrowUp className={ICON} />,
         category: 'Gezinme',
         action: () => {
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          document.getElementById('main-content')?.focus({ preventScroll: true })
           window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
           close()
         },
@@ -190,28 +207,34 @@ export default function CommandPalette({
 
   /* Klavyeyle seçilen satır görünür alana kaysın. */
   useEffect(() => {
-    panelRef.current?.querySelector<HTMLElement>(`[data-index="${selected}"]`)?.scrollIntoView({ block: 'nearest' })
-  }, [selected])
+    if (fromPointer.current) return
+    const panel = panelRef.current
+    const list = panel?.querySelector('[role="listbox"]')
+    if (selected === 0 && list) list.scrollTop = 0
+    else panel?.querySelector<HTMLElement>(`[data-index="${selected}"]`)?.scrollIntoView({ block: 'nearest' })
+  }, [selected, query])
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      if (e.isComposing || e.defaultPrevented) return
       if (e.key === 'Escape') {
         e.preventDefault()
         close()
-      } else if (e.key === 'ArrowDown') {
+      } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && filtered.length) {
         e.preventDefault()
-        setSelected((v) => Math.min(v + 1, filtered.length - 1))
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault()
-        setSelected((v) => Math.max(v - 1, 0))
-      } else if (e.key === 'Enter' && filtered[selected]) {
+        fromPointer.current = false
+        inputRef.current?.focus()
+        const change = e.key === 'ArrowDown' ? 1 : -1
+        setSelected((v) => (v + change + filtered.length) % filtered.length)
+      } else if (e.key === 'Enter' && e.target === inputRef.current && filtered[selected]) {
         e.preventDefault()
         filtered[selected].action()
       } else if (e.key === 'Tab') {
-        /* Tek odaklanabilir öğe arama kutusu; satırlar oklarla seçilir
-           (aria-activedescendant). Tab paletten dışarı kaçmasın. */
+        const controls = panelRef.current?.querySelectorAll<HTMLElement>('input, button:not([tabindex="-1"])')
+        if (!controls?.length) return
         e.preventDefault()
-        inputRef.current?.focus()
+        const current = Array.from(controls).indexOf(document.activeElement as HTMLElement)
+        controls[(current + controls.length + (e.shiftKey ? -1 : 1)) % controls.length]?.focus()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -227,7 +250,15 @@ export default function CommandPalette({
      dokunulmaz; boşluk ayırmak orada sayfayı daraltırdı. */
   useEffect(() => {
     const restore = document.activeElement as HTMLElement | null
-    inputRef.current?.focus()
+    const panel = panelRef.current
+    // Telefonun ekran klavyesi layout yüksekliğini değiştirmeyebilir.
+    const viewport = window.visualViewport
+    const resize = () => {
+      if (viewport) panelRef.current?.style.setProperty('--available', `${viewport.height}px`)
+    }
+    resize()
+    viewport?.addEventListener('resize', resize)
+    inputRef.current?.focus({ preventScroll: true })
     const root = document.documentElement
     const previous = { overflow: root.style.overflow, gutter: root.style.scrollbarGutter }
     if (window.innerWidth > root.clientWidth) root.style.scrollbarGutter = 'stable'
@@ -235,7 +266,11 @@ export default function CommandPalette({
     return () => {
       root.style.overflow = previous.overflow
       root.style.scrollbarGutter = previous.gutter
-      restore?.focus?.()
+      viewport?.removeEventListener('resize', resize)
+      // Çapa komutu odağı çoktan hedefe taşıdıysa eski konuma dönme.
+      if (document.activeElement === document.body || panel?.contains(document.activeElement)) {
+        restore?.focus?.({ preventScroll: true })
+      }
     }
   }, [])
 
@@ -249,55 +284,73 @@ export default function CommandPalette({
 
   return (
     <>
-      <div className="overlay-in fixed inset-0 z-[90] bg-scrim" onClick={close} aria-hidden="true" />
+      <div className="palette-shade overlay-in fixed inset-0 z-[90] bg-scrim" onClick={close} aria-hidden="true" />
 
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label="Komut paleti"
-        className="panel-in fixed left-1/2 top-[14vh] z-[91] w-full max-w-lg -translate-x-1/2 px-4"
+        className="site-palette panel-in fixed left-1/2 z-[91] w-full max-w-xl -translate-x-1/2 px-3"
       >
-        <div className="overflow-hidden rounded-card border border-line-strong bg-surface-solid shadow-modal">
-          <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
-            <Search className="size-4 shrink-0 text-muted" aria-hidden="true" />
+        <div className="palette-body flex flex-col overflow-hidden rounded-card border border-line-strong bg-surface-solid shadow-modal">
+          <div className="palette-search flex shrink-0 items-center gap-3 border-b border-line px-4 py-2">
+            <Search className="size-5 shrink-0 text-primary-ink" aria-hidden="true" />
             <input
               ref={inputRef}
               value={query}
               onChange={(e) => {
+                fromPointer.current = false
                 setQuery(e.target.value)
                 setSelected(0)
               }}
               placeholder="Sayfa, proje ya da yazı ara"
               aria-label="Komut ara"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="go"
               role="combobox"
               aria-expanded="true"
               aria-controls="komut-listesi"
               aria-activedescendant={filtered[selected] ? `komut-${selected}` : undefined}
-              className="min-w-0 flex-1 bg-transparent text-sm text-strong outline-none placeholder:text-muted"
+              className="min-w-0 flex-1 bg-transparent text-base text-strong outline-none placeholder:text-muted"
             />
-            <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-micro text-muted pointer-coarse:hidden">
-              Esc
-            </kbd>
+            {query && (
+              <button
+                type="button"
+                className="min-h-11 text-small font-medium text-primary-ink hover:underline"
+                onClick={() => {
+                  fromPointer.current = false
+                  setQuery('')
+                  setSelected(0)
+                  inputRef.current?.focus()
+                }}
+              >
+                Temizle
+              </button>
+            )}
             <button
               type="button"
               onClick={close}
               aria-label="Kapat"
-              className="-mr-2 hidden size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:text-strong pointer-coarse:inline-grid"
+              className="-mr-2 inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-surface-raised hover:text-strong"
             >
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
 
-          <div id="komut-listesi" role="listbox" aria-label="Komutlar" className="max-h-[min(360px,55vh)] overflow-y-auto py-2">
+          <div id="komut-listesi" role="listbox" aria-label="Komutlar" className="min-h-0 max-h-[26rem] overflow-y-auto overscroll-contain p-2">
             {filtered.length === 0 ? (
               <p className="px-4 py-8 text-center text-sm text-muted" aria-hidden="true">
-                Sonuç bulunamadı. Başka bir kelimeyle dene.
+                <SearchX className="mx-auto mb-3 size-7 text-primary-ink" />
+                <strong className="mb-1 block text-base font-semibold text-strong">Sonuç bulunamadı</strong>
+                Proje adı, teknoloji veya yazı konusuyla tekrar dene.
               </p>
             ) : (
               Object.entries(grouped).map(([category, cmds]) => (
                 <div key={category} role="group" aria-label={category}>
-                  <p className="px-4 pb-1.5 pt-3 text-small font-semibold text-muted">{category}</p>
+                  <p className="palette-group px-3 pb-1.5 pt-3 text-small font-semibold text-muted">{category}</p>
                   {cmds.map((cmd) => {
                     const idx = filtered.indexOf(cmd)
                     const active = selected === idx
@@ -311,16 +364,20 @@ export default function CommandPalette({
                         data-index={idx}
                         tabIndex={-1}
                         onClick={cmd.action}
-                        onMouseMove={() => setSelected(idx)}
-                        className={`flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors ${
+                        onMouseMove={() => {
+                          if (selected === idx) return
+                          fromPointer.current = true
+                          setSelected(idx)
+                        }}
+                        className={`palette-option flex w-full items-center gap-3 rounded-button px-3 py-2 text-left ${
                           active ? 'bg-primary-wash text-strong' : 'text-body'
                         }`}
                       >
-                        <span className={active ? 'shrink-0 text-primary-ink' : 'shrink-0 text-muted'} aria-hidden="true">
+                        <span className="palette-icon" aria-hidden="true">
                           {cmd.icon}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-medium">{cmd.label}</span>
+                          <span className="line-clamp-2 text-sm font-medium">{cmd.label}</span>
                           {cmd.description ? (
                             <span className="mt-0.5 block truncate text-small text-muted">{cmd.description}</span>
                           ) : null}
@@ -334,7 +391,7 @@ export default function CommandPalette({
                             ))}
                           </span>
                         ) : null}
-                        {active ? <ArrowRight className="size-3.5 shrink-0 text-primary-ink" aria-hidden="true" /> : null}
+                        <ArrowRight className="palette-arrow size-4 shrink-0 text-primary-ink" aria-hidden="true" />
                       </button>
                     )
                   })}
@@ -346,11 +403,11 @@ export default function CommandPalette({
             {status}
           </p>
 
-          <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-micro font-medium text-muted pointer-coarse:hidden">
-            <span>↑↓ Seç</span>
-            <span>↵ Aç</span>
-            <span>Esc Kapat</span>
-            <span className="ml-auto">⌘K</span>
+          <div className="palette-footer flex shrink-0 items-center gap-4 border-t border-line px-4 py-3 text-small font-medium text-muted pointer-coarse:hidden">
+            <span><kbd>↑↓</kbd> Seç</span>
+            <span><kbd>↵</kbd> Aç</span>
+            <span><kbd>Esc</kbd> Kapat</span>
+            <span className="ml-auto tabular-nums">{filtered.length} sonuç</span>
           </div>
         </div>
       </div>

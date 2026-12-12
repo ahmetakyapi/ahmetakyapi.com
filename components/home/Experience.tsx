@@ -1,8 +1,8 @@
 import { ArrowRight, Building2, Sparkles } from 'lucide-react'
 import Link from 'next/link'
+import { MotionToggle } from '@/components/home/GlobeControls'
 import { MaskTitle } from '@/components/home/MaskTitle'
 import { ProjectCover } from '@/components/projects/ProjectCover'
-import { PointerLight } from '@/components/site/PointerLight'
 import { PauseOffscreen } from '@/components/site/PauseOffscreen'
 import { Container } from '@/components/ui/Container'
 import type { Project } from '@/lib/content/types'
@@ -37,7 +37,6 @@ const DOMAINS = {
 
 type Domain = keyof typeof DOMAINS | 'Diğer'
 
-
 function domainOf(category: string): Domain {
   for (const [domain, categories] of Object.entries(DOMAINS) as [keyof typeof DOMAINS, readonly string[]][]) {
     if (categories.includes(category)) return domain
@@ -65,8 +64,6 @@ export function Experience({ experience, projects }: { experience: HomeContent['
 
       <div className="home-xp mt-8 sm:mt-10">
         <article className="tint-card home-xp-card edge-lit reveal">
-          <span aria-hidden="true" className="tint-card-glow" />
-          <PointerLight />
           <header className="home-xp-card-head">
             <span className="home-xp-icon" aria-hidden="true">
               <Building2 />
@@ -116,7 +113,6 @@ export function Experience({ experience, projects }: { experience: HomeContent['
         </article>
 
         <article className="tint-card home-xp-card home-own edge-lit reveal">
-          <PointerLight />
           <header className="home-xp-card-head home-own-head">
             <span className="home-xp-icon" aria-hidden="true">
               <Sparkles />
@@ -125,6 +121,7 @@ export function Experience({ experience, projects }: { experience: HomeContent['
               <h3 className="home-xp-company">Kendi Ürünlerim</h3>
               <p className="home-xp-tag">{domains.map(([domain]) => domain).join(' · ')}</p>
             </div>
+            <MotionToggle />
           </header>
 
           {/* İki sıra, ters yönde akar; her sıra iki kez basılır ki döngü
@@ -148,7 +145,6 @@ export function Experience({ experience, projects }: { experience: HomeContent['
               </div>
             ))}
           </div>
-
 
           <div className="home-own-foot">
             <dl className="home-own-stats">

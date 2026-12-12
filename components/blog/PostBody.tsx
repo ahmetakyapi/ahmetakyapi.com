@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Info, Lightbulb, Link2, TriangleAlert } from 'lucide-react'
+import { ArrowRight, Check, Info, Lightbulb, Link2, Quote, TriangleAlert } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import type { Block } from '@/lib/content/types'
 import { CodeBlock } from './CodeBlock'
@@ -130,6 +130,7 @@ function BlockView({ block, section }: { block: Block; section?: PostSection }) 
     case 'quote':
       return (
         <blockquote data-block="quote">
+          <Quote aria-hidden="true" />
           <p>
             <Inline text={block.text} />
           </p>
@@ -277,6 +278,9 @@ function SectionAnchor({ id }: { id: string }) {
       <Check aria-hidden="true" data-part="done" />
       <span data-part="tip" aria-hidden="true">
         Bağlantı Kopyalandı
+      </span>
+      <span data-part="error" aria-hidden="true">
+        Adres çubuğundan kopyala
       </span>
     </a>
   )

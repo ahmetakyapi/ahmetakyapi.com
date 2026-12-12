@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, ListTree } from 'lucide-react'
 import { Inline } from './Inline'
 import type { PostSection } from './posts'
 import { TocSpy } from './TocSpy'
@@ -7,16 +7,17 @@ import { TocSpy } from './TocSpy'
  * İçindekiler, iki biçimde ve ikisi de sunucuda basılı:
  *   - masaüstünde (lg) metnin sağında yapışkan liste,
  *   - telefonda başlığın altında katlanır `<details>`: JavaScript'siz açılır.
- * Numara yok: gövdedeki ara başlıklar da numarasız.
+ * Numaralar gövdedeki bölüm başlıklarıyla aynı sırada.
  * Etkin bölüm işaretini yalnızca TocSpy koyar.
  */
 function TocList({ sections }: { sections: PostSection[] }) {
   return (
     <ol>
-      {sections.map((section) => (
+      {sections.map((section, index) => (
         <li key={section.id}>
           <a href={`#${section.id}`}>
-            <Inline text={section.text} />
+            <span className="post-toc-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span><Inline text={section.text} /></span>
           </a>
         </li>
       ))}
@@ -28,7 +29,10 @@ export function PostTocAside({ sections }: { sections: PostSection[] }) {
   if (sections.length === 0) return null
   return (
     <nav aria-label="Bu yazının bölümleri" className="post-toc" data-toc="">
-      <p className="post-toc-title">Bu Yazıda</p>
+      <p className="post-toc-title">
+        <ListTree aria-hidden="true" className="size-4 text-primary-ink" />
+        Bu Yazıda
+      </p>
       <TocList sections={sections} />
       <TocSpy ids={sections.map((s) => s.id)} />
     </nav>

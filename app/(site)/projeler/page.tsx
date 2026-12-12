@@ -45,6 +45,7 @@ export default function ProjectsPage() {
   const ordered = getOrderedProjects(projects)
   const featured = ordered.filter((p) => p.featured)
   const rest = ordered.filter((p) => !p.featured)
+  const jump = featured.length > 0 && rest.length > 0
 
   const counts = Object.fromEntries([
     ['all', projects.length],
@@ -53,6 +54,7 @@ export default function ProjectsPage() {
 
   return (
     <PageTransition>
+      <div className="scroll-progress" aria-hidden="true" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdHtml([
@@ -70,7 +72,7 @@ export default function ProjectsPage() {
       <style>{sectionRules(featured.map((p) => p.group), rest.map((p) => p.group))}</style>
 
       <Container as="section" size="wide" className="page-top pb-4 pt-10 sm:pb-8 sm:pt-16" aria-labelledby="projeler-baslik">
-        <header className="max-w-3xl">
+        <header className="projects-heading">
           <h1 id="projeler-baslik" className="page-title">
             <span className="sketch-host">
               <span className="display-ink">Projeler</span>
@@ -83,9 +85,9 @@ export default function ProjectsPage() {
           </p>
         </header>
 
-        <div className="mt-8 sm:mt-10">
-          <Suspense fallback={<FilterTabs active={null} counts={counts} />}>
-            <ProjectFilter counts={counts} />
+        <div className="project-tools mt-8 sm:mt-10">
+          <Suspense fallback={<FilterTabs active={null} counts={counts} jump={jump} />}>
+            <ProjectFilter counts={counts} jump={jump} />
           </Suspense>
         </div>
 
@@ -94,7 +96,7 @@ export default function ProjectsPage() {
             liste önce tamamıyla çiziliyor, ada yüklenince öne çıkanlar
             kalkıp liste yukarı zıplıyordu (CLS 0,36–0,49). Sayfa statik
             kalır; istemcide gezinmede bu betik çalışmaz, ProjectFilter yazar. */}
-        <div id={LIST_ID} className="pscope mt-8 sm:mt-12" suppressHydrationWarning>
+        <div id={LIST_ID} className="pscope mt-5 sm:mt-7" suppressHydrationWarning>
           <script dangerouslySetInnerHTML={{ __html: FILTER_SCRIPT }} />
           <section aria-labelledby="one-cikanlar" className="pfeat-section">
             <h2 id="one-cikanlar" className="sr-only">
@@ -107,7 +109,7 @@ export default function ProjectsPage() {
             </ol>
           </section>
 
-          <section aria-labelledby="diger-projeler" className="prest-section">
+          <section aria-label="Proje listesi" className="prest-section">
             {/* Bölüm başlığı satırlardan AYRI bir sesle: düz mavi, çizgi ve sayıyla.
                 9 Ekim 2026: önceden satır adlarıyla aynı mavi degrade ve aynı
                 puntodaydı; listenin ilk satırı gibi okunuyor, "Diğer Projeler"
@@ -117,7 +119,7 @@ export default function ProjectsPage() {
             <header className="prest-head">
               {/* Sayı süzgeçle değişir: her küme için ayrı rozet, görüneni CSS
                   seçer (sectionRules). JavaScript yoksa yalnız toplam. */}
-              <h2 id="diger-projeler" className="prest-title">
+              <h2 id="diger-projeler" tabIndex={-1} className="prest-title">
                 Diğer Projeler
                 <span className="prest-count" data-for="all">
                   {rest.length}
@@ -155,7 +157,7 @@ function sectionRules(featuredGroups: readonly ProjectGroup[], restGroups: reado
       `.pscope:not([data-filter="${group}"]) .prest-count[data-for="${group}"]{display:none}`,
       `${on} .prest-count[data-for="all"]{display:none}`,
     ]
-    if (!featuredGroups.includes(group)) rules.push(`${on} .pfeat-section{display:none}`, `${on} .prest-title{display:none}`)
+    if (!featuredGroups.includes(group)) rules.push(`${on} .pfeat-section{display:none}`, `${on} .prest-head{display:none}`)
     if (!restGroups.includes(group)) rules.push(`${on} .prest-section{display:none}`)
     return rules.join('')
   }).join('')

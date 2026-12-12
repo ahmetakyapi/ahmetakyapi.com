@@ -1,3 +1,5 @@
+import { MotionToggle } from '@/components/home/GlobeControls'
+import { Container } from '@/components/ui/Container'
 import { PauseOffscreen } from '@/components/site/PauseOffscreen'
 import { techStack } from '@/lib/content/tech-stack'
 
@@ -33,10 +35,11 @@ function Logos({ hidden = false }: { hidden?: boolean }) {
 
 export function StackMarquee() {
   return (
-    <section aria-labelledby="tech-stack" className="mt-16 py-6 sm:mt-20 sm:py-8">
-      <h2 id="tech-stack" className="sr-only">
-        Tech Stack
-      </h2>
+    <Container as="section" size="wide" aria-labelledby="tech-stack" className="mt-12 sm:mt-16">
+      <div className="home-tech-head">
+        <h2 id="tech-stack">Kullandığım Teknolojiler</h2>
+        <MotionToggle />
+      </div>
       {/* `role="group"`: rolsüz `div`e ad verilemez (ARIA), ekran okuyucu
           odakta adı okumuyordu. */}
       <div
@@ -51,6 +54,6 @@ export function StackMarquee() {
         </div>
       </div>
       <PauseOffscreen />
-    </section>
+    </Container>
   )
 }

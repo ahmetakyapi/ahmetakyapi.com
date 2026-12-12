@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Clock3, Rss } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -114,14 +114,21 @@ export default async function BlogPostPage({ params }: PageProps<'/blog/[slug]'>
                 <Link
                   href="/blog"
                   transitionTypes={['nav-back']}
-                  className="-ml-1 inline-flex min-h-11 items-center gap-2 px-1 text-sm font-medium text-body transition-colors hover:text-strong pointer-fine:min-h-9"
+                  className="post-back"
                 >
                   <ArrowLeft className="size-4" aria-hidden="true" />
                   Tüm Yazılar
                 </Link>
                 <KunyeLine
-                  className="mt-6 sm:mt-8"
-                  items={[post.tag, <time key="t" dateTime={post.date}>{formatPostDate(post.date)}</time>, `${readingTime(post)} Okuma`]}
+                  className="mt-4 sm:mt-6"
+                  items={[
+                    <span key="tag" className="font-semibold text-primary-ink">{post.tag}</span>,
+                    <time key="date" dateTime={post.date}>{formatPostDate(post.date)}</time>,
+                    <span key="read" className="inline-flex items-center gap-1.5 align-middle">
+                      <Clock3 className="size-3.5" aria-hidden="true" />
+                      {readingTime(post)} Okuma
+                    </span>,
+                  ]}
                 />
                 <h1 className="post-title">
                   <Inline text={post.title} />
@@ -135,7 +142,13 @@ export default async function BlogPostPage({ params }: PageProps<'/blog/[slug]'>
               <PostTocInline sections={sections} />
               <PostBody blocks={post.content} sections={byIndex} />
               {sections.length > 0 ? <HeadingAnchors /> : null}
+            </div>
+            {/* İçindekiler yalnızca yazı boyunca yapışkan kalsın. */}
+            <aside className="hidden lg:block">
+              <PostTocAside sections={sections} />
+            </aside>
 
+            <div className="post-main">
               {/* Yazı bitince paylaşmak için tek tık: kanonik adres panoya.
                   Paylaşım menüsü (Web Share) bilerek yok: tarayıcının kendi
                   penceresi açılmasın, okur adresi istediği yere yapıştırsın. */}
@@ -145,7 +158,8 @@ export default async function BlogPostPage({ params }: PageProps<'/blog/[slug]'>
                   <CopyButton value={`${SITE_URL}/blog/${post.slug}`} variant="ghost" size="sm" copiedLabel="Bağlantı Kopyalandı">
                     Bağlantıyı Kopyala
                   </CopyButton>
-                  <a href="/rss.xml" className="tap-y text-small font-medium text-muted transition-colors hover:text-strong">
+                  <a href="/rss.xml" className="inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-muted transition-colors hover:text-strong">
+                    <Rss className="size-4" aria-hidden="true" />
                     RSS ile Takip Et
                   </a>
                 </div>
@@ -157,9 +171,6 @@ export default async function BlogPostPage({ params }: PageProps<'/blog/[slug]'>
                 <MorePosts posts={more} />
               </div>
             </div>
-            <aside className="hidden lg:block">
-              <PostTocAside sections={sections} />
-            </aside>
           </div>
         </Container>
       </article>

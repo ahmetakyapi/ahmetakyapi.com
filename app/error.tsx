@@ -29,11 +29,12 @@ const HOME_HREF = '/'
 
 export default function ErrorBoundary({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
   return (
-    <main id="main-content" className="mx-auto grid min-h-[60svh] max-w-xl place-items-center px-4 py-16 text-center">
+    <main id="main-content" tabIndex={-1} className="site-status mx-auto grid min-h-dvh max-w-xl place-items-center px-4 py-16 text-center">
       <div>
-        <h1 className="text-heading font-semibold">Bir Şeyler Ters Gitti</h1>
+        <span className="status-symbol" aria-hidden="true">!</span>
+        <h1 className="mt-6 text-display font-semibold tracking-[-0.04em]">Sayfa Yüklenemedi</h1>
         <p className="mt-3 text-base text-body">
-          Bu sayfa yüklenemedi. Çoğu zaman geçici bir sorundur; tekrar denemek genellikle yeter.
+          Tekrar dene veya ana sayfadan devam et.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button type="button" className={PRIMARY} onClick={() => retry()}>
@@ -43,7 +44,7 @@ export default function ErrorBoundary({ error, retry }: { error: Error & { diges
             Ana Sayfa
           </a>
         </div>
-        {error.digest ? <p className="mt-6 font-mono text-small text-muted">Hata Kimliği {error.digest}</p> : null}
+        {error.digest ? <p className="mt-6 break-all font-mono text-small text-muted">Hata Kimliği {error.digest}</p> : null}
       </div>
     </main>
   )

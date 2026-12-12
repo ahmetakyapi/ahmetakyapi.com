@@ -1,6 +1,6 @@
 'use client'
 
-import { ViewTransition, createContext, useContext, useRef, useState, type ReactNode } from 'react'
+import { ViewTransition, createContext, useContext, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
 /** Takılı ad; ArmedMorph dışında (ya da tıklanmadan) yok. */
 const ArmedNameContext = createContext<string | undefined>(undefined)
@@ -45,7 +45,11 @@ export function ArmedMorph({
   const [armed, setArmed] = useState(false)
   const coverRef = useRef<HTMLDivElement>(null)
 
-  function arm() {
+  function arm(event: MouseEvent) {
+    // Canlı site ve yeni sekme tıklamaları sonraki geçişe bir ad bırakmasın.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const link = event.target instanceof Element ? event.target.closest('a') : null
+    if (!link || link.target === '_blank') return
     const el = coverRef.current
     if (!el?.checkVisibility || el.checkVisibility({ opacityProperty: true })) setArmed(true)
   }

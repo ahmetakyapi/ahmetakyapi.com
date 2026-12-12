@@ -1,33 +1,24 @@
 /**
- * Açılış perdesi (components/site/IntroCurtain.tsx): oturumun İLK
- * yüklemesinde ~1,2 saniyelik markalı giriş.
- *
- * Perdeyi CSS gösterir, ama yalnız `<html data-intro>` varsa. Özniteliği
- * `<head>`deki bu küçük betik ilk boyamadan ÖNCE koyar; yani:
- *   - JavaScript kapalıysa öznitelik yok, perde hiç görünmez;
- *   - betik engelleyici ve satır içi, "geç yüklenme" diye bir durum yok;
- *   - sayfa statik kalır (sunucu hiçbir şey okumaz, UA kontrolü burada).
- *
- * Göstermediği durumlar: aynı sekmede ikinci yükleme (sessionStorage),
- * hareketi azaltan okuyucu, otomasyon (`navigator.webdriver`), bilinen bot
- * ve önizleme ajanları, adreste çapa (#hakkimda gibi bir yere doğrudan
- * gelen okuyucu beklemesin).
- *
- * 4 Ekim 2026: perde imza tamamen yazılana kadar bekliyor (kalkış 760
- * ms'den 1500 ms'ye); kahramanın girişi buna göre kaydı (isim 1500/1590,
- * alt blok 1760 + 700 ≈ 2460 ms), öznitelik 2700'de kalkıyor.
- *
- * Öznitelik INTRO_CLEAR_MS sonra kalkar: kalkmasaydı ana sayfaya istemci
- * gezinmesiyle dönüldüğünde kahramanın harf girişi perdeyi bekleyip
- * (gecikmeli) yeniden oynardı. Süre harf girişinin bitişinden sonra
- * seçildi (masaüstü 760 + son harf 340 + 520 ≈ 1620 ms, telefonda 900 ile
- * ≈ 1760 ms, alt blok ≈ 1680 ms);
- * erken kalksaydı animasyon gecikmesi ortada kısalır ve harfler sıçrardı.
+ * Sekme başına bir açılış. Ziyaretçi okumaya, kaydırmaya ya da gezinmeye
+ * başlarsa perde hemen kalkar. Hash bağlantısı ve azaltılmış harekette
+ * içerik ilk karede görünür. Depolama engelliyse de sayfa beklemez.
+ * CSS'te imza 780 ms, perde 920–1320 ms, son giriş 1720 ms'de biter.
  */
 export const INTRO_KEY = 'intro-seen'
-export const INTRO_CLEAR_MS = 2700
+export const INTRO_CLEAR_MS = 1900
 
 const BOT_UA =
   'bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|embedly|whatsapp|telegram|discord|slack|vercel|pingdom|gtmetrix'
 
-export const INTRO_SCRIPT = `(function(){try{var s=window.sessionStorage;if(s.getItem("${INTRO_KEY}"))return;s.setItem("${INTRO_KEY}","1");if(navigator.webdriver||location.hash)return;if(/${BOT_UA}/i.test(navigator.userAgent))return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var d=document.documentElement;d.setAttribute("data-intro","");setTimeout(function(){d.removeAttribute("data-intro")},${INTRO_CLEAR_MS})}catch(e){}})()`
+export const INTRO_SCRIPT = `(function(){try{
+var s=window.sessionStorage,d=document.documentElement;
+if(s.getItem("pause-loops"))d.dataset.motion="paused";
+if(s.getItem("${INTRO_KEY}"))return;
+s.setItem("${INTRO_KEY}","1");
+if(navigator.webdriver||location.hash||/${BOT_UA}/i.test(navigator.userAgent)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var events=["pointerdown","keydown","wheel","touchstart"];
+function clear(){d.removeAttribute("data-intro");events.forEach(function(e){window.removeEventListener(e,clear)})}
+d.setAttribute("data-intro","");
+events.forEach(function(e){window.addEventListener(e,clear,{passive:true})});
+setTimeout(clear,${INTRO_CLEAR_MS})
+}catch(e){}})()`

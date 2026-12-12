@@ -53,7 +53,7 @@ export function CopyButton({
      yeniden okunuyordu. */
   return (
     <>
-      <button type="button" onClick={handleClick} className={buttonClass({ variant, size, className })}>
+      <button type="button" onClick={handleClick} data-copy={state} className={buttonClass({ variant, size, className })}>
         {state === 'copied' ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
         <span>{message ?? children}</span>
       </button>
@@ -77,11 +77,17 @@ export async function copyText(text: string): Promise<boolean> {
   const textarea = document.createElement('textarea')
   textarea.value = text
   textarea.setAttribute('readonly', '')
-  textarea.style.position = 'absolute'
+  const previous = document.activeElement
+  textarea.style.position = 'fixed'
   textarea.style.left = '-9999px'
   document.body.appendChild(textarea)
   textarea.select()
-  const copied = document.execCommand('copy')
-  document.body.removeChild(textarea)
-  return copied
+  try {
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    textarea.remove()
+    if (previous instanceof HTMLElement) previous.focus({ preventScroll: true })
+  }
 }

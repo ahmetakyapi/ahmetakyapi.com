@@ -1,3 +1,4 @@
+import { FileCode2 } from 'lucide-react'
 import CodeHighlight from './CodeHighlight'
 import { CopyCode } from './CopyCode'
 
@@ -12,7 +13,10 @@ export function CodeBlock({ lang, text, file }: { lang: string; text: string; fi
       <figcaption>
         {/* Dosya yolu varsa dil yerine o yazılır: kodun nerede yaşadığı
             hangi dilde yazıldığından daha çok bilgi taşıyor. */}
-        <span className="post-code-file">{file ?? lang}</span>
+        <span className="post-code-file">
+          <FileCode2 aria-hidden="true" />
+          <span title={file}>{file ?? lang}</span>
+        </span>
         <CopyCode />
       </figcaption>
       {/* Kaydırılabilir bölge klavyeyle de kaydırılabilsin (WCAG 2.1.1). */}

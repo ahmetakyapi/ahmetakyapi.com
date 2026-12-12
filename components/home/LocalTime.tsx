@@ -40,3 +40,18 @@ export function LocalTime({ className }: { className?: string }) {
     </time>
   )
 }
+
+/** Kadranın merkezi (0, 0). Sunucuda saat bilinmediği için ibreler
+ * yalnızca yerel saat hazır olduğunda çizilir. Saniye döngüsü gerekmez. */
+export function ClockHands() {
+  const time = useSyncExternalStore(subscribe, snapshot, serverSnapshot)
+  if (!time) return null
+  const [hours, minutes] = time.split(':').map(Number)
+  return (
+    <g strokeLinecap="round">
+      <path d="M0 8V-35" transform={`rotate(${30 * (hours % 12) + minutes / 2})`} stroke="var(--globe-label-ink)" strokeWidth="5" />
+      <path d="M0 11V-54" transform={`rotate(${minutes * 6})`} stroke="var(--globe-c1)" strokeWidth="3" />
+      <circle r="4.5" fill="var(--accent-warm)" stroke="var(--globe-label-ink)" strokeWidth="1.5" />
+    </g>
+  )
+}
