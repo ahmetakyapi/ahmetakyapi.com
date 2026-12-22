@@ -128,7 +128,7 @@ export const projects: Project[] = [
       'Bölümleri, karakterleri ve büyük dövüşleri Türkçe anlatan bir One Piece rehberi. Nerede kaldığını seçiyorsun, listede sonrasına ait hikayeler bulanıklaşıyor. Merak ettiğin kartı tek başına açabiliyorsun.',
     detail:
       'Spoiler koruması yayına çıktıktan sonra dört ay boyunca sayfa yenilenmeden çalışmadı: düğme korumanın açık olduğunu söylüyordu, kartlar yine de okunuyordu. Sebebi aynı React hook’unun 37 ayrı kopyasıydı. Hikayesini yazıda anlattım.',
-    tags: ['Next.js 14', 'TypeScript', 'Drizzle', 'Neon', 'JWT'],
+    tags: ['Next.js 16', 'TypeScript', 'Drizzle', 'Neon', 'JWT'],
     link: 'https://onepiece-hub.vercel.app',
     explore: [
       { title: 'Karakterler', path: '/characters' },

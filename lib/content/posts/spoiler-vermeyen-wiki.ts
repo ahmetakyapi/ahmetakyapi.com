@@ -102,7 +102,7 @@ export const post: BlogPost = {
     { type: 'h2', text: 'İçerik Neden Veri Tabanında Değil?', id: 'nasil-kurdum' },
     {
       type: 'p',
-      text: 'Arkları, karakterleri ve yarışma sorularını TypeScript dosyalarında tutuyorum. Site Next.js 14 ile yazıldı ve bu sayfalar derleme sırasında hazırlanıyor. Bir karaktere zorunlu bir alan eklemeyi unutursam site derlenmiyor. Yazım düzelttiğimde de Git’te bir satır değişiyor.',
+      text: 'Arkları, karakterleri ve yarışma sorularını TypeScript dosyalarında tutuyorum. Site Next.js ile yazıldı ve bu sayfalar derleme sırasında hazırlanıyor. Bir karaktere zorunlu bir alan eklemeyi unutursam site derlenmiyor. Yazım düzelttiğimde de Git’te bir satır değişiyor.',
     },
     {
       type: 'p',
