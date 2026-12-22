@@ -16,7 +16,7 @@ Geliştirdiğim web uygulamalarını, oyunları ve açık kaynak araçlarını [
     <td width="33%" valign="top">
       <a href="https://www.ahmetakyapi.com/projeler/sek-sek"><img src="public/projects/sek-sek/desktop-light.w640.webp" width="100%" alt="Sek-Sek başlık ekranı"></a>
       <h3><a href="https://www.ahmetakyapi.com/projeler/sek-sek">Sek-Sek</a></h3>
-      Tek başına veya aynı ekranda iki kişi oynanabilen 105 bölümlük bir platform oyunu. Fizik motorunu TypeScript ile yazdım, çizim için Canvas kullandım.
+      Tek başına veya aynı ekranda iki kişi oynanabilen 146 şehirlik bir platform oyunu. Fizik motoru TypeScript, çizim Canvas.
     </td>
     <td width="33%" valign="top">
       <a href="https://www.ahmetakyapi.com/projeler/digynotes"><img src="public/projects/digynotes/desktop-light.w640.webp" width="100%" alt="DigyNotes kişisel arşivi"></a>
@@ -26,9 +26,11 @@ Geliştirdiğim web uygulamalarını, oyunları ve açık kaynak araçlarını [
   </tr>
 </table>
 
-[**Sek-Sek’i Nasıl Geliştirdim?**](https://www.ahmetakyapi.com/blog/sek-sek-sehirleri-oyuna-cevirmek)
+## Son yazılar
 
-İlk bölümün haritasından başlayıp platformların yerleşimini, zıplama mekaniğini ve oyun döngüsünü anlatıyorum. Son bölümde de parkurların geçilebildiğini oyunun fizik motoruyla nasıl test ettiğimi gösteriyorum.
+- [**Oyunun Bitirilebildiğini Bir Bota Kanıtlatmak**](https://www.ahmetakyapi.com/blog/oyunu-bitiren-bot): Zıplama hızını neredeyse üçte birine indirdim, bot bölümü yine bitirdi. Bu cevabın neden yanıltıcı olduğunu anlattım.
+- [**Yapay Zekaya Yazı Kuralı Eklemek Neden İşe Yaramadı?**](https://www.ahmetakyapi.com/blog/yapay-zekaya-yazmayi-olcerek-ogretmek): Sekiz örnekli küçük bir sınavla neyi yanlış ölçtüğüm.
+- [**Spoiler Koruması Dört Ay Boyunca Çalışmıyormuş**](https://www.ahmetakyapi.com/blog/spoiler-vermeyen-wiki): Bir React hook’unun 37 ayrı kopyası.
 
 ## Günlük araçlar
 

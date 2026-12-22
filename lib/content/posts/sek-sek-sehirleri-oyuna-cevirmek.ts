@@ -3,25 +3,23 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'sek-sek-sehirleri-oyuna-cevirmek',
   tag: 'Oyun',
-  title: 'Sek-Sek’i Nasıl Geliştirdim?',
+  title: 'Dört Satır Metinden Bir Platform Oyunu',
   excerpt:
-    'Sek-Sek’in ilk iki platformunu dört satır metinle tanımladım. Bu haritanın nasıl oynanabilir bir bölüme dönüştüğünü, zıplamayı ve parkur testlerini oyunun kodu üzerinden anlatıyorum.',
+    'Sek-Sek’in haritaları düz metin, fizik motoru saniyede 120 adım çalışıyor. Zıplamanın neden adil hissettirdiğini ve 146 şehrin nasıl oynanır kaldığını anlattım.',
   date: '2026-12-13',
+  updated: '2026-12-22',
   project: 'sek-sek',
   content: [
     {
       type: 'lead',
-      text: 'Sek-Sek, tarayıcıda tek başına ya da bir arkadaşınla oynayabileceğin iki boyutlu bir platform oyunu. Oyunun fizik motorunu TypeScript ile yazdım. Çizim için Canvas, menüler ve karakter seçimi için React kullandım.',
+      text: 'Sek-Sek’in ilk iki platformu bilgisayarımda dört satır metin. Birkaç eşittir işareti ve bir C harfi. C’yi bir sütun sola alırsan oyundaki hatıra platformun kenarına kayıyor.',
     },
     {
       type: 'p',
-      text: 'Oyunda 105 bölüm var. Her bölümde platformlar arasında zıplayarak, duvarlardan sekerek ve havada ileri atılarak meydana ulaşıyorsun. Bölümü bitirmek için meydandaki bekçiyi yenmen gerekiyor. Saldırılarını atlatıp yorulduğu anda üzerine zıplıyorsun.',
+      text: 'Oyun tarayıcıda açılıyor, tek başına ya da aynı ekranda iki kişi oynanıyor. Bugün 146 şehir var: Türkiye’nin 81 ili, yanında Avrupa, Amerika ve Asya defterleri. Platformdan platforma zıplayıp duvarlardan sekerek meydana ulaşıyorsun, orada bekçi seni bekliyor.',
     },
-    {
-      type: 'p',
-      text: 'Bölümü bitirmekle bütün hatıraları toplamak iki ayrı hedef. Her parkurda Gezgin’in defterine ekleyebileceğin üç hatıra var. İlkini oyunun başında, üst üste duran iki platformun en tepesine koydum. Süreye karşı yarışıyorsan hiç zıplamadan ikisinin de altından geçebiliyorsun.',
-    },
-    { type: 'h2', text: 'İlk bölümün haritası' },
+
+    { type: 'h2', text: 'Haritayı Harflerle Çizmek', id: 'ilk-bolumun-haritasi' },
     {
       type: 'figure',
       src: '/projects/sek-sek/desktop-2-light.w1280.webp',
@@ -32,7 +30,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bölümleri küçük parçalar hâlinde hazırlayıp yan yana ekliyorum. Her parça bir dizi metin satırından oluşuyor. Ekrandaki iki platformu ve hatırayı yerleştirmek için yazdığım satırlar bunlar.',
+      text: 'Bu ekrandaki iki platform ve hatıra, dosyada şöyle duruyor.',
     },
     {
       type: 'code',
@@ -45,15 +43,11 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Metindeki her karakter haritada 16 × 16 piksellik bir kareye karşılık geliyor. `C` harfi toplanacak hatırayı gösteriyor. Aradaki boşluklar da konumu belirliyor. Örneğin `C` harfini bir sütun sola alırsam hatıra platformun sol ucuna kayıyor.',
+      text: 'Her karakter 16 × 16 piksellik bir kare. `C` hatıra, `=` altından geçip üstüne basabildiğin ince platform. Aynı yere `#` yazarsan katı bir blok oluyor ve alttan zıplayan karakter başını çarpıyor. Tek karakterlik fark, bölümün nasıl oynandığını değiştiriyor.',
     },
     {
       type: 'p',
-      text: 'Platformları `=` işaretiyle tanımladım. Karakter zıplarken bu platformların içinden geçebiliyor, aşağı inerken de üzerlerine basabiliyor. Aynı yere `#` koyarsam orası katı bir blok oluyor. Bu kez karakter alttan zıpladığında başını çarpıyor. Bu ayrımı bölümü yüklerken `World` sınıfında yapıyorum.',
-    },
-    {
-      type: 'p',
-      text: 'Parkurun sonuna da aynı yöntemle yeni bir parça ekliyorum. Aşağıdaki satırda `E` çıkışı, `@` meydan kapısını gösteriyor. Önce eski çıkışı kapıya çeviriyorum. Ardından meydanın, bekçinin ve yeni çıkışın bulunduğu haritayı satır satır sağ tarafa ekliyorum.',
+      text: 'Haritanın metin olması günlük işte çok işe yarıyor. İki sürüm arasında hangi taşın oynadığını Git’te gözle görebiliyorum. Parçaları yan yana eklemek de satırları uç uca yapıştırmak demek.',
     },
     {
       type: 'code',
@@ -61,18 +55,23 @@ export const post: BlogPost = {
       file: 'game/levels.ts',
       text: `l.map = l.map.map((r, y) => r.replace('E', '@') + fin[y])`,
     },
-    { type: 'h2', text: 'Zıplama mekaniği' },
     {
       type: 'p',
-      text: 'İlk platform yerden 32 piksel yüksekte. Oyun motorunda karakteri aynı noktadan iki kez zıplatıp ne kadar yükseldiğini ölçtüm. Tuşu 50 milisaniye sonra bıraktığımda yaklaşık 33 piksele, basılı tuttuğumda 51 piksele ulaştı.',
+      text: 'Eski çıkış (`E`) meydan kapısına (`@`) dönüyor, meydanın haritası sağına ekleniyor.',
     },
     {
       type: 'p',
-      text: 'İki denemede de başlangıç hızı aynı. Karakter yükselirken tuşu bırakırsam yerçekimini 1,9 katına çıkarıyorum. Karakter daha çabuk yavaşlıyor ve daha erken düşmeye başlıyor.',
+      text: 'Oyunda artık bir bölüm düzenleyicisi de var, oradan kendi haritanı fareyle çizebiliyorsun. Kaydettiği şey yine aynı harfler.',
+    },
+
+    { type: 'h2', text: 'Aynı Tuş, İki Farklı Zıplama', id: 'ziplama-mekanigi' },
+    {
+      type: 'p',
+      text: 'Tuşa kısa dokunursan karakter 33 piksel yükseliyor, basılı tutarsan 51. İkisinde de yerden kalkış hızı aynı. Fark havada çıkıyor: yükselirken tuşu bırakırsan yerçekimini 1,9 katına çıkarıyorum, karakter erken düşüyor. İlk platform yerden 32 piksel yüksekte. Yani kısa dokunuş oraya ucu ucuna yetiyor.',
     },
     {
       type: 'p',
-      text: 'Zıplamaya yalnızca karakterin ayağı yere değerken izin verirsem, platformun kenarını bir piksel geçince tuş artık işe yaramaz. Oyuncuya kalkışta ve inişte biraz zaman tanımak için iki ayrı sayaç kullandım.',
+      text: 'Bir de oyuncunun hiç fark etmemesi gereken iki yalan var.',
     },
     {
       type: 'stats',
@@ -84,16 +83,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'İlk sayaç karakterin kenarı biraz geçtikten sonra da zıplamasını sağlıyor. İkincisi inişte devreye giriyor. Örneğin yere inmeden 100 milisaniye önce tuşa bastıysan oyun komutu hatırlıyor. Karakter yere değer değmez tekrar zıplıyor.',
+      text: 'Platformun kenarını geçtikten sonra 120 milisaniye boyunca hala yerdeymişsin gibi zıplayabiliyorsun. Yere inmeden 160 milisaniye önce bastıysan da oyun komutu aklında tutup iner inmez uyguluyor. İkisini de kapatırsan fizik daha doğru olur ama oyuncu “bastım, zıplamadı” der. Haklı da olur, çünkü bastı.',
     },
-    { type: 'h2', text: 'Oyun döngüsü' },
+
+    { type: 'h2', text: '144 Hz Ekranda Aynı Oyun', id: 'oyun-dongusu' },
     {
       type: 'p',
-      text: 'Oyun süresinin her saniyesini 120 eşit adıma bölüyorum. Her adımda karakterin hızını, konumunu ve çarpışmaları hesaplıyorum. Normal hızda, 60 Hz’lik bir ekranda iki kare arasında genellikle iki adım çalışıyor. 144 Hz’lik bir ekranda ise bazı karelerde tek adım için bile yeterli zaman geçmiyor.',
-    },
-    {
-      type: 'p',
-      text: 'Bu yüzden son çizimden beri geçen süreyi `acc` değişkeninde biriktiriyorum. En az bir fizik adımı çalışacaksa klavyeden, dokunmatik ekrandan veya oyun kolundan gelen komutları okuyorum. Kodda `STEP` bir adımın süresini, `inp` o anda okuduğum komutları tutuyor.',
+      text: 'Fiziği ekranın hızına bağlasaydım 144 Hz ekranı olan daha hızlı koşardı. Bu yüzden oyunun her saniyesini 120 eşit adıma bölüyorum. Geçen süreyi `acc` içinde biriktirip yettiği kadar adım atıyorum.',
     },
     {
       type: 'code',
@@ -110,28 +106,25 @@ while (acc >= STEP) {
     },
     {
       type: 'p',
-      text: 'Sağa koşarken bir kez zıplarsam yön tuşunu basılı tuttuğum sürece karakter sağa gitmeli. Ama oyunun aynı tuş vuruşunu iki ayrı zıplama isteği olarak algılamaması gerekiyor. Bu yüzden ilk adımda `inp` kullanıyorum. Sonraki adımlarda `rest` yön bilgisini koruyor, zıplama ve atılma komutlarını sıfırlıyor.',
+      text: 'Döngünün içindeki `first ? inp : rest` satırına dikkat et. 60 Hz ekranda bir karede iki adım çalışıyor. Aynı tuş basışını iki adıma da versem oyun bunu iki zıplama sanırdı. İlk adım komutun tamamını alıyor. Sonrakiler yalnızca yönü.',
     },
     {
       type: 'p',
-      text: 'Her adımdan önce `renderer.capture(w)` ile karakterin ve hareketli nesnelerin konumlarını saklıyorum. Çizim sırasında kalan süreye göre önceki ve son konum arasında bir nokta hesaplıyorum. Canvas üzerinde gördüğün hareket böyle oluşuyor.',
+      text: 'Adımlarla kareler tam denk gelmediği için ekrandaki konum, son iki adımın arasında bir yer. Akıcı görünmesi bundan.',
     },
-    { type: 'h2', text: 'Parkur testleri' },
+
+    { type: 'h2', text: '146 Şehri Kim Oynuyor?', id: 'parkur-testleri' },
     {
       type: 'p',
-      text: 'Zıplama hızındaki ufak bir değişiklik, başka bir bölümdeki hatırayı erişilmez hâle getirebilir. 105 bölümü her değişiklikten sonra tek tek oynamak yerine oyunun kendi fizik motoruyla çalışan bir test aracı yazdım.',
-    },
-    {
-      type: 'p',
-      text: 'Araç, karakteri farklı sürelerle koşturup zıplatıyor. Her inişte o noktadan nereye ulaşabileceğini hesaplıyor. İlk bölümde çalıştırdığımda çıkışa giden bir yol buldu. Üç hatıranın ve yedi kayıt bayrağının her birine ulaşabildiğini de doğruladı.',
+      text: 'Zıplama hızını biraz değiştirsem başka bir şehirde bir hatıra erişilmez hale gelebilir. Her değişiklikten sonra 146 şehri baştan sona oynayamam.',
     },
     {
       type: 'p',
-      text: 'Bölümü baştan sona geçebilmek tek başına yeterli olmayabiliyor. Örneğin oyuncu bir kapıyı açan düğmeye basmadan kayıt bayrağına ulaşıp hemen ardından düşebilir. Bayraktan yeniden başladığında düğmeye geri dönemiyorsa orada takılıp kalır. Bu olasılığı da test etmek için oyuncunun bayrağa ulaştığı andaki anahtar ve düğme bilgilerini geri yükleyip çıkışa giden yolu bu kez bayraktan başlayarak arıyorum.',
+      text: 'Bunu benim yerime bir bot yapıyor. Oyunun kendi fizik motorunu kullanarak çıkışı, her hatırayı ve her kayıt bayrağını arıyor. Düşman, ok ve bekçi kapalı, çünkü bot “buraya ulaşmak mümkün mü” sorusuna bakıyor. “Eğlenceli mi” sorusu hala bende.',
     },
     {
       type: 'p',
-      text: 'Bu testlerde düşmanları, ok tuzaklarını ve bölüm sonu bekçisini kapatıyorum. Böylece hatıraya ulaşmak için gereken atlayışın mümkün olduğunu kontrol edebiliyorum. O atlayışı bir saldırıdan kaçarken yapmanın ne kadar zor olduğunu ise bölümü oynayarak değerlendiriyorum.',
+      text: 'Botun nasıl çalıştığını ve bir keresinde bana ne kadar yanıltıcı bir “evet” dediğini “Oyunun Bitirilebildiğini Bir Bota Kanıtlatmak” yazısında anlattım.',
     },
   ],
 }

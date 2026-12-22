@@ -3,51 +3,41 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'spoiler-vermeyen-wiki',
   tag: 'Ürün',
-  title: 'One Piece Hub’da React ile Spoiler Koruması',
+  title: 'Spoiler Koruması Dört Ay Boyunca Çalışmıyormuş',
   excerpt:
-    'Okur nerede kaldığını seçtiğinde sonraki hikâyeleri gizliyorum. Seçimi tüm kartlarla paylaşmak için React Context kullandım.',
+    'One Piece Hub’ın köşesindeki düğme “koruma açık” diyordu, kartlar ise her şeyi göstermeye devam ediyordu. Bir React hook’unun 37 ayrı kopyasını nasıl fark ettiğimi anlattım.',
   date: '2026-09-01',
-  updated: '2026-12-13',
+  updated: '2026-12-22',
   content: [
     {
       type: 'lead',
-      text: 'One Piece Hub’ı bölümleri sırayla takip edebilmek, karakterlere ve aralarındaki ilişkilere Türkçe bir kaynaktan bakabilmek için geliştirdim. Rehberi kullanırken en çok dikkat ettiğim konu, henüz izlemediğim bir bölümde neler olacağını yanlışlıkla öğrenmemekti.',
+      text: 'One Piece Hub’a 18 Nisan’da bir spoiler koruması ekledim. Okur kaldığı yeri seçiyor, düğme açılıyor, sonraki hikayelerin kartları bulanıklaşıyordu. En azından ben öyle sanıyordum. 31 Ağustos’ta menüden bir hikaye seçip sayfayı yenilemeden baktığımda gizlenen kart sayısı sıfırdı.',
     },
     {
       type: 'p',
-      text: 'Bir sonraki hikâyenin adı ya da kapak görseli bile bazen kimin kiminle karşılaşacağını belli ediyor. Bu yüzden okurun nerede kaldığını seçebildiği bir menü ekledim. Seçimin ardından listedeki sonraki kartların başlıklarını, özetlerini ve görsellerini gizliyorum.',
-    },
-
-    { type: 'h2', text: 'Sitede neler var?' },
-    {
-      type: 'p',
-      text: 'One Piece’te aynı hikâyeyi anlatan bölümlere topluca “ark”, birbirini tamamlayan birkaç arka da “saga” deniyor. Rehberde bölümleri bu sıraya göre düzenledim. Her arkın sonunda o kısımla ilgili bir de bilgi yarışması var.',
-    },
-    {
-      type: 'p',
-      text: 'Karakter sayfalarında her karakterin tayfasına, ödül geçmişine ve hikâyeye ilk kez nerede katıldığına yer verdim. Şeytan meyveleri, mekânlar ve önemli karşılaşmalar için ayrı sayfalar hazırladım. Hepsine ⌘K ya da Ctrl+K ile açılan arama kutusundan ulaşmak mümkün.',
+      text: 'Düğme bu süre boyunca korumanın açık olduğunu söylemiş. Sitedeki en can sıkıcı hatam bu oldu, çünkü koruma hiç olmasaydı okur en azından dikkatli davranırdı.',
     },
 
-    { type: 'h2', text: 'Nasıl kurdum?' },
+    { type: 'h2', text: 'Bir Wiki Neden Spoiler Verir?', id: 'sitede-neler-var' },
     {
       type: 'p',
-      text: 'Siteyi Next.js 14 ve TypeScript ile yazdım. Arkları, karakterleri ve yarışma sorularını TypeScript dosyalarında tutuyorum. Böylece bir özette yaptığım değişiklikleri Git üzerinden takip edebiliyorum. Bir karaktere zorunlu bir alan eklemeyi unutursam derleme sırasında hata alıyorum.',
+      text: 'One Piece bin bölümü geçmiş bir seri. Yan yana duran bölümlere topluca “ark”, birbirini tamamlayan arklara “saga” deniyor. Rehberde 36 ark ve 10 saga var. Alabasta’yı izleyen biri listede biraz aşağı indiğinde yıllar sonra kimin kiminle karşılaşacağını bir kapak görselinden öğrenebiliyor.',
     },
     {
       type: 'p',
-      text: 'Üye olmadan izlenen bölümleri işaretlemek mümkün. Bu durumda listeyi tarayıcıda saklıyorum. Hesabıyla giriş yapanların izleme geçmişini ve en iyi yarışma puanlarını Neon üzerindeki PostgreSQL veri tabanına kaydediyorum. Spoiler korumasını izleme geçmişinden ayrı tuttum. Bir bölümü işaretlemek hangi kartların gizleneceğini değiştirmiyor.',
-    },
-
-    { type: 'h2', id: 'okuyucuya-neredesin-diye-sormak', text: 'Okurun kaldığı yeri seçmesi' },
-    {
-      type: 'p',
-      text: 'Son izlediğim bölümün numarasını her zaman hatırlamıyorum ama hangi hikâyede kaldığımı biliyorum. Menüde arkları saga başlıkları altında grupladım. Bir ark seçildiğinde koruma açılıyor. Okur seçimini kaybetmeden korumayı duraklatabiliyor.',
+      text: 'Üstelik bunu yapan içerik kötü niyetli değil. Karakterin tayfası, ödülü, ilk göründüğü yer, hepsi bir rehberde olması gereken bilgiler. Aynı bilgi bir okur için hatırlatma, bir başkası için sürprizin sonu.',
     },
 
-    { type: 'h2', id: 'spoiler-nedir-kod-acisindan', text: 'Hangi kartların gizleneceğine nasıl karar veriyorum?' },
+    { type: 'h2', text: 'Kaldığın Yeri Sormak', id: 'okuyucuya-neredesin-diye-sormak' },
     {
       type: 'p',
-      text: 'Arkları hikâyedeki sıralarına göre `ARCS` dizisinde tutuyorum. Her kart için ilgili arkın bu dizideki sırasını bulup okurun seçtiği arkın sırasıyla karşılaştırıyorum.',
+      text: 'İlk aklıma gelen bölüm numarası sormaktı. Vazgeçtim, çünkü ben de kaçıncı bölümde olduğumu hatırlamıyorum. Ama Alabasta’yı bitirip bitirmediğimi biliyorum. Bu yüzden menüde arklar var, saga başlıkları altında gruplanmış halde.',
+    },
+
+    { type: 'h2', text: 'Spoiler’ın Koddaki Tanımı', id: 'spoiler-nedir-kod-acisindan' },
+    {
+      type: 'p',
+      text: '“Önemli olayları gizle” diye bir kural yazamazdım. Neyin önemli olduğuna her kart için ayrı ayrı karar vermem gerekirdi. Hikaye sırayla ilerlediği için daha basit bir tanım yetti: seçtiğin arktan sonra gelen her şey spoiler.',
     },
     {
       type: 'code',
@@ -62,63 +52,85 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Örneğin Alabasta’yı seçersem Alabasta ve öncesindeki kartlar açık kalıyor. Son satırda `>` kullandığım için yalnızca sonraki arklar gizleniyor. Bu da Alabasta’nın henüz ortasındaysam sonuyla ilgili bir ayrıntıyı görebileceğim anlamına geliyor.',
+      text: '`>` işareti bilinçli. Alabasta’yı seçersen Alabasta’nın kendisi açık kalıyor. Arkın ortasındaysan sonuyla ilgili bir şey görebilirsin. `>=` kullansaydım bu kez de izlediğin arkın kartına bakamazdın.',
     },
     {
-      type: 'callout',
-      variant: 'info',
-      text: 'Bir kartta ark bilgisi eksikse ya da kayıtlı arkı listede bulamazsam fonksiyon `false` döndürüyor. Bu durumda kart açık kalıyor. O yüzden yeni içerik eklerken kartın doğru arkla eşleştiğini de kontrol etmek gerekiyor.',
+      type: 'p',
+      text: 'Arkı belli olmayan içerikte fonksiyon `false` dönüyor, yani kart açık kalıyor. Emin olamadığımda gizlemek daha güvenli görünüyordu ama tek bir eksik kayıt yüzünden sayfanın sebepsiz yere kararmasını istemedim. Karşılığında yeni içerik eklerken arkı unutursam spoiler’ı ben vermiş oluyorum.',
     },
 
-    { type: 'h2', text: 'React ile seçimi kartlar arasında paylaşmak', id: 'perde-aylarca-hicbir-seyi-ortmemis' },
+    { type: 'h2', text: '37 Kopya, Tek Düğme', id: 'perde-aylarca-hicbir-seyi-ortmemis' },
     {
       type: 'p',
-      text: 'İlk sürümde menüden bir ark seçtiğimde düğme güncelleniyor ama kartlar ancak sayfayı yenilediğimde gizleniyordu. Tarayıcıdaki `localStorage` kaydında yeni seçim görünüyordu.',
+      text: 'Hatayı bulmak zor oldu, çünkü mantıkta bir yanlış yoktu. `localStorage` içinde doğru ark yazıyordu. Sayfayı yenilediğimde 35 kart gizleniyordu. Yenilemeden baktığımda sıfır.',
     },
     {
       type: 'p',
-      text: 'Sorun `useSpoilerGate()` içinde kullandığım `useState` çağrısındaydı. Aynı hook’u hem menüde hem de 36 kartın her birinde çağırıyordum. React her çağrı için ayrı bir değer tutuyordu. Menüde seçimi değiştirince diğer 36 değer olduğu gibi kalıyordu.',
-    },
-    {
-      type: 'p',
-      text: 'Sayfayı yenileyince her kart ilk değerini `localStorage` üzerinden yeniden okuyordu. Menü ve kartlar ancak o zaman aynı seçimi gösteriyordu.',
+      text: '`useSpoilerGate()` içinde `useState` kullanmıştım ve bu hook’u hem menüde hem de listedeki 36 kartın her birinde çağırıyordum. React her çağrı için ayrı bir değer tutar. Menüden ark seçtiğimde yalnızca menünün kopyası değişiyordu. Kartlardaki 36 kopya, sayfa yenilenip `localStorage` tekrar okunana kadar eski seçimle duruyordu.',
     },
     {
       type: 'compare',
-      label: 'Alabasta’yı seçtiğim anda',
-      before: { label: 'Her kart kendi seçimini okuyor', value: 'Sonraki kartlar açık' },
-      after: { label: 'Hepsi aynı seçimi okuyor', value: 'Sonraki kartlar gizli' },
-      note: 'Sayfayı yenileyince iki sürümde de aynı sonuç görünüyordu.',
+      label: 'Koruma Açıldı, Sayfa Yenilenmedi',
+      before: { label: 'Her bileşen kendi kopyasını tutuyor', value: '0 kart gizli' },
+      after: { label: 'Hepsi tek kopyayı okuyor', value: '35 kart gizli' },
+      note: 'Sayfayı yenileyince ilk sürümde de 35 kart gizleniyordu. Hatanın fark edilmesini zorlaştıran da buydu.',
     },
     {
       type: 'p',
-      text: 'Seçimi tek bir yerde, `SpoilerGateProvider` bileşeninde tutmaya başladım. Menü ve kartlar artık bu değeri React Context üzerinden okuyor. Menüdeki seçim değiştiği anda sayfayı yenilemeye gerek kalmadan kartlar da güncelleniyor.',
-    },
-
-    { type: 'h2', id: 'gizlenen-sey-nasil-gorunmeli', text: 'Gizli kartların tasarımı' },
-    {
-      type: 'p',
-      text: 'İleride kaç ark kaldığı görülebilsin diye gizlenen kartları listede tuttum. Kartın başlığını, özetini ve görselini bulanıklaştırıyorum. Bölüm sayısını kaldırıp kartın üstüne “Spoiler” yazıyorum. Kartı açmak isteyen okur yalnızca o karta tıklayarak içeriğini görebiliyor.',
+      text: 'Düzeltme kısa sürdü: değeri `SpoilerGateProvider` içine aldım, menü ve kartlar artık React Context üzerinden aynı değeri okuyor. Sitede tema ve oturum bu şekilde çalışıyordu. Doğru örnek zaten aynı projede duruyormuş.',
     },
     {
       type: 'p',
-      text: 'Düzeltmem gereken bir ayrıntı hâlâ var. Kartın üzerinde gizlediğim saga adı, bağlantının `aria-label` metninde geçiyor. Ekran okuyucu bu adı seslendirebiliyor. Bağlantıya “Gizli kartı göster” gibi bir etiket vermek bu sorunu çözer.',
+      text: 'Aynı gün düğmenin ne söylediğini de değiştirdim. Eskiden ark seçilmemişken bile koruma açık diyebiliyordu. Şimdi “Bu arc’tan sonraki 22 arc gizleniyor” gibi bir cümle yazıyor. Sayı yanlışsa bunu artık görebiliyorum.',
+    },
+    {
+      type: 'quote',
+      text: 'Görünüp çalışmayan bir koruma, hiç olmayandan daha kötü. Okur ona güvenip dikkatini bırakıyor.',
     },
 
-    { type: 'h2', id: 'karakter-iliskileri-neden-cember', text: 'Karakter ilişkilerini çember üzerinde göstermek' },
+    { type: 'h2', text: 'Gizli Kart Nasıl Görünmeli?', id: 'gizlenen-sey-nasil-gorunmeli' },
     {
       type: 'p',
-      text: 'Karakter ilişkileri sayfasında aile bağlarını, dostlukları ve rekabetleri ayrı ayrı incelemek mümkün. Filtreyi değiştirdiğimde aynı karakteri şemada tekrar aramak istemiyordum. Bu yüzden karakterlerin yerlerini sabit tuttum.',
+      text: 'Gizlenen kartları listeden tamamen kaldırabilirdim. O zaman liste ortasından kesilirdi ve site bozuk görünürdü. Bir arkın var olduğunu bilmek spoiler değil, içinde ne olduğunu bilmek spoiler. Bu yüzden kart yerinde duruyor. Başlığı, özeti ve görseli bulanık, üstünde “Spoiler” yazıyor. Tıklayınca yalnızca o kart açılıyor.',
+    },
+    {
+      type: 'callout',
+      variant: 'warning',
+      text: 'Bulanıklık tarayıcıda, CSS ile yapılıyor. Sayfanın kaynağına bakan biri her şeyi okuyabilir. Bunu bir kilit olarak tasarlamadım, kendi gözünü korumak isteyen okur için bir perde.',
     },
     {
       type: 'p',
-      text: 'Masaüstünde karakterleri bir çember üzerine eşit aralıklarla dizdim. Filtre değiştiğinde yalnızca aralarındaki çizgiler değişiyor. Telefonda çemberi küçülttüğümde isimleri okumak zorlaştığı için seçilen karakterin ilişkilerini alt alta gösteriyorum.',
+      text: 'Perdenin bir açığı daha var ve onu henüz kapatmadım. Gizli kartın `aria-label` metninde saga adı geçiyor. Ekrana bakan okurdan sakladığım adı, ekran okuyucu kullanan okura sesli söylüyorum.',
     },
 
-    { type: 'h2', text: 'Korumanın kapsamı', id: 'ne-ogrendim' },
+    { type: 'h2', text: 'İçerik Neden Veri Tabanında Değil?', id: 'nasil-kurdum' },
     {
       type: 'p',
-      text: 'Spoiler koruması şu anda ark listesinde çalışıyor. Karakter sayfaları ve ilişki şeması için daha ayrıntılı bir kayda ihtiyacım var. İki karakterin ilk göründükleri bölümleri bilsem bile akraba olduklarını çok daha sonra öğrenmiş olabiliriz. İlişkiyi ne zaman göstereceğime karar verebilmek için bu bilginin açıklandığı bölümü de kaydetmem gerekiyor.',
+      text: 'Arkları, karakterleri ve yarışma sorularını TypeScript dosyalarında tutuyorum. Site Next.js 14 ile yazıldı ve bu sayfalar derleme sırasında hazırlanıyor. Bir karaktere zorunlu bir alan eklemeyi unutursam site derlenmiyor. Yazım düzelttiğimde de Git’te bir satır değişiyor.',
+    },
+    {
+      type: 'p',
+      text: 'Veri tabanında yalnızca okura ait olanlar var: izlediği bölümler ve en iyi yarışma puanları. Üye olmayanların listesi tarayıcısında kalıyor.',
+    },
+
+    { type: 'h2', text: 'Karakterleri Çembere Dizmek', id: 'karakter-iliskileri-neden-cember' },
+    {
+      type: 'p',
+      text: 'Karakter ilişkileri sayfasında kimin kiminle akraba, dost ya da düşman olduğu görünüyor. Böyle şemalar genelde fizik benzetimiyle çizilir, düğümler birbirini iter ve sistem kendi dengesini bulur. Ben karakterleri bir çembere eşit aralıkla dizdim.',
+    },
+    {
+      type: 'p',
+      text: 'Böylece Luffy her açılışta aynı yerde. “Yalnızca düşmanlıklar” dediğimde karakterler yerinde kalıyor, sadece çizgiler değişiyor. İki görünümü ancak böyle karşılaştırabiliyorum. Telefonda çember küçülünce isimler okunmuyordu, orada seçilen karakterin ilişkilerini alt alta yazıyorum.',
+    },
+
+    { type: 'h2', text: 'Perdenin Örtmediği Yer', id: 'ne-ogrendim' },
+    {
+      type: 'p',
+      text: 'Koruma bugün yalnızca ark listesinde çalışıyor. Karakter sayfaları ve ilişki şeması hala her şeyi gösteriyor.',
+    },
+    {
+      type: 'p',
+      text: 'Orada tek bir ark numarası yetmiyor. İki karakterin ilk göründüğü bölümü bilsem bile akraba olduklarını yüzlerce bölüm sonra öğrenmiş olabiliriz. Her ilişki için “bu bilgi hangi bölümde açıklandı” sorusunun cevabını da elle girmem gerekiyor. O bilgi olmadan korumayı oraya taşırsam yine çalışıyormuş gibi görünen bir düğme yapmış olurum.',
     },
   ],
 }

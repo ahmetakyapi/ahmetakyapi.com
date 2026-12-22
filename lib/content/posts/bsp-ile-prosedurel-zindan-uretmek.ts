@@ -3,25 +3,29 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'bsp-ile-prosedurel-zindan-uretmek',
   tag: 'Oyun',
-  title: 'Dungeon Mates’te BSP ile Zindan Üretimi',
+  title: 'Rastgele Zindan Üretirken Haritada Kalan Hayalet Odalar',
   excerpt:
-    'Zindanın her katını oyun sırasında oluşturuyorum. Sunucu önce odalara yer ayırıyor, ardından koridorları açıp başlangıç noktasından her odaya ulaşılabildiğini kontrol ediyor.',
+    'Dungeon Mates’te bazı katlarda canavarsız, sandıksız, hiçbir odaya ait olmayan boşluklar vardı. BSP ile harita üretmeyi ve o boşlukların nereden çıktığını anlattım.',
   date: '2026-08-03',
-  updated: '2026-12-13',
+  updated: '2026-12-22',
   content: [
     {
       type: 'lead',
-      text: 'Dungeon Mates’i arkadaşlarımla tarayıcıda oynayabilmek için geliştirdim. İçimizden biri bir oda açıp bağlantıyı paylaşıyor. Dört kişi aynı zindana girebiliyoruz. Her seferinde aynı haritayı ezberden geçmeyelim diye katları oyun sırasında üreten bir sistem yazdım.',
+      text: 'Dungeon Mates’in bazı katlarında garip bir yer vardı. Yürüyebildiğin, duvarları olan, içinde ne canavar ne sandık bulunan bir oda. Oyun oranın varlığından haberdar değildi. Haritayı üreten kod odayı silmiş, zeminini silmeyi unutmuştu.',
+    },
+    {
+      type: 'p',
+      text: 'Rastgele üretimin huyu bu. Çoğu zaman çalışıyor, bozulduğunda da ekranda hata mesajı değil tuhaf bir oda görüyorsun.',
     },
 
-    { type: 'h2', text: 'Oyunda neler var?' },
+    { type: 'h2', text: 'Aynı Zindana İki Kez Girmemek', id: 'oyunda-neler-var' },
     {
       type: 'p',
-      text: 'Hikâye modunda on kat boyunca ilerleyip son katta Kral Karanmir’le karşılaşıyoruz. Her oyuncu altı sınıftan birini seçiyor. Tek başıma oynarken ekibe üç bot daha ekleyebiliyorum.',
+      text: 'Oyunu arkadaşlarımla tarayıcıda oynayalım diye yazdım. Biri oda açıp bağlantıyı atıyor, en fazla dört kişi aynı zindana giriyor. Altı sınıf var. Hikaye modunda on kat inip sonunda Kral Karanmir’le dövüşüyoruz. Haritalar sabit olsaydı birkaç oyundan sonra herkes merdivenin yerini ezberlerdi.',
     },
     {
       type: 'p',
-      text: 'Haritanın biçimi, aynı düşmanla nasıl mücadele edeceğimizi de değiştiriyor. Örneğin Minotor bir yöne doğru koşmaya başladığında duvara çarpana kadar yoluna devam ediyor. Geniş bir odada yana çekilecek alan var. Koridorda ise dönüşe ne kadar yakın olduğumuz önemli.',
+      text: 'Haritanın biçimi dövüşü de değiştiriyor. Minotor bir yöne koşmaya başladı mı duvara çarpana kadar durmuyor. Geniş odada yana çekilirsin. Koridordaysan dönüşe ne kadar yakın olduğun önemli.',
     },
     {
       type: 'figure',
@@ -32,14 +36,10 @@ export const post: BlogPost = {
       caption: 'Karakter seçiminde her sınıfın yetenekleriyle birlikte can, saldırı, savunma ve hız değerleri görünüyor.',
     },
 
-    { type: 'h2', text: 'Oyun sunucusu ve tarayıcı', id: 'nasil-calisiyor' },
+    { type: 'h2', text: 'Kararı Kim Veriyor?', id: 'nasil-calisiyor' },
     {
       type: 'p',
-      text: 'Oyunun kurallarını Node.js sunucusunda çalıştırıyorum. Tarayıcı yön tuşlarına bastığımda hareket bilgisini Socket.IO üzerinden sunucuya gönderiyor. Sunucu saniyede 20 kez konumları güncelliyor ve çarpışmaları hesaplıyor.',
-    },
-    {
-      type: 'p',
-      text: 'Yön değiştirdiğimde hareketi hemen görebilmek için aynı hesabı tarayıcıda da yapıyorum. Sunucudan gelen konum farklıysa karakteri o noktaya doğru kademeli olarak kaydırıyorum. Duvarların sınırlarını iki tarafta da aynı çarpışma fonksiyonu belirliyor.',
+      text: 'Oyunun kuralları Node.js sunucusunda işliyor. Sunucu saniyede 20 kez konumları, çarpışmaları ve hasarı hesaplayıp Socket.IO ile herkese gönderiyor. Yalnızca bunu beklesem karakter tuşa geç tepki verirdi. Bu yüzden tarayıcı aynı hareketi hemen kendisi de hesaplıyor, sunucudan farklı bir konum gelirse karakteri oraya yumuşakça kaydırıyor. İki taraf aynı çarpışma fonksiyonunu kullanmasa karakter duvarın içinde kaybolurdu.',
     },
     {
       type: 'figure',
@@ -50,14 +50,14 @@ export const post: BlogPost = {
       caption: 'Telefon ve bilgisayardan aynı oyuna katılabiliyoruz. Telefonda yön çubuğu ve yetenekler doğrudan oyun ekranında.',
     },
 
-    { type: 'h2', text: 'Haritayı nasıl üretiyorum?' },
+    { type: 'h2', text: 'Önce Böl, Sonra Oda Koy', id: 'haritayi-nasil-uretiyorum' },
     {
       type: 'p',
-      text: 'Oyunda mağaralar ve labirentler için farklı düzenler var. Burada klasik zindanı ele alacağım. Önce katın tamamını tek bir dikdörtgen olarak alıyorum. Dikdörtgeni iki parçaya ayırıp her parça için aynı işlemi tekrarlıyorum. Bu yöntemin adı ikili uzay bölümleme (Binary Space Partitioning, BSP).',
+      text: 'Akla ilk gelen yöntem rastgele yerlere rastgele odalar koymak. Odalar üst üste biner. Çakışanları atarsan bu kez bazı odalara yer kalmaz.',
     },
     {
       type: 'p',
-      text: 'Bölmenin nerede duracağını oda boyutuna göre belirliyorum. Tek kişilik oyunda bir odanın kenarı en fazla 16 kare. Dört kare de pay bıraktığım için bölme çizgisinin her iki yanında en az 20 kare kalması gerekiyor. Kodda bu değeri `minBspSize` olarak tanımladım. Örneğin 40 karelik bir kenarı tam ortadan bölebiliyorum, 39 karelik bir kenarı ise olduğu gibi bırakıyorum.',
+      text: 'Ben işe tersinden başlıyorum. Katın tamamını tek bir dikdörtgen sayıp ikiye bölüyorum, her parçayı yine ikiye. Bölünemeyen parçanın içine bir oda koyuyorum. Her oda kendi parçasında kaldığı için çakışma kontrolüne gerek kalmıyor. Yöntemin adı ikili uzay bölümleme (Binary Space Partitioning, BSP).',
     },
     {
       type: 'code',
@@ -80,17 +80,17 @@ if (canSplitH && canSplitV) {
     },
     {
       type: 'p',
-      text: 'İki yönde de yeterli alan varsa uzun kenarı bölüyorum. Karelerde yönü rastgele seçiyorum. Derinlik sınırına geldiğimde ya da parçayı daha fazla bölemediğimde içine tek bir oda yerleştiriyorum. Böylece bir odanın alanı diğerininkiyle hiç kesişmiyor.',
+      text: 'Bölmenin nerede duracağını en büyük oda belirliyor. Tek kişilik oyunda odanın kenarı en fazla 16 kare, dört kare de duvar ve koridor payı bırakıyorum. Her parçaya en az 20 kare kalmalı. 40 karelik kenar tam ortadan bölünüyor, 39 karelik kenar olduğu gibi kalıyor.',
     },
     {
       type: 'p',
-      text: 'Odaları oluşturduktan sonra listedeki her odayı bir sonrakine bağlıyorum. İki odanın merkezleri arasında beş kare genişliğinde bir koridor açıyorum. Önce yatay, sonra dikey ilerlemekle bunun tersini yapmak arasındaki fark, koridorun nerede döneceği. Sırayı değiştirerek aynı oda düzeninden farklı yollar elde edebiliyorum.',
+      text: 'Uzun kenarı bölmemin sebebi, öbür türlü içine oda sığmayan ince şeritlerin çıkması. Odalar yerleşince listedeki her odayı bir sonrakine beş kare genişliğinde bir koridorla bağlıyorum. Önce yatay mı dikey mi gideceğini zar belirliyor, aynı oda düzeninden farklı yollar çıkabiliyor.',
     },
 
-    { type: 'h2', text: 'Oyuncu sayısı haritayı değiştiriyor' },
+    { type: 'h2', text: 'Dört Kişiye Yetecek Yer, Tek Kişiyi Sıkmayacak Yol', id: 'oyuncu-sayisi-haritayi-degistiriyor' },
     {
       type: 'p',
-      text: 'Tek kişilik bir oyunda odalar arasında geçen süreyi kısa tutmak istiyorum. Dört kişi aynı anda hareket ettiğinde ise daha geniş bir alana ihtiyaç var. Bu yüzden hem harita boyutunu hem de canavar sayısını oyuncu sayısına göre ayarlıyorum.',
+      text: 'Büyük harita tek başına oynayan için dakikalarca boş koridor demek. Küçük haritada da dört kişi birbirinin üstüne biniyor. Hem harita boyutu hem canavar kalabalığı oyuncu sayısına bağlı.',
     },
     {
       type: 'table',
@@ -104,17 +104,17 @@ if (canSplitH && canSplitV) {
     },
     {
       type: 'p',
-      text: 'Tablodaki son sütun, o kat için hesapladığım canavar sayısına uyguladığım çarpan. Kat ilerledikçe zorluk da değiştiği için yalnızca oyuncu sayısına bakarak bir odada kaç canavar olacağını söylemek mümkün değil.',
+      text: 'Bu ayar bir hatayı da beraberinde getirdi. Kat ilerledikçe canavarların saldırısını artıran ayrı bir çarpan daha var. Oyuncu sayısına göre ölçekleyen fonksiyon, kat çarpanını eziyordu. Birlikte oynarken canavarlar onuncu katta bile birinci kattaki kadar vuruyordu. Tek kişilik oyun ise olması gerekenin iki katı sertti. Ekranda hata yoktu. Tek belirti “tek başına çok zor, birlikte çok kolay” hissiydi ve bunu oyuncunun becerisine yormak da mümkündü.',
     },
 
-    { type: 'h2', text: 'Oda listesi ve zemin', id: 'hicbir-odaya-ait-olmayan-bosluklar' },
+    { type: 'h2', text: 'Odayı Sildim, Zemini Kaldı', id: 'hicbir-odaya-ait-olmayan-bosluklar' },
     {
       type: 'p',
-      text: 'Bir katı iki ayrı veri yapısında tutuyorum. `rooms` her odanın koordinatlarını ve boyutlarını, `tiles` ise her bir karenin zemin mi duvar mı olduğunu gösteriyor. Canavarları yerleştirirken oda listesini, bir oyuncunun nereye yürüyebileceğini hesaplarken kareleri kullanıyorum.',
+      text: 'Hayalet odaların sebebi bir katı iki ayrı yerde tutmamdı. `rooms` odaların listesi. `tiles` her karenin zemin mi duvar mı olduğu. Canavarları listeye bakarak yerleştiriyorum, nereye yürüyebileceğini karelere bakarak buluyorum.',
     },
     {
       type: 'p',
-      text: 'BSP bazen kat için belirlediğim üst sınırdan fazla oda üretiyor. Örneğin dokuz odanın sekizini kullanacaksam son odayı listeden çıkardığımda zemini hâlâ haritada kalıyor. Oyuncuların boş bir odaya girebildiği bu durumu işlem sırasını değiştirerek düzelttim.',
+      text: 'Bölme işlemi bazen kat için istediğimden fazla oda çıkarıyor. Dokuz oda çıkmış, sekiz oda istiyorsam sonuncuyu listeden atıyordum. Ama o oda çoktan haritaya oyulmuştu. Oyunun gözünde yoktu, oyuncunun ayağının altında vardı.',
     },
     {
       type: 'code',
@@ -129,27 +129,27 @@ if (canSplitH && canSplitV) {
     },
     {
       type: 'p',
-      text: 'Önce `uncarveRoom` ile fazladan açılan odaların kapladığı kareleri yeniden duvara çeviriyorum. Bu işlem için gereken koordinatlar `rooms` içinde olduğu için listeyi en son kısaltıyorum.',
+      text: '`uncarveRoom` fazla odaların karelerini yeniden kapatıyor. Sıra önemli: koordinatlar `rooms` içinde olduğu için önce zemini kapatıyorum, listeyi en son kısaltıyorum.',
     },
 
-    { type: 'h2', text: 'Haritayı kim görüyor?' },
+    { type: 'h2', text: 'Haritanın Tamamı Tarayıcıda', id: 'haritayi-kim-goruyor' },
     {
       type: 'p',
-      text: 'Haritayı kat başına bir kez üretip odadaki oyunculara sunucudan gönderiyorum. Her tarayıcıda yeniden üretseydim aynı başlangıç değerini kullanmanın yanında rastgele sayıları da aynı sırayla tüketmem gerekecekti. Örneğin bir istemcinin koridorun dönüş yönünü seçerken yaptığı fazladan bir çağrı sonraki seçimleri değiştirebilirdi.',
+      text: 'Sunucu yalnızca bir başlangıç sayısı gönderse, her tarayıcı haritayı kendisi üretebilirdi. Bunun için herkesin rastgele sayıları tam aynı sırayla tüketmesi gerekir. Bir tarayıcının fazladan attığı tek zar, ondan sonraki her odayı değiştirir. Haritayı sunucuda üretip herkese hazır göndermek daha az risk.',
     },
     {
       type: 'p',
-      text: 'Tarayıcı bu ortak haritayı oyuncunun görüş alanına göre çiziyor. Henüz keşfetmediğim bölümler gizli kalıyor. Daha önce geçtiğim yerler görüş alanımdan çıktığında ise kararıyor.',
+      text: 'Bunun bir bedeli var. Görmediğin yerler ekranda karanlık ama verisi tarayıcına çoktan gelmiş durumda. Ağ sekmesini açan biri boss odasının yerini okuyabilir. Birlikte oynanan bir oyunda kandıracağın kişi kendi takım arkadaşın olduğu için şimdilik böyle bıraktım. Bir gün oyunculara karşı mod eklersem ilk değiştireceğim yer burası.',
     },
 
-    { type: 'h2', text: 'Her odaya ulaşılabildiğini kontrol etmek', id: 'geriye-donup-bakinca' },
+    { type: 'h2', text: 'Bütün Odalara Gidilebiliyor mu?', id: 'geriye-donup-bakinca' },
     {
       type: 'p',
-      text: 'Sunucuda başlangıç odasından itibaren yürünebilen kareleri tarıyorum. Sonra listedeki her odanın merkezinin bu kareler arasında olup olmadığına bakıyorum. Ulaşamadığım bir oda varsa onu erişebildiğim en yakın odaya yeni bir koridorla bağlıyorum.',
+      text: 'Harita bitince sunucu başlangıç odasından suyu salıyor gibi düşün: yürünebilen bütün kareleri tek tek işaretliyor. Listedeki bir odanın merkezi işaretlenmemişse oraya en yakın ulaşılabilir odadan yeni bir koridor açılıyor.',
     },
     {
       type: 'p',
-      text: 'Bu kontrolün bir sınırı var. Listeden çıkarılmış bir odanın merkezi de kontrolden çıkıyor. Bu yüzden fazladan açılan zemini oda sayısını düzenlerken temizliyorum. Haritayı oluşturduktan sonra yaptığım tarama ise kalan odalar arasındaki bağlantıları denetliyor.',
+      text: 'Bu kontrol hayalet odaları yakalayamazdı. Listeden çıkmış bir odayı kimse aramıyor. Yani elimde “her odaya yol var mı” sorusunun cevabı vardı, “her zemin bir odaya mı ait” sorusunu ise hiç sormamıştım.',
     },
   ],
 }

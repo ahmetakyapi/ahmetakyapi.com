@@ -3,22 +3,22 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'firebase-realtime-chat-uygulamasi',
   tag: 'Gerçek Zamanlı',
-  title: 'Socket.IO ve Firebase’de Gönderenin Kimliği',
+  title: 'Bu Mesajı Gerçekten Sen mi Yazdın?',
   excerpt:
-    'Bir sohbette, Firestore’a yazdığım gönderilerde ve Karalama’daki tahminlerde mesajı kimin yazdığını nasıl belirlediğimi karşılaştırdım.',
+    '2021’de yazdığım sohbet uygulamasında isteyen herkes başkasının adına mesaj atabiliyordu. Aynı soruya üç projede verdiğim üç cevabı karşılaştırdım.',
   date: '2026-05-16',
-  updated: '2026-12-13',
+  updated: '2026-12-22',
   content: [
     {
       type: 'lead',
-      text: 'İlk sohbet uygulamamda kendi mesajlarımı sağda, gelenleri solda göstermek istiyordum. Bunun için her mesajın yanına gönderenin bağlantı kimliğini ekledim. Karalama’da aynı bilgiyi puan hesaplarken ve bir mesajı kimlerin görebileceğine karar verirken kullanıyorum.',
+      text: '2021’de yazdığım ilk sohbet uygulamasının kodunu bu yazı için yeniden açtım. Sunucu tarafı altı satır. Çalışıyor, hızlı, kısa. Ve isteyen herkes başka biriymiş gibi mesaj atabiliyor.',
     },
-
-    { type: 'h2', text: 'İlk sohbet uygulamamda mesaj akışı', id: 'sunucu-yalnizca-yanki-yapiyordu' },
     {
       type: 'p',
-      text: 'Haziran 2021’de yazdığım uygulamada arayüzü React ile hazırladım. Express sunucusuna bağladığım Socket.IO, her yeni bağlantı için bir `socket.id` üretiyor. Sunucudaki sohbet kodunun tamamı bu altı satırdan oluşuyordu.',
+      text: 'O zaman bunu fark etmemiştim, çünkü tek derdim kendi mesajlarımı sağda, gelenleri solda göstermekti.',
     },
+
+    { type: 'h2', text: 'Altı Satırlık Sunucu', id: 'sunucu-yalnizca-yanki-yapiyordu' },
     {
       type: 'code',
       lang: 'js',
@@ -32,7 +32,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bağlantı kurulduğunda tarayıcı kendi kimliğini `your id` olayıyla alıyor. `send message` olayında gelen nesneyi ise sunucu, gönderen de dahil olmak üzere bağlı bütün tarayıcılara iletiyor.',
+      text: 'Bağlanan herkese bir kimlik veriyor, gelen mesajı olduğu gibi bağlı bütün tarayıcılara iletiyor. `body` içinde ne geldiğine bakmıyor.',
     },
     {
       type: 'code',
@@ -47,17 +47,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Burada mesajın yanına `id` alanını tarayıcı ekliyor. Mesaj geri geldiğinde bu alanı `yourID` ile karşılaştırıp mesajın hangi tarafta görüneceğini belirliyorum.',
+      text: 'Sorun `id: yourID` kısmında. Mesajın kime ait olduğunu mesajı gönderen söylüyor. Tarayıcının konsolunu açıp oraya başkasının kimliğini yazarsan sunucu itiraz etmiyor, karşı taraf da mesajı o kişiden gelmiş görüyor.',
     },
     {
       type: 'p',
-      text: 'Bu tasarımda yanlış bir `id` gönderen istemci, diğer ekranlarda mesajın başka birine ait görünmesine yol açabiliyor. Bugün aynı uygulamayı yazsam istemciden yalnızca mesaj metnini alırım. Sunucu mesajı dağıtırken gönderenin kimliğini bağlantıdan okuyup metnin yanına ekleyebilir.',
+      text: 'Düzeltmek bir satır sürerdi. Sunucu `socket.id` değerini zaten biliyor. Tarayıcıdan yalnızca metni alıp kimliği kendisi eklese yeterdi.',
     },
 
-    { type: 'h2', text: 'Firestore’da kalıcı bir gönderi', id: 'bir-ay-once-firebase' },
+    { type: 'h2', text: 'Adı Kodun İçine Yazmak', id: 'bir-ay-once-firebase' },
     {
       type: 'p',
-      text: 'Mayıs 2021’de React ve Tailwind ile küçük bir sosyal ağ arayüzü hazırlamıştım. O projede gönderilerin sayfayı kapattıktan sonra da saklanması gerekiyordu. Formdaki metni doğrudan Firestore’daki `feed` koleksiyonuna yazıyordum.',
+      text: 'Bir ay önce, Mayıs 2021’de yaptığım küçük sosyal ağ arayüzünde sorun başka bir biçimdeydi. Gönderiler doğrudan Firestore’a yazılıyordu.',
     },
     {
       type: 'code',
@@ -72,13 +72,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bu örnekte `serverTimestamp()` gönderinin kayıt zamanını belirliyor. Kullanıcı adı ve görünen ad ise formun kodunda sabit. Formu kim doldurursa doldursun aynı adla kayıt isteği gönderiyor. O dönemde kullandığım Firestore kuralları depoda olmadığı için hangi isteklerin kabul edildiğini bu koddan çıkaramıyorum.',
+      text: 'Formu kim doldurursa doldursun gönderi benim adımla çıkıyor. Deneme projesiydi, tek kullanıcısı bendim. Yine de saatin nereden geldiğine bak: `serverTimestamp()`. Gönderinin saatini tarayıcıya bırakmamışım, adını bırakmışım.',
     },
-
-    { type: 'h2', text: 'Karalama’da bir tahminin işlenmesi', id: 'bes-yil-sonra-karalama' },
     {
       type: 'p',
-      text: 'Karalama’da bir oyuncu kelimeyi çizerken diğerleri tahminlerini sohbet kutusuna yazıyor. Herkes aynı metni yazsa bile sunucunun yapacağı işlem, yazan kişinin o turdaki rolüne ve daha önce doğru cevap verip vermediğine bağlı.',
+      text: 'Firestore kuralları o depoda durmadığı için kimin yazmasına izin verdiğimi bugün koddan çıkaramıyorum. Kurallar da kodun parçası, onunla birlikte saklanmalı.',
+    },
+
+    { type: 'h2', text: 'Kimlik Puan Demek Olunca', id: 'bes-yil-sonra-karalama' },
+    {
+      type: 'p',
+      text: 'Karalama’da biri kelimeyi çiziyor, diğerleri sohbete tahmin yazıyor. Kimliği tarayıcıya sorsaydım herkes başkasının adına puan toplardı. Burada satır şöyle.',
     },
     {
       type: 'code',
@@ -88,7 +92,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: '`trimmed` mesajın başındaki ve sonundaki boşlukları temizledikten sonra kalan metin. `socket.id` ile odadaki oyuncuyu buluyorum. Örneğin cevap “güneş” ise aynı kelimeyi yazan üç farklı oyuncu için sonuçlar şöyle değişiyor.',
+      text: '`trimmed` oyuncunun yazdığı metin. Kim olduğunu mesajın içinden değil, bağlantının kendisinden okuyorum. Cevap “güneş” ise aynı kelimeyi yazan üç kişiye üç farklı şey oluyor.',
     },
     {
       type: 'table',
@@ -99,25 +103,29 @@ export const post: BlogPost = {
         ['Daha önce bilen oyuncu', 'Mesajı yalnızca o turda cevabı bulmuş oyunculara gönderiyor.'],
       ],
     },
-
-    { type: 'h2', text: 'Firebase’de yazar bilgisini doğrulamak', id: 'firebase-de-aynisi-nasil-olurdu' },
     {
       type: 'p',
-      text: 'Gönderi formunu birden fazla kişinin kullanacağı bir uygulamaya dönüştürsem her kayıtta oturum açan kullanıcının hesap kimliğini saklarım. Firestore kurallarında, yeni kayıttaki yazar kimliğinin oturumdaki kimlikle eşleşmesini şart koşarım. Görünen adı da profilden okuyabilirim.',
-    },
-    {
-      type: 'p',
-      text: 'Bağlantı ile hesap arasındaki fark özellikle sayfa yenilendiğinde ortaya çıkıyor. Yeni bir Socket.IO bağlantısı farklı bir kimlik alabilir. Kalıcı bir gönderinin hangi hesaba ait olduğunu yıllar sonra da bulabilmek için bağlantı kimliği yeterli olmaz.',
+      text: 'Aynı metin geliyor, sunucunun ne yapacağını gönderenin o andaki durumu belirliyor. Metne bakarak bu kararı veremezdi.',
     },
 
-    { type: 'h2', text: 'Ortak bir liste ile oyun odası arasındaki fark', id: 'bugun-hangisini-secerdim' },
+    { type: 'h2', text: 'Bağlantı Kimliği Hesap Değildir', id: 'firebase-de-aynisi-nasil-olurdu' },
     {
       type: 'p',
-      text: 'Birkaç kişinin düzenlediği ortak bir listede Firestore ile başlayabilirim. Listeyi okuma ve değiştirme yetkilerini tanımladıktan sonra her istemci aynı kayıtları dinleyebilir.',
+      text: 'Karalama’daki yöntemin de bir sınırı var. `socket.id` bağlantıya ait. Sayfayı yenileyince değişebiliyor. On dakikalık bir turda bu yeter, gelecek yıl hala okunacak bir gönderide yetmez.',
     },
     {
       type: 'p',
-      text: 'Karalama’da ise tur boyunca çizilecek kelimeyi gizli tutmam gerekiyor. Oyuncuların sırasını, kalan zamanı ve puanları zaten sunucuda takip ediyorum. Bir mesaj geldiğinde aynı verileri kullanarak tahmini değerlendirebiliyor, ardından her oyuncuya yalnızca görebileceği bilgileri gönderebiliyorum.',
+      text: 'O gönderi formunu bugün başkalarına açsam her kayıtta oturum açan kullanıcının hesap kimliğini saklardım. Firestore kuralında da kayıttaki kimliğin oturumdakiyle aynı olmasını şart koşardım. Kontrol formda durduğu sürece kontrol sayılmıyor, formu atlayıp doğrudan yazmak mümkün.',
+    },
+
+    { type: 'h2', text: 'Hangisi Nerede?', id: 'bugun-hangisini-secerdim' },
+    {
+      type: 'p',
+      text: 'Birkaç kişinin düzenlediği ortak bir alışveriş listesi için Firestore ile başlarım. Sunucu yazmadan herkes aynı listeyi görür, kimin yazabileceğini kurallar söyler.',
+    },
+    {
+      type: 'p',
+      text: 'Bir şeyi birilerinden saklamam gerektiği an kendi sunucumu yazarım. Karalama’da kelimeyi yalnızca çizen bilmeli. Doğru cevabı bulan yazdığını sadece bulanlara gösterebilmeli. Bunlar veriyi paylaşmanın değil, kime ne söyleneceğine her mesajda yeniden karar vermenin işi.',
     },
   ],
 }

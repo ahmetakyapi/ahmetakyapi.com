@@ -44,7 +44,7 @@ export const PROJECT_SHOTS = {
     views: ['desktop', 'desktop-2', 'desktop-3'],
     themed: true,
     size: {
-      desktop: { width: 2400, height: 1470 },
+      desktop: { width: 1600, height: 980 },
       'desktop-2': { width: 2120, height: 1320 },
       'desktop-3': { width: 1960, height: 1360 },
     },

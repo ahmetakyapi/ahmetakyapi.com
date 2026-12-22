@@ -15,7 +15,7 @@ import './projects.css'
 export const metadata: Metadata = {
   title: 'Projeler',
   description:
-    'Açılış Zili, Sek-Sek, DigyNotes ve Nimbstia dâhil geliştirdiğim uygulamalar ve oyunlar. Projelerin görselleri, teknik ayrıntıları ve ilgili yazılar.',
+    'Açılış Zili, Sek-Sek, DigyNotes ve Nimbstia dahil geliştirdiğim uygulamalar ve oyunlar. Projelerin görselleri, teknik ayrıntıları ve ilgili yazılar.',
   alternates: { ...ALTERNATES_BASE, canonical: '/projeler' },
   openGraph: {
     ...OPEN_GRAPH_BASE,

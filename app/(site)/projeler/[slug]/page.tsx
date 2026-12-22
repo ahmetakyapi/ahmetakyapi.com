@@ -93,8 +93,8 @@ const SECOND_SCREENS: Record<string, string> = {
   'onepiece-hub': 'Grand Line Rotası',
   elevenforge: 'Canlı Maç Anlatımı',
   keskealsaydim: 'Günün Piyasa Özeti',
-  harfiyen: 'Günlük Sıralama',
-  karalama: 'Oyunun Hikâyesi',
+  harfiyen: 'Bulmaca Arşivi',
+  karalama: 'Oyunun Hikayesi',
   'ramazan-vakitleri': 'Günün Tüm Vakitleri',
   'dungeon-mates': 'Minotor Karşılaşması',
   'dev-starter': 'Pusula · Pano',
@@ -119,7 +119,7 @@ function shotText(project: Project, view: ShotView, src: ShotSources) {
   }
   if (slug === 'sek-sek') return { label: 'Ana Menü', alt: 'Sek-Sek’in başlangıç ekranı ve oyun seçenekleri' }
   if (slug === 'digynotes') return { label: 'Not Defteri', alt: 'DigyNotes’ta Perfect Days filminin ve son notların yer aldığı kişisel arşiv' }
-  if (slug === 'nimbstia') return { label: 'macOS Panelleri', alt: 'Nimbstia’nın pano geçmişi ve menü çubuğundaki durum paneli' }
+  if (slug === 'nimbstia') return { label: 'Menü Çubuğu Paneli', alt: 'Nimbstia’nın menü çubuğundan açılan paneli: beş araç, hızlı düğmeler ve sistem durumu' }
   if (slug === 'ehliyet-kampi') return { label: 'Tanıtım', alt: 'Ehliyet Kampı tanıtımı. Deneme sınavı 50 soru ve 45 dakika.' }
   return { label: 'Ana Ekran', alt: `${title} ana ekranı` }
 }

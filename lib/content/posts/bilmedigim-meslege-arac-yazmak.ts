@@ -3,25 +3,25 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'bilmedigim-meslege-arac-yazmak',
   tag: 'Ürün',
-  title: 'Mimio ile Ergoterapi Seanslarını Takip Etmek',
+  title: 'Bilmediğim Bir Mesleğe Araç Yazmak',
   excerpt:
-    'Mimio’da her oyunun sonucu danışanın dosyasına kaydediliyor. Oyun sonuçlarıyla seans notlarını nasıl bir araya getirdiğimi anlattım.',
+    'Mimio’yu yazmaya başladığımda ergoterapistin ne iş yaptığını tam bilmiyordum. İlk hatamı seans notunda yaptım, bir kararımdan ise hala emin değilim.',
   date: '2026-08-06',
-  updated: '2026-12-13',
+  updated: '2026-12-22',
   content: [
     {
       type: 'lead',
-      text: 'Mimio’yu çocuklarla ve yetişkinlerle çalışan ergoterapistler için geliştirdim. Terapist aynı panelde haftalık programını hazırlıyor, seans sırasında bir oyun açıyor ve oyun bittiğinde sonucu danışanın dosyasında görebiliyor.',
+      text: 'Mimio’nun ilk sürümünde seans notu için tek bir metin kutusu vardı. Bana yeterli görünüyordu. Altı gün sonra o kutunun yanına dört ayrı alan ekledim, çünkü ergoterapistlerin not tutmak için kendi biçimleri varmış ve ben bunu bilmeden araç yazmaya oturmuşum.',
     },
     {
       type: 'p',
-      text: 'Fikir bir ergoterapistle konuşurken ortaya çıktı. Seansta kullanılan oyunların sonuçlarını her seferinde elle kaydetmek yerine doğrudan danışanın dosyasına aktarmak istiyorduk. Benim için işin en önemli kısmı, terapistin bir sonraki seansa hazırlanırken bu kayıtlardan nasıl yararlandığını anlamaktı.',
+      text: 'Fikir bir ergoterapistle sohbetten çıkmıştı. Seansta oynatılan küçük oyunların sonuçları deftere elle yazılıyordu. Sonuç doğrudan danışanın dosyasına düşse iyi olurdu. Kulağa basit bir kayıt işi gibi geliyordu.',
     },
 
-    { type: 'h2', text: 'Panelde neler var?' },
+    { type: 'h2', text: 'Terapistin Masasındaki İş', id: 'panelde-neler-var' },
     {
       type: 'p',
-      text: 'Terapist her danışan için bir profil oluşturuyor. Bu profile yaş grubunu, çalışmak istediği becerileri ve danışanın hangi işleri ne kadar yardımla yapabildiğini yazıyor. Haftalık planda etkinlikleri günlere dağıtıyor. Oyunları da aynı dosyadan açıyor.',
+      text: 'Terapist her danışan için bir profil açıyor: yaş grubu, çalışılacak beceriler, hangi işi ne kadar yardımla yapabildiği. Haftalık planı bu dosyadan hazırlıyor, seansta oynatacağı oyunu da buradan açıyor. Yedi oyun var.',
     },
     {
       type: 'table',
@@ -38,23 +38,23 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Örneğin Sıra Hafızası’nda ekrandaki bloklar sırayla yanıyor. Oyuncu aynı sırayı tekrarlamaya çalışıyor. Oyun, oyuncunun ne kadar uzun bir diziyi doğru tekrarladığını kaydediyor. Terapist de danışanın o sırada yardım alıp almadığını seans notuna ekleyebiliyor.',
+      text: 'Sıra Hafızası’nda ekrandaki bloklar sırayla yanıyor, oyuncu aynı sırayı tekrarlıyor. Oyun ne kadar uzun bir diziyi doğru tekrarladığını kaydediyor. Danışanın o sırada yardım alıp almadığını ise bilemez. Onu ancak terapist yazabilir. Panelin asıl zor kısmı da burada başlıyor.',
     },
 
-    { type: 'h2', text: 'Nasıl kurdum?' },
+    { type: 'h2', text: 'Koymadığım Araçlar', id: 'nasil-kurdum' },
     {
       type: 'p',
-      text: 'Paneli Next.js 15 ve TypeScript ile yazdım. Arayüzde Tailwind CSS 4 ve Framer Motion kullandım. Danışan profillerini, seans notlarını ve oyun sonuçlarını Neon üzerinde çalışan PostgreSQL veri tabanında tutuyorum.',
+      text: 'Panel Next.js 15 ve TypeScript ile yazıldı, veriler Neon üzerindeki PostgreSQL’de. İki şeyi bilerek koymadım: ziyaretçi analizi ve hata izleme.',
     },
     {
       type: 'p',
-      text: 'Formlarda danışan adları ve seans notları yer alıyor. Bir hata raporuna form içeriğinin de eklenmesi ihtimalini göz önünde bulundurarak bu sürümde üçüncü taraf analiz ve hata izleme araçları kullanmadım.',
+      text: 'Hata izleme araçları sayfada bir şey patladığında o anki verinin bir kısmını kendi sunucularına yollayabiliyor. Bu panelde o veri bir çocuğun adı ve seans notu olabilir. Hataları daha geç öğrenmeyi göze aldım.',
     },
 
-    { type: 'h2', id: 'meslegin-kendi-dili-vardi-soap', text: 'SOAP formatında seans notları' },
+    { type: 'h2', text: 'Mesleğin Kendi Not Biçimi: SOAP', id: 'meslegin-kendi-dili-vardi-soap' },
     {
       type: 'p',
-      text: 'İlk sürümde seans notu için tek bir metin kutusu vardı. Terapistin notlarını nasıl tuttuğunu öğrenince panele SOAP formatını da ekledim. Bu formatta bir seans kaydı dört bölümden oluşuyor.',
+      text: 'SOAP dört harften oluşuyor ve terapistin düşünme sırasını izliyor.',
     },
     {
       type: 'table',
@@ -68,17 +68,21 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Örneğin aile, çocuğun evde bir etkinliği artık tek başına yapabildiğini söylüyorsa terapist bunu ilk alana yazıyor. Seansta aynı etkinliği kaç denemede tamamladığını ise ikinci alana kaydediyor. Bir ay sonra dosyayı açtığında ailenin aktardıklarıyla kendi gözlemlerini ayrı ayrı okuyabiliyor.',
+      text: 'Aile “evde artık tek başına giyinebiliyor” dediyse bu S’ye yazılıyor. Terapist seansta düğmeyi üçüncü denemede iliklediğini gördüyse O’ya. İkisi aynı şey değil. Benim tek kutumda ailenin anlattığı, terapistin gördüğü ve terapistin yorumu aynı cümlede birbirine karışabiliyordu. Bir ay sonra dosyayı açan biri hangisinin gözlem olduğunu ayıramazdı.',
     },
     {
       type: 'p',
-      text: 'Kısa bir hatırlatma yazmak için dört alanı da açmaya gerek yok. Terapist isterse ilk sürümdeki serbest metin alanını kullanabiliyor.',
+      text: 'Eski kutuyu kaldırmadım. On dakikalık bir görüşmenin ardından dört alan doldurmak zorunda kalan biri büyük ihtimalle hiçbir şey yazmaz.',
+    },
+    {
+      type: 'quote',
+      text: 'Bir mesleğe araç yazıyorsan o meslek kavramlarına çoktan ad vermiştir. Önce o adları öğren.',
     },
 
-    { type: 'h2', id: 'her-oyun-bir-kayit-birakiyor', text: 'İlerleme raporunu nasıl hazırlıyorum?' },
+    { type: 'h2', text: 'Emin Olmadığım Dört Puan', id: 'her-oyun-bir-kayit-birakiyor' },
     {
       type: 'p',
-      text: 'Bir danışanın dosyasında her oyun için en iyi puanı, son puanı, toplam seans sayısını ve oyunun en son ne zaman oynandığını gösteriyorum. Sunucudan gelen bu özetin TypeScript’teki karşılığı `RemoteScoreSummary`.',
+      text: 'Her oyun için en iyi ve son puanı, seans sayısını ve son oynanma tarihini tutuyorum.',
     },
     {
       type: 'code',
@@ -94,25 +98,21 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Raporu hazırlarken her oyunun kendi puanlama sistemini dikkate almam gerekti. Örneğin Kart Eşle’de 280, Sıra Hafızası’nda 9 puan alınabiliyor. Grafiği çizerken her oyunun sonucunu kendi ölçeğine göre 100 üzerinden hesaplıyorum.',
+      text: 'Yalnızca en iyi puanı saklasam herkes sürekli iyileşiyor görünürdü. Yalnızca son puanı saklasam da kötü geçen bir gün bütün tabloyu bozardı. İkisi yan yana durunca “iyi gününde ne yapıyor, bugün ne yaptı” sorusu cevap buluyor. Oyunların puanları farklı ölçeklerde, Kart Eşle’de 280, Sıra Hafızası’nda 9 alınabiliyor. Grafikte hepsini 100 üzerinden gösteriyorum.',
     },
     {
       type: 'p',
-      text: 'Seçilen dönemde en az üç kayıt varsa raporda ilk ve son puanı karşılaştırıyorum. Aradaki artış 4 puanı geçtiğinde grafik yukarı yönlü bir ok gösteriyor.',
+      text: 'Raporda bir de ok var. Dönem içinde en az üç kayıt varsa ilk ve son puanı karşılaştırıyor. Fark 4 puanı geçerse “artıyor”, 4 puandan fazla düşmüşse “düşüyor”, arada kalırsa “stabil” yazıyor.',
     },
     {
       type: 'p',
-      text: 'Bu hesabın bir sınırı var. Üç seansta sırasıyla 60, 85 ve 70 puan alan birinin son puanı ilkine göre 10 puan yüksek, bir önceki seansa göre ise 15 puan düşük. Ok yalnızca dönemin başıyla sonunu karşılaştırıyor. Aradaki değişimi görmek için tek tek seanslara bakmak gerekiyor.',
+      text: 'O dördü bir terapist belirlemedi, ben seçtim. Üç seansta 60, 85 ve 70 alan biri için ok yukarıyı gösteriyor, oysa son seansta 15 puan düşmüş. Ve bu rapor aileye gidebiliyor. Projede en az rahat olduğum satır bu. Doğrusu, eşiği bir terapistin belirlemesi ya da okun hiç olmaması.',
     },
 
-    { type: 'h2', id: 'sema-her-hafta-degisti-migration-yazmadim', text: 'Veri tabanına yeni alanlar eklemek' },
+    { type: 'h2', text: 'Migration Yazmadım', id: 'sema-her-hafta-degisti-migration-yazmadim' },
     {
       type: 'p',
-      text: 'İlk haftalarda danışan tablosuna doğum tarihi, etiketler, zorluk düzeyi ve arşivleme tarihi gibi alanlar ekledim. Yeni bir veri tabanı kurarken de mevcut bir kurulumu güncellerken de çalıştırabileceğim SQL komutlarını tek listede topladım.',
-    },
-    {
-      type: 'p',
-      text: 'Terapist profilindeki uzmanlık alanı (`specialty`) bu yüzden aşağıdaki listede iki kez geçiyor. Yeni bir tablo oluştururken bu sütunu baştan ekliyorum. Son satır ise önceki sürümden kalan bir tabloda sütun eksikse onu ekliyor.',
+      text: 'Alanı bilmediğim için tablolarla ilgili tahminlerim de tutmadı. İlk haftalarda danışan tablosuna doğum tarihi, etiketler, zorluk düzeyi ve arşiv tarihi eklendi. Her değişiklikte ayrı bir migration dosyası üretmek yerine, kaç kez çalışırsa çalışsın aynı sonucu veren SQL komutlarını tek listede topladım.',
     },
     {
       type: 'code',
@@ -134,13 +134,28 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: '`IF NOT EXISTS` yalnızca sütunun varlığına bakıyor. Sütun zaten varsa komut, veri tipi beklediğimden farklı olsa bile hiçbir şey yapmıyor. Eski kayıtların biçimini değiştirmem gerektiğinde ayrıca SQL yazmam gerekiyor.',
+      text: '`specialty` iki kez geçiyor. Sıfırdan kurulan veri tabanı onu `CREATE TABLE` satırından alıyor. Eski kurulumda tablo zaten var, o satır atlanıyor ve sütunu son komut ekliyor.',
     },
-
-    { type: 'h2', text: 'Ne öğrendim?' },
     {
       type: 'p',
-      text: 'Mimio’yu yazarken oyun sonuçlarını kaydetmek kadar seans notlarını o sonuçlarla ilişkilendirmenin de önemli olduğunu öğrendim. Bir danışan aynı oyundan iki hafta üst üste aynı puanı almış olabilir. İkinci seferde oyunu yardım almadan tamamladıysa bu farkı ancak o günün notunu okuyunca görebiliyorum.',
+      text: 'Bu kolaylığın sınırı belli: `IF NOT EXISTS` sütunun yalnızca adına bakıyor. Tipi yanlışsa sessizce geçiyor. Sütun silmek ya da tip değiştirmek için elle SQL yazmam gerekiyor.',
+    },
+    {
+      type: 'compare',
+      label: 'Aynı Geliştirici, Aynı Veri Tabanı, İki Ayrı Karar',
+      before: { label: 'Mimio, 6 tablo', value: 'Düz SQL' },
+      after: { label: 'Açılış Zili, 61 tablo', value: 'Drizzle' },
+      note: 'Açılış Zili’nde aynı tabloyu birçok yerden okuyorum, tipin tablodan gelmesi hatayı derlemede yakalıyor. Altı tabloda bu bedeli elle ödeyebiliyorum.',
+    },
+
+    { type: 'h2', text: 'Altı Gün Şanstı', id: 'ne-ogrendim' },
+    {
+      type: 'p',
+      text: 'SOAP’u altıncı günde öğrendiğim için ucuz atlattım. Altı ay sonra öğrenseydim elimde gözlemle yorumun birbirine karıştığı yüzlerce not olurdu ve onları ayıracak bir komut yok.',
+    },
+    {
+      type: 'p',
+      text: 'Bir danışan iki hafta üst üste aynı puanı almış olabilir. İkinci hafta oyunu ilk kez yardımsız bitirdiyse bu büyük bir fark ve puanda görünmüyor. Bunu bana kod değil, terapistin nota yazdığı tek cümle söylüyor.',
     },
   ],
 }

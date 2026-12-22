@@ -1,55 +1,45 @@
 import type { BlogPost } from '../types'
 
-/*
- * 9 Ekim 2026: yazının odağı "canlı fiyatı doğru göstermek"ten ürünün
- * asıl derdine çekildi (sahibi: "Açılış Zili'nin odaklandığı şey doğru
- * canlı fiyat değil, ABD borsalarını doğru takip edebilmek"). Fiyatın
- * tazeliği artık dört bölümden birinin içinde bir ayrıntı.
- */
 export const post: BlogPost = {
   slug: 'acilis-zili-abd-borsalarini-takip',
   tag: 'Ürün',
-  title: 'Açılış Zili ile ABD Borsalarını Türkiye’den Takip Etmek',
+  title: 'Dün Yükselen Hisse Bugün Neden Hala Listede?',
   excerpt:
-    'Açılış Zili’nde seans saatlerini İstanbul’a göre gösteriyor, bilançoları New York’taki işlem gününe göre sıralıyorum.',
+    'Açılış Zili’nde “bugün” kelimesi sandığımdan zor çıktı. New York’ta salı akşamı açıklanan bilanço İstanbul’da çarşambaya düşüyor, cumartesi günü ise listede cuma duruyor.',
   date: '2026-10-03',
-  updated: '2026-12-13',
+  updated: '2026-12-22',
   project: 'acilis-zili',
   content: [
     {
       type: 'lead',
-      text: 'ABD borsalarını Türkiye’den takip ederken önce o gün hangi şirketlerin bilanço açıklayacağına, sonra da ekonomik verilerin saat kaçta geleceğine bakıyorum. Açılış Zili’nin ana sayfasını bu ikisini bir arada görebileceğim şekilde düzenledim.',
+      text: 'Açılış Zili’nin ilk sürümünde “Günün Hareketleri” listesi bazı günler bir önceki günün şampiyonlarıyla açılıyordu. Fiyatlar doğruydu, yüzdeler doğruydu. Yalnızca gün yanlıştı.',
     },
     {
       type: 'p',
-      text: '“Bugünün Akışı” bölümünde seans saatleri, bilançolar ve ekonomik veriler aynı listede. Gün içinde siteye tekrar girdiğimde hangi verilerin açıklandığını ve sırada ne olduğunu görebiliyorum. Takvimi yalnızca takip ettiğim şirketlerle de sınırlayabiliyorum.',
+      text: 'ABD borsasını Türkiye’den takip eden bir site yazıyorsan “bugün” dediğin şeyin tek bir cevabı yok. New York’un bugünü var, İstanbul’un bugünü var, bir de borsanın bugünü var. Üçü sık sık tutmuyor.',
     },
 
-    { type: 'h2', id: 'turkiye-den-takip-etmek-neden-zor', text: 'Bilanço takviminde iki ayrı tarih' },
+    { type: 'h2', text: 'Salı mı, Çarşamba mı?', id: 'turkiye-den-takip-etmek-neden-zor' },
     {
       type: 'p',
-      text: 'Kışın New York’ta salı günü saat 16.30’da açıklanan bir bilanço, İstanbul’da çarşamba 00.30’a denk geliyor. Takvimde yalnızca İstanbul’daki tarihi kullanırsam şirketin salı günü açıklayacağını duyurduğu bilanço çarşamba listesine geçiyor.',
+      text: 'Kışın New York’ta salı 16.30’da açıklanan bilanço, İstanbul’da çarşamba 00.30’a denk geliyor. Takvime yalnızca İstanbul tarihini yazsam, şirketin “salı günü açıklıyoruz” dediği bilanço çarşamba listesine geçerdi. Şirketin kendi duyurusuyla çelişirdim.',
     },
     {
       type: 'p',
-      text: 'Bu yüzden işlem günüyle açıklama saatini ayrı tutuyorum. Şirket salı gününün listesinde kalıyor. Etkinliği telefonumun takvimine eklediğimde ise çarşamba günü 00.30’da görünüyor.',
-    },
-
-    { type: 'h2', id: 'dogru-saat', text: 'Seans saatlerini Türkiye saatine çevirmek' },
-    {
-      type: 'p',
-      text: 'New York’ta normal seans 09.30’da açılıyor. ABD yaz saatindeyken İstanbul’da saat 16.30, kışın 17.30 oluyor. New York’ta 16.00’daki kapanış da Türkiye’de yazın 23.00’e, kışın gece yarısına denk geliyor.',
-    },
-    {
-      type: 'p',
-      text: 'Saat farkını her etkinliğin kendi tarihine göre hesaplıyorum. Böylece ekim ayında kasım sonundaki bir bilançoya bakarken o hafta geçerli olacak saat farkını kullanıyorum. Türkçe sayfada önce İstanbul saatini, yanında New York saatini gösteriyorum. İngilizcede sırayı tersine çeviriyorum.',
+      text: 'Yalnızca New York tarihini yazsam da telefonuna hatırlatma kuran biri bir gün erken beklerdi. İkisini ayrı tutuyorum: şirket salı listesinde duruyor, etkinliği takvimine eklersen çarşamba 00.30’a yazılıyor.',
     },
 
-    { type: 'h2', id: 'dogru-gun', text: 'Hisse hareketlerini işlem gününe göre süzmek' },
+    { type: 'h2', text: 'Yılda Birkaç Hafta Kayan Saat', id: 'dogru-saat' },
     {
       type: 'p',
-      text: '“Günün Hareketleri” listesinde o gün en çok yükselen ve düşen hisseler var. Listeyi hazırlarken önce New York’taki saate ve borsanın tatil takvimine bakıyorum. Yeni işlem gününün ön seansı başlayana kadar son seansın listesini gösteriyorum.',
+      text: 'Biz saatlerimizi değiştirmiyoruz, ABD değiştiriyor. Seans New York’ta hep 09.30’da açılıyor. Türkiye’de bu yazın 16.30, kışın 17.30. Kapanış da yazın 23.00, kışın gece yarısı.',
     },
+    {
+      type: 'p',
+      text: 'Buradaki tuzak bugünün farkını her yere uygulamak. Ekim ayında kasım sonundaki bir bilançoya bakıyorsan sana lazım olan, o günkü fark. Bu yüzden farkı her etkinliğin kendi tarihinden hesaplıyorum.',
+    },
+
+    { type: 'h2', text: 'Cumartesi Günü Hangi Gün?', id: 'dogru-gun' },
     {
       type: 'table',
       head: ['New York’ta gün ve saat', 'Piyasanın durumu', 'Listedeki işlem günü'],
@@ -62,11 +52,11 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'İlk sürümde piyasa açıksa veri sağlayıcısından gelen fiyatı o güne ait kabul ediyordum. Ana kaynak yanıt vermeyince uygulama veri tabanındaki son kaydı kullanıyordu. Böylece önceki günün kapanışında en çok yükselen hisseler ertesi gün de listenin başında kalabiliyordu.',
+      text: 'Baştaki hatanın sebebi şuydu. Piyasa açıksa sağlayıcıdan gelen fiyatı bugünün fiyatı sayıyordum. Ana kaynak yanıt vermediğinde uygulama veri tabanındaki son kayda dönüyordu. O kayıt dünün kapanışıydı. Dün yüzde 20 yükselen hisse, bugün de yüzde 20 yükselmiş görünüyordu.',
     },
     {
       type: 'p',
-      text: 'Artık her hissenin son işlem tarihini, listede göstereceğim günle (`status.sessionDate`) karşılaştırıyorum. Ardından işlemin o günün seans saatleri içinde gerçekleşip gerçekleşmediğine bakıyorum.',
+      text: 'Yanlış veri, bozuk veriden daha zor yakalanıyor. Ekranda boşluk olsa görürdüm. Gayet inandırıcı bir liste vardı.',
     },
     {
       type: 'code',
@@ -85,54 +75,51 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bu fonksiyon fiyatın hangi seansa ait olduğunu söylüyor. Bir saat önceki fiyat da aynı seanstan gelebilir. Bu yüzden verinin sunucuya ne zaman ulaştığını ayrıca kontrol ediyorum. Süresi dolduysa önbelleği atlayıp sağlayıcıdan tekrar istiyorum.',
+      text: 'Artık her fiyatın yanında gelen işlem saatine soruyorum: bu işlem, gösterdiğim seansın içinde mi yapıldı? Değilse listeye giremiyor. Fonksiyon fiyatın taze olup olmadığını söylemiyor, bir saat önceki işlem de aynı seansın içinde. Tazeliğe ayrıca bakıyorum.',
     },
 
-    { type: 'h2', id: 'dogru-sira', text: 'Bülten ve analizlerin yayın saatleri' },
+    { type: 'h2', text: 'Bülten Kaçta Çıkmalı?', id: 'dogru-sira' },
     {
       type: 'p',
-      text: 'Günlük bülteni normal seans başlamadan, bilanço analizlerini ise şirketler sonuçlarını açıkladıktan sonra okuyabilmek istiyorum. Yazıları hazırlayan görevleri de New York saatine göre planladım.',
+      text: 'Yazıların saatini de New York’a göre ayarladım. Bülteni açılıştan önce, bilanço yorumunu şirket konuştuktan sonra okumak istiyorsun. İstanbul saatine sabitleseydim yılda iki kez hepsi bir saat kayardı.',
     },
     {
       type: 'table',
-      head: ['New York', 'İstanbul (yaz / kış)', 'Gündem'],
+      head: ['New York', 'İstanbul (Yaz / Kış)', 'Gündem'],
       rows: [
         ['01.30', '08.30 / 09.30', 'Önceki günün bilanço analizleri'],
         ['04.30', '11.30 / 12.30', 'Günün ilk Mercek yazısı'],
         ['08.45', '15.45 / 16.45', 'Açılış öncesi teknik analiz'],
         ['08.55', '15.55 / 16.55', 'Günlük bülten'],
         ['09.30', '16.30 / 17.30', 'Normal seansın açılışı'],
+        ['12.45 ve 14.45', '19.45 ve 21.45 / 20.45 ve 22.45', 'Seans içi teknik analizler'],
         ['16.00', '23.00 / 00.00', 'Normal seansın kapanışı'],
         ['16.30', '23.30 / 00.30', 'Günün ikinci Mercek yazısı'],
       ],
     },
     {
       type: 'p',
-      text: 'Tabloda tam bir işlem günü için kullandığım saatler var. Kışın son iki satır İstanbul’da ertesi güne denk geliyor. Borsanın erken kapandığı günlerde ana sayfadaki geri sayımı o günün kapanış saatine göre ayarlıyorum.',
+      text: 'Tablo tam bir işlem günü için. Borsanın erken kapandığı günlerde ana sayfadaki geri sayım o günün kapanışına göre çalışıyor.',
     },
 
-    { type: 'h2', id: 'eksiksiz-baglam', text: 'Takvimden şirket sayfasına' },
+    { type: 'h2', text: 'Takvimden Şirkete', id: 'eksiksiz-baglam' },
     {
       type: 'p',
-      text: 'Takvimdeki bir şirketin adına tıklayınca o çeyrekte açıklanan kârı ve analistlerin tahminini yan yana görebiliyorum. Altına önceki çeyrekleri de ekledim. Böylece şirketin geçmişte beklentilerin ne kadar üstünde ya da altında kaldığına aynı sayfadan bakabiliyorum.',
+      text: 'Takvimdeki şirkete tıklayınca o çeyrekte açıklanan kazançla analistlerin beklentisi yan yana geliyor, altında önceki çeyrekler var. Bir şirketin beklentiyi aşması tek başına bir şey söylemiyor. Son sekiz çeyrekte hep aşmışsa piyasa onu zaten bekliyor olabilir.',
     },
     {
       type: 'p',
-      text: 'Portföydeki bir hisseyi lira cinsinden incelerken iki farklı kur kullanıyorum. Alış maliyetini işlemin yapıldığı günün kuruyla, hisselerin bugünkü değerini güncel kurla hesaplıyorum.',
-    },
-    {
-      type: 'p',
-      text: 'Günlük bültende de bir şirketin sembolü ilk kez geçtiği yerde şirket sayfasına bağlantı veriyorum. Haberi okurken fiyat grafiğine ya da son bilançoya bakmak için şirketi yeniden aramam gerekmiyor.',
+      text: 'Portföyde de gün meselesi peşimi bırakmadı. Lira karşılığını hesaplarken iki ayrı kur kullanıyorum. Aldığın gün ödediğin para o günün kuruyla, bugünkü değer bugünün kuruyla hesaplanıyor.',
     },
 
-    { type: 'h2', id: 'durust-ekran', text: 'Gecikmeli fiyatları nasıl gösteriyorum?' },
+    { type: 'h2', text: 'Eski Fiyatı Saklamamak', id: 'durust-ekran' },
     {
       type: 'p',
-      text: 'Şirket sayfasında fiyatın yanına kaynağını ve işlemin saatini yazıyorum. Saat yaklaşık olarak biliniyorsa bunu belirtiyorum. Veri gecikmeli geliyorsa uyarıyı da fiyatın hemen yanına koyuyorum.',
+      text: 'Ücretsiz kaynaklardan gelen fiyatlar gecikmeli olabiliyor. Bunu gizlemek yerine fiyatın yanına kaynağını ve işlem saatini yazıyorum. Saati yaklaşık biliyorsam onu da belirtiyorum.',
     },
     {
       type: 'p',
-      text: 'Elimde yalnızca eski bir fiyat varsa o fiyatı günlük bülteni hazırlayan Claude’a göndermiyorum. Şirket sayfasındaki rakam bir sonraki sorguda güncelleniyor ama bültendeki metin yayımlandığı hâliyle arşivde kalıyor.',
+      text: 'Bülteni yazan Claude’a ise eski fiyatı hiç göndermiyorum. Ekrandaki sayı birazdan güncellenir. Bültende yazan cümle arşivde kalır, altı ay sonra da orada yanlış durur.',
     },
   ],
 }

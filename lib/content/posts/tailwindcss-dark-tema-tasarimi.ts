@@ -3,39 +3,62 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'tailwindcss-dark-tema-tasarimi',
   tag: 'Tasarım',
-  title: 'Tailwind CSS ile Açık ve Koyu Tema',
+  title: 'Koyu Temada Parlayan Çizgi ve Tailwind’in Sessizliği',
   excerpt:
-    'Kartların ve metinlerin renklerini iki tema için de aynı CSS değişkenleriyle yönetiyorum. Sayfaların statik kalması için tema tercihini tarayıcıda, sayfa ekrana gelmeden önce okuyorum.',
+    'Sınıf HTML’de duruyordu, CSS’te karşılığı yoktu, kimse de uyarmadı. Bu sitenin iki temasını tek renk listesine taşımam o çizgiyle başladı.',
   date: '2026-08-17',
-  updated: '2026-12-13',
+  updated: '2026-12-22',
   content: [
     {
       type: 'lead',
-      text: 'Bu sitede temayı değiştirince kartların, metinlerin ve çizgilerin renkleriyle birlikte bazı projelerin ekran görüntüleri de değişiyor. Tüm sayfalarda aynı tercihi kullanmak için seçimi bir çerezde saklıyorum. Sayfa açılırken bu bilgiyi tarayıcı okuyor.',
+      text: 'Bu sitenin ilk halinde ana sayfada iki bölümü ayıran ince bir çizgi vardı. Koyu temada yüzde sekiz opaklıkta, güç bela seçilen bir çizgi olmalıydı. Onun yerine ekranın ortasında neredeyse bembeyaz parlıyordu. Kod doğruydu. En azından öyle görünüyordu.',
     },
 
-    { type: 'h2', text: 'Tema bugün nasıl çalışıyor?' },
+    { type: 'h2', text: 'Hiç CSS Üretmeyen Sınıf', id: 'hata-hic-css-uretmeyen-siniflar' },
     {
-      type: 'steps',
-      items: [
-        {
-          title: 'Tema tercihi',
-          text: 'Üst menüdeki düğmeyle koyu temaya geçtiğinde seçimin tarayıcıda bir çereze kaydediliyor.',
-        },
-        {
-          title: 'İlk görüntü',
-          text: 'Tarayıcı sayfayı ekrana çizmeden önce kısa bir betik çerezi okuyup `<html>` etiketine `data-theme="dark"` yazıyor.',
-        },
-        {
-          title: 'Renkler',
-          text: '`data-theme` değişince sayfanın zemini, metinler ve çizgiler için tanımladığım CSS değişkenleri yeni değerlerini alıyor.',
-        },
-        {
-          title: 'Proje görselleri',
-          text: 'Projenin koyu temada da ekran görüntüsü varsa CSS onu gösteriyor. Tek görünümü olan projelerde ise kapak aynı kalıyor.',
-        },
-      ],
+      type: 'code',
+      lang: 'tsx',
+      text: `<div className="
+  h-px bg-gradient-to-r from-transparent to-transparent
+  via-slate-200 dark:via-white/8
+" />`,
     },
+    {
+      type: 'p',
+      text: 'O zaman Tailwind CSS v3 kullanıyordum ve ayarlarımda `/10` opaklığı vardı, `/8` yoktu. Tailwind tanımadığı sınıf için ne hata veriyor ne uyarı. `dark:via-white/8` HTML’de duruyor, derlenen CSS’te karşılığı yok, tarayıcı da onu görmezden geliyor.',
+    },
+    {
+      type: 'p',
+      text: 'Asıl tuzak bundan sonrası. Koyu tema sınıfı, açık temanın rengini ezmek için var. Ezecek bir şey üretilmeyince açık temanın rengi geçerli kalıyor. Yani koyu tema boş kalmıyor, yanlış renkle çiziliyor. Boş kalsa ilk gün fark ederdim.',
+    },
+    {
+      type: 'callout',
+      variant: 'info',
+      text: 'Eski v3 kurulumunda yüzde sekizlik opaklığı `dark:via-white/[0.08]` yazarak verebilirdim. Burada anlattığım hata o zamanki ayarlarıma özgü. Bugün sitede v4 kullanıyorum.',
+    },
+
+    { type: 'h2', text: 'On Üç Ayrı Koyu', id: 'asil-sorun-daha-derindeydi' },
+    {
+      type: 'p',
+      text: 'O çizginin peşine düşünce bileşenlere elle yazdığım koyu kart renklerini saydım. On üç tane çıktı. Çoğu aynı seviyedeki kartlardı. Yan yana bakınca birinin farklı durduğunu seziyordum, hangisi olduğunu söyleyemiyordum.',
+    },
+    {
+      type: 'p',
+      text: 'Renkleri nasıl göründüklerine göre değil, nerede durduklarına göre adlandırdım. Sayfanın zemini `--page-bg`, kart `--surface`, görselin oturduğu çukur alan `--surface-sunken`.',
+    },
+    {
+      type: 'compare',
+      label: 'Kartın zemin rengi',
+      before: { label: 'Önce', value: 'bg-white dark:bg-[#0c0e17]' },
+      after: { label: 'Sonra', value: 'bg-surface' },
+      note: 'İkinci örnekte renk seçimini sayfanın teması belirliyor.',
+    },
+    {
+      type: 'p',
+      text: 'Bir kartın rengini değiştirmek için artık bir satırı düzenliyorum. `dark:` ile başlayan ikinci bir renk olmadığı için onu unutma ihtimalim de kalmadı.',
+    },
+
+    { type: 'h2', text: 'Renklerin Tek Listesi', id: 'tema-bugun-nasil-calisiyor' },
     {
       type: 'code',
       lang: 'css',
@@ -65,63 +88,48 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'İlk iki bölümde açık ve koyu temanın renklerini tanımlıyorum. `@theme inline` içinde bu değerleri Tailwind CSS v4 ile kullandığım sınıflara bağlıyorum. Örneğin karta `bg-surface`, açıklamasına `text-body` yazıyorum. Koyu temada metni biraz açmak istersem o temanın `--text-body` değerini değiştirmem yeterli.',
+      text: 'İlk iki blok aynı adların iki temadaki değerleri. `@theme inline` bu adları Tailwind CSS v4 sınıflarına bağlıyor, ben bileşende `bg-surface` yazıyorum.',
+    },
+    {
+      type: 'steps',
+      items: [
+        {
+          title: 'Tema tercihi',
+          text: 'Üst menüdeki düğmeyle koyu temaya geçtiğinde seçimin tarayıcıda bir çereze kaydediliyor.',
+        },
+        {
+          title: 'İlk görüntü',
+          text: 'Tarayıcı sayfayı ekrana çizmeden önce kısa bir betik çerezi okuyup `<html>` etiketine `data-theme="dark"` yazıyor.',
+        },
+        {
+          title: 'Renkler',
+          text: '`data-theme` değişince sayfanın zemini, metinler ve çizgiler için tanımladığım CSS değişkenleri yeni değerlerini alıyor.',
+        },
+        {
+          title: 'Proje görselleri',
+          text: 'Projenin koyu temada da ekran görüntüsü varsa CSS onu gösteriyor. Tek görünümü olan projelerde ise kapak aynı kalıyor.',
+        },
+      ],
     },
 
-    { type: 'h2', text: 'Tailwind’in üretmediği bir stil', id: 'hata-hic-css-uretmeyen-siniflar' },
+    { type: 'h2', text: 'Açık Tema Koyunun Tersi Değil', id: 'acik-temada-kenarlar-kaybolmustu' },
     {
       type: 'p',
-      text: 'Tailwind CSS v3 kullandığım ilk sürümde her öğenin koyu temadaki rengini `dark:` ile belirliyordum. İki bölüm arasına yerleştirdiğim çizginin ortası açık temada gri, koyu temada ise yüzde sekiz opaklıkta beyaz olacaktı.',
+      text: 'Aynı temizlikte açık temaya da baktım, orada kartların kenarı kaybolmuştu. Kenarlıkla zemin arasındaki kontrast bire bir buçuğu bulmuyordu. Koyu temada zarif duran bir gri, açık temada yok oluyor.',
     },
     {
-      type: 'code',
-      lang: 'tsx',
-      text: `<div className="
-  h-px bg-gradient-to-r from-transparent to-transparent
-  via-slate-200 dark:via-white/8
-" />`,
+      type: 'quote',
+      text: 'Koyu temanın tersini alıp açık tema yapamazsın. İkisini de ayrı ayrı çizmen gerekiyor.',
     },
     {
       type: 'p',
-      text: 'O zamanki ayarlarımda `/10` için bir opaklık değeri vardı, `/8` için yoktu. Bu yüzden HTML’de `dark:via-white/8` görünmesine rağmen derlenmiş CSS dosyasında karşılığı bulunmuyordu. Koyu temada da `via-slate-200` geçerli kalıyor ve çizgi beklediğimden parlak görünüyordu.',
-    },
-    {
-      type: 'callout',
-      variant: 'info',
-      text: 'Eski v3 kurulumunda yüzde sekizlik opaklığı `dark:via-white/[0.08]` yazarak verebilirdim. Burada anlattığım hata o zamanki ayarlarıma özgü. Bugün sitede v4 kullanıyorum.',
+      text: 'Bugün açık temada sayfa hafif mavi, kart bir ton açık, görselin arkası bir ton koyu. Koyu temada ise kart, yüzde dört buçuk opaklıkta beyaz. Saydam olduğu için altındaki zemine göre değişiyor, o yüzden bir karta karar verirken onu hem ana sayfada hem proje sayfasında görmem gerekiyor.',
     },
 
-    { type: 'h2', text: 'Renkleri kullanıldıkları yere göre adlandırmak', id: 'asil-sorun-daha-derindeydi' },
+    { type: 'h2', text: 'İlk Karede Doğru Tema', id: 'titremeyi-onlemek' },
     {
       type: 'p',
-      text: 'Ana sayfadaki proje kartıyla yazı listesindeki kartın zeminini aynı tutmak için ikisine de açık ve koyu tema renklerini ayrı ayrı yazıyordum. Sınıflardan birini değiştirdiğimde aynı renge sahip diğer kartları da bulup güncellemem gerekiyordu.',
-    },
-    {
-      type: 'p',
-      text: 'Şimdi sayfanın zemini için `--page-bg`, kartlar için `--surface`, görsellerin arkasındaki alan için de `--surface-sunken` kullanıyorum.',
-    },
-    {
-      type: 'compare',
-      label: 'Kartın zemin rengi',
-      before: { label: 'Önce', value: 'bg-white dark:bg-[#0c0e17]' },
-      after: { label: 'Sonra', value: 'bg-surface' },
-      note: 'İkinci örnekte renk seçimini sayfanın teması belirliyor.',
-    },
-
-    { type: 'h2', text: 'Kartların sınırları', id: 'acik-temada-kenarlar-kaybolmustu' },
-    {
-      type: 'p',
-      text: 'Açık temada sayfanın zeminini hafif mavi, kartları bir ton açık, görsellerin yerleştiği alanı da bir ton koyu tuttum. Böylece ince bir kenarlık kullanırken de kartın nerede başlayıp bittiği seçilebiliyor.',
-    },
-    {
-      type: 'p',
-      text: 'Koyu temada kartın zemininde düşük opaklıkta beyaz kullanıyorum. Saydam bir rengin ekrandaki görünümü altındaki renge de bağlı. Bu yüzden kartı kontrol ederken onu ana sayfada ve proje sayfasında kullandığım zeminlerin üzerinde ayrı ayrı inceliyorum.',
-    },
-
-    { type: 'h2', text: 'Sayfa açılırken doğru temayı göstermek', id: 'titremeyi-onlemek' },
-    {
-      type: 'p',
-      text: 'Sitenin derleme sırasında hazırlanan HTML dosyalarında varsayılan tema açık. Koyu temayı seçmiş birinin tercihini React çalıştıktan sonra okursam tarayıcı o arada sayfayı açık temada gösterebilir. Bunu önlemek için `<head>` içine kısa bir betik ekledim.',
+      text: 'Sayfalar derleme sırasında hazırlandığı için sunucu kimin hangi temayı seçtiğini bilmiyor, herkese açık temayı gönderiyor. Tercihi React çalıştıktan sonra okusam koyu temayı seçen biri her açılışta bir anlık beyaz görürdü. Gece telefonla bakıyorsan bunun ne demek olduğunu biliyorsun.',
     },
     {
       type: 'code',
@@ -133,17 +141,17 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Betik, çerezin değerini sayfa ekrana gelmeden önce `<html>` etiketine yazıyor. Tercih yoksa açık tema kalıyor. Sunucu, farklı tercihlere sahip ziyaretçilere aynı HTML dosyasını gönderebiliyor.',
+      text: 'Bu iki satır `<head>` içinde, tarayıcı ilk kareyi çizmeden önce çalışıyor. Tercih çerezde duruyor. Çerezi sunucuda okumak daha düzgün görünüyordu, denedim de. Next.js o zaman her sayfayı her istekte yeniden üretmek zorunda kalıyordu.',
     },
 
-    { type: 'h2', text: 'Tema geçişi', id: 'bastan-yapsam' },
+    { type: 'h2', text: 'Çizgiyi Kim Yakalardı?', id: 'bastan-yapsam' },
     {
       type: 'p',
-      text: 'Üst menüdeki düğmeyle komut paleti aynı `switchTheme` fonksiyonunu çağırıyor. Bu fonksiyonda tercihi çereze kaydedip `data-theme` değerini ve tarayıcının adres çubuğu için kullandığı `theme-color` etiketini güncelliyorum.',
+      text: 'Derleyici uyarmadı, tarayıcı uyarmadı, ben de ekranda bir renk gördüğüm için üstünde durmadım. Bugün başlasam iki temanın kontrastını tasarım bitince değil, rengi seçerken ölçerdim.',
     },
     {
       type: 'p',
-      text: 'Tarayıcı View Transitions API’yi destekliyorsa yeni tema düğmeye bastığım noktadan daire şeklinde yayılıyor. Hareketi azaltma tercihi açıksa veya tarayıcı bu özelliği desteklemiyorsa aynı güncellemeyi animasyon olmadan yapıyorum.',
+      text: 'v4’te `/8` artık çalışıyor. Yine de koyu temada garip bir renk görürsen önce derlenmiş CSS’te o sınıfı ara. HTML’de durması, var olduğu anlamına gelmiyor.',
     },
   ],
 }

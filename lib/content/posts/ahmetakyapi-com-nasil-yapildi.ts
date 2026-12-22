@@ -3,32 +3,28 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'ahmetakyapi-com-nasil-yapildi',
   tag: 'Ürün',
-  title: 'ahmetakyapi.com’u Nasıl Geliştirdim?',
+  title: 'Tıklamadığım Kapaklar da Uçuyordu',
   excerpt:
-    'Kişisel sitemi Next.js ve TypeScript ile yazdım. Bir projeyi siteye eklerken izlediğim adımlardan başlayıp sayfaları nasıl oluşturduğumu ve blogla nasıl ilişkilendirdiğimi anlatıyorum.',
+    'Bir projeye tıklayınca kapağının büyüyüp sayfaya yerleşmesini istedim. Listedeki öbür kapaklar da onunla birlikte uçtu. Bu siteyi nasıl kurduğumu o hatadan başlayarak anlattım.',
   date: '2026-10-04',
-  updated: '2026-12-13',
+  updated: '2026-12-22',
   content: [
     {
       type: 'lead',
-      text: 'Kendi sitemde bir projeyi hem kullanacak kişiye hem de nasıl çalıştığını merak eden bir geliştiriciye anlatmak istedim. Proje sayfasına uygulamanın kısa bir tanıtımını ve ekran görüntülerini koydum. Teknik kararları ve kod örneklerini ise o sayfadan bağlantı verdiğim blog yazısında ele alıyorum.',
+      text: 'Proje listesinde bir kapağa tıklıyorsun, görsel büyüyüp yeni sayfanın başına yerleşiyor. Tarayıcıların View Transitions özelliği bunu neredeyse bedavaya yapıyor. İlk denememde tıkladığım kapak yerine güzelce oturdu. Tıklamadıklarım da sayfanın altına doğru uçup gitti.',
+    },
+    {
+      type: 'p',
+      text: 'Bu siteyi kendim yazmamın bir sebebi de bu tür şeyler. İş projesinde yeni bir tarayıcı özelliğini deneyip kapakları uçuramıyorsun.',
     },
 
-    { type: 'h2', text: 'Neden kendim yazdım?' },
+    { type: 'h2', text: 'Hazır Şablon Neden Olmadı?', id: 'neden-kendim-yazdim' },
     {
       type: 'p',
-      text: 'Bir uygulamayı denemek isteyen biri doğrudan projeyi açabilsin, nasıl çalıştığını merak eden biri de aynı sayfadan ilgili yazıya geçebilsin istedim. Bu yüzden proje arşivini ve blogu birlikte tasarladım.',
-    },
-    {
-      type: 'p',
-      text: 'Siteyi kendim geliştirmek bana yeni tarayıcı özelliklerini gerçek sayfalarda deneme imkânı da verdi. Örneğin bir projeyi açarken önizlemenin büyüyüp yeni sayfanın kapağına yerleşmesi için View Transitions API’yi kullandım.',
+      text: 'Bir projeyi denemek isteyen doğrudan açabilsin, nasıl çalıştığını merak eden de aynı sayfadan yazısına geçebilsin istedim. Hazır şablonlarda blog ile proje listesi genelde iki ayrı dünya. Ben ikisini birlikte tasarladım. Bir şablon daha kısa sürerdi, karşılığında aşağıdaki hataların hiçbirini yapmamış olurdum.',
     },
 
-    { type: 'h2', text: 'Siteye yeni bir proje eklemek', id: 'sitede-neler-var' },
-    {
-      type: 'p',
-      text: 'Yeni bir proje için önce `lib/content/projects.ts` dosyasına bir kayıt ekliyorum. Kaydın `slug` alanı hem sayfanın adresinde hem ekran görüntülerinin bulunduğu klasörün adında geçiyor. Örneğin bu sitenin proje adresi `/projeler/ahmetakyapi-com`.',
-    },
+    { type: 'h2', text: 'Yeni Proje Eklemek Ne Sürüyor?', id: 'sitede-neler-var' },
     {
       type: 'steps',
       items: [
@@ -46,8 +42,12 @@ export const post: BlogPost = {
         },
       ],
     },
+    {
+      type: 'p',
+      text: 'Kayıttaki kısa ad (`slug`) her yerde aynı. Sayfanın adresi, görsel klasörü ve paylaşım kartı ondan türüyor. Yanlış yazdığımda üçü birden bozulduğu için hatayı hemen görüyorum.',
+    },
 
-    { type: 'h2', text: 'Kullandığım teknolojiler' },
+    { type: 'h2', text: 'Kullandığım Teknolojiler' },
     {
       type: 'table',
       head: ['Bölüm', 'Kullandığım araçlar', 'Sitedeki işlevi'],
@@ -63,14 +63,10 @@ export const post: BlogPost = {
       ],
     },
 
-    { type: 'h2', text: 'Sayfalar neden statik?' },
+    { type: 'h2', text: 'Herkese Aynı Dosya', id: 'sayfalar-neden-statik' },
     {
       type: 'p',
-      text: 'Bir projenin açıklaması ve ekran görüntüleri ziyaretçiye göre değişmiyor. Bu yüzden proje ve yazı sayfalarını derleme sırasında bir kez hazırlayıp herkese aynı HTML dosyasını gönderiyorum.',
-    },
-    {
-      type: 'p',
-      text: 'Proje sayfası için kullandığım `generateStaticParams` fonksiyonu Next.js’e hangi adresleri hazırlayacağını bildiriyor.',
+      text: 'Bir projenin açıklaması sana göre değişmiyor. Sayfaları derleme sırasında bir kez hazırlayıp herkese aynı HTML’i gönderiyorum.',
     },
     {
       type: 'code',
@@ -84,11 +80,7 @@ export const dynamicParams = false`,
     },
     {
       type: 'p',
-      text: '`dynamicParams` değerini `false` yaptığım için listede olmayan bir proje adresi 404 döndürüyor. Blogda da aynı yöntemi kullanıyorum. Orada adresleri yazı listesinden alıyorum.',
-    },
-    {
-      type: 'p',
-      text: 'Ziyaretçiye göre değişen bilgilerden biri tema tercihi. Önce bu tercihi bütün sayfaların ortak düzeninde, sunucuda çerezden okuyordum. Bu durumda Next.js her istekte çereze bakmak zorunda kalıyordu. Şimdi `<head>` içine eklediğim kısa bir betik, tarayıcı sayfayı ekrana çizmeden önce çalışıyor. Tercihi okuyan kısmı sadeleştirince geriye iki satır kalıyor.',
+      text: 'Bunu bozan tek şey tema oldu. Başta seçimini sunucuda çerezden okuyordum. Çok makul bir satırdı ve sitedeki bütün sayfaları statik olmaktan çıkardı. Next.js çerez okunan yerde sayfanın kişiye özel olduğunu varsayıyor, her istekte yeniden üretiyor.',
     },
     {
       type: 'code',
@@ -97,11 +89,15 @@ export const dynamicParams = false`,
       text: `const match = document.cookie.match(/(?:^|; )theme=(dark|light)/)
 document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
-
-    { type: 'h2', text: 'Proje listesinden detay sayfasına geçiş', id: 'gecisler-sayfa-degisirken-kopukluk-olmasin' },
     {
       type: 'p',
-      text: 'Proje listesindeki küçük görselle detay sayfasının başındaki büyük görseli aynı `ProjectCover` bileşeniyle gösteriyorum. React’in `ViewTransition` bileşenine iki sayfada da aynı adı verdiğimde tarayıcı bu iki görseli eşleştirebiliyor.',
+      text: 'Şimdi çerezi tarayıcı okuyor. Bu iki satır, sayfa ekrana çizilmeden önce çalıştığı için yanlış temayı bir an bile görmüyorsun.',
+    },
+
+    { type: 'h2', text: 'Kapağı Kim Uçuruyor?', id: 'gecisler-sayfa-degisirken-kopukluk-olmasin' },
+    {
+      type: 'p',
+      text: 'Tarayıcı iki sayfada aynı adı taşıyan görselleri eşleştirip aradaki hareketi kendisi çiziyor.',
     },
     {
       type: 'code',
@@ -113,88 +109,82 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Örneğin Mimio için geçiş adı `project-mimio`. Listede yan yana birkaç projenin görseli bulunabiliyor. Detay sayfasının altında da komşu projelerin kapakları var. Listedeki bütün görsellere baştan ad verdiğimde tıklamadığım projelerin kapakları da eşleşip sayfanın altına doğru hareket ediyordu.',
+      text: 'Mimio’nun geçiş adı `project-mimio`. Hatam, listedeki her kapağa adını baştan vermekti. Proje sayfasının altında komşu projelerin kapakları da var. Tarayıcı listedeki Karalama’yı yeni sayfanın dibindeki Karalama ile eşleştirip onu da taşıyordu. Benden ne istendiyse onu yapmış.',
     },
     {
       type: 'p',
-      text: 'Bunu `ArmedMorph` bileşeninde çözdüm. Proje bağlantısına tıklandığında önizleme görünüyorsa yalnızca o görsele geçiş adını veriyorum. Bağlantı yeni sekmede açılıyorsa bu adımı atlıyorum.',
-    },
-
-    { type: 'h2', text: 'Kaydırmaya bağlı animasyonlar', id: 'animasyonlar-neden-css' },
-    {
-      type: 'p',
-      text: 'Deneyim bölümünde görevleri birbirine bağlayan çizginin uzunluğu sayfayı kaydırdıkça değişiyor. Bu hareketi CSS ile tanımlayıp `animation-timeline: view()` kullanarak görev listesinin ekrandaki konumuna bağladım. Sayfa sabitken animasyon da aynı noktada kalıyor.',
-    },
-    {
-      type: 'p',
-      text: 'Bu kuralı yalnızca tarayıcı özelliği desteklediğinde ve ziyaretçi hareketi azaltmayı seçmediğinde uyguluyorum. Diğer durumlarda listeyi ve çizgiyi doğrudan gösteriyorum.',
+      text: '`ArmedMorph` bileşeni adı ancak tıkladığın anda, yalnızca tıkladığın kapağa veriyor. Yeni sekmede açıyorsan hiç vermiyor.',
     },
 
-    { type: 'h2', text: 'Küre, kod örnekleri ve ekran görüntüleri', id: 'kucuk-ama-benim-icin-onemli-parcalar' },
-
-    { type: 'h3', text: 'Ana sayfadaki küre' },
+    { type: 'h2', text: 'Animasyon Kütüphanesini Silmek', id: 'animasyonlar-neden-css' },
     {
       type: 'p',
-      text: 'Küreyi Canvas ile çiziyorum. Şehirlerin enlem ve boylamlarını küre üzerindeki noktalara dönüştürüyorum. Seçilen şehri öne getirmek için kürenin o anki açısına bakıp en kısa dönüş yönünü hesaplıyorum.',
+      text: 'İlk sürümde animasyonlar için framer-motion kullanıyordum. Ana sayfanın indirdiği JavaScript’in yarısına yakını oydu. Yaptığı işleri tek tek yazınca hepsinin CSS ile yapılabildiğini gördüm.',
+    },
+    {
+      type: 'stats',
+      label: 'Kütüphaneyi Kaldırınca İnen JavaScript (KB)',
+      items: [
+        { value: '181 → 104', note: 'Ana sayfa' },
+        { value: '179 → 99', note: 'Projeler' },
+        { value: '146 → 104', note: 'Yazı sayfası' },
+      ],
     },
     {
       type: 'p',
-      text: 'Karaları oluşturan noktaları ve bağlantılar üzerinde ilerleyen ışıkları ayrı katmanlarda çiziyorum. Küreyi döndürmeyi bıraktığımda ışıklar hareket etmeye devam edebiliyor. Bu sırada haritadaki bütün noktaların konumunu tekrar hesaplamam gerekmiyor.',
-    },
-
-    { type: 'h3', text: 'Kod örnekleri' },
-    {
-      type: 'p',
-      text: 'Kod örneklerini renklendiren `CodeHighlight` bileşeni sunucuda çalışıyor. Metni, anahtar kelimeleri ve yorumları ayırıp sayfanın HTML’ine ekliyorum. Tema değiştiğinde renkleri CSS belirliyor.',
-    },
-
-    { type: 'h3', text: 'Ekran görüntüleri' },
-    {
-      type: 'p',
-      text: 'Bir projenin masaüstü görüntüsünü listede küçük bir önizleme, detay sayfasında ise tam genişlikte bir kapak olarak gösteriyorum. Bu yüzden aynı dosyanın farklı genişliklerde kopyalarını hazırlıyorum. Tarayıcı `srcset` ve `sizes` bilgilerini kullanarak ekran için uygun dosyayı seçiyor.',
+      text: 'Bu rakamlar kaldırdığım günün ölçümü. Kaydırdıkça uzayan çizgi gibi hareketler artık `animation-timeline: view()` ile çalışıyor. Desteklemeyen tarayıcıda ve hareketi azaltmayı seçen kişide içerik doğrudan görünüyor.',
     },
 
-    { type: 'h2', text: 'Proje ve yazı bağlantıları', id: 'icerik-nasil-yaziliyor' },
+    { type: 'h2', text: 'Küçük Parçalar', id: 'kucuk-ama-benim-icin-onemli-parcalar' },
+    { type: 'h3', text: 'Ana Sayfadaki Küre' },
     {
       type: 'p',
-      text: 'Yazının `project` alanına ilgili projenin kısa adını giriyorum. Örneğin Sek-Sek yazısındaki `project` değeri `sek-sek`. Böylece blogdaki kapak görselini ve proje bağlantısını aynı kayıttan alabiliyorum.',
+      text: 'Bir harita kütüphanesi değil, düz bir Canvas. Şehirlerin enlem ve boylamını ekrandaki noktaya çeviren biraz trigonometri. Bir şehir seçince küre oraya kısa yoldan dönüyor. Bunun için o anki açıya bakmak gerekiyor, yoksa yakındaki bir şehre dünyanın çevresini dolaşarak gidebilir.',
     },
+    { type: 'h3', text: 'Kod Örnekleri' },
     {
       type: 'p',
-      text: 'Bir proje hakkında birden fazla yazı yazabiliyorum. Proje sayfasında hangisine bağlantı vereceğimi projenin `postSlug` alanında belirliyorum. Bu alan, kendi `project` değeri olmayan eski yazılarda ilgili projeyi bulmak için de kullanılıyor.',
+      text: 'Renklendirmeyi sunucuda çalışan küçük bir bileşen yapıyor, tarayıcıya hazır HTML iniyor. Bir kütüphane daha fazla dil tanırdı. Bu blogda geçen diller bir elin parmaklarını geçmiyor.',
     },
-
-    { type: 'h2', text: 'Telefon ekranına uyarladığım iki ayrıntı', id: 'telefonda-da-rahat-olsun' },
+    { type: 'h3', text: 'Ekran Görüntüleri' },
     {
       type: 'p',
-      text: 'Yukarıdaki teknoloji tablosu masaüstünde üç sütundan oluşuyor. Telefonda satırları ayrı kartlar olarak gösterip sütun başlıklarını ilgili değerlerin yanına taşıyorum. Böylece bir satırın tamamını okumak için tabloyu yana kaydırmak gerekmiyor.',
-    },
-    {
-      type: 'p',
-      text: 'Ana sayfadaki küre de telefonda sayfanın geniş bir bölümünü kaplıyor. Bu alanın üzerinden başlayan hızlı bir dikey hareketle sayfayı kaydırabilmek için sürüklemenin yönünü kontrol ediyorum. Yatay harekette küreyi döndürüyorum.',
+      text: 'Aynı kapak listede küçücük, proje sayfasında tam genişlik. Her görselin birkaç genişlikte kopyası var, tarayıcı ekranına uygun olanı indiriyor. Görseli değiştirip kopyaları yenilemeyi unutursam site derlenmiyor.',
     },
 
-    { type: 'h2', text: 'Başlık değişince bağlantıyı korumak', id: 'sirada-ne-var' },
+    { type: 'h2', text: 'Yazı ile Projeyi Bağlamak', id: 'icerik-nasil-yaziliyor' },
     {
       type: 'p',
-      text: 'Yazının içindekiler bölümünü ve ara başlıkların bağlantılarını aynı `postSections` fonksiyonuyla hazırlıyorum. Türkçe karakterleri dönüştürüp kelimeleri tireyle birleştiriyorum. Örneğin “Kullandığım teknolojiler” başlığının bağlantısı `#kullandigim-teknolojiler` oluyor.',
+      text: 'Yazının `project` alanına projenin kısa adını yazıyorum. Kapak görseli ve proje bağlantısı oradan geliyor. Bir projenin birden çok yazısı olabiliyor, proje sayfasında hangisinin duracağını `postSlug` belirliyor.',
+    },
+
+    { type: 'h2', text: 'Telefonda Tablo ve Küre', id: 'telefonda-da-rahat-olsun' },
+    {
+      type: 'p',
+      text: 'Yukarıdaki üç sütunlu tablo telefonda yana kaymıyor, her satırı ayrı bir karta dönüşüyor.',
     },
     {
       type: 'p',
-      text: 'Bir başlığı düzenlerken eski bağlantının çalışmaya devam etmesi için başlığa sabit bir `id` verebiliyorum. Bu son bölümün önceki başlığı “Sırada ne var?” idi. Şimdi başlık değişti, ancak adresi aynı kaldı.',
+      text: 'Küre daha inatçıydı. Telefonda ekranın büyük kısmını kapladığı için sayfayı kaydırmak isteyen parmak çoğu zaman kürenin üstüne denk geliyor. Bu yüzden hareketin yönüne bakıyorum. Hızlı ve dikeyse sayfa kayıyor, yataysa küre dönüyor.',
+    },
+
+    { type: 'h2', text: 'Eski Bağlantılar Kırılmasın', id: 'sirada-ne-var' },
+    {
+      type: 'p',
+      text: 'Bu yazının son bölümünün adı bir zamanlar “Sırada ne var?” idi. Başlıkların adresi metinden üretildiği için başlığı değiştirmek, daha önce paylaşılmış bağlantıyı bozar. Başlığa sabit bir `id` yazınca adres yerinde kalıyor.',
     },
     {
       type: 'code',
       lang: 'ts',
       text: `const section: Block = {
   type: 'h2',
-  text: 'Başlık değişince bağlantıyı korumak',
+  text: 'Eski Bağlantılar Kırılmasın',
   id: 'sirada-ne-var',
 }`,
     },
     {
       type: 'p',
-      text: 'Böylece daha önce paylaştığım `#sirada-ne-var` bağlantısı yine bu bölüme geliyor. Aynı sekmede blog arşivine dönüldüğünde okumaya devam edilebilsin diye son okunan bölümün adresini de `sessionStorage` içinde saklıyorum.',
+      text: 'Adres çubuğuna bakarsan bölümün hala `#sirada-ne-var` olduğunu görürsün.',
     },
   ],
 }

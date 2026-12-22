@@ -34,6 +34,15 @@ Next.js 16 (App Router) · React 19 · Tailwind v4 · TypeScript.
   derlemeyi kırar.
 - Tema çerez ile (`theme`, `lib/theme.ts`), next-themes yok.
 
+## Yazı ve görsel işi
+
+- Blog yazısı yazmadan ya da düzeltmeden önce `.claude/skills/blog-yazisi`.
+- Ekran görüntülerini yenilemeden önce `.claude/skills/gorsel-yenile`.
+- Ana sayfadaki `intro` ve `about` metinleri sahibinin kendi cümleleri,
+  editöryel turda değişmez.
+- Şapka yok (hikaye, hala, zeka); uzun tire yok; başlıklar Title Case, sonda
+  nokta yok. Karalama yazısındaki "RÜZGÂR" örneği işlevsel, kalır.
+
 ## Commit yazarı
 
 Commitler her zaman `Ahmet Akyapı <ahmetakyapii@gmail.com>` adına atılır;

@@ -56,12 +56,12 @@ export const defaultHomeContent: HomeContent = {
     {
       slug: 'acilis-zili',
       summary:
-        'ABD borsalarını Türkiye saatiyle takip etmek için geliştirdiğim platform. Şirketlerin bilanço tarihlerini, seans saatlerini ve günlük piyasa bültenini bir araya getirdim.',
+        'ABD borsalarını Türkiye saatiyle takip etmek için geliştirdiğim site. Zil kaçta çalıyor, bugün kim bilanço açıklıyor, piyasa ne konuşuyor, hepsi tek sayfada.',
     },
     {
       slug: 'sek-sek',
       summary:
-        'Tarayıcıda tek başına veya bir arkadaşınla oynayabildiğin bir platform oyunu. Oyunun fizik motorunu TypeScript ile yazdım. Karakterleri ve parkurları Canvas ile çiziyorum.',
+        'Tarayıcıda açılan 146 şehirlik bir platform oyunu. Fizik motorunu TypeScript ile kendim yazdım, bölümlerin bitirilebildiğini de aynı motorla oynayan bir bot kontrol ediyor.',
     },
     {
       slug: 'digynotes',

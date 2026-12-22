@@ -3,23 +3,30 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'socket-io-ile-oda-tabanli-multiplayer',
   tag: 'Gerçek Zamanlı',
-  title: 'Karalama’yı Socket.IO ile Nasıl Geliştirdim?',
+  title: 'İSTANBUL Yazdı, Bilemedi: Karalama’da Türkçe Harf Sorunu',
   excerpt:
-    'Oyuncular bir yandan çizimi izlerken bir yandan da sohbet kutusuna tahminlerini yazıyor. Bu yazıda bir turun nasıl işlediğini, Türkçe kelimeleri nasıl karşılaştırdığımı ve puan hesabını anlatıyorum.',
+    'Bir çizim oyununda “İSTANBUL” yazan oyuncunun doğru bildiğini anlamak sandığımdan zor çıktı. Türkçe harfler, neredeyse doğru tahminler ve Socket.IO ile oda kurmak.',
   date: '2026-05-15',
-  updated: '2026-12-13',
+  updated: '2026-12-22',
   content: [
     {
       type: 'lead',
-      text: 'Karalama, arkadaşlarımla tarayıcıda oynayabilmek için geliştirdiğim bir çizim ve tahmin oyunu. Her turda bir kişi kendisine verilen kelimeyi çiziyor. Diğerleri süre dolmadan kelimeyi bulmaya çalışıyor. Bütün oyuncular aynı çizimi görüyor ama tur boyunca kimlerin hangi mesajları okuyabileceği değişiyor.',
+      text: 'JavaScript’te “İSTANBUL” kelimesini küçük harfe çevirince dokuz harfli bir kelime elde ediyorsun. Ekranda “istanbul” görünüyor, sayınca dokuz çıkıyor. Çizim ve tahmin oyunu yazıyorsan bu, doğru cevabı veren oyuncuya “yanlış” demek anlamına geliyor.',
+    },
+    {
+      type: 'p',
+      text: 'Karalama’yı arkadaşlarımla tarayıcıda oynamak için yazdım. Biri kelimeyi çiziyor, diğerleri süre dolmadan bulmaya çalışıyor. Benzerlerinden farkı kelimelerin baştan Türkçe olması. Zorluğu da oradan çıktı.',
     },
 
-    { type: 'h2', text: 'Oyun nasıl işliyor?' },
+    { type: 'h2', text: 'Bir Tur Nasıl Geçiyor?', id: 'oyun-nasil-isliyor' },
     {
       type: 'table',
       head: ['Aşama', 'Odada neler oluyor?'],
       rows: [
-        ['Lobi', 'Odayı kuran kişi çizim süresini seçiyor. İsterse kelime listesini kendisi hazırlıyor ya da odaya bot ekliyor.'],
+        [
+          'Lobi',
+          'Odayı kuran kişi çizim süresini seçiyor. İsterse kelime listesini kendisi hazırlıyor ya da odaya bot ekliyor.',
+        ],
         ['Kelime seçimi', 'Seçenekleri yalnızca çizecek kişi görüyor. Süre dolarsa oyun içlerinden birini seçiyor.'],
         ['Çizim', 'Diğer oyuncular çizimi izleyip boşluklardan kelimenin kaç harfli olduğunu öğreniyor.'],
         ['İpuçları', 'Süre azaldıkça bazı harfler açılıyor.'],
@@ -28,58 +35,40 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Her turda çizecek kişiye üç kelime sunuyorum. Mümkünse her zorluk seviyesinden birer kelime seçiyorum. Örneğin birkaç çizgiyle anlatılabilen “merdiven” ile “özgürlük” aynı puanı getirmiyor. Zorluk arttıkça doğru cevabın puanı da artıyor.',
+      text: 'Çizecek kişiye, mümkünse her zorluktan birer tane olmak üzere üç kelime sunuluyor. Havuzda 1.071 kelime var. “Merdiven” birkaç çizgiyle anlatılıyor. “Özgürlük” çizmeye kalkarsan işin zor ama karşılığı da daha çok puan.',
     },
 
-    { type: 'h2', text: 'İstemci, sunucu ve ortak kod', id: 'nasil-kurdum' },
+    { type: 'h2', text: 'Oda Bir Map İçinde Yaşıyor', id: 'nasil-kurdum' },
     {
       type: 'p',
-      text: 'Oyun odalarını Socket.IO ile yönetiyorum. Tarayıcının gönderdiği bir çizginin biçimiyle sunucunun beklediği veri yapısı aynı olmalı. Bu yüzden arayüz ve sunucu kodunu ayrı tutup ikisinin de kullandığı veri tiplerini ortak bir pakete taşıdım.',
+      text: 'Veri tabanı yok. Her oda sunucunun belleğinde, oda koduyla eşleşen bir nesne. Sunucu yeniden başlarsa bütün odalar gidiyor. İçinde kimse kalmayan odayı da yarım saat sonra siliyorum. On dakikalık bir oyun için kalıcı kayıt tutmaya değmez dedim, hala da öyle düşünüyorum.',
     },
     {
       type: 'steps',
       items: [
-        { title: 'apps/web', text: 'Lobi, tuval, sohbet ve puan tablosu burada. Arayüzde Next.js 16 ve React 19, odanın durumunu takip etmek için Zustand kullanıyorum.' },
-        { title: 'apps/server', text: 'Socket.IO sunucusu odaları yönetiyor, süreyi tutuyor, tahminleri değerlendiriyor ve botları oynatıyor.' },
-        { title: 'packages/shared', text: 'Bir çizgiyi tarif eden veri tipinden puan hesabına kadar iki tarafın kullandığı kodu burada tutuyorum.' },
+        {
+          title: 'apps/web',
+          text: 'Lobi, tuval, sohbet ve puan tablosu burada. Arayüzde Next.js 16 ve React 19, odanın durumunu takip etmek için Zustand kullanıyorum.',
+        },
+        {
+          title: 'apps/server',
+          text: 'Socket.IO sunucusu odaları yönetiyor, süreyi tutuyor, tahminleri değerlendiriyor ve botları oynatıyor.',
+        },
+        {
+          title: 'packages/shared',
+          text: 'Bir çizgiyi tarif eden veri tipinden puan hesabına kadar iki tarafın kullandığı kodu burada tutuyorum.',
+        },
       ],
     },
     {
       type: 'p',
-      text: 'İlk sürümde oda kodunu anahtar olarak kullanıp her odanın bilgilerini sunucunun belleğindeki bir `Map` içinde tutuyordum. Bu sayede bir tahmini doğrudan ilgili oyuna iletebiliyordum. Sunucu yeniden başladığında ise bellekteki odalar ve devam eden oyunlar siliniyordu.',
+      text: '`packages/shared` baştan beri var. Olmasaydı ve bir alanın adını yalnızca sunucuda değiştirseydim, oyun hata vermeden bozulurdu ve çizgi karşı tarafa hiç ulaşmazdı.',
     },
 
-    { type: 'h2', text: 'Puan hesabı', id: 'kararlari-sunucu-veriyor' },
+    { type: 'h2', text: 'Türkçede Küçük Harf Tek Satır Değil', id: 'turkce-harf-tuzagi' },
     {
       type: 'p',
-      text: 'Tahmin geldiğinde sunucu, mesajı gönderen bağlantıdan oyuncuyu buluyor. Doğru cevabın puanı kalan süreye, oyuncunun kaçıncı sırada bildiğine ve kelimenin zorluğuna bağlı.',
-    },
-    {
-      type: 'p',
-      text: 'Örneğin 60 saniyelik bir turda, orta zorluktaki kelimeyi ilk oyuncu 30 saniye kala bulsun. Doğru cevap için 100, kalan süre için 75, ilk sırada bildiği için de 50 puan kazanıyor. Toplam 225 puanı orta zorluk çarpanı olan 1,2 ile çarptığımda sonuç 270 oluyor.',
-    },
-    {
-      type: 'code',
-      lang: 'ts',
-      file: 'packages/shared/src/scoring.ts',
-      text: `export function calculateGuesserScore(p: GuesserScoreParams): number {
-  const base = 100;
-  const timeRatio = p.timeLeft / p.totalTime;
-  const timeBonus = Math.round(150 * timeRatio);
-  const speedBonus = Math.max(0, 50 - p.guessOrder * 15);
-  const multiplier = DIFFICULTY_MULTIPLIER[p.wordDifficulty] ?? 1;
-  return Math.round((base + timeBonus + speedBonus) * multiplier);
-}`,
-    },
-    {
-      type: 'p',
-      text: '`guessOrder` sıfırdan başlıyor. İlk dört oyuncu sırasıyla 50, 35, 20 ve 5 ek puan alıyor. Beşinci oyuncudan itibaren sıralama ek puan getirmiyor. Çizen kişinin puanı ise kelimeyi bilenlerin oranına bağlı. Dört kişiden ikisi bilirse 100, dördü de bilirse 200 puan alıyor.',
-    },
-
-    { type: 'h2', text: 'Türkçe karakterleri karşılaştırmak', id: 'turkce-harf-tuzagi' },
-    {
-      type: 'p',
-      text: 'Tahminleri büyük ve küçük harf ayrımı yapmadan karşılaştırıyorum. JavaScript’teki `toLowerCase()` Türkçedeki “İ” ve “I” harflerini beklediğim gibi dönüştürmüyor. Örneğin “İ” harfini küçük “i” ve birleştirici bir nokta olarak yazıyor. Bu yüzden “İSTANBUL” dönüşümden sonra ekranda sekiz harf gibi görünse de `length` değeri dokuz oluyor.',
+      text: 'Tahmini cevapla karşılaştırmak için ikisini de küçük harfe çevirip eşit mi diye bakarsın. `toLowerCase()` dile bakmadan çalıştığı için Türkçede iki ayrı yerden bozuluyor.',
     },
     {
       type: 'code',
@@ -90,7 +79,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: '“ISPARTA” örneğinde ise “I” harfi “ı” yerine “i”ye dönüşüyor. Karalama’da önce bu iki harfi ayrı ayrı dönüştürüyorum. Ardından kalan harfleri küçültüp noktalama işaretlerini ve rakamları temizliyorum. Hem tahmini hem de doğru cevabı aynı fonksiyondan geçiriyorum.',
+      text: '“İ” harfini “i” yapıyor ama arkasına görünmeyen bir birleştirici nokta bırakıyor. “I” harfini de “ı” yerine “i” yapıyor. İlkinde kelimeler aynı görünüp eşit çıkmıyor, ikincisinde “ISPARTA” yazan biri “ısparta” cevabını bilememiş oluyor. Çözüm bu iki harfi önce elle çevirmek.',
     },
     {
       type: 'code',
@@ -107,37 +96,71 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Filtrede â, î ve û harflerini korudum. Örneğin “RÜZGÂR” ile “rüzgâr” aynı kabul ediliyor. “Rüzgar” ile “rüzgâr” ise iki farklı tahmin olarak kalıyor.',
+      text: '`toLocaleLowerCase("tr-TR")` aynı işi tek çağrıda yapıyor. Bugün yazsam onu kullanırdım.',
+    },
+    {
+      type: 'p',
+      text: 'Şapkalı harfleri filtrede bilerek tuttum ama bir soruyu açık bıraktım. “RÜZGÂR” ile “rüzgâr” eşleşiyor, “rüzgar” yazan ise bilememiş sayılıyor. Çoğumuz o şapkayı yazmıyoruz. Bunu harf dönüşümüyle çözemem, oyunun kuralını değiştirmem gerekiyor.',
+    },
+    { type: 'h3', text: '“Bisklet” Yazana Ne Demeli?' },
+    {
+      type: 'p',
+      text: 'Hızlı yazan biri harf atlıyor. “Bisklet” doğru sayılmaz ama mesaj sohbete düşerse cevabı herkese vermiş olur. Sunucu bu mesajı yayımlamıyor, yalnızca yazan kişiye çok yaklaştığını söylüyor.',
+    },
+    {
+      type: 'p',
+      text: 'Yakınlığı Levenshtein uzaklığıyla ölçüyorum, yani bir kelimeyi ötekine çevirmek için kaç harf eklemek, silmek ya da değiştirmek gerektiğiyle. İki ve altı yakın sayılıyor. Kısa kelimelerde bunu kapatmak zorunda kaldım, çünkü cevap “at” iken “el” yazan da iki harf uzakta.',
     },
 
-    { type: 'h3', text: 'Yakın tahminler' },
+    { type: 'h2', text: 'Puanı Kim Hesaplıyor?', id: 'kararlari-sunucu-veriyor' },
     {
       type: 'p',
-      text: 'Cevap “bisiklet” iken “bisklet” yazan bir oyuncuya puan vermiyorum. Bu mesajı herkes görürse kelimeyi tahmin etmek kolaylaşır. Bunun için sunucu, yakın tahminleri sohbete eklemeden yalnızca o oyuncuya geri bildirim gönderiyor.',
+      text: 'Tarayıcıdan gelen hiçbir şey “ben bildim” diyemiyor. Tarayıcı metni gönderiyor, kimin yazdığını sunucu bağlantıdan buluyor, kelimeyle karşılaştırıp puanı veriyor. Kelimenin kendisi de tur bitene kadar tahmin edenlere gitmiyor. Ağ sekmesini açan biri yalnızca harf sayısını ve açılan ipuçlarını görüyor.',
+    },
+    {
+      type: 'code',
+      lang: 'ts',
+      file: 'packages/shared/src/scoring.ts',
+      text: `export function calculateGuesserScore(p: GuesserScoreParams): number {
+  const base = 100;
+  const timeRatio = p.timeLeft / p.totalTime;
+  const timeBonus = Math.round(150 * timeRatio);
+  const speedBonus = Math.max(0, 50 - p.guessOrder * 15);
+  const multiplier = DIFFICULTY_MULTIPLIER[p.wordDifficulty] ?? 1;
+  return Math.round((base + timeBonus + speedBonus) * multiplier);
+}`,
     },
     {
       type: 'p',
-      text: 'İki kelime arasındaki farkı Levenshtein uzaklığıyla ölçüyorum. Bu değer, birini diğerine dönüştürmek için gereken en az ekleme, silme ve değiştirme sayısı. “Bisklet” için tek harf eklemek yeterli. Oyunda en fazla iki işlem gerektiren tahminleri yakın sayıyorum. Üç harfli ve daha kısa cevaplarda bu kontrolü kapattım. Örneğin “at” ile “el” de birbirinden sadece iki işlem uzakta.',
+      text: '60 saniyelik turda orta zorlukta bir kelimeyi 30 saniye kala ilk bilen kişi 100 taban, 75 süre, 50 sıra puanı alıyor. 225’i 1,2 ile çarpınca 270 ediyor. Beşinci bilenden sonra sıra puanı kalmıyor.',
+    },
+    {
+      type: 'p',
+      text: 'Çizenin puanı bilenlerin oranına bağlı. Dört kişiden ikisi bilirse 100, dördü bilirse 200. Kasten kötü çizmenin böylece bir anlamı kalmıyor.',
     },
 
-    { type: 'h2', text: 'Çizimi farklı ekranlara aktarmak', id: 'cizimi-nasil-gonderiyorum' },
+    { type: 'h2', text: '0,5 Nerede?', id: 'cizimi-nasil-gonderiyorum' },
     {
       type: 'p',
-      text: 'Çizginin her noktasını gönderirken yatay konumu tuvalin genişliğine, dikey konumu yüksekliğine bölüyorum. Karşı taraf bu iki oranı kendi tuvalinin ölçüleriyle çarpıyor.',
+      text: 'Telefonun tuvali 300 piksel, masaüstününki 900. Piksel gönderseydim telefonda ortaya çizilen ev masaüstünde sol üste düşerdi. Her noktayı tuvalin genişliğine ve yüksekliğine bölüp öyle yolluyorum. Ortadaki nokta iki tarafta da `0.5`.',
     },
     {
       type: 'p',
-      text: 'Örneğin telefondaki 300 piksel genişliğindeki tuvalde çizginin başlangıcı soldan 150 piksel uzaktaysa yatay konum olarak `0.5` gönderiyorum. 900 piksellik bir tuvalde bu değer 450 piksele karşılık geliyor. Böylece çizgi her iki ekranda da ortadan başlıyor.',
+      text: 'Çizim mesajlarını da 33 milisaniyede birle sınırladım. Fare her kıpırdadığında mesaj atmak, ekranın gösterebileceğinden fazlasını göndermek olurdu.',
+    },
+    {
+      type: 'p',
+      text: 'Aynı biçim botların da işine yaradı. Oda boşsa çağırdığın bot hazır şekillerden birini çiziyor: ev, yıldız, kalp, balık. Kelimeyle ilgisi yok. Cevap “merdiven” iken ekranda balık belirebiliyor.',
     },
 
-    { type: 'h2', text: 'Tahminleri nasıl test ediyorum?', id: 'bugun-olsa-neyi-degistirirdim' },
+    { type: 'h2', text: 'Bugün Olsa', id: 'bugun-olsa-neyi-degistirirdim' },
     {
       type: 'p',
-      text: 'Testlerde “İSTANBUL” ve “KIŞ” örneklerini kullanıyorum. Biri noktalı, diğeri noktasız I harfinin dönüşümünü kontrol ediyor. Elle yazdığım iki harf dönüşümünü `toLocaleLowerCase("tr-TR")` ile değiştirirsem aynı testlerle sonucu karşılaştırabilirim.',
+      text: 'Turun aşamalarını baştan bir durum makinesi olarak yazardım. Oda sınıfının içinde bugün 11 satır “hangi aşamadayız” diye soruyor. Yeni bir aşama eklemek o satırları tek tek gezmek demek.',
     },
     {
       type: 'p',
-      text: '“Rüzgar” örneğindeyse önce bir oyun kuralı belirlemem gerekiyor. Şapkasız yazımı da doğru saymak istersem bunu kabul edilen cevaplara eklemem gerekir. Yalnızca küçük harfe çevirme yöntemini değiştirmek bu iki yazımı eşitlemiyor.',
+      text: 'Harf testlerinde “İSTANBUL” ve “KIŞ” duruyor, biri noktalı biri noktasız. Türkçe metinle uğraşan bir proje yazıyorsan testlerine ilk gün bu ikisini koy.',
     },
   ],
 }

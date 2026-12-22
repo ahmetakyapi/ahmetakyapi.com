@@ -1,6 +1,8 @@
 import { typeset } from '@/lib/typeset'
 import type { BlogPost } from '../types'
 
+import oyunuBitirenBot from './oyunu-bitiren-bot'
+import yazmayiOlcmek from './yapay-zekaya-yazmayi-olcerek-ogretmek'
 import sekSek from './sek-sek-sehirleri-oyuna-cevirmek'
 import acilisZili from './acilis-zili-nasil-yapildi'
 import acilisZiliYuzde from './acilis-zili-abd-borsalarini-takip'
@@ -24,6 +26,8 @@ import firebase from './firebase-realtime-chat-uygulamasi'
  * değişmez, dönüşüm burada bir kez yapılır.
  */
 export const blogPosts: BlogPost[] = [
+  oyunuBitirenBot,
+  yazmayiOlcmek,
   sekSek,
   acilisZiliYuzde,
   acilisZili,
