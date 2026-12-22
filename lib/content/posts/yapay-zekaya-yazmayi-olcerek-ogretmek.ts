@@ -49,13 +49,13 @@ export const post: BlogPost = {
       type: 'table',
       head: ['Deneme', 'Hedeflediği Hata', 'Toplam Puan', 'Sonuç'],
       rows: [
-        ['“Olgular olduğu gibi kalır”', 'Düzeldi, 4’ten 6’ya', '%91 → %84', 'Geri aldım'],
-        ['“Kısa metnin sonuna köprü cümlesi eklenmez”', 'Düzeldi, 3’ten 6’ya', '%91 → %91', 'Geri aldım'],
+        ['“Olgular olduğu gibi kalır”', 'Düzeldi, 4/6’dan 6/6’ya', '%91 → %84', 'Geri aldım'],
+        ['“Kısa metnin sonuna köprü cümlesi eklenmez”', 'Düzeldi, 3/6’dan 6/6’ya', '%91 → %91', 'Geri aldım'],
       ],
     },
     {
       type: 'p',
-      text: 'İkisi de tam olarak istediğim hatayı düzeltti. Toplam ya düştü ya yerinde saydı, çünkü bu sırada hiç dokunmadığım örneklerin puanı değişmişti. İlk bakışta kurallar birbirini bozuyor gibi duruyor. Asıl sebep daha sıkıcıydı.',
+      text: 'İkisi de tam olarak istediğim hatayı düzeltti. Toplam ya düştü ya yerinde saydı, çünkü bu sırada hiç dokunmadığım örneklerin puanı değişmişti. İlk bakışta kurallar birbirini bozuyor gibi duruyor. Sebep başkaydı.',
     },
     {
       type: 'p',
@@ -77,7 +77,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'İkincisi daha sinsiydi. Örneklerden biri gerçek bir projemin tanıtımıydı ve içinde gerçek sayılar vardı. Editör gidip projeye bakıyor, “burada 21 değil 22 komut var” diye not düşüyordu. Haklıydı! Ama sınav bunu sormuyordu ve puan, editörün o gün projeye bakıp bakmadığına göre oynuyordu. Örneği uydurma bir araç ve uydurma sayılarla değiştirdim.',
+      text: 'İkinci sorun örneklerden birindeydi: gerçek bir projemin tanıtımıydı ve içinde gerçek sayılar vardı. Editör gidip projeye bakıyor, “burada 21 değil 22 komut var” diye not düşüyordu. Haklıydı! Ama sınav bunu sormuyordu ve puan, editörün o gün projeye bakıp bakmadığına göre oynuyordu. Örneği uydurma bir araç ve uydurma sayılarla değiştirdim.',
     },
 
     { type: 'h2', text: 'Bu Kez İşe Yarayan İki Kural' },
@@ -96,17 +96,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'En başta sakladığım üç metin de yüzde 86’dan yüzde 92,1’e çıktı. Kuralları yazarken o metinlere bakılmadığı için bu artış önemli, editör yalnızca sekiz soruyu ezberlemiş olabilirdi. Yine de ilk ölçüm tek, ikincisi üç tekrarla yapıldı. Aradaki farkın bir kısmı yine şans olabilir.',
+      text: 'En başta sakladığım üç metin de yüzde 86’dan yüzde 92,1’e çıktı. Burada kendimi kandırmam kolay, çünkü ilk ölçümde betik “dört” diye yazılan 4’ü kayıp sayı sanmıştı. O düzelince başlangıç yüzde 90 ediyor. İlk ölçüm tek, ikincisi üç tekrarla yapıldı. Kalan iki puanın bir kısmı da şans olabilir.',
     },
 
     { type: 'h2', text: 'Yüzde 97,6 Alan Sıkıcı Yazılar' },
     {
       type: 'p',
-      text: 'Hikaye burada bitse güzel olurdu. Birkaç gün sonra bu blogdaki yazıların hepsi aynı anlayışla elden geçti. Yanlış bilgi yoktu, yasak kalıp yoktu, cümleler temizdi. Geri dönüp okuyunca yazıların tatsızlaştığını gördüm.',
+      text: 'Birkaç gün sonra bu blogdaki yazıların hepsi aynı anlayışla elden geçti. Yanlış bilgi yoktu, yasak kalıp yoktu, cümleler temizdi. Geri dönüp okuyunca yazıların tatsızlaştığını gördüm.',
     },
     {
       type: 'p',
-      text: 'Sebebi sınavda duruyordu. Altı sorunun hepsi bir hatayı arıyordu. Uydurma var mı, kalıp var mı, yazım yanlış mı. Hiçbiri “bunu sonuna kadar okur muydun” diye sormuyordu. Temizlik hata sayılabilecek her şeyi ayıklarken bunları da götürmüştü: yanıldığım anları, emin olmadığım kararları. Elde kusursuz ve kimsenin hatırlamayacağı metinler kaldı.',
+      text: 'Sebebi sınavda duruyordu. Altı sorunun beşi bir hatayı arıyordu. Uydurma var mı, kalıp var mı, yazım yanlış mı. Altıncısı “düzeltmeden yayınlar mıydı” diyordu. Okurun yazıyı sonuna kadar okuyup okumayacağını soran yoktu. Temizlik hata sayılabilecek her şeyi ayıklarken bunları da götürmüştü: yanıldığım anları, emin olmadığım kararları. Elde kusursuz ve kimsenin hatırlamayacağı metinler kaldı.',
     },
     {
       type: 'compare',
@@ -133,7 +133,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bir de sınavına en az bir tane “bunu okumak ister miydim” sorusu koy. Ölçmediğin şeyi editör gereksiz sanıp siliyor.',
+      text: 'Bir de sınavına “bunu sonuna kadar okur muydum” sorusunu koy. Ben talimatı değiştirdim ama bu soruyu kendi sınavıma henüz eklemedim. Yani yeni bölümün yazıları gerçekten daha okunur yaptığını ölçmüş değilim.',
     },
   ],
 }

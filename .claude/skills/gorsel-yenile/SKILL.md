@@ -12,9 +12,14 @@ description: Projelerin ekran görüntülerini canlı siteden yeniden çeker, k�
 
 - Playwright, `deviceScaleFactor: 2`, `locale: 'tr-TR'`,
   `timezoneId: 'Europe/Istanbul'`. Masaüstü 1080×675, telefon 390×844.
-- **Siteler sırayla ve birer kez ziyaret edilir.** Paralel istek Vercel güvenlik
-  sayfasını (403) açıyor. Açılırsa o siteyi bırak, eski görsel kalsın ve
-  sahibine söyle. Korumayı atlatmaya çalışma.
+- **Siteler sırayla ve birer kez ziyaret edilir.** Bulut oturumundaki otomatik
+  tarayıcıya Vercel güvenlik sayfası (403) gösterebiliyor; tek ve yavaş girince
+  de oluyor (derinay). Site ayarında sorun aranmaz, korumayı atlatmaya
+  çalışılmaz: projenin deposu yerelde açılır, çekim oradan yapılır.
+- 403 yalnız JavaScript dosyalarına da gelebilir. O zaman sayfa boş ya da "bir
+  şeyler ters gitti" ekranıyla çekilir (keskealsaydim); canlıda arıza sanma.
+- **Önce karşılaştır.** Mevcut görselle yeni çekimi yan yana koy. Site
+  değişmediyse eskisi kalır, geç yüklenen yeni çekim çoğu zaman daha boştur.
 - Temayı düğmeye basarak değil, sayfa açılmadan önce kayıttan seç. Düğme geç
   yanıt verince açık ekran "koyu" diye kaydediliyor.
 - Koyu ya da boş kare, yarım kalmış animasyon olabilir. Kaydırdıktan sonra 3 sn bekle.
@@ -30,7 +35,8 @@ description: Projelerin ekran görüntülerini canlı siteden yeniden çeker, k�
 | keskealsaydim | `yoa-theme` = `{"state":{"theme":"light"}}` | `ka-intro-seen` |
 | harfiyen, derinay | `theme` | `harfiyen:intro`, `derinay:intro` |
 
-Canlı siteden çekilmeyenler: **sek-sek** yerelde `next start` ve deposundaki
+Canlı siteden çekilmeyenler: **derinay** ana sayfası yerelde `next dev` ile
+(`AUTH_SECRET` için rastgele bir değer yeter), **sek-sek** yerelde `next start` ve deposundaki
 `scripts/preview.cjs` ile (oyun tuvali ancak öyle görünüyor), **dev-starter**
 yerel Storybook'tan (`cover--overview`, `demo-app--dashboard`,
 `globals=theme:dark`), **nimbstia** deposundaki `assets/` görsellerinden.

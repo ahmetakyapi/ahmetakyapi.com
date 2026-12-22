@@ -7,10 +7,10 @@ export const projects: Project[] = [
     slug: 'acilis-zili',
     group: 'platform',
     description:
-      'ABD borsalarını Türkiye saatiyle takip etmek için yaptığım Türkçe piyasa sitesi. Bugün hangi şirket kaçta bilanço açıklıyor, zil ne zaman çalıyor, Buffett son çeyrekte ne almış, hepsi tek yerde. Her işlem günü bülten, Mercek yazıları ve teknik analizler yayımlanıyor.',
+      'ABD borsalarını Türkiye saatiyle takip etmek için yaptığım Türkçe piyasa sitesi. Bugün hangi şirket bilanço açıklıyor, zil ne zaman çalıyor, Buffett son çeyrekte ne almış, hepsi tek yerde. Her işlem günü bülten, Mercek yazıları ve teknik analizler yayımlanıyor.',
     detail:
       'Seans New York’ta hep 09.30’da açılır, Türkiye’de yazın 16.30, kışın 17.30 olur. Tatilleri, erken kapanışları ve yaz saatini New York takvimine göre hesaplayıp çeviriyorum. Ekranda uydurma sayı yok: fiyatın kaynağı ve işlem saati yanında duruyor, bilmediğim alan boş kalıyor.',
-    tags: ['Next.js 16', 'React 19', 'Tailwind v4', 'Drizzle', 'Neon', 'next-auth v5'],
+    tags: ['Next.js 16', 'React 19', 'Tailwind v4', 'Drizzle', 'PostgreSQL', 'next-auth v5'],
     link: 'https://aciliszili.com',
     explore: [
       { title: 'Bilanço Takvimi', path: '/bilancolar' },
@@ -127,7 +127,7 @@ export const projects: Project[] = [
     description:
       'Bölümleri, karakterleri ve büyük dövüşleri Türkçe anlatan bir One Piece rehberi. Nerede kaldığını seçiyorsun, listede sonrasına ait hikayeler bulanıklaşıyor. Merak ettiğin kartı tek başına açabiliyorsun.',
     detail:
-      'Spoiler koruması yayına çıktıktan sonra dört ay boyunca sayfa yenilenmeden çalışmadı: düğme açık diyordu, kartlar açık kalıyordu. Sebebi aynı React hook’unun 37 ayrı kopyasıydı. Hikayesini yazıda anlattım.',
+      'Spoiler koruması yayına çıktıktan sonra dört ay boyunca sayfa yenilenmeden çalışmadı: düğme korumanın açık olduğunu söylüyordu, kartlar yine de okunuyordu. Sebebi aynı React hook’unun 37 ayrı kopyasıydı. Hikayesini yazıda anlattım.',
     tags: ['Next.js 14', 'TypeScript', 'Drizzle', 'Neon', 'JWT'],
     link: 'https://onepiece-hub.vercel.app',
     explore: [
@@ -168,7 +168,7 @@ export const projects: Project[] = [
     slug: 'elevenforge',
     group: 'oyun',
     description:
-      'Arkadaşlarınla bir lig kurup kendi takımını yönettiğin Türkçe futbol menajerlik oyunu. İki ligdeki 36 kulüpten birini seçiyor, transfer yapıyor ve maç öncesi taktiğini belirliyorsun. Maçlar her akşam ligin seçtiği saatte başlıyor. Canlı anlatımdan pozisyonları dakika dakika takip edebiliyorsun.',
+      'Arkadaşlarınla bir lig kurup kendi takımını yönettiğin Türkçe futbol menajerlik oyunu. İki ligdeki 36 kulüpten birini seçiyor, transfer yapıyor ve maç öncesi taktiğini belirliyorsun. Maçlar her akşam kendiliğinden oynanıyor, canlı anlatımdan pozisyonları dakika dakika takip edebiliyorsun.',
     detail:
       'Maçlar rastgele ama tekrar oynatılabilir. Motorun rastgele sayı dizisi her maçta o maçın fikstürdeki kimliğiyle başlıyor. 83. dakikadaki gole itiraz gelirse aynı maçı aynı pozisyonlarla yeniden çalıştırıp bakabiliyorum.',
     tags: ['Next.js 16', 'React 19', 'Drizzle', 'TypeScript', 'Cron'],
@@ -259,7 +259,7 @@ export const projects: Project[] = [
     description:
       'Psikologların randevularını, seans notlarını ve ödemelerini takip edebildiği bir klinik yönetim paneli. Ajandadaki bir randevudan danışanın dosyasına geçebilir, önceki notlarına göz atabilir ve görüşmenin ardından tahsilatı kaydedebilirsin.',
     detail:
-      'Seans defteriyle finans kayıtları aynı randevuya bağlı. Bir görüşmenin ödemesini, serbest meslek makbuzunu ve vergi kalemlerini kontrol etmek için farklı listelerde aynı ismi tekrar tekrar aramak gerekmiyor.',
+      'Seanslar, notlar, ödemeler ve serbest meslek makbuzları aynı danışan kaydına bağlı. Kimin neyi ödediğini görmek için farklı listelerde aynı ismi tekrar tekrar aramak gerekmiyor.',
     tags: ['Next.js 16', 'React 19', 'Drizzle', 'Neon', 'Recharts', 'next-auth v5'],
     link: 'https://derinay.vercel.app',
     explore: [
@@ -320,7 +320,7 @@ export const projects: Project[] = [
     slug: 'ramazan-vakitleri',
     group: 'arac',
     description:
-      'Türkiye’nin 81 ilinde ve ilçelerinde sahura ve iftara ne kadar kaldığını gösteren bir uygulama. Bulunduğun ilçeyi seçtiğinde günün altı namaz vaktini ve bir sonraki vakte kalan süreyi görebilirsin. İstersen imsak ve iftardan on beş dakika önce hatırlatma alabilirsin.',
+      'Türkiye’nin 81 ilinde ve ilçelerinde sahura ve iftara ne kadar kaldığını gösteren bir uygulama. Bulunduğun ilçeyi seçtiğinde günün altı namaz vaktini ve bir sonraki vakte kalan süreyi görebilirsin. Sayfa açık kaldığı sürece imsak ve iftardan on beş dakika önce hatırlatma da alabilirsin.',
     detail:
       'Zayıf bir bağlantıda bile vakitleri hemen göstermek için son alınan listeyi cihazda saklıyorum. Uygulama açıldığında önce bu listeyi gösteriyor, ardından güncel saatleri kontrol ediyor.',
     tags: ['React 18', 'Vite', 'JavaScript', 'Service Worker'],
@@ -338,7 +338,7 @@ export const projects: Project[] = [
     description:
       'Geliştirdiğim ürünleri ve tasarım kararlarımı anlattığım kişisel sitem. Bir projeyi ekran görüntüleriyle inceleyebilir, kullandığım teknolojilere göre başka işler bulabilir ya da doğrudan o projeyi anlatan yazıya geçebilirsin.',
     detail:
-      'Yazılar Markdown değil, TypeScript dosyası. Tabloya satır yazmayı unutursam site derlenmiyor. Projeler, arama ve paylaşım kartları aynı kayıttan besleniyor. Ana sayfadaki küre bir kütüphane değil, Canvas ve biraz trigonometri.',
+      'Yazılar Markdown değil, TypeScript dosyası. Bir tablonun satır alanını hiç yazmazsam site derlenmiyor. Projeler, arama ve paylaşım kartları aynı kayıttan besleniyor. Ana sayfadaki küre bir kütüphane değil, Canvas ve biraz trigonometri.',
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'View Transitions', 'Satori OG'],
     link: 'https://www.ahmetakyapi.com',
     github: 'https://github.com/ahmetakyapi/ahmetakyapi.com',

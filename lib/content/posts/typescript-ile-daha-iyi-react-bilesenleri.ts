@@ -3,7 +3,7 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'typescript-ile-daha-iyi-react-bilesenleri',
   tag: 'TypeScript',
-  title: '287 Kelimelik Yazının Başında “11 Dakika” Yazıyordu',
+  title: '287 Kelimelik Yazının Başında “11 dk” Yazıyordu',
   excerpt:
     'Bu blogda Markdown yok, her yazı bir TypeScript dosyası. Derleyicinin hangi hatamı yakaladığını, hangisine hiç ses çıkarmadığını anlattım.',
   date: '2026-08-14',
@@ -11,7 +11,7 @@ export const post: BlogPost = {
   content: [
     {
       type: 'lead',
-      text: 'Bu blogdaki bir yazının üstünde uzun süre “11 dakika” yazdı. Yazı 287 kelimeydi, iki dakikada bitiyordu. Metni kısaltmış, süreyi unutmuşum. Kullandığım dil tam da böyle unutkanlıkları yakalasın diye seçtiğim TypeScript’ti ve hiç itiraz etmedi.',
+      text: 'Bu blogdaki bir yazının üstünde uzun süre “11 dk” yazdı. Yazı 287 kelimeydi, iki dakikada bitiyordu. Metni kısaltmış, süreyi unutmuşum. Kullandığım dil tam da böyle unutkanlıkları yakalasın diye seçtiğim TypeScript’ti ve hiç itiraz etmedi.',
     },
 
     { type: 'h2', text: 'Markdown Yerine Bir Dizi', id: 'bir-yazi-nasil-duruyor' },
@@ -24,7 +24,7 @@ export const post: BlogPost = {
       lang: 'ts',
       text: `const card: Block = {
   type: 'compare',
-  label: 'Kartın zemin rengi',
+  label: 'Kartın Zemin Rengi',
   before: { label: 'Önce', value: 'bg-white dark:bg-[#0c0e17]' },
   after: { label: 'Sonra', value: 'bg-surface' },
 }`,
@@ -58,7 +58,7 @@ const table: Block = { type: 'table' }`,
     },
     {
       type: 'p',
-      text: 'Bunun yerine her türe kendi şeklini verdim. Hangisi olduğunu `type` alanı söylüyor. TypeScript’te bunun adı “discriminated union”.',
+      text: 'Bunun yerine her türe kendi şeklini verdim. Hangisi olduğunu `type` alanı söylüyor. TypeScript’te bunun adı “discriminated union”. Sitedeki tanımın üç türle kısaltılmış hali şöyle.',
     },
     {
       type: 'code',
@@ -128,21 +128,17 @@ function summary(block: Block): string {
     { type: 'h2', text: 'Derleyicinin Göremediği', id: 'tip-sisteminin-yakalayamadigi-sey' },
     {
       type: 'p',
-      text: 'Şimdi o 11 dakikaya dönelim. Alanın tipi `string` idi. “11 dakika” da kusursuz bir `string`. Tip, değerin şekline bakıyor. Doğru olup olmadığını bilemez.',
+      text: 'Şimdi o “11 dk” yazısına dönelim. Alanın tipi `string` idi. “11 dk” da kusursuz bir `string`. Tip, değerin şekline bakıyor. Doğru olup olmadığını bilemez.',
     },
     {
       type: 'p',
-      text: 'Aynı yerden bir kez daha yandım. Proje kartlarındaki önizleme çizimlerini kaldırıp yerlerine gerçek ekran görüntülerini koydum. Çizimi seçen alan ise tipte kaldı. Her projede özenle doldurmaya devam ettim, hiçbir bileşen okumuyordu. Derleyici eksik olanı söylüyor, fazla olanı söylemiyor.',
+      text: 'Aynı yerden bir kez daha yandım. Proje kartlarındaki önizleme çizimlerini kaldırıp yerlerine gerçek ekran görüntülerini koydum. Çizimi seçen alan ise tipte kaldı. On üç projenin hepsinde doluydu, hiçbir bileşen okumuyordu. Derleyici eksik olanı söylüyor, fazla olanı söylemiyor.',
     },
 
     { type: 'h2', text: 'Elle Yazılmayan Süre', id: 'nerede-duruyorum' },
     {
       type: 'p',
       text: 'Okuma süresi alanını sildim. Süreyi artık yazının kendisinden hesaplıyorum: her 180 kelimeye ve her 22 satır koda birer dakika, toplamı en yakın dakikaya yuvarlıyorum. 360 kelime ve 22 satır kod üç dakika ediyor. Kodu çıkarırsam iki.',
-    },
-    {
-      type: 'p',
-      text: 'Yanlış yazabileceğim bir değeri kontrol etmenin en iyi yolu, onu hiç yazmamakmış.',
     },
   ],
 }

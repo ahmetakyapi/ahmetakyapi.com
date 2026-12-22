@@ -3,15 +3,15 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'ahmetakyapi-com-nasil-yapildi',
   tag: 'Ürün',
-  title: 'Tıklamadığım Kapaklar da Uçuyordu',
+  title: 'Tıklamadığım Kapak da Uçuyordu',
   excerpt:
-    'Bir projeye tıklayınca kapağının büyüyüp sayfaya yerleşmesini istedim. Listedeki öbür kapaklar da onunla birlikte uçtu. Bu siteyi nasıl kurduğumu o hatadan başlayarak anlattım.',
+    'Bir projeye tıklayınca kapağının büyüyüp sayfaya yerleşmesini istedim. Listedeki başka bir kapak da onunla birlikte uçtu. Bu siteyi nasıl kurduğumu o hatadan başlayarak anlattım.',
   date: '2026-10-04',
   updated: '2026-12-22',
   content: [
     {
       type: 'lead',
-      text: 'Proje listesinde bir kapağa tıklıyorsun, görsel büyüyüp yeni sayfanın başına yerleşiyor. Tarayıcıların View Transitions özelliği bunu neredeyse bedavaya yapıyor. İlk denememde tıkladığım kapak yerine güzelce oturdu. Tıklamadıklarım da sayfanın altına doğru uçup gitti.',
+      text: 'Proje listesinde bir kapağa tıklıyorsun, görsel büyüyüp yeni sayfanın başına yerleşiyor. Tarayıcıların View Transitions özelliği bunu neredeyse bedavaya yapıyor. İlk denememde tıkladığım kapak yerine güzelce oturdu. Tıklamadığım bir kapak da sayfanın altına doğru uçup gitti.',
     },
     {
       type: 'p',
@@ -24,7 +24,7 @@ export const post: BlogPost = {
       text: 'Bir projeyi denemek isteyen doğrudan açabilsin, nasıl çalıştığını merak eden de aynı sayfadan yazısına geçebilsin istedim. Hazır şablonlarda blog ile proje listesi genelde iki ayrı dünya. Ben ikisini birlikte tasarladım. Bir şablon daha kısa sürerdi, karşılığında aşağıdaki hataların hiçbirini yapmamış olurdum.',
     },
 
-    { type: 'h2', text: 'Yeni Proje Eklemek Ne Sürüyor?', id: 'sitede-neler-var' },
+    { type: 'h2', text: 'Siteye Yeni Bir Proje Eklemek', id: 'sitede-neler-var' },
     {
       type: 'steps',
       items: [
@@ -44,7 +44,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Kayıttaki kısa ad (`slug`) her yerde aynı. Sayfanın adresi, görsel klasörü ve paylaşım kartı ondan türüyor. Yanlış yazdığımda üçü birden bozulduğu için hatayı hemen görüyorum.',
+      text: 'Kayıttaki kısa ad (`slug`) her yerde aynı. Sayfanın adresi, görsel klasörü ve paylaşım kartı ondan türüyor. Yanlış yazarsam site yine derleniyor ama ekran görüntüsünün yerinde yalnızca projenin adı çıkıyor.',
     },
 
     { type: 'h2', text: 'Kullandığım Teknolojiler' },
@@ -53,12 +53,11 @@ export const post: BlogPost = {
       head: ['Bölüm', 'Kullandığım araçlar', 'Sitedeki işlevi'],
       rows: [
         ['Arayüz', 'Next.js 16, React 19, TypeScript', 'Sayfaların çoğunu derleme sırasında hazırlıyorum.'],
-        ['Tasarım', 'Tailwind CSS v4', 'Tema değişince kartların renklerini tek yerden ayarlayabiliyorum.'],
+        ['Tasarım', 'Tailwind CSS v4', 'İki temanın renklerini tek dosyadan yönetiyorum.'],
         ['Geçişler', 'View Transitions', 'Proje önizlemesi sayfa değişirken büyüyüp kapağa yerleşiyor.'],
         ['Animasyon', 'CSS', 'Hareketi öğenin ekrandaki konumuna bağlıyorum.'],
         ['İçerik', 'TypeScript', 'Yazılarda ve proje bilgilerinde unuttuğum alanları editörde görebiliyorum.'],
         ['Paylaşım görselleri', 'Satori', 'Her yazının ve projenin görselini siteyi derlerken oluşturuyorum.'],
-        ['Yorumlar', 'Giscus', 'Yorumlar etkin olduğunda onları GitHub Discussions üzerinden takip edebiliyorum.'],
         ['Yayın', 'Vercel', 'Ana dala gönderdiğim değişiklikler otomatik olarak yayımlanıyor.'],
       ],
     },
@@ -81,6 +80,10 @@ export const dynamicParams = false`,
     {
       type: 'p',
       text: 'Bunu bozan tek şey tema oldu. Başta seçimini sunucuda çerezden okuyordum. Çok makul bir satırdı ve sitedeki bütün sayfaları statik olmaktan çıkardı. Next.js çerez okunan yerde sayfanın kişiye özel olduğunu varsayıyor, her istekte yeniden üretiyor.',
+    },
+    {
+      type: 'p',
+      text: 'Gerçek betik tek satıra sıkıştırılmış halde. Okunur hali şöyle.',
     },
     {
       type: 'code',
@@ -109,7 +112,7 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Mimio’nun geçiş adı `project-mimio`. Hatam, listedeki her kapağa adını baştan vermekti. Proje sayfasının altında komşu projelerin kapakları da var. Tarayıcı listedeki Karalama’yı yeni sayfanın dibindeki Karalama ile eşleştirip onu da taşıyordu. Benden ne istendiyse onu yapmış.',
+      text: 'Mimio’nun geçiş adı `project-mimio`. Hatam, listedeki her kapağa adını baştan vermekti. Proje sayfasının altında sıradaki projenin kapağı da var. Mimio’ya tıkladığımda tarayıcı listedeki One Piece Hub’ı yeni sayfanın dibindeki One Piece Hub ile eşleştirip onu da taşıyordu. Ben ne istediysem onu yapmış.',
     },
     {
       type: 'p',
@@ -119,11 +122,11 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     { type: 'h2', text: 'Animasyon Kütüphanesini Silmek', id: 'animasyonlar-neden-css' },
     {
       type: 'p',
-      text: 'İlk sürümde animasyonlar için framer-motion kullanıyordum. Ana sayfanın indirdiği JavaScript’in yarısına yakını oydu. Yaptığı işleri tek tek yazınca hepsinin CSS ile yapılabildiğini gördüm.',
+      text: 'İlk sürümde animasyonlar için framer-motion kullanıyordum. Ana sayfanın indirdiği JavaScript’in yarısına yakını oydu. Yaptığı işleri tek tek yazınca çoğunun CSS ile, kalanının birkaç satır JavaScript ile yapılabildiğini gördüm.',
     },
     {
       type: 'stats',
-      label: 'Kütüphaneyi Kaldırınca İnen JavaScript (KB)',
+      label: 'Sayfanın İndirdiği JavaScript, Önce ve Sonra (KB)',
       items: [
         { value: '181 → 104', note: 'Ana sayfa' },
         { value: '179 → 99', note: 'Projeler' },
@@ -132,7 +135,7 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Bu rakamlar kaldırdığım günün ölçümü. Kaydırdıkça uzayan çizgi gibi hareketler artık `animation-timeline: view()` ile çalışıyor. Desteklemeyen tarayıcıda ve hareketi azaltmayı seçen kişide içerik doğrudan görünüyor.',
+      text: 'Bu rakamlar o günün ölçümü. Aynı gün ana sayfaya boşuna giden yazı metinlerini de çıkarmıştım, farkın tamamı kütüphaneden gelmiyor. Kaydırdıkça uzayan çizgi gibi hareketler artık `animation-timeline: view()` ile çalışıyor. Desteklemeyen tarayıcıda ve hareketi azaltmayı seçen kişide içerik doğrudan görünüyor.',
     },
 
     { type: 'h2', text: 'Küçük Parçalar', id: 'kucuk-ama-benim-icin-onemli-parcalar' },

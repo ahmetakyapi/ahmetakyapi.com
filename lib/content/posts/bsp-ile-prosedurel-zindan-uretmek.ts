@@ -25,7 +25,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Haritanın biçimi dövüşü de değiştiriyor. Minotor bir yöne koşmaya başladı mı duvara çarpana kadar durmuyor. Geniş odada yana çekilirsin. Koridordaysan dönüşe ne kadar yakın olduğun önemli.',
+      text: 'Haritanın biçimi dövüşü de değiştiriyor. Minotor hücuma kalktı mı sekiz kareye kadar dümdüz koşuyor, yön değiştirmiyor. Önüne duvar çıkarsa çarpıp sersemliyor. Geniş odada yana çekilirsin. Koridordaysan dönüşe ne kadar yakın olduğun önemli.',
     },
     {
       type: 'figure',
@@ -39,7 +39,7 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Kararı Kim Veriyor?', id: 'nasil-calisiyor' },
     {
       type: 'p',
-      text: 'Oyunun kuralları Node.js sunucusunda işliyor. Sunucu saniyede 20 kez konumları, çarpışmaları ve hasarı hesaplayıp Socket.IO ile herkese gönderiyor. Yalnızca bunu beklesem karakter tuşa geç tepki verirdi. Bu yüzden tarayıcı aynı hareketi hemen kendisi de hesaplıyor, sunucudan farklı bir konum gelirse karakteri oraya yumuşakça kaydırıyor. İki taraf aynı çarpışma fonksiyonunu kullanmasa karakter duvarın içinde kaybolurdu.',
+      text: 'Oyunun kuralları Node.js sunucusunda işliyor. Sunucu saniyede 20 kez konumları, çarpışmaları ve hasarı hesaplayıp Socket.IO ile herkese gönderiyor. Yalnızca bunu beklesem karakter tuşa geç tepki verirdi. Bu yüzden tarayıcı aynı hareketi hemen kendisi de hesaplıyor, sunucudan farklı bir konum gelirse karakteri oraya yumuşakça kaydırıyor. İki tarafın çarpışma hesabı ayrışınca karakter duvarda takılıyor ya da ışınlanıyor. O yüzden ikisi de aynı fonksiyonu kullanıyor.',
     },
     {
       type: 'figure',
@@ -51,6 +51,10 @@ export const post: BlogPost = {
     },
 
     { type: 'h2', text: 'Önce Böl, Sonra Oda Koy', id: 'haritayi-nasil-uretiyorum' },
+    {
+      type: 'p',
+      text: 'Oyunda mağara, dehliz, ada gibi başka kat düzenleri de var. Burada anlattığım, ilk katın da kullandığı klasik düzen.',
+    },
     {
       type: 'p',
       text: 'Akla ilk gelen yöntem rastgele yerlere rastgele odalar koymak. Odalar üst üste biner. Çakışanları atarsan bu kez bazı odalara yer kalmaz.',
@@ -84,7 +88,7 @@ if (canSplitH && canSplitV) {
     },
     {
       type: 'p',
-      text: 'Uzun kenarı bölmemin sebebi, öbür türlü içine oda sığmayan ince şeritlerin çıkması. Odalar yerleşince listedeki her odayı bir sonrakine beş kare genişliğinde bir koridorla bağlıyorum. Önce yatay mı dikey mi gideceğini zar belirliyor, aynı oda düzeninden farklı yollar çıkabiliyor.',
+      text: 'Uzun kenarı bölüyorum ki parçalar ince uzun şeritlere dönmesin. Odalar yerleşince listedeki her odayı bir sonrakine beş kare genişliğinde bir koridorla bağlıyorum. Önce yatay mı dikey mi gideceğini zar belirliyor, aynı oda düzeninden farklı yollar çıkabiliyor.',
     },
 
     { type: 'h2', text: 'Dört Kişiye Yetecek Yer, Tek Kişiyi Sıkmayacak Yol', id: 'oyuncu-sayisi-haritayi-degistiriyor' },
@@ -104,7 +108,7 @@ if (canSplitH && canSplitV) {
     },
     {
       type: 'p',
-      text: 'Bu ayar bir hatayı da beraberinde getirdi. Kat ilerledikçe canavarların saldırısını artıran ayrı bir çarpan daha var. Oyuncu sayısına göre ölçekleyen fonksiyon, kat çarpanını eziyordu. Birlikte oynarken canavarlar onuncu katta bile birinci kattaki kadar vuruyordu. Tek kişilik oyun ise olması gerekenin iki katı sertti. Ekranda hata yoktu. Tek belirti “tek başına çok zor, birlikte çok kolay” hissiydi ve bunu oyuncunun becerisine yormak da mümkündü.',
+      text: 'Bu ayar bir hatayı da beraberinde getirdi. Kat ilerledikçe canavarların saldırısını artıran ayrı bir çarpan daha var. Oyuncu sayısına göre ölçekleyen fonksiyon, kat çarpanını eziyordu. Birlikte oynarken canavarlar onuncu katta bile birinci kattaki kadar vuruyordu. Tek kişilik oyun ise olması gerekenin iki katı sertti. Ekranda hata yoktu. Dışarıdan görülebilecek tek belirti, tek başına çok zor, birlikte çok kolay bir oyundu. Bunu oyuncunun becerisine yormak da mümkündü.',
     },
 
     { type: 'h2', text: 'Odayı Sildim, Zemini Kaldı', id: 'hicbir-odaya-ait-olmayan-bosluklar' },
@@ -139,7 +143,7 @@ if (canSplitH && canSplitV) {
     },
     {
       type: 'p',
-      text: 'Bunun bir bedeli var. Görmediğin yerler ekranda karanlık ama verisi tarayıcına çoktan gelmiş durumda. Ağ sekmesini açan biri boss odasının yerini okuyabilir. Birlikte oynanan bir oyunda kandıracağın kişi kendi takım arkadaşın olduğu için şimdilik böyle bıraktım. Bir gün oyunculara karşı mod eklersem ilk değiştireceğim yer burası.',
+      text: 'Bunun bir bedeli var. Görmediğin yerler ekranda karanlık ama verisi tarayıcına çoktan gelmiş durumda. Ağ sekmesini açan biri boss odasının yerini okuyabilir. Birlikte oynanan bir oyunda kandıracağın kişi kendi takım arkadaşın olduğu için şimdilik böyle bıraktım. Oyunda artık bir düello modu da var ama tek bir arenada geçiyor, orada saklanacak harita yok. Oyuncuları bu zindanlarda karşı karşıya getirirsem ilk değiştireceğim yer burası.',
     },
 
     { type: 'h2', text: 'Bütün Odalara Gidilebiliyor mu?', id: 'geriye-donup-bakinca' },

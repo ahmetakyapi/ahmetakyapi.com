@@ -25,7 +25,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Kodda olmayan bir hata bu. Test yazıp “zıplama 51 piksel mi” diye sorabilirim, testim de geçer. Sorun, o 51 pikselin başka bir şehirdeki bir platforma yetip yetmediği.',
+      text: 'Bu hata kodun tek bir satırında görünmüyor. Test yazıp “zıplama 51 piksel mi” diye sorabilirim, testim de geçer. Sorun, o 51 pikselin başka bir şehirdeki bir platforma yetip yetmediği.',
     },
 
     { type: 'h2', text: 'Bot Ekrana Bakmıyor' },
@@ -70,11 +70,11 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Zıplama tuşu ya 0,06, ya 0,14, ya da 0,4 saniye basılı kalıyor. Bu üç süre yön, atılma ve duvar sekmesiyle birleşince 135 hamle çıkıyor.',
+      text: 'Tek zıplamalarda tuş ya 0,06, ya 0,14, ya da 0,4 saniye basılı kalıyor. Bunları yön, atılma ve duvar sekmesiyle birleştirip yürümeyi, beklemeyi ve seri zıplamayı da ekleyince 135 hamle çıkıyor.',
     },
     {
       type: 'p',
-      text: 'Bunun güzel bir yan etkisi oldu. Bot kusursuz bir oyuncu değil. Bir hatıraya ulaşmak için tuşu tam 0,087 saniye tutmak gerekiyorsa bot orayı bulamayabiliyor. O zaman atlayışın oyuncu için de fazla ince olduğundan şüpheleniyorum.',
+      text: 'Bunun güzel bir yan etkisi oldu. Bot kusursuz bir oyuncu değil. Diyelim bir hatıraya ulaşmak için tuşu tam 0,087 saniye tutmak gerekiyor. Bot orayı bulamayabiliyor. O zaman atlayışın oyuncu için de fazla ince olduğundan şüpheleniyorum.',
     },
 
     { type: 'h2', text: '“Buraya Daha Önce Geldim mi?”' },
@@ -126,7 +126,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Karakterin duvardan sekme ve havada atılma hızları ayrı sayılar, onlara dokunmadım. Yerden zıplayamayan bot, yolunu onlarla bulmuş.',
+      text: 'Karakterin duvardan sekme ve havada atılma hızları ayrı sayılar, onlara dokunmadım. Yerden doğru dürüst zıplayamayan bot, yolunu onlarla bulmuş.',
     },
     {
       type: 'p',
@@ -139,7 +139,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bu soruyu ayrı bir betik soruyor. Botun hareketlerini yavaşlatıp zıplamasını alçaltıyor, sonra “beceriksiz bir oyuncu nerede takılır” diye bakıyor. Bir bölümün zorluğunu konuşacaksak bakılacak yer orası.',
+      text: 'Yeni başlayanın nerede takılacağına ayrı bir betik bakıyor. Bir turda bota yalnızca yürüyüp zıplama izni veriyor. Ötekinde bütün hamleleri bırakıyor ama koşusunu ve zıplamasını biraz kısıyor. Bir bölümün zorluğunu konuşacaksak bakılacak yer orası.',
     },
 
     { type: 'h2', text: 'Botun Bakmadığı Yerler' },

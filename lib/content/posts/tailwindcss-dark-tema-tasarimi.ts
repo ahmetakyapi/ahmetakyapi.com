@@ -11,7 +11,7 @@ export const post: BlogPost = {
   content: [
     {
       type: 'lead',
-      text: 'Bu sitenin ilk halinde ana sayfada iki bölümü ayıran ince bir çizgi vardı. Koyu temada yüzde sekiz opaklıkta, güç bela seçilen bir çizgi olmalıydı. Onun yerine ekranın ortasında neredeyse bembeyaz parlıyordu. Kod doğruydu. En azından öyle görünüyordu.',
+      text: 'Bu sitenin ilk halinde ana sayfada iki bölümü ayıran ince bir çizgi vardı. Koyu temada yüzde sekiz opaklıkta, güç bela seçilen bir çizgi olmalıydı. Onun yerine parlak bir gri görüyordum. Uzun süre “biraz açık kalmış” deyip geçtim, çünkü kod doğru görünüyordu.',
     },
 
     { type: 'h2', text: 'Hiç CSS Üretmeyen Sınıf', id: 'hata-hic-css-uretmeyen-siniflar' },
@@ -48,7 +48,7 @@ export const post: BlogPost = {
     },
     {
       type: 'compare',
-      label: 'Kartın zemin rengi',
+      label: 'Kartın Zemin Rengi',
       before: { label: 'Önce', value: 'bg-white dark:bg-[#0c0e17]' },
       after: { label: 'Sonra', value: 'bg-surface' },
       note: 'İkinci örnekte renk seçimini sayfanın teması belirliyor.',
@@ -115,11 +115,7 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Açık Tema Koyunun Tersi Değil', id: 'acik-temada-kenarlar-kaybolmustu' },
     {
       type: 'p',
-      text: 'Aynı temizlikte açık temaya da baktım, orada kartların kenarı kaybolmuştu. Kenarlıkla zemin arasındaki kontrast bire bir buçuğu bulmuyordu. Koyu temada zarif duran bir gri, açık temada yok oluyor.',
-    },
-    {
-      type: 'quote',
-      text: 'Koyu temanın tersini alıp açık tema yapamazsın. İkisini de ayrı ayrı çizmen gerekiyor.',
+      text: 'Aynı temizlikte açık temaya da baktım, orada kartların kenarı kaybolmuştu. Kenarlıkla zemin arasındaki kontrast 1,12’ye 1’di. Koyu temada zarif duran bir gri, açık temada yok oluyor.',
     },
     {
       type: 'p',

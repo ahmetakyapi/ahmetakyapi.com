@@ -15,7 +15,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'O zaman bunu fark etmemiştim, çünkü tek derdim kendi mesajlarımı sağda, gelenleri solda göstermekti.',
+      text: 'O kodda kimliğin tek işi vardı: kendi mesajlarımı sağda, gelenleri solda göstermek.',
     },
 
     { type: 'h2', text: 'Altı Satırlık Sunucu', id: 'sunucu-yalnizca-yanki-yapiyordu' },
@@ -57,7 +57,7 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Adı Kodun İçine Yazmak', id: 'bir-ay-once-firebase' },
     {
       type: 'p',
-      text: 'Bir ay önce, Mayıs 2021’de yaptığım küçük sosyal ağ arayüzünde sorun başka bir biçimdeydi. Gönderiler doğrudan Firestore’a yazılıyordu.',
+      text: 'Sohbet uygulamasından bir ay önce, Mayıs 2021’de yaptığım küçük sosyal ağ arayüzünde sorun başka bir biçimdeydi. Gönderiler doğrudan Firestore’a yazılıyordu.',
     },
     {
       type: 'code',
@@ -99,7 +99,7 @@ export const post: BlogPost = {
       head: ['“Güneş” yazan oyuncu', 'Sunucu ne yapıyor?'],
       rows: [
         ['Çizen kişi', 'Tahmini işleme almıyor.'],
-        ['Cevabı ilk kez bulan oyuncu', 'Puanı hesaplıyor. Odaya kimin bildiğini duyuruyor, kelimeyi gizli tutuyor.'],
+        ['Cevabı yeni bulan oyuncu', 'Puanı hesaplıyor. Odaya kimin bildiğini duyuruyor, kelimeyi gizli tutuyor.'],
         ['Daha önce bilen oyuncu', 'Mesajı yalnızca o turda cevabı bulmuş oyunculara gönderiyor.'],
       ],
     },
@@ -111,11 +111,11 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Bağlantı Kimliği Hesap Değildir', id: 'firebase-de-aynisi-nasil-olurdu' },
     {
       type: 'p',
-      text: 'Karalama’daki yöntemin de bir sınırı var. `socket.id` bağlantıya ait. Sayfayı yenileyince değişebiliyor. On dakikalık bir turda bu yeter, gelecek yıl hala okunacak bir gönderide yetmez.',
+      text: 'Karalama’daki yöntemin de bir sınırı var. `socket.id` bağlantıya ait. Sayfayı yenileyince değişiyor. On dakikalık bir oyunda bu yeter, gelecek yıl hala okunacak bir gönderide yetmez.',
     },
     {
       type: 'p',
-      text: 'O gönderi formunu bugün başkalarına açsam her kayıtta oturum açan kullanıcının hesap kimliğini saklardım. Firestore kuralında da kayıttaki kimliğin oturumdakiyle aynı olmasını şart koşardım. Kontrol formda durduğu sürece kontrol sayılmıyor, formu atlayıp doğrudan yazmak mümkün.',
+      text: 'O gönderi formunu bugün başkalarına açsam her kayıtta oturum açan kullanıcının hesap kimliğini saklardım. Firestore kuralında da kayıttaki kimliğin oturumdakiyle aynı olmasını şart koşardım. Kontrolü yalnızca forma koymak yetmez, çünkü formu atlayıp Firestore’a doğrudan yazmak mümkün.',
     },
 
     { type: 'h2', text: 'Hangisi Nerede?', id: 'bugun-hangisini-secerdim' },
@@ -125,7 +125,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bir şeyi birilerinden saklamam gerektiği an kendi sunucumu yazarım. Karalama’da kelimeyi yalnızca çizen bilmeli. Doğru cevabı bulan yazdığını sadece bulanlara gösterebilmeli. Bunlar veriyi paylaşmanın değil, kime ne söyleneceğine her mesajda yeniden karar vermenin işi.',
+      text: 'Bir şeyi birilerinden saklamam gerektiği an kendi sunucumu yazarım. Karalama’da kelimeyi yalnızca çizen bilmeli. Doğru cevabı bulan yazdığını sadece bulanlara gösterebilmeli. İkisinde de sunucunun her mesajda kime ne göstereceğine yeniden karar vermesi gerekiyor.',
     },
   ],
 }

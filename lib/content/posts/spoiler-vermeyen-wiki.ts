@@ -3,9 +3,9 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'spoiler-vermeyen-wiki',
   tag: 'Ürün',
-  title: 'Spoiler Koruması Dört Ay Boyunca Çalışmıyormuş',
+  title: 'Spoiler Koruması Dört Ay Boyunca Yarım Çalışmış',
   excerpt:
-    'One Piece Hub’ın köşesindeki düğme “koruma açık” diyordu, kartlar ise her şeyi göstermeye devam ediyordu. Bir React hook’unun 37 ayrı kopyasını nasıl fark ettiğimi anlattım.',
+    'One Piece Hub’ın köşesindeki düğme “koruma açık” diyordu, kartlar ise sayfa yenilenene kadar her şeyi gösteriyordu. Bir React hook’unun 37 ayrı kopyasını nasıl fark ettiğimi anlattım.',
   date: '2026-09-01',
   updated: '2026-12-22',
   content: [
@@ -25,13 +25,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Üstelik bunu yapan içerik kötü niyetli değil. Karakterin tayfası, ödülü, ilk göründüğü yer, hepsi bir rehberde olması gereken bilgiler. Aynı bilgi bir okur için hatırlatma, bir başkası için sürprizin sonu.',
+      text: 'Üstelik bunların hiçbiri fazladan bilgi değil. Karakterin tayfası, ödülü, ilk göründüğü yer, hepsi bir rehberde olması gereken bilgiler. Aynı bilgi bir okur için hatırlatma, bir başkası için sürprizin sonu.',
     },
 
     { type: 'h2', text: 'Kaldığın Yeri Sormak', id: 'okuyucuya-neredesin-diye-sormak' },
     {
       type: 'p',
-      text: 'İlk aklıma gelen bölüm numarası sormaktı. Vazgeçtim, çünkü ben de kaçıncı bölümde olduğumu hatırlamıyorum. Ama Alabasta’yı bitirip bitirmediğimi biliyorum. Bu yüzden menüde arklar var, saga başlıkları altında gruplanmış halde.',
+      text: 'Bölüm numarası sormadım, çünkü ben de her zaman kaçıncı bölümde olduğumu hatırlamıyorum. Ama Alabasta’yı bitirip bitirmediğimi biliyorum. Bu yüzden menüde arklar var, saga başlıkları altında gruplanmış halde.',
     },
 
     { type: 'h2', text: 'Spoiler’ın Koddaki Tanımı', id: 'spoiler-nedir-kod-acisindan' },
@@ -62,11 +62,11 @@ export const post: BlogPost = {
     { type: 'h2', text: '37 Kopya, Tek Düğme', id: 'perde-aylarca-hicbir-seyi-ortmemis' },
     {
       type: 'p',
-      text: 'Hatayı bulmak zor oldu, çünkü mantıkta bir yanlış yoktu. `localStorage` içinde doğru ark yazıyordu. Sayfayı yenilediğimde 35 kart gizleniyordu. Yenilemeden baktığımda sıfır.',
+      text: 'Hatayı bulmak zor oldu, çünkü mantıkta bir yanlış yoktu. `localStorage` içinde doğru ark yazıyordu. İlk arkı seçip sayfayı yenilediğimde sonraki 35 kart gizleniyordu. Yenilemeden baktığımda sıfır.',
     },
     {
       type: 'p',
-      text: '`useSpoilerGate()` içinde `useState` kullanmıştım ve bu hook’u hem menüde hem de listedeki 36 kartın her birinde çağırıyordum. React her çağrı için ayrı bir değer tutar. Menüden ark seçtiğimde yalnızca menünün kopyası değişiyordu. Kartlardaki 36 kopya, sayfa yenilenip `localStorage` tekrar okunana kadar eski seçimle duruyordu.',
+      text: '`useSpoilerGate()` içinde `useState` kullanmıştım ve bu hook’u hem menüde hem de listedeki 36 kartın her birinde çağırıyordum. React her çağrı için ayrı bir değer tutar. Menüden ark seçtiğimde yalnızca menünün kopyası değişiyordu. Kartlardaki 36 kopya, kartlar baştan kurulup `localStorage` tekrar okunana kadar eski seçimle duruyordu.',
     },
     {
       type: 'compare',
@@ -81,11 +81,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Aynı gün düğmenin ne söylediğini de değiştirdim. Eskiden ark seçilmemişken bile koruma açık diyebiliyordu. Şimdi “Bu arc’tan sonraki 22 arc gizleniyor” gibi bir cümle yazıyor. Sayı yanlışsa bunu artık görebiliyorum.',
-    },
-    {
-      type: 'quote',
-      text: 'Görünüp çalışmayan bir koruma, hiç olmayandan daha kötü. Okur ona güvenip dikkatini bırakıyor.',
+      text: 'Aynı gün düğmenin ne söylediğini de değiştirdim. Eskiden ark seçilmemişken bile koruma açık diyebiliyordu. Şimdi o durumda “Arc Seç” yazıyor, açılan pencerede de “Bu arc’tan sonraki 22 arc gizleniyor” gibi bir cümle var. Sayı yanlışsa bunu artık görebiliyorum.',
     },
 
     { type: 'h2', text: 'Gizli Kart Nasıl Görünmeli?', id: 'gizlenen-sey-nasil-gorunmeli' },
@@ -100,7 +96,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Perdenin bir açığı daha var ve onu henüz kapatmadım. Gizli kartın `aria-label` metninde saga adı geçiyor. Ekrana bakan okurdan sakladığım adı, ekran okuyucu kullanan okura sesli söylüyorum.',
+      text: 'Perdenin bir açığı daha var ve onu henüz kapatmadım. Kartın altındaki iki tema etiketi bulanıklaşmıyor. Başlığını ve özetini gizlediğim bir kartın dibinde “Savaş ve Ölüm” yazabiliyor.',
     },
 
     { type: 'h2', text: 'İçerik Neden Veri Tabanında Değil?', id: 'nasil-kurdum' },
@@ -110,7 +106,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Veri tabanında yalnızca okura ait olanlar var: izlediği bölümler ve en iyi yarışma puanları. Üye olmayanların listesi tarayıcısında kalıyor.',
+      text: 'Veri tabanında yalnızca okura ait olanlar var: hesabı, izlediği bölümler, yarışma puanları, favorileri ve yorumları. Üye olmayanların listesi tarayıcısında kalıyor.',
     },
 
     { type: 'h2', text: 'Karakterleri Çembere Dizmek', id: 'karakter-iliskileri-neden-cember' },

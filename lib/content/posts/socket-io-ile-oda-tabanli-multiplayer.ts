@@ -3,15 +3,15 @@ import type { BlogPost } from '../types'
 export const post: BlogPost = {
   slug: 'socket-io-ile-oda-tabanli-multiplayer',
   tag: 'Gerçek Zamanlı',
-  title: 'İSTANBUL Yazdı, Bilemedi: Karalama’da Türkçe Harf Sorunu',
+  title: 'KIŞLA Yazdı, Bilemedi: Karalama’da Türkçe Harf Sorunu',
   excerpt:
-    'Bir çizim oyununda “İSTANBUL” yazan oyuncunun doğru bildiğini anlamak sandığımdan zor çıktı. Türkçe harfler, neredeyse doğru tahminler ve Socket.IO ile oda kurmak.',
+    'Bir çizim oyununda büyük harfle yazan oyuncunun doğru bildiğini anlamak sandığımdan zor çıktı. Türkçe harfler, neredeyse doğru tahminler ve Socket.IO ile oda kurmak.',
   date: '2026-05-15',
   updated: '2026-12-22',
   content: [
     {
       type: 'lead',
-      text: 'JavaScript’te “İSTANBUL” kelimesini küçük harfe çevirince dokuz harfli bir kelime elde ediyorsun. Ekranda “istanbul” görünüyor, sayınca dokuz çıkıyor. Çizim ve tahmin oyunu yazıyorsan bu, doğru cevabı veren oyuncuya “yanlış” demek anlamına geliyor.',
+      text: 'Karalama’nın ilk on gününde cevap “kışla” iken büyük harfle KIŞLA yazan oyuncu puan alamıyordu. Oyun ona “çok yaklaştın” diyordu. Kelime harfi harfine doğruydu, ben onu karşılaştırmadan önce “kişla” yapıyordum.',
     },
     {
       type: 'p',
@@ -35,13 +35,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Çizecek kişiye, mümkünse her zorluktan birer tane olmak üzere üç kelime sunuluyor. Havuzda 1.071 kelime var. “Merdiven” birkaç çizgiyle anlatılıyor. “Özgürlük” çizmeye kalkarsan işin zor ama karşılığı da daha çok puan.',
+      text: 'Çizecek kişiye, mümkünse her zorluktan birer tane olmak üzere üç kelime sunuluyor. Havuzda 987 farklı kelime var. “Merdiven” birkaç çizgiyle anlatılıyor. “Özgürlük” çizmeye kalkarsan işin zor ama karşılığı da daha çok puan.',
     },
 
     { type: 'h2', text: 'Oda Bir Map İçinde Yaşıyor', id: 'nasil-kurdum' },
     {
       type: 'p',
-      text: 'Veri tabanı yok. Her oda sunucunun belleğinde, oda koduyla eşleşen bir nesne. Sunucu yeniden başlarsa bütün odalar gidiyor. İçinde kimse kalmayan odayı da yarım saat sonra siliyorum. On dakikalık bir oyun için kalıcı kayıt tutmaya değmez dedim, hala da öyle düşünüyorum.',
+      text: 'Veri tabanı yok. Her oda sunucunun belleğinde, oda koduyla eşleşen bir nesne. Sunucu yeniden başlarsa bütün odalar gidiyor. Son oyuncu çıkınca oda da siliniyor. On dakikalık bir oyun için kalıcı kayıt tutmaya değmez dedim, hala da öyle düşünüyorum.',
     },
     {
       type: 'steps',
@@ -79,7 +79,11 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: '“İ” harfini “i” yapıyor ama arkasına görünmeyen bir birleştirici nokta bırakıyor. “I” harfini de “ı” yerine “i” yapıyor. İlkinde kelimeler aynı görünüp eşit çıkmıyor, ikincisinde “ISPARTA” yazan biri “ısparta” cevabını bilememiş oluyor. Çözüm bu iki harfi önce elle çevirmek.',
+      text: '“İ” harfini “i” yapıyor ama arkasına görünmeyen bir birleştirici nokta bırakıyor. “İSTANBUL” küçülünce dokuz harfe çıkıyor. “I” harfini de “ı” yerine “i” yapıyor.',
+    },
+    {
+      type: 'p',
+      text: 'Ben bunu biliyordum ve iki harfi elle çeviren satırları ilk sürüme koymuştum. Yalnızca sırayı ters kurmuşum: önce `toLowerCase()`, sonra harf değişimi. Değiştirecek bir “I” kalmıyordu, çünkü hepsi çoktan “i” olmuştu. Düzeltme, iki satırı yukarı taşımaktı.',
     },
     {
       type: 'code',
@@ -109,7 +113,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Yakınlığı Levenshtein uzaklığıyla ölçüyorum, yani bir kelimeyi ötekine çevirmek için kaç harf eklemek, silmek ya da değiştirmek gerektiğiyle. İki ve altı yakın sayılıyor. Kısa kelimelerde bunu kapatmak zorunda kaldım, çünkü cevap “at” iken “el” yazan da iki harf uzakta.',
+      text: 'Yakınlığı Levenshtein uzaklığıyla ölçüyorum, yani bir kelimeyi ötekine çevirmek için kaç harf eklemek, silmek ya da değiştirmek gerektiğiyle. İki ve altı yakın sayılıyor. Üç harfli ve daha kısa kelimelerde bu kontrol kapalı, çünkü cevap “at” iken “el” yazan da iki harf uzakta.',
     },
 
     { type: 'h2', text: 'Puanı Kim Hesaplıyor?', id: 'kararlari-sunucu-veriyor' },
@@ -132,7 +136,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: '60 saniyelik turda orta zorlukta bir kelimeyi 30 saniye kala ilk bilen kişi 100 taban, 75 süre, 50 sıra puanı alıyor. 225’i 1,2 ile çarpınca 270 ediyor. Beşinci bilenden sonra sıra puanı kalmıyor.',
+      text: '60 saniyelik turda orta zorlukta bir kelimeyi 30 saniye kala ilk bilen kişi 100 taban, 75 süre, 50 sıra puanı alıyor. 225’i 1,2 ile çarpınca 270 ediyor. Beşinci bilenden itibaren sıra puanı kalmıyor.',
     },
     {
       type: 'p',
@@ -146,7 +150,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Çizim mesajlarını da 33 milisaniyede birle sınırladım. Fare her kıpırdadığında mesaj atmak, ekranın gösterebileceğinden fazlasını göndermek olurdu.',
+      text: 'Fare her kıpırdadığında mesaj atmıyorum. Çizgi, kalem kalkınca bütün noktalarıyla tek mesajda gidiyor. Bunun bedelini oyunda görüyorsun: karşıdaki, çizginin çekilişini izlemiyor, bitmiş halini görüyor.',
     },
     {
       type: 'p',

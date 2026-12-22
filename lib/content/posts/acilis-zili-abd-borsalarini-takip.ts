@@ -26,17 +26,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Yalnızca New York tarihini yazsam da telefonuna hatırlatma kuran biri bir gün erken beklerdi. İkisini ayrı tutuyorum: şirket salı listesinde duruyor, etkinliği takvimine eklersen çarşamba 00.30’a yazılıyor.',
+      text: 'Şirketi bu yüzden New York’taki gününde, salı listesinde tutuyorum. Takvimine eklersen de salıya tüm gün etkinliği olarak düşüyor, başlığında kapanıştan sonra beklendiği yazıyor. Çarşamba 00.30 yazmak daha şık olurdu ama veri sağlayıcısı dakikayı söylemiyor, yalnızca “kapanıştan sonra” diyor. Bilmediğim bir saati randevu gibi göstermek istemedim.',
     },
 
-    { type: 'h2', text: 'Yılda Birkaç Hafta Kayan Saat', id: 'dogru-saat' },
+    { type: 'h2', text: 'Yılda İki Kez Kayan Saat', id: 'dogru-saat' },
     {
       type: 'p',
       text: 'Biz saatlerimizi değiştirmiyoruz, ABD değiştiriyor. Seans New York’ta hep 09.30’da açılıyor. Türkiye’de bu yazın 16.30, kışın 17.30. Kapanış da yazın 23.00, kışın gece yarısı.',
     },
     {
       type: 'p',
-      text: 'Buradaki tuzak bugünün farkını her yere uygulamak. Ekim ayında kasım sonundaki bir bilançoya bakıyorsan sana lazım olan, o günkü fark. Bu yüzden farkı her etkinliğin kendi tarihinden hesaplıyorum.',
+      text: 'Buradaki tuzak bugünün farkını her yere uygulamak. Ekim ayında kasım sonunda açıklanacak bir enflasyon verisine bakıyorsan sana lazım olan, o günkü fark. Bu yüzden farkı her etkinliğin kendi tarihinden hesaplıyorum.',
     },
 
     { type: 'h2', text: 'Cumartesi Günü Hangi Gün?', id: 'dogru-gun' },
@@ -56,7 +56,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Yanlış veri, bozuk veriden daha zor yakalanıyor. Ekranda boşluk olsa görürdüm. Gayet inandırıcı bir liste vardı.',
+      text: 'Ekranda boşluk olsa hemen görürdüm. Onun yerine gayet inandırıcı bir liste vardı.',
     },
     {
       type: 'code',
@@ -81,7 +81,7 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Bülten Kaçta Çıkmalı?', id: 'dogru-sira' },
     {
       type: 'p',
-      text: 'Yazıların saatini de New York’a göre ayarladım. Bülteni açılıştan önce, bilanço yorumunu şirket konuştuktan sonra okumak istiyorsun. İstanbul saatine sabitleseydim yılda iki kez hepsi bir saat kayardı.',
+      text: 'Seansa bağlı yazıların saatini de New York’a göre ayarladım. Bülteni açılıştan önce, bilanço yorumunu şirket konuştuktan sonra okumak istiyorsun. İstanbul saatine sabitleseydim ABD saatini değiştirdiğinde hepsi seansa göre bir saat kayardı.',
     },
     {
       type: 'table',
@@ -99,7 +99,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Tablo tam bir işlem günü için. Borsanın erken kapandığı günlerde ana sayfadaki geri sayım o günün kapanışına göre çalışıyor.',
+      text: 'Tabloda tam bir işlem gününün ana durakları var. Bilanço analizleri New York saatiyle 12.30, 16.30 ve 18.30’da da yenileniyor. Borsanın erken kapandığı günlerde ana sayfadaki geri sayım o günün kapanışına göre çalışıyor.',
     },
 
     { type: 'h2', text: 'Takvimden Şirkete', id: 'eksiksiz-baglam' },
@@ -112,7 +112,7 @@ export const post: BlogPost = {
       text: 'Portföyde de gün meselesi peşimi bırakmadı. Lira karşılığını hesaplarken iki ayrı kur kullanıyorum. Aldığın gün ödediğin para o günün kuruyla, bugünkü değer bugünün kuruyla hesaplanıyor.',
     },
 
-    { type: 'h2', text: 'Eski Fiyatı Saklamamak', id: 'durust-ekran' },
+    { type: 'h2', text: 'Gecikmeli Fiyatı Gizlememek', id: 'durust-ekran' },
     {
       type: 'p',
       text: 'Ücretsiz kaynaklardan gelen fiyatlar gecikmeli olabiliyor. Bunu gizlemek yerine fiyatın yanına kaynağını ve işlem saatini yazıyorum. Saati yaklaşık biliyorsam onu da belirtiyorum.',

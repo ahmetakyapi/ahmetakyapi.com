@@ -83,7 +83,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Platformun kenarını geçtikten sonra 120 milisaniye boyunca hala yerdeymişsin gibi zıplayabiliyorsun. Yere inmeden 160 milisaniye önce bastıysan da oyun komutu aklında tutup iner inmez uyguluyor. İkisini de kapatırsan fizik daha doğru olur ama oyuncu “bastım, zıplamadı” der. Haklı da olur, çünkü bastı.',
+      text: 'Platformun kenarını geçtikten sonra 120 milisaniye boyunca hala yerdeymişsin gibi zıplayabiliyorsun. Yere inmeden 160 milisaniye önce bastıysan da oyun komutu aklında tutup iner inmez uyguluyor. İkisini de kapatırsan fizik daha doğru olur ama oyuncu “bastım, zıplamadı” der.',
     },
 
     { type: 'h2', text: '144 Hz Ekranda Aynı Oyun', id: 'oyun-dongusu' },

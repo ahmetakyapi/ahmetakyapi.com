@@ -4,7 +4,7 @@
 
 Geliştirdiğim web uygulamalarını, oyunları ve açık kaynak araçlarını [kişisel sitemde](https://www.ahmetakyapi.com/) paylaşıyorum. Blogda bu projeleri nasıl tasarladığımı ve yazdığımı kaynak kodundan örneklerle anlatıyorum.
 
-## Öne çıkan projeler
+## Öne Çıkan Projeler
 
 <table>
   <tr>
@@ -26,25 +26,25 @@ Geliştirdiğim web uygulamalarını, oyunları ve açık kaynak araçlarını [
   </tr>
 </table>
 
-## Son yazılar
+## Son Yazılar
 
 - [**Oyunun Bitirilebildiğini Bir Bota Kanıtlatmak**](https://www.ahmetakyapi.com/blog/oyunu-bitiren-bot): Zıplama hızını neredeyse üçte birine indirdim, bot bölümü yine bitirdi. Bu cevabın neden yanıltıcı olduğunu anlattım.
 - [**Yapay Zekaya Yazı Kuralı Eklemek Neden İşe Yaramadı?**](https://www.ahmetakyapi.com/blog/yapay-zekaya-yazmayi-olcerek-ogretmek): Sekiz örnekli küçük bir sınavla neyi yanlış ölçtüğüm.
-- [**Spoiler Koruması Dört Ay Boyunca Çalışmıyormuş**](https://www.ahmetakyapi.com/blog/spoiler-vermeyen-wiki): Bir React hook’unun 37 ayrı kopyası.
+- [**Spoiler Koruması Dört Ay Boyunca Yarım Çalışmış**](https://www.ahmetakyapi.com/blog/spoiler-vermeyen-wiki): Bir React hook’unun 37 ayrı kopyası.
 
-## Günlük araçlar
+## Günlük Araçlar
 
 - [Nimbstia](https://www.ahmetakyapi.com/projeler/nimbstia) ile Mac’te pano geçmişinde arama yapabilir, ekran kaydı alabilir ve uygulama pencerelerini klavye kısayollarıyla düzenleyebilirsin.
 - [Ehliyet Kampı](https://www.ahmetakyapi.com/projeler/ehliyet-kampi) ile çıkmış sorulardan oluşan denemeleri çözebilir, yanlış yaptığın konulara tekrar çalışabilirsin.
 
-## Siteyi gezmek
+## Siteyi Gezmek
 
 - Bir projeyi veya yazıyı aramak için **⌘ K**, **Ctrl K** ya da **/** tuşuna bas. Sonuçlar arasında oklarla gezip **Enter** ile seçim yapabilirsin.
 - **G** tuşundan sonra **H** ana sayfayı, **P** projeleri, **B** yazıları açar.
 - Proje ve yazı arşivinde yaptığın seçimler adrese yansır. [Oyunları](https://www.ahmetakyapi.com/projeler?kategori=oyun) veya [TypeScript projelerini](https://www.ahmetakyapi.com/projeler?ara=TypeScript) tek bağlantıyla paylaşabilirsin.
 - Yazının içindekiler bölümünden ara başlıklara geçebilir, aynı sekmede arşive döndüğünde kaldığın bölümden devam edebilirsin.
 
-## Yerel geliştirme
+## Yerel Geliştirme
 
 Site Next.js 16 App Router, React 19, TypeScript ve Tailwind CSS 4 ile hazırlandı. Node.js 20.9 veya üzeri ve npm yeterli.
 
@@ -53,7 +53,7 @@ npm ci
 npm run dev
 ```
 
-### İçerik düzeni
+### İçerik Düzeni
 
 | İçerik | Kaynak |
 | --- | --- |
@@ -68,7 +68,7 @@ Bir projeyi öne çıkarmak için proje kaydını, sırasını ve ana sayfa öze
 
 Görselleri özgün en boy oranında sakla. Galeride ikinci masaüstü görünümünün yanına bir telefon ekranı (dikey veya yatay) ya da üçüncü bir masaüstü görüntüsü ekleyebilirsin. Bir ekranı yenilediğinde envanterdeki ölçüleri ve gerekiyorsa paylaşım kapağını güncelle. Ardından `npm run shots` ile küçük WebP dosyalarını üret.
 
-### Yayın öncesi kontroller
+### Yayın Öncesi Kontroller
 
 ```sh
 npm run typecheck

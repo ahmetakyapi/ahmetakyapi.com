@@ -11,7 +11,7 @@ export const post: BlogPost = {
   content: [
     {
       type: 'lead',
-      text: 'Mimio’nun ilk sürümünde seans notu için tek bir metin kutusu vardı. Bana yeterli görünüyordu. Altı gün sonra o kutunun yanına dört ayrı alan ekledim, çünkü ergoterapistlerin not tutmak için kendi biçimleri varmış ve ben bunu bilmeden araç yazmaya oturmuşum.',
+      text: 'Mimio’nun ilk sürümünde seans notu için tek bir metin kutusu vardı. Bana yeterli görünüyordu. Altı gün sonra o kutunun yanına dört ayrı alan ekledim, çünkü ergoterapistlerin not tutarken kullandığı yerleşik bir biçim varmış ve ben bunu bilmeden araç yazmaya oturmuşum.',
     },
     {
       type: 'p',
@@ -51,7 +51,7 @@ export const post: BlogPost = {
       text: 'Hata izleme araçları sayfada bir şey patladığında o anki verinin bir kısmını kendi sunucularına yollayabiliyor. Bu panelde o veri bir çocuğun adı ve seans notu olabilir. Hataları daha geç öğrenmeyi göze aldım.',
     },
 
-    { type: 'h2', text: 'Mesleğin Kendi Not Biçimi: SOAP', id: 'meslegin-kendi-dili-vardi-soap' },
+    { type: 'h2', text: 'Hazır Bir Not Biçimi: SOAP', id: 'meslegin-kendi-dili-vardi-soap' },
     {
       type: 'p',
       text: 'SOAP dört harften oluşuyor ve terapistin düşünme sırasını izliyor.',
@@ -102,7 +102,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Raporda bir de ok var. Dönem içinde en az üç kayıt varsa ilk ve son puanı karşılaştırıyor. Fark 4 puanı geçerse “artıyor”, 4 puandan fazla düşmüşse “düşüyor”, arada kalırsa “stabil” yazıyor.',
+      text: 'Raporda bir de ok var. Dönem içinde bir oyundan en az üç kayıt varsa ilk ve son puanı yine 100 üzerinden karşılaştırıyor. Fark 4 puanı geçerse “artıyor”, 4 puandan fazla düşmüşse “düşüyor”, arada kalırsa “stabil” yazıyor.',
     },
     {
       type: 'p',
@@ -112,7 +112,7 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Migration Yazmadım', id: 'sema-her-hafta-degisti-migration-yazmadim' },
     {
       type: 'p',
-      text: 'Alanı bilmediğim için tablolarla ilgili tahminlerim de tutmadı. İlk haftalarda danışan tablosuna doğum tarihi, etiketler, zorluk düzeyi ve arşiv tarihi eklendi. Her değişiklikte ayrı bir migration dosyası üretmek yerine, kaç kez çalışırsa çalışsın aynı sonucu veren SQL komutlarını tek listede topladım.',
+      text: 'Alanı bilmediğim için tablolarla ilgili tahminlerim de tutmadı. İlk commit’in üstünden bir hafta geçtiğinde danışan tablosuna doğum tarihi, etiketler, zorluk düzeyi ve arşiv tarihi eklenmişti. Her değişiklikte ayrı bir migration dosyası üretmek yerine, kaç kez çalışırsa çalışsın aynı sonucu veren SQL komutlarını tek listede topladım.',
     },
     {
       type: 'code',
@@ -145,7 +145,7 @@ export const post: BlogPost = {
       label: 'Aynı Geliştirici, Aynı Veri Tabanı, İki Ayrı Karar',
       before: { label: 'Mimio, 6 tablo', value: 'Düz SQL' },
       after: { label: 'Açılış Zili, 61 tablo', value: 'Drizzle' },
-      note: 'Açılış Zili’nde aynı tabloyu birçok yerden okuyorum, tipin tablodan gelmesi hatayı derlemede yakalıyor. Altı tabloda bu bedeli elle ödeyebiliyorum.',
+      note: 'Açılış Zili’nde aynı tabloyu birçok yerden okuyorum, tipin tablodan gelmesi hatayı derlemede yakalıyor. Mimio’da tipleri elle yazıyorum. Sütun adını yanlış yazarsam bunu ancak sorgu çalışınca görüyorum, altı tabloda buna razıyım.',
     },
 
     { type: 'h2', text: 'Altı Gün Şanstı', id: 'ne-ogrendim' },
@@ -155,7 +155,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bir danışan iki hafta üst üste aynı puanı almış olabilir. İkinci hafta oyunu ilk kez yardımsız bitirdiyse bu büyük bir fark ve puanda görünmüyor. Bunu bana kod değil, terapistin nota yazdığı tek cümle söylüyor.',
+      text: 'Bir danışan iki hafta üst üste aynı puanı almış olabilir. İkinci hafta oyunu ilk kez yardımsız bitirdiyse bu büyük bir fark ve puanda görünmüyor. Bu farkı ancak terapistin o gün nota yazdığı cümle gösteriyor.',
     },
   ],
 }

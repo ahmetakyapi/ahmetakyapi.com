@@ -38,6 +38,10 @@ git show <commit> -s --format=%B
 - Ahmet'in ağzından duygu, konuşma ya da olay **uydurulmaz**. Commit'te yoksa
   yazıda da yok. Bilmediğin yeri sor ya da cümleyi genel kur ("bu hatayı
   oyuncunun becerisine yormak mümkün").
+- Sabitin adı kanıt değildir, kullanıldığı yere bak (`DRAW_RATE_LIMIT_MS` tanımlıydı
+  ama hiçbir yer okumuyordu). README'deki sayı da eskimiş olabilir.
+- Bittiğinde yazıyı yazmamış bir ajana her cümleyi kaynakla karşılaştırt. 22
+  Aralık'ta temiz sanılan 13 yazıda bu okuma altmışa yakın düzeltme çıkardı.
 - Ölçtüğün şeyin sınırını da yaz: tek koşu mu, arama bütçesi mi bitti, hangi gün.
 
 ## 3. Kurgu

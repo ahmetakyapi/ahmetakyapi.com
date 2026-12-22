@@ -62,7 +62,7 @@ export const post: BlogPost = {
         ['Tasarım', 'Tailwind CSS v4', 'Renkleri ve boşlukları iki tema için ortak değişkenlerle tanımlıyorum.'],
         [
           'Veri tabanı',
-          'Neon PostgreSQL ve Drizzle',
+          'PostgreSQL ve Drizzle',
           'Sorgulardan dönen değerlerin tiplerini tablo tanımlarından alıyorum.',
         ],
         [
@@ -114,13 +114,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Piyasa kapalıyken fiyat değişmiyor, 15 dakika saklamak sorun değil. Asıl dikkat isteyen yer seansın değiştiği an. Ön seansta fiyatı bir dakika saklıyorum. Açılışa 30 saniye kala saklarsam, açılıştan sonraki ilk 30 saniyede sana eski seansın fiyatını göstermiş olurum. `boundedTtl` süreyi seansın bitişine göre kısaltıyor, 15 saniyenin de altına inmiyor.',
+      text: 'Piyasa kapalıyken sitede son seansın fiyatı duruyor, onu 15 dakika saklamak sorun değil. Asıl dikkat isteyen yer seansın değiştiği an. Ön seansta fiyatı bir dakika saklıyorum. Açılışa 30 saniye kala saklarsam, açılıştan sonraki ilk 30 saniyede sana eski seansın fiyatını göstermiş olurum. `boundedTtl` süreyi seansın bitişine göre kısaltıyor, 15 saniyenin de altına inmiyor.',
     },
 
     { type: 'h2', text: 'Bilmiyorsam Boş Bırakıyorum', id: 'ekranda-uydurma-sayi-yok' },
     {
       type: 'p',
-      text: 'Kendime baştan koyduğum bir kural var: ekranda uydurma sayı olmayacak. Kulağa kolay geliyor. Zorluğu, yazılımın boşluğu sıfırla doldurmaya çok meraklı olması. Fiyatı bulunamayan hissenin yanında sıfır yazarsa şirket batmış gibi görünür.',
+      text: 'Kendime baştan koyduğum bir kural var: ekranda uydurma sayı olmayacak. Kulağa kolay geliyor ama eksik bir değer kodda çok kolay sıfıra dönüşüyor.',
     },
     {
       type: 'ul',
@@ -166,10 +166,10 @@ export type ProviderResult<T> = ProviderOk<T> | ProviderFail;`,
       text: 'Brent petrol için bulduğum ücretsiz kaynak bazen birkaç gün geriden geliyordu. Diğeri petrolün değil, petrolü takip eden bir fonun fiyatını veriyordu. Fonun bir payı ile bir varil petrol aynı şey değil. İki kötü seçenekten birini beğenemeyince kartı kaldırdım. Altın için fonu gösteriyorum ama adını olduğu gibi yazıyorum: GLD.',
     },
 
-    { type: 'h2', text: 'Oranı Değil, Girdisini Saklamak' },
+    { type: 'h2', text: 'Oranı Değil, Girdisini Almak', id: 'orani-degil-girdisini-saklamak' },
     {
       type: 'p',
-      text: 'SNDK’ya döneyim. Sağlayıcının hazır oranını kullanmayı bıraktım. Veri tabanında son on iki ayın hisse başına kazancını saklıyorum, oranı sayfadaki fiyattan kendim hesaplıyorum. Fiyat değişince oran da değişiyor, ikisi bir daha ayrı düşemiyor. Şirket zarar etmişse oranı hiç göstermiyorum, çünkü eksi bir F/K kimseye bir şey anlatmıyor.',
+      text: 'SNDK’ya döneyim. ABD hisselerinde sağlayıcının hazır oranını kullanmayı bıraktım. Ondan yalnızca son on iki ayın hisse başına kazancını alıyorum, oranı sayfadaki fiyattan kendim hesaplıyorum. Fiyat değişince oran da değişiyor. Şirket zarar etmişse oranı hiç göstermiyorum, çünkü eksi bir F/K kimseye bir şey anlatmıyor.',
     },
     {
       type: 'callout',
