@@ -70,6 +70,12 @@ cümleler karışık. Gündelik kelime varken yazı dilini seçme.
 - Her paragrafın "X yapıyorum. Böylece Y oluyor." diye gitmesi. 13 Aralık
   metinlerindeki asıl düzlük buydu.
 - "X değil, Y" kalıbının yazıda ikiden fazla geçmesi.
+- Kopuk kısa cümlelerle vurgu: "Fiyatlar doğruydu. Yüzdeler doğruydu. Yalnızca
+  gün yanlıştı." Bağlaç kullan: ama, çünkü, o yüzden, yani, bir de. 22 Aralık
+  metinleri bu yüzden hala yapay duruyordu, 23 Aralık'ta hepsi düzeltildi.
+- İki nokta üst üsteyle sürpriz ("Sebebi şuydu: …") ve paragrafı vurucu bir
+  cümleyle kapatmak. Bilgi bittiyse paragraf da biter.
+- Eşyaya rol yazmak ("fiyat kaç saniye yaşar", "kapağı kim uçuruyor").
 - Her bölümün sonuna özlü söz. Yazı başına en çok bir `quote`.
 - Kendi sorduğuna hemen cevap veren paragraf ("Peki neden? Çünkü…").
 

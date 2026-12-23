@@ -50,23 +50,24 @@ export const defaultHomeContent: HomeContent = {
   firstName: 'Ahmet',
   lastName: 'Akyapı',
   // Açılış ve Hakkımda, Ahmet’in kendi metinleri. Editöryel düzenlemelerde aynen korunur.
+  // Projeler ve yapay zeka paragrafları kendi isteğiyle yenilendi (23 Aralık 2026).
   intro: 'Web ürünlerini uçtan uca geliştiriyorum: arayüzünü ve sistemini tasarlıyor, yayına kadar götürüyorum. Kurumsal enerji sistemlerinden kendi ürünlerime kadar hepsinde aynı şeyin peşindeyim: hızlı açılan, kolay anlaşılan ve doğru çalışan işler.',
   role: JOB_TITLE,
   selectedWork: [
     {
       slug: 'acilis-zili',
       summary:
-        'ABD borsalarını Türkiye saatiyle takip etmek için geliştirdiğim site. Zil kaçta çalıyor, bugün kim bilanço açıklıyor, piyasa ne konuşuyor, hepsi tek sayfada.',
+        'ABD borsalarını Türkiye saatiyle takip etmek için geliştirdiğim site. Seansın kaçta açılacağını, bugün hangi şirketlerin bilanço açıklayacağını ve günün bültenini tek yerden görebiliyorsun.',
     },
     {
       slug: 'sek-sek',
       summary:
-        'Tarayıcıda açılan 146 şehirlik bir platform oyunu. Fizik motorunu TypeScript ile kendim yazdım, bölümlerin bitirilebildiğini de aynı motorla oynayan bir bot kontrol ediyor.',
+        'Tarayıcıda oynanan 146 şehirlik bir platform oyunu. Fizik motorunu TypeScript ile kendim yazdım. Her değişiklikten sonra bölümleri benim yerime bir bot oynuyor, oyuncunun takılıp kalacağı bir yer var mı diye bakıyor.',
     },
     {
       slug: 'digynotes',
       summary:
-        'İzlediğin filmleri, okuduğun kitapları, oynadığın oyunları ve gezdiğin yerleri kaydedebileceğin kişisel bir arşiv. Notlarına puan ve etiket ekleyebilir, kendi koleksiyonlarını oluşturabilirsin.',
+        'İzlediğin filmleri, okuduğun kitapları, oynadığın oyunları ve gezdiğin yerleri kaydedebileceğin kişisel bir arşiv. Notlarına puan ve etiket verebilir, kendi koleksiyonlarını oluşturabilirsin.',
     },
   ],
   about: {
@@ -76,8 +77,8 @@ export const defaultHomeContent: HomeContent = {
     paragraphs: [
       'Bir fikri alıp tasarımından geliştirmesine, oradan da yayına almasına kadar uçtan uca kendim götürmeyi seviyorum. Bana göre iyi bir ürün kendini anlatmak zorunda kalmaz. Hızlı açılır, rahat okunur, kullanana ne yapacağını söyler ve doğru bilgi verir. Ben de tam olarak bunu yapmaya çalışıyorum.',
       "Nar Sistem Teknoloji'de enerji sektörüne yönelik Thor ve Lena gibi iki büyük projede görev aldım. Thor, iş emirlerinin, faturaların ve tahakkukların oluşturulup takip edildiği bir sistem. Lena ise akıllı sayaçlardan gelen veriyi toplayıp yöneten bir platform. Bunların dışında Ar-Ge ve TÜBİTAK projelerinde de görev aldım.",
-      "Kendi tarafımda da birkaç ürün geliştirdim. Açılış Zili, ABD borsalarını Türkçe takip eden bir site. Derinay, bir psikoloğun danışanlarını takip ettiği bir panel. Bir de Ramazan Vakitleri ve arkadaşlarımla oynamak için yaptığım çok oyunculu oyun Dungeon Mates var. Bunları çoğunlukla Next.js, TypeScript ve PostgreSQL ile yapıyorum.",
-      "İşin büyük kısmını artık yapay zeka ajanlarıyla birlikte yürütüyorum. Araştırma, tasarım kontrolü, test ve metin düzeltme gibi işleri kendi kurduğum ajanlara bırakıyorum. Neyin yapılacağına ve neyin yayına çıkacağına ise ben karar veriyorum. Açılış Zili'ndeki bültenleri ve bilanço analizlerini de her gün bu ajanlar yazıyor.",
+      "Öne çıkan projelerim Açılış Zili, Sek-Sek ve DigyNotes. Açılış Zili, ABD borsalarını Türkiye saatiyle takip edebildiğin Türkçe bir site. Sek-Sek, Türkiye'nin 81 iliyle başlayıp başka ülkelere uzanan bir platform oyunu. DigyNotes'ta da izlediğin filmleri, okuduğun kitapları ve gezdiğin yerleri not alabiliyorsun. Bunların yanında psikologlar için Derinay adında bir klinik paneli, arkadaşlarımla oynamak için de Dungeon Mates'i yaptım. Çoğunu Next.js, TypeScript ve PostgreSQL ile yazıyorum.",
+      "Bir süredir işin büyük kısmını yapay zeka ajanlarıyla birlikte yapıyorum. Araştırma, test, tasarım kontrolü ve metin düzeltme gibi işleri kendi kurduğum ajanlara veriyorum, ne yapılacağına ve neyin yayına çıkacağına ben karar veriyorum. Açılış Zili'nde her gün çıkan bültenleri ve bilanço analizlerini de bu ajanlar yazıyor.",
       'İş hayatı dışında saatlere meraklıyım. Bir kadranın neden kolay okunduğunu düşünmek, bir ekranın neden kolay okunduğunu düşünmekten pek farklı değil. Oyun oynamayı severim, Fenerbahçeliyim. Gezmeyi, yeni yerler görmeyi ve o gezileri önceden en ince ayrıntısına kadar planlamayı severim. İyi bir yemek için yol yapmaya da her zaman varım.',
     ],
   },

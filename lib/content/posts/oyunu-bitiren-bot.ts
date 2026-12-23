@@ -5,37 +5,38 @@ export const post: BlogPost = {
   tag: 'Oyun',
   title: 'Oyunun Bitirilebildiğini Bir Bota Kanıtlatmak',
   excerpt:
-    'Sek-Sek’in 146 şehrini her değişiklikte elle oynayamam. Gerçek fizik motoruyla zıplayan bir bot yazdım, sonra zıplama hızını neredeyse üçte birine indirip botun ne diyeceğine baktım.',
+    'Sek-Sek’in 146 şehrini her değişiklikte elle oynayamadığım için oyunun kendi fizik motoruyla zıplayan bir bot yazdım. Sonra zıplama hızını neredeyse üçte birine indirdim ve botun yine de bölümü bitirdiğini gördüm.',
   date: '2026-12-22',
+  updated: '2026-12-23',
   project: 'sek-sek',
   content: [
     {
       type: 'lead',
-      text: 'Sek-Sek’te karakterin zıplama hızı 312. Bu sayıyı 120’ye indirdim. Artık en alttaki platforma bile zıplayarak çıkamıyor. Sonra oyunu test eden bota İstanbul’u verdim. Bot bölümü bitirdi, üç hatıranın üçünü de topladı.',
+      text: 'Sek-Sek’te karakterin zıplama hızı 312. Deneme olsun diye bunu 120’ye indirdim, karakter artık en alttaki platforma bile zıplayarak çıkamıyordu. Sonra oyunu test eden bota İstanbul’u verdim. Bölümü bitirdi, üç hatıranın üçünü de topladı.',
     },
     {
       type: 'p',
-      text: 'Bot yalan söylemiyor. Ben ona yanlış soruyu sormuşum.',
+      text: 'Botta bir hata yoktu, ben ona ne sorduğumu iyi düşünmemişim. Oraya geleceğim ama önce botun neden var olduğunu anlatayım.',
     },
 
     { type: 'h2', text: 'Neden Bir Bot Gerekti?' },
     {
       type: 'p',
-      text: 'Oyunda 146 şehir var. Her birinde bir çıkış, üç hatıra ve birkaç kayıt bayrağı. Fizikte tek bir sayıyı değiştirince bunlardan biri erişilmez olabilir ve bunu bana ancak orada takılan bir oyuncu söyler.',
+      text: 'Oyunda 146 şehir var ve her birinde bir çıkış, üç hatıra, birkaç da kayıt bayrağı bulunuyor. Fizikte tek bir sayıyı değiştirdiğimde bunlardan biri erişilmez hale gelebilir. Bot olmasa bunu ancak orada takılan bir oyuncu yazarsa öğrenirdim.',
     },
     {
       type: 'p',
-      text: 'Bu hata kodun tek bir satırında görünmüyor. Test yazıp “zıplama 51 piksel mi” diye sorabilirim, testim de geçer. Sorun, o 51 pikselin başka bir şehirdeki bir platforma yetip yetmediği.',
+      text: 'Normal bir testle bunu yakalamak zor. Test yazıp zıplamanın 51 piksel olduğunu kontrol edebilirim, testim de geçer. Ama o 51 pikselin başka bir şehirdeki bir platforma yetip yetmediğini oradan göremem.',
     },
 
     { type: 'h2', text: 'Bot Ekrana Bakmıyor' },
     {
       type: 'p',
-      text: 'Bot için ayrı bir harita ya da basitleştirilmiş bir zıplama formülü yazmadım. İlk akla gelen yol o, ama o zaman oyunu değil formülü test etmiş olurdum. Bot oyunun kendi `World` sınıfını kullanıyor, saniyede 120 adımla, oyuncunun yaşadığı fiziğin aynısıyla.',
+      text: 'Bot için ayrı bir harita ya da basitleştirilmiş bir zıplama formülü yazmadım. Öyle yapsam oyun yerine yazdığım formülü test etmiş olurdum. Bot doğrudan oyunun `World` sınıfını kullanıyor, saniyede 120 adımla, oyuncu hangi fizikle oynuyorsa onunla.',
     },
     {
       type: 'p',
-      text: 'İki fonksiyon işi mümkün kıldı. `snapshot` dünyanın o anki halinin kopyasını alıyor, `restore` o ana geri dönüyor. Bot bir noktada sağa zıplayıp ne olduğuna bakıyor, başa sarıyor, bu kez biraz daha kısa zıplıyor.',
+      text: 'Bunu iki fonksiyon mümkün kılıyor. `snapshot` dünyanın o anki halinin kopyasını alıyor, `restore` da o ana geri dönüyor. Bot bir noktada sağa zıplayıp nereye vardığına bakıyor, sonra geri sarıp bu kez biraz daha kısa zıplıyor.',
     },
     {
       type: 'steps',
@@ -53,7 +54,7 @@ export const post: BlogPost = {
     { type: 'h2', text: '135 Hamle' },
     {
       type: 'p',
-      text: 'Bir oyuncu her an her tuşa basabilir. Saniyede 120 adımda bunun bütün ihtimallerini denemek mümkün değil. Bota sınırlı bir hareket dağarcığı verdim: hangi yöne, ne kadar süre, zıplama tuşu ne kadar basılı, havada ne zaman atılma.',
+      text: 'Bir oyuncu her an her tuşa basabilir ve saniyede 120 adımda bütün ihtimalleri denemek mümkün değil. O yüzden bota belli sayıda hazır hamle verdim. Her hamle hangi yöne gidileceğini, yönün ve zıplama tuşunun ne kadar basılı kalacağını, havada ne zaman atılacağını söylüyor.',
     },
     {
       type: 'code',
@@ -74,13 +75,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bunun güzel bir yan etkisi oldu. Bot kusursuz bir oyuncu değil. Diyelim bir hatıraya ulaşmak için tuşu tam 0,087 saniye tutmak gerekiyor. Bot orayı bulamayabiliyor. O zaman atlayışın oyuncu için de fazla ince olduğundan şüpheleniyorum.',
+      text: 'Bunun iyi bir yan etkisi oldu. Diyelim bir hatıraya ulaşmak için tuşu tam 0,087 saniye tutmak gerekiyor. Botta böyle bir hamle olmadığı için orayı bulamayabiliyor. O zaman ben de atlayışın oyuncu için fazla ince olduğundan şüpheleniyorum.',
     },
 
     { type: 'h2', text: '“Buraya Daha Önce Geldim mi?”' },
     {
       type: 'p',
-      text: 'İşin en zor kısmı bu soruydu. Konumu virgülden sonrasına kadar karşılaştırırsan hiçbir yer bir öncekinin aynısı değil, bot aynı platformun üstünde sonsuza kadar oyalanıyor. Fazla kaba karşılaştırırsan da birbirinden farklı iki durumu aynı sayıp doğru yolu çöpe atıyor.',
+      text: 'En çok uğraştıran kısım botun bir yere daha önce gelip gelmediğini anlamasıydı. Konumu virgülden sonrasına kadar karşılaştırırsan hiçbir yer bir öncekinin aynısı çıkmıyor, bot aynı platformun üstünde oyalanıp duruyor. Fazla kaba karşılaştırırsan da birbirinden farklı iki durumu aynı sayıp doğru yolu eleyebiliyor.',
     },
     {
       type: 'code',
@@ -92,27 +93,27 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Yatayda 6, dikeyde 4 piksel yakındaki iki konum aynı sayılıyor. Hız da listede, çünkü kenarda duran karakterle kenara koşarak gelen karakterin önündeki seçenekler bir değil.',
+      text: 'Yatayda 6, dikeyde 4 piksel yakındaki iki konumu aynı sayıyorum. Hıza da bakıyorum, çünkü kenarda duran karakterle kenara koşarak gelen karakter aynı yere zıplayamıyor.',
     },
     {
       type: 'p',
-      text: 'Asıl incelik zamana bağlı parçalarda. Gidip gelen bir platform, donup çözülen bir su varsa aynı yerde durmak yetmiyor, ne zaman durduğun da önemli. Saati herkes için duruma eklesem arama patlardı. Yalnızca yakında böyle bir şey varsa ekliyorum. Uzaktaki platformun nerede olduğu, sen ona varana kadar kimseyi ilgilendirmiyor.',
+      text: 'Bir de zamana bağlı parçalar var. Gidip gelen bir platform ya da donup çözülen bir su varsa aynı yerde durmak yetmiyor, ne zaman durduğun da önemli oluyor. Saati her duruma eklesem arama içinden çıkılmaz hale gelirdi. Bu yüzden saati yalnızca karakterin yakınında böyle bir parça varsa ekliyorum.',
     },
 
     { type: 'h2', text: 'Bölüm Bitiyor Ama Oyuncu Sıkışıyor' },
     {
       type: 'p',
-      text: 'Çıkışa giden bir yol bulmak yetmiyormuş. Şöyle düşün: bir düğme kapıyı açıyor, kayıt bayrağı kapının ötesinde. Oyuncu düğmeye basmadan başka bir yoldan bayrağa ulaşıp düşüyor. Bayraktan yeniden doğuyor, kapı kapalı, düğme arkada kaldı. Oyun çökmedi, bölüm de bitirilebilir durumda. Ama o oyuncu için bitti.',
+      text: 'Çıkışa giden bir yol bulmak da yetmiyormuş. Şöyle bir durum düşün, bir düğme kapıyı açıyor ve kayıt bayrağı kapının ötesinde. Oyuncu düğmeye basmadan başka bir yoldan bayrağa ulaşıyor, sonra düşüyor. Bayraktan yeniden doğduğunda kapı kapalı, düğme de arkada kalmış oluyor. Bölüm aslında bitirilebilir ama o oyuncunun yapabileceği bir şey kalmıyor.',
     },
     {
       type: 'p',
-      text: 'Bu yüzden ikinci bir sınama var. Bot her bayrağa hangi hallerde varılabileceğini topluyor: düğme basılı mı, anahtar cepte mi. Sonra her hal için o bayraktan başlayıp bir sonraki aşamaya geçebildiğini gösteriyor. İstanbul’da sekiz doğma noktası ve dokuz hal var, hepsi geçiyor.',
+      text: 'Bu yüzden ikinci bir kontrol ekledim. Bot her bayrağa hangi durumlarda varılabileceğini topluyor, yani düğmeye basılmış mı, anahtar alınmış mı. Sonra her durum için o bayraktan başlayıp bir sonraki aşamaya geçmeyi deniyor. İstanbul’da sekiz doğma noktası ve dokuz ayrı durum var, hepsinden geçebiliyor.',
     },
 
     { type: 'h2', text: 'Zıplamayı Kısınca' },
     {
       type: 'p',
-      text: 'Şimdi baştaki deneye dönelim. Oyunun bir kopyasında yalnızca `jumpV` sayısını değiştirip botu İstanbul’da çalıştırdım.',
+      text: 'Baştaki denemeye döneyim. Oyunun bir kopyasında yalnızca `jumpV` sayısını değiştirip botu İstanbul’da çalıştırdım.',
     },
     {
       type: 'table',
@@ -126,30 +127,30 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Karakterin duvardan sekme ve havada atılma hızları ayrı sayılar, onlara dokunmadım. Yerden doğru dürüst zıplayamayan bot, yolunu onlarla bulmuş.',
+      text: 'Duvardan sekme ve havada atılma hızları ayrı sayılar olduğu için onlar değişmemişti. Yerden doğru dürüst zıplayamayan bot da yolunu bunlarla bulmuş.',
     },
     {
       type: 'p',
-      text: 'Yani “bitirilebilir” cevabı doğru ve neredeyse işe yaramaz. İlk kez oynayan biri duvardan sekmeyi bilmiyor. 240’ta o kişi haritanın beşte birine gelmeden duruyor, botun raporunda ise tek bir uyarı yok.',
+      text: 'Yani bot “bitirilebilir” derken haklı ama bu bana pek bir şey söylemiyor. Oyunu ilk kez açan biri duvardan sekmeyi bilmiyor. Zıplama 240 olsaydı haritanın beşte birine gelmeden takılırdı ve ben botun raporunda bunu göremezdim.',
     },
     {
       type: 'callout',
       variant: 'info',
-      text: '7.500 durumda bulamamak “yol yok” demek değil, arama bütçesi bitti demek. 240 ve 120 farklı: denenecek yer kalmadığı için arama kendiliğinden durdu.',
+      text: 'Tablodaki “7.500 durumda bulamadı” yol olmadığını göstermiyor, bot o kadar denedikten sonra aramayı bırakıyor. 240 ve 120’de ise deneyecek yer kalmadığı için arama kendiliğinden bitti.',
     },
     {
       type: 'p',
-      text: 'Yeni başlayanın nerede takılacağına ayrı bir betik bakıyor. Bir turda bota yalnızca yürüyüp zıplama izni veriyor. Ötekinde bütün hamleleri bırakıyor ama koşusunu ve zıplamasını biraz kısıyor. Bir bölümün zorluğunu konuşacaksak bakılacak yer orası.',
+      text: 'Yeni başlayanın nerede takılacağına bakan ayrı bir betik var. Bir turda bota yalnızca yürüyüp zıplama izni veriyor. Diğer turda bütün hamleleri bırakıyor ama koşusunu ve zıplamasını biraz kısıyor. Bir bölümün zor olup olmadığına bakacaksam bu betiğin sonucu daha çok işime yarıyor.',
     },
 
     { type: 'h2', text: 'Botun Bakmadığı Yerler' },
     {
       type: 'p',
-      text: 'Düşmanlar, ok tuzakları ve bekçi arama sırasında kapalı. Hepsi beklemekle aşılabilen engeller, bir yere ulaşmanın mümkün olup olmadığını değiştirmiyorlar. Ama ne kadar sinir bozucu olduklarını bot bilemez.',
+      text: 'Arama sırasında düşmanlar, ok tuzakları ve bekçi kapalı. Bunların hepsi bekleyerek aşılabiliyor, bir yere ulaşıp ulaşamayacağını değiştirmiyorlar. Oyuncuyu ne kadar sinir ettiklerini ise bottan öğrenemem.',
     },
     {
       type: 'p',
-      text: 'Aynı bot artık oyunun içinde de var. Bölüm düzenleyicisinde kendi haritanı çizip “Bitirilebilir mi?” düğmesine basınca arkada bu arama çalışıyor.',
+      text: 'Aynı bot artık oyunun içinde de var. Bölüm düzenleyicisinde kendi haritanı çizip “Bitirilebilir mi?” düğmesine bastığında arkada bu arama çalışıyor.',
     },
     {
       type: 'figure',
@@ -161,7 +162,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Yeni bir mekanik eklediğimde botu tersinden de kullanıyorum. Mekaniği haritadan silip botu yeniden çalıştırıyorum. Bu kez bitirememesi gerekiyor. Bitirirse o mekanik süsten ibaretmiş, oyuncu yanından geçip gidebiliyormuş.',
+      text: 'Yeni bir mekanik eklediğimde botu bir de tersinden kullanıyorum. Mekaniği haritadan silip botu yeniden çalıştırıyorum ve bu kez bitirememesini bekliyorum. Bitirebiliyorsa oyuncu o mekaniğe hiç dokunmadan geçebiliyor demektir.',
     },
   ],
 }

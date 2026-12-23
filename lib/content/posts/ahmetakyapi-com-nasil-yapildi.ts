@@ -5,23 +5,23 @@ export const post: BlogPost = {
   tag: 'Ürün',
   title: 'Tıklamadığım Kapak da Uçuyordu',
   excerpt:
-    'Bir projeye tıklayınca kapağının büyüyüp sayfaya yerleşmesini istedim. Listedeki başka bir kapak da onunla birlikte uçtu. Bu siteyi nasıl kurduğumu o hatadan başlayarak anlattım.',
+    'Bir projeye tıklayınca kapağı büyüyüp yeni sayfaya yerleşsin istedim, listedeki başka bir kapak da onunla birlikte hareket etti. Bu siteyi yaparken karşılaştığım bu ve benzeri şeyleri anlattım.',
   date: '2026-10-04',
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   content: [
     {
       type: 'lead',
-      text: 'Proje listesinde bir kapağa tıklıyorsun, görsel büyüyüp yeni sayfanın başına yerleşiyor. Tarayıcıların View Transitions özelliği bunu neredeyse bedavaya yapıyor. İlk denememde tıkladığım kapak yerine güzelce oturdu. Tıklamadığım bir kapak da sayfanın altına doğru uçup gitti.',
+      text: 'Proje listesinde bir kapağa tıkladığında görsel büyüyüp yeni sayfanın başına yerleşiyor. Bunu tarayıcıların View Transitions özelliği yapıyor, bana pek iş düşmüyor. İlk denememde tıkladığım kapak yerine oturdu ama hiç dokunmadığım başka bir kapak da sayfanın altına doğru uçup gitti.',
     },
     {
       type: 'p',
-      text: 'Bu siteyi kendim yazmamın bir sebebi de bu tür şeyler. İş projesinde yeni bir tarayıcı özelliğini deneyip kapakları uçuramıyorsun.',
+      text: 'Siteyi kendim yazmamın bir sebebi de bunları deneyebilmek. İş projesinde yeni çıkmış bir tarayıcı özelliğini alıp böyle kurcalama şansın pek olmuyor.',
     },
 
     { type: 'h2', text: 'Hazır Şablon Neden Olmadı?', id: 'neden-kendim-yazdim' },
     {
       type: 'p',
-      text: 'Bir projeyi denemek isteyen doğrudan açabilsin, nasıl çalıştığını merak eden de aynı sayfadan yazısına geçebilsin istedim. Hazır şablonlarda blog ile proje listesi genelde iki ayrı dünya. Ben ikisini birlikte tasarladım. Bir şablon daha kısa sürerdi, karşılığında aşağıdaki hataların hiçbirini yapmamış olurdum.',
+      text: 'Bir projeyi merak eden onu hemen açıp deneyebilsin, nasıl yapıldığını merak eden de aynı sayfadan yazısına geçebilsin istedim. Hazır şablonlarda blog ile proje listesi genelde birbirinden kopuk duruyor, ben ikisini birlikte tasarladım. Şablonla daha çabuk biterdi, orası kesin.',
     },
 
     { type: 'h2', text: 'Siteye Yeni Bir Proje Eklemek', id: 'sitede-neler-var' },
@@ -30,7 +30,7 @@ export const post: BlogPost = {
       items: [
         {
           title: 'Proje listesi',
-          text: 'Kayda projenin başlığını, açıklamasını ve kullandığım teknolojileri ekliyorum. Böylece hem proje arşivinde hem komut paletinde uygulamanın adına ya da bir teknolojiye göre arama yapılabiliyor.',
+          text: 'Kayda projenin başlığını, açıklamasını ve kullandığım teknolojileri yazıyorum. Proje arşivindeki arama da komut paleti de bu bilgilere bakıyor.',
         },
         {
           title: 'Ekran görüntüleri',
@@ -44,7 +44,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Kayıttaki kısa ad (`slug`) her yerde aynı. Sayfanın adresi, görsel klasörü ve paylaşım kartı ondan türüyor. Yanlış yazarsam site yine derleniyor ama ekran görüntüsünün yerinde yalnızca projenin adı çıkıyor.',
+      text: 'Kayıttaki kısa ad (`slug`) her yerde aynı, sayfanın adresi, görsel klasörü ve paylaşım kartı ondan çıkıyor. Yanlış yazarsam site yine derleniyor ama ekran görüntüsünün yerinde yalnızca projenin adını görüyorum.',
     },
 
     { type: 'h2', text: 'Kullandığım Teknolojiler' },
@@ -62,10 +62,10 @@ export const post: BlogPost = {
       ],
     },
 
-    { type: 'h2', text: 'Herkese Aynı Dosya', id: 'sayfalar-neden-statik' },
+    { type: 'h2', text: 'Sayfalar Neden Statik?', id: 'sayfalar-neden-statik' },
     {
       type: 'p',
-      text: 'Bir projenin açıklaması sana göre değişmiyor. Sayfaları derleme sırasında bir kez hazırlayıp herkese aynı HTML’i gönderiyorum.',
+      text: 'Bir projenin açıklaması kimin baktığına göre değişmediği için sayfaları derleme sırasında bir kez hazırlıyorum, herkese aynı HTML gidiyor.',
     },
     {
       type: 'code',
@@ -79,11 +79,11 @@ export const dynamicParams = false`,
     },
     {
       type: 'p',
-      text: 'Bunu bozan tek şey tema oldu. Başta seçimini sunucuda çerezden okuyordum. Çok makul bir satırdı ve sitedeki bütün sayfaları statik olmaktan çıkardı. Next.js çerez okunan yerde sayfanın kişiye özel olduğunu varsayıyor, her istekte yeniden üretiyor.',
+      text: 'Bu düzeni bir tek tema bozdu. Başta seçtiğin temayı sunucuda çerezden okuyordum. Tek satırlık bir koddu ama onun yüzünden sitedeki bütün sayfalar statik olmaktan çıktı. Next.js çerez okuduğunu görünce sayfanın kişiye özel olduğunu varsayıyor ve her istekte yeniden üretiyor.',
     },
     {
       type: 'p',
-      text: 'Gerçek betik tek satıra sıkıştırılmış halde. Okunur hali şöyle.',
+      text: 'Şimdi temayı sayfanın başındaki küçük bir betik okuyor. Sitede tek satıra sıkıştırılmış duruyor, okunur hali şöyle.',
     },
     {
       type: 'code',
@@ -94,10 +94,10 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Şimdi çerezi tarayıcı okuyor. Bu iki satır, sayfa ekrana çizilmeden önce çalıştığı için yanlış temayı bir an bile görmüyorsun.',
+      text: 'Betik tarayıcıda, sayfa ekrana çizilmeden önce çalıştığı için yanlış temayı bir an bile görmüyorsun.',
     },
 
-    { type: 'h2', text: 'Kapağı Kim Uçuruyor?', id: 'gecisler-sayfa-degisirken-kopukluk-olmasin' },
+    { type: 'h2', text: 'Kapak Neden Uçuyordu?', id: 'gecisler-sayfa-degisirken-kopukluk-olmasin' },
     {
       type: 'p',
       text: 'Tarayıcı iki sayfada aynı adı taşıyan görselleri eşleştirip aradaki hareketi kendisi çiziyor.',
@@ -112,17 +112,17 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Mimio’nun geçiş adı `project-mimio`. Hatam, listedeki her kapağa adını baştan vermekti. Proje sayfasının altında sıradaki projenin kapağı da var. Mimio’ya tıkladığımda tarayıcı listedeki One Piece Hub’ı yeni sayfanın dibindeki One Piece Hub ile eşleştirip onu da taşıyordu. Ben ne istediysem onu yapmış.',
+      text: 'Mimio’nun geçiş adı `project-mimio`. Ben listedeki bütün kapaklara adlarını baştan vermiştim. Proje sayfasının altında sıradaki projenin kapağı da olduğu için Mimio’ya tıkladığımda tarayıcı listedeki One Piece Hub’ı da yeni sayfanın dibindeki One Piece Hub ile eşleştiriyor, onu da oraya taşıyordu. Yani tarayıcı kendisine söyleneni yapıyordu.',
     },
     {
       type: 'p',
-      text: '`ArmedMorph` bileşeni adı ancak tıkladığın anda, yalnızca tıkladığın kapağa veriyor. Yeni sekmede açıyorsan hiç vermiyor.',
+      text: 'Bunu `ArmedMorph` adında bir bileşenle çözdüm. Adı sen tıkladığın anda ve yalnızca tıkladığın kapağa veriyor. Projeyi yeni sekmede açıyorsan hiç vermiyor.',
     },
 
     { type: 'h2', text: 'Animasyon Kütüphanesini Silmek', id: 'animasyonlar-neden-css' },
     {
       type: 'p',
-      text: 'İlk sürümde animasyonlar için framer-motion kullanıyordum. Ana sayfanın indirdiği JavaScript’in yarısına yakını oydu. Yaptığı işleri tek tek yazınca çoğunun CSS ile, kalanının birkaç satır JavaScript ile yapılabildiğini gördüm.',
+      text: 'İlk sürümde animasyonlar için framer-motion kullanıyordum ve ana sayfanın indirdiği JavaScript’in yarısına yakını bu kütüphaneydi. Kütüphanenin yaptığı işleri tek tek yazdım. Çoğu CSS ile oluyordu, kalanı için de birkaç satır JavaScript yetti.',
     },
     {
       type: 'stats',
@@ -135,46 +135,46 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Bu rakamlar o günün ölçümü. Aynı gün ana sayfaya boşuna giden yazı metinlerini de çıkarmıştım, farkın tamamı kütüphaneden gelmiyor. Kaydırdıkça uzayan çizgi gibi hareketler artık `animation-timeline: view()` ile çalışıyor. Desteklemeyen tarayıcıda ve hareketi azaltmayı seçen kişide içerik doğrudan görünüyor.',
+      text: 'Bu rakamlar o günün ölçümü. Aynı gün ana sayfaya boşuna giden yazı metinlerini de çıkardığım için farkın tamamını kütüphaneye yazmak doğru olmaz. Kaydırdıkça uzayan çizgi gibi hareketler artık `animation-timeline: view()` ile çalışıyor. Tarayıcın bunu desteklemiyorsa ya da hareketi azaltmayı seçtiysen içerik doğrudan görünüyor.',
     },
 
     { type: 'h2', text: 'Küçük Parçalar', id: 'kucuk-ama-benim-icin-onemli-parcalar' },
     { type: 'h3', text: 'Ana Sayfadaki Küre' },
     {
       type: 'p',
-      text: 'Bir harita kütüphanesi değil, düz bir Canvas. Şehirlerin enlem ve boylamını ekrandaki noktaya çeviren biraz trigonometri. Bir şehir seçince küre oraya kısa yoldan dönüyor. Bunun için o anki açıya bakmak gerekiyor, yoksa yakındaki bir şehre dünyanın çevresini dolaşarak gidebilir.',
+      text: 'Küre için harita kütüphanesi kullanmadım, düz bir Canvas’a şehirlerin enlem ve boylamını biraz trigonometriyle nokta olarak çiziyorum. Bir şehir seçtiğinde küre oraya kısa yoldan dönüyor. Bunun için o anki açıya da bakmak gerekiyor, yoksa yandaki şehre gitmek için dünyanın etrafını dolaşabiliyor.',
     },
     { type: 'h3', text: 'Kod Örnekleri' },
     {
       type: 'p',
-      text: 'Renklendirmeyi sunucuda çalışan küçük bir bileşen yapıyor, tarayıcıya hazır HTML iniyor. Bir kütüphane daha fazla dil tanırdı. Bu blogda geçen diller bir elin parmaklarını geçmiyor.',
+      text: 'Kodları sunucuda çalışan küçük bir bileşen renklendiriyor, tarayıcıya hazır HTML iniyor. Bir kütüphane çok daha fazla dil tanırdı ama bu blogda geçen diller zaten bir elin parmaklarını geçmiyor.',
     },
     { type: 'h3', text: 'Ekran Görüntüleri' },
     {
       type: 'p',
-      text: 'Aynı kapak listede küçücük, proje sayfasında tam genişlik. Her görselin birkaç genişlikte kopyası var, tarayıcı ekranına uygun olanı indiriyor. Görseli değiştirip kopyaları yenilemeyi unutursam site derlenmiyor.',
+      text: 'Aynı kapak listede küçücük, proje sayfasında tam genişlikte duruyor. O yüzden her görselin birkaç boyda kopyası var ve tarayıcı ekranına uygun olanı indiriyor. Görseli değiştirip kopyaları yenilemeyi unutursam derleme hata veriyor.',
     },
 
     { type: 'h2', text: 'Yazı ile Projeyi Bağlamak', id: 'icerik-nasil-yaziliyor' },
     {
       type: 'p',
-      text: 'Yazının `project` alanına projenin kısa adını yazıyorum. Kapak görseli ve proje bağlantısı oradan geliyor. Bir projenin birden çok yazısı olabiliyor, proje sayfasında hangisinin duracağını `postSlug` belirliyor.',
+      text: 'Yazının `project` alanına projenin kısa adını yazıyorum, kapak görseli ve proje bağlantısı oradan geliyor. Bir projenin birden çok yazısı olabildiği için proje sayfasında hangisinin duracağını da `postSlug` ile seçiyorum.',
     },
 
     { type: 'h2', text: 'Telefonda Tablo ve Küre', id: 'telefonda-da-rahat-olsun' },
     {
       type: 'p',
-      text: 'Yukarıdaki üç sütunlu tablo telefonda yana kaymıyor, her satırı ayrı bir karta dönüşüyor.',
+      text: 'Yukarıdaki üç sütunlu tabloyu telefonda yana kaydırman gerekmiyor, her satır ayrı bir karta dönüşüyor.',
     },
     {
       type: 'p',
-      text: 'Küre daha inatçıydı. Telefonda ekranın büyük kısmını kapladığı için sayfayı kaydırmak isteyen parmak çoğu zaman kürenin üstüne denk geliyor. Bu yüzden hareketin yönüne bakıyorum. Hızlı ve dikeyse sayfa kayıyor, yataysa küre dönüyor.',
+      text: 'Küre biraz daha uğraştırdı. Telefonda ekranın büyük kısmını kapladığı için sayfayı kaydırmak isterken parmağın çoğu zaman kürenin üstüne geliyor. Ben de hareketin yönüne bakıyorum, hızlı ve dikeyse sayfa kayıyor, yataysa küre dönüyor.',
     },
 
     { type: 'h2', text: 'Eski Bağlantılar Kırılmasın', id: 'sirada-ne-var' },
     {
       type: 'p',
-      text: 'Bu yazının son bölümünün adı bir zamanlar “Sırada ne var?” idi. Başlıkların adresi metinden üretildiği için başlığı değiştirmek, daha önce paylaşılmış bağlantıyı bozar. Başlığa sabit bir `id` yazınca adres yerinde kalıyor.',
+      text: 'Bu yazının son bölümünün adı eskiden “Sırada ne var?” idi. Başlıkların adresi metinden üretildiği için başlığı değiştirince daha önce paylaşılmış bağlantılar bozuluyor. Başlığa sabit bir `id` yazınca adres aynı kalıyor.',
     },
     {
       type: 'code',
@@ -187,7 +187,7 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     },
     {
       type: 'p',
-      text: 'Adres çubuğuna bakarsan bölümün hala `#sirada-ne-var` olduğunu görürsün.',
+      text: 'Bu bölümün bağlantısını kopyalarsan sonunda hala `#sirada-ne-var` yazdığını görürsün.',
     },
   ],
 }

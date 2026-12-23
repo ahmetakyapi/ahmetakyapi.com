@@ -5,18 +5,18 @@ export const post: BlogPost = {
   tag: 'Oyun',
   title: 'Dört Satır Metinden Bir Platform Oyunu',
   excerpt:
-    'Sek-Sek’in haritaları düz metin, fizik motoru saniyede 120 adım çalışıyor. Zıplamanın neden adil hissettirdiğini ve 146 şehrin nasıl oynanır kaldığını anlattım.',
+    'Sek-Sek’in haritaları düz metin dosyalarında duruyor. Bu metnin nasıl bölüme dönüştüğünü, zıplamayı nasıl ayarladığımı ve 146 şehri nasıl test ettiğimi anlattım.',
   date: '2026-12-13',
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   project: 'sek-sek',
   content: [
     {
       type: 'lead',
-      text: 'Sek-Sek’in ilk iki platformu bilgisayarımda dört satır metin. Birkaç eşittir işareti ve bir C harfi. C’yi bir sütun sola alırsan oyundaki hatıra platformun kenarına kayıyor.',
+      text: 'Sek-Sek’in ilk iki platformu bilgisayarımda dört satır metinden ibaret. Birkaç eşittir işareti ve bir C harfi var. C’yi bir sütun sola aldığımda oyundaki hatıra da platformun kenarına kayıyor.',
     },
     {
       type: 'p',
-      text: 'Oyun tarayıcıda açılıyor, tek başına ya da aynı ekranda iki kişi oynanıyor. Bugün 146 şehir var: Türkiye’nin 81 ili, yanında Avrupa, Amerika ve Asya defterleri. Platformdan platforma zıplayıp duvarlardan sekerek meydana ulaşıyorsun, orada bekçi seni bekliyor.',
+      text: 'Oyun tarayıcıda açılıyor, tek başına ya da aynı ekranda iki kişi oynanıyor. Bugün Türkiye’nin 81 iliyle birlikte Avrupa, Amerika ve Asya’dan toplam 146 şehir var. Platformdan platforma zıplayıp duvarlardan sekerek şehrin meydanına ulaşıyorsun, orada da seni bir bekçi karşılıyor.',
     },
 
     { type: 'h2', text: 'Haritayı Harflerle Çizmek', id: 'ilk-bolumun-haritasi' },
@@ -43,11 +43,11 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Her karakter 16 × 16 piksellik bir kare. `C` hatıra, `=` altından geçip üstüne basabildiğin ince platform. Aynı yere `#` yazarsan katı bir blok oluyor ve alttan zıplayan karakter başını çarpıyor. Tek karakterlik fark, bölümün nasıl oynandığını değiştiriyor.',
+      text: 'Her karakter 16 × 16 piksellik bir kare. `C` hatıra, `=` ise altından geçip üstüne basabildiğin ince platform. Aynı yere `#` yazarsan katı bir blok oluyor ve alttan zıplayan karakter başını çarpıyor.',
     },
     {
       type: 'p',
-      text: 'Haritanın metin olması günlük işte çok işe yarıyor. İki sürüm arasında hangi taşın oynadığını Git’te gözle görebiliyorum. Parçaları yan yana eklemek de satırları uç uca yapıştırmak demek.',
+      text: 'Haritanın metin olması günlük işte çok işe yarıyor. İki sürüm arasında hangi taşın yer değiştirdiğini Git’te gözle görebiliyorum. İki harita parçasını yan yana getirmek için de satırları uç uca eklemem yetiyor.',
     },
     {
       type: 'code',
@@ -67,11 +67,11 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Aynı Tuş, İki Farklı Zıplama', id: 'ziplama-mekanigi' },
     {
       type: 'p',
-      text: 'Tuşa kısa dokunursan karakter 33 piksel yükseliyor, basılı tutarsan 51. İkisinde de yerden kalkış hızı aynı. Fark havada çıkıyor: yükselirken tuşu bırakırsan yerçekimini 1,9 katına çıkarıyorum, karakter erken düşüyor. İlk platform yerden 32 piksel yüksekte. Yani kısa dokunuş oraya ucu ucuna yetiyor.',
+      text: 'Tuşa kısa dokunursan karakter 33 piksel yükseliyor, basılı tutarsan 51. İkisinde de yerden aynı hızla kalkıyor. Yükselirken tuşu bırakırsan yerçekimini 1,9 katına çıkarıyorum, o yüzden daha erken düşüyor. İlk platform yerden 32 piksel yüksekte, yani kısa dokunuş oraya ucu ucuna yetiyor.',
     },
     {
       type: 'p',
-      text: 'Bir de oyuncunun hiç fark etmemesi gereken iki yalan var.',
+      text: 'Bir de oyuncunun lehine iki küçük hile var. Fark etmemen gerekiyor ama olmasa eksikliğini hissedersin.',
     },
     {
       type: 'stats',
@@ -83,13 +83,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Platformun kenarını geçtikten sonra 120 milisaniye boyunca hala yerdeymişsin gibi zıplayabiliyorsun. Yere inmeden 160 milisaniye önce bastıysan da oyun komutu aklında tutup iner inmez uyguluyor. İkisini de kapatırsan fizik daha doğru olur ama oyuncu “bastım, zıplamadı” der.',
+      text: 'Platformun kenarını geçtikten sonra 120 milisaniye boyunca hala yerdeymişsin gibi zıplayabiliyorsun. Yere inmeden 160 milisaniye önce bastıysan da oyun bunu aklında tutup iner inmez zıplatıyor. İkisini de kapatsam fizik daha doğru olurdu ama oyuncu “bastım, zıplamadı” derdi.',
     },
 
     { type: 'h2', text: '144 Hz Ekranda Aynı Oyun', id: 'oyun-dongusu' },
     {
       type: 'p',
-      text: 'Fiziği ekranın hızına bağlasaydım 144 Hz ekranı olan daha hızlı koşardı. Bu yüzden oyunun her saniyesini 120 eşit adıma bölüyorum. Geçen süreyi `acc` içinde biriktirip yettiği kadar adım atıyorum.',
+      text: 'Fiziği ekranın hızına bağlasaydım 144 Hz ekranı olan daha hızlı koşardı. Bu yüzden oyunun her saniyesini 120 eşit adıma bölüyorum. Geçen süre `acc` içinde birikiyor, ben de yettiği kadar adım atıyorum.',
     },
     {
       type: 'code',
@@ -106,25 +106,25 @@ while (acc >= STEP) {
     },
     {
       type: 'p',
-      text: 'Döngünün içindeki `first ? inp : rest` satırına dikkat et. 60 Hz ekranda bir karede iki adım çalışıyor. Aynı tuş basışını iki adıma da versem oyun bunu iki zıplama sanırdı. İlk adım komutun tamamını alıyor. Sonrakiler yalnızca yönü.',
+      text: 'Buradaki `first ? inp : rest` kısmı kolay atlanacak bir ayrıntı. 60 Hz ekranda bir karede iki adım çalışıyor ve aynı tuş basışını iki adıma da versem oyun bunu iki zıplama sanardı. O yüzden zıplama ve atılma komutunu yalnızca ilk adım alıyor, sonrakilere yön gibi basılı tutulan tuşlar gidiyor.',
     },
     {
       type: 'p',
-      text: 'Adımlarla kareler tam denk gelmediği için ekrandaki konum, son iki adımın arasında bir yer. Akıcı görünmesi bundan.',
+      text: 'Adımlarla kareler tam denk gelmediği için karakteri ekranda son iki adımın arasında bir yere çiziyorum. Böyle yapınca hareket daha akıcı görünüyor.',
     },
 
     { type: 'h2', text: '146 Şehri Kim Oynuyor?', id: 'parkur-testleri' },
     {
       type: 'p',
-      text: 'Zıplama hızını biraz değiştirsem başka bir şehirde bir hatıra erişilmez hale gelebilir. Her değişiklikten sonra 146 şehri baştan sona oynayamam.',
+      text: 'Zıplama hızını biraz değiştirsem başka bir şehirde bir hatıra erişilmez hale gelebilir. Her değişiklikten sonra 146 şehri baştan sona oynamam da mümkün değil.',
     },
     {
       type: 'p',
-      text: 'Bunu benim yerime bir bot yapıyor. Oyunun kendi fizik motorunu kullanarak çıkışı, her hatırayı ve her kayıt bayrağını arıyor. Düşman, ok ve bekçi kapalı, çünkü bot “buraya ulaşmak mümkün mü” sorusuna bakıyor. “Eğlenceli mi” sorusu hala bende.',
+      text: 'Bunu benim yerime bir bot yapıyor. Oyunun kendi fizik motorunu kullanarak çıkışa, her hatıraya ve her kayıt bayrağına giden bir yol arıyor. Yalnızca oraya ulaşmanın mümkün olup olmadığına baktığı için düşman, ok ve bekçi kapalı oluyor. Bölümün eğlenceli olup olmadığına karar vermek hala bana kalıyor.',
     },
     {
       type: 'p',
-      text: 'Botun nasıl çalıştığını ve bir keresinde bana ne kadar yanıltıcı bir “evet” dediğini “Oyunun Bitirilebildiğini Bir Bota Kanıtlatmak” yazısında anlattım.',
+      text: 'Botun nasıl çalıştığını ve bir denemede beni nasıl yanılttığını “Oyunun Bitirilebildiğini Bir Bota Kanıtlatmak” yazısında anlattım.',
     },
   ],
 }

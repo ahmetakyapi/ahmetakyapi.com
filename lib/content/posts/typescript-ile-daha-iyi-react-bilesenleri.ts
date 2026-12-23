@@ -5,19 +5,19 @@ export const post: BlogPost = {
   tag: 'TypeScript',
   title: '287 Kelimelik Yazının Başında “11 dk” Yazıyordu',
   excerpt:
-    'Bu blogda Markdown yok, her yazı bir TypeScript dosyası. Derleyicinin hangi hatamı yakaladığını, hangisine hiç ses çıkarmadığını anlattım.',
+    'Bu blogda Markdown kullanmıyorum, her yazı bir TypeScript dosyası. Derleyici bazı hatalarımı hemen yakalıyor, bazılarını ise hiç görmüyor. İkisinden de örnekler var.',
   date: '2026-08-14',
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   content: [
     {
       type: 'lead',
-      text: 'Bu blogdaki bir yazının üstünde uzun süre “11 dk” yazdı. Yazı 287 kelimeydi, iki dakikada bitiyordu. Metni kısaltmış, süreyi unutmuşum. Kullandığım dil tam da böyle unutkanlıkları yakalasın diye seçtiğim TypeScript’ti ve hiç itiraz etmedi.',
+      text: 'Bu blogdaki bir yazının üstünde uzun süre “11 dk” yazdı. Yazı 287 kelimeydi, iki dakikada bitiyordu. Metni kısaltmış, süreyi değiştirmeyi unutmuşum. Böyle unutkanlıkları yakalasın diye TypeScript kullanıyordum ama bu konuda bana bir faydası olmadı.',
     },
 
     { type: 'h2', text: 'Markdown Yerine Bir Dizi', id: 'bir-yazi-nasil-duruyor' },
     {
       type: 'p',
-      text: 'Şu an okuduğun yazı bir TypeScript dosyası. İçinde sırayla dizilmiş bloklar var: paragraf, başlık, kod, tablo, karşılaştırma. Tema yazısındaki bir karşılaştırma dosyada şöyle duruyor.',
+      text: 'Şu an okuduğun yazı bir TypeScript dosyası. İçinde paragraf, başlık, kod, tablo gibi bloklar sırayla duruyor. Tema yazısındaki bir karşılaştırma dosyada şöyle görünüyor.',
     },
     {
       type: 'code',
@@ -31,7 +31,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Düz metin için bu fazla uğraş. Markdown’da iki yıldızla halledeceğim yerler oluyor. Ama yazılarıma sık sık karşılaştırma kutusu ya da adım listesi koyuyorum ve Markdown’da bunların karşılığı yok. Ya kendime özel bir yazım uyduracaktım ya da metnin içine HTML gömecektim. Blokta yalnızca ne olduğunu söylüyorum, telefonda alt alta mı yan yana mı duracağına site karar veriyor.',
+      text: 'Düz metin için bu biraz fazla uğraş, Markdown’da iki yıldızla halledeceğim yerler oluyor. Ama yazılarıma sık sık karşılaştırma kutusu ya da adım listesi koyuyorum ve Markdown’da bunların karşılığı yok. Ya kendime özel bir yazım uyduracaktım ya da metnin içine HTML gömecektim. Blokta yalnızca ne olduğunu yazıyorum, telefonda alt alta mı yan yana mı duracağına site karar veriyor.',
     },
 
     { type: 'h2', text: 'Satırsız Tablo', id: 'tipi-ortak-alan-soyluyor' },
@@ -54,11 +54,11 @@ const table: Block = { type: 'table' }`,
     },
     {
       type: 'p',
-      text: 'Son satıra bak. Ne sütunu ne satırı olan bir tablo ve TypeScript bunu kabul ediyor. Her alan isteğe bağlı olunca hiçbirinin eksikliği hata sayılmıyor.',
+      text: 'Son satırda ne sütunu ne satırı olan bir tablo var ve TypeScript bunu kabul ediyor. Her alan isteğe bağlı olduğu için hiçbirinin eksikliğini hata saymıyor.',
     },
     {
       type: 'p',
-      text: 'Bunun yerine her türe kendi şeklini verdim. Hangisi olduğunu `type` alanı söylüyor. TypeScript’te bunun adı “discriminated union”. Sitedeki tanımın üç türle kısaltılmış hali şöyle.',
+      text: 'Bunun yerine her türe kendi alanlarını verdim, TypeScript hangisi olduğunu `type` alanından anlıyor. Bu yapının adı “discriminated union”. Sitedeki tanımın üç türle kısaltılmış hali şöyle.',
     },
     {
       type: 'code',
@@ -76,7 +76,7 @@ const table: Block = { type: 'table' }`,
     { type: 'h3', text: 'Sessizce Kaybolan Bloklar' },
     {
       type: 'p',
-      text: 'Sitede uzun süre altı blok türü vardı ve onları çizen `switch`, tanımadığı tür gelirse hiçbir şey çizmiyordu. Sonra tek seferde yedi tür ekledim. O satır dursaydı, birini çizmeyi unuttuğumda yazının bir parçası ekrandan yok olurdu. Derleme de geçerdi.',
+      text: 'Sitede uzun süre altı blok türü vardı ve onları çizen `switch`, tanımadığı bir tür gelirse hiçbir şey çizmiyordu. Sonra tek seferde yedi tür daha ekledim. O satır öyle kalsaydı, birini çizmeyi unuttuğumda derleme geçer ama yazının bir parçası sayfada görünmezdi.',
     },
     {
       type: 'code',
@@ -96,13 +96,13 @@ function summary(block: Block): string {
     },
     {
       type: 'p',
-      text: '`default` dalına düşebilecek bir tür kalmadığında `block` değerinin tipi `never` oluyor ve her şey yolunda. Bir `case` eksikse `never` olmuyor, `assertNever(block)` satırı kızarıyor. Dene: örnekten `case \'table\'` satırını sil.',
+      text: '`default` dalına düşebilecek bir tür kalmadığında `block` değerinin tipi `never` oluyor ve kod derleniyor. Bir `case` eksikse `assertNever(block)` satırı hata veriyor. Örnekten `case \'table\'` satırını silersen kendin de görebilirsin.',
     },
 
     { type: 'h2', text: 'Menüyü Tipe Çevirmek', id: 'veriyi-tipe-cevirmek' },
     {
       type: 'p',
-      text: 'Aynı numarayı üst menüde de kullanıyorum.',
+      text: 'Benzer bir şeyi üst menüde de kullanıyorum.',
     },
     {
       type: 'code',
@@ -122,23 +122,23 @@ function summary(block: Block): string {
     },
     {
       type: 'p',
-      text: '`as const` olmasa adreslerin tipi düz `string` olurdu. Onunla birlikte yalnızca bu üç adres geçerli. Komut paletindeki simgeleri bu adreslerle eşliyorum. Menüye dördüncü sayfayı eklediğim gün palet, simgesini koyana kadar derlenmiyor.',
+      text: '`as const` olmasa adreslerin tipi düz `string` olurdu, onunla birlikte yalnızca bu üç adres geçerli. Komut paletindeki simgeleri bu adreslerle eşliyorum. Menüye dördüncü bir sayfa eklersem ona da simge koyana kadar site derlenmiyor.',
     },
 
     { type: 'h2', text: 'Derleyicinin Göremediği', id: 'tip-sisteminin-yakalayamadigi-sey' },
     {
       type: 'p',
-      text: 'Şimdi o “11 dk” yazısına dönelim. Alanın tipi `string` idi. “11 dk” da kusursuz bir `string`. Tip, değerin şekline bakıyor. Doğru olup olmadığını bilemez.',
+      text: '“11 dk” yazısına dönersem, o alanın tipi `string` idi ve “11 dk” da geçerli bir `string`. TypeScript değerin biçimine bakıyor, yazının gerçekten kaç dakika sürdüğünü bilemez.',
     },
     {
       type: 'p',
-      text: 'Aynı yerden bir kez daha yandım. Proje kartlarındaki önizleme çizimlerini kaldırıp yerlerine gerçek ekran görüntülerini koydum. Çizimi seçen alan ise tipte kaldı. On üç projenin hepsinde doluydu, hiçbir bileşen okumuyordu. Derleyici eksik olanı söylüyor, fazla olanı söylemiyor.',
+      text: 'Benzer bir şey bir kez daha başıma geldi. Proje kartlarındaki önizleme çizimlerini kaldırıp yerlerine gerçek ekran görüntülerini koydum ama çizimi seçen alan tipte kaldı. On üç projenin hepsinde doluydu ve artık hiçbir bileşen onu okumuyordu. Derleyici eksik alanı söylüyor, kimsenin kullanmadığı alan için bir şey demiyor.',
     },
 
     { type: 'h2', text: 'Elle Yazılmayan Süre', id: 'nerede-duruyorum' },
     {
       type: 'p',
-      text: 'Okuma süresi alanını sildim. Süreyi artık yazının kendisinden hesaplıyorum: her 180 kelimeye ve her 22 satır koda birer dakika, toplamı en yakın dakikaya yuvarlıyorum. 360 kelime ve 22 satır kod üç dakika ediyor. Kodu çıkarırsam iki.',
+      text: 'Sonunda okuma süresi alanını sildim, süreyi artık yazının kendisinden hesaplıyorum. Her 180 kelimeye ve her 22 satır koda birer dakika veriyorum, toplamı en yakın dakikaya yuvarlıyorum. 360 kelime ve 22 satır kod üç dakika ediyor, kodu çıkarırsam iki.',
     },
   ],
 }

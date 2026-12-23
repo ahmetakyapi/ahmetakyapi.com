@@ -5,27 +5,27 @@ export const post: BlogPost = {
   tag: 'Ürün',
   title: 'Fiyat/Kazanç Oranı Neden Tutmuyordu?',
   excerpt:
-    'Aynı sayfada iki doğru sayı birbirini yalanlıyordu. Açılış Zili’nde piyasa verisini nasıl topladığımı, ne zaman boş bıraktığımı ve yazıları kime yazdırdığımı anlattım.',
+    'Açılış Zili’nde bir hissenin fiyatıyla fiyat/kazanç oranı birbirini tutmuyordu. Sebebini ararken piyasa verisini nasıl topladığımı, neyi boş bıraktığımı ve yazıları kime yazdırdığımı da anlattım.',
   date: '2026-08-12',
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   content: [
     {
       type: 'lead',
-      text: 'SNDK’nın sayfasını kontrol ederken fiyat/kazanç oranını hisse başına kazançla çarptım. 1.144 dolar çıktı. Aynı sayfanın üstünde hissenin fiyatı 1.212 dolar yazıyordu. İkisi bir arada doğru olamazdı.',
+      text: 'SNDK’nın sayfasını kontrol ederken fiyat/kazanç oranını hisse başına kazançla çarptım ve 1.144 dolar buldum. Aynı sayfanın üstünde hissenin fiyatı 1.212 dolar yazıyordu.',
     },
     {
       type: 'p',
-      text: 'Oran yanlış değildi, eskiydi. Sağlayıcı onu daha önceki bir fiyatla hesaplamıştı. Piyasa verisinde en zor yakalanan hatalar bunlar: tek başına bakınca kusursuz görünen sayılar.',
+      text: 'Oranı veri sağlayıcısından hazır alıyordum ve sağlayıcı onu daha önceki bir fiyatla hesaplamıştı. Yani oran bir zamanlar doğruydu, sonra fiyat değişmiş, oran yerinde kalmıştı. Böyle hataları yakalamak zor, çünkü iki sayıya da ayrı ayrı bakınca bir gariplik göremiyorsun.',
     },
 
     { type: 'h2', text: 'Üç Sekme ve Bir Saat Hesabı', id: 'neden-boyle-bir-sey-yaptim' },
     {
       type: 'p',
-      text: 'Sabahları bir sekmede bilanço takvimi, birinde endeksler, birinde haberler açık oluyordu. Saatler New York’a göreydi. Bir şirketin ne zaman açıklama yapacağını bulup üstüne saat farkını eklemekle uğraşıyordum.',
+      text: 'Siteyi yapmadan önce sabahları bir sekmede bilanço takvimi, birinde endeksler, birinde de haberler açık oluyordu. Saatler New York’a göre olduğu için bir şirketin ne zaman açıklama yapacağını bulduktan sonra bir de saat farkını eklemekle uğraşıyordum.',
     },
     {
       type: 'p',
-      text: 'Önce takvimi seans saatlerinin yanına koydum ve saatleri Türkiye’ye çevirdim. Site oradan büyüdü.',
+      text: 'İlk iş takvimi seans saatlerinin yanına koyup hepsini Türkiye saatine çevirdim. Gerisi zamanla eklendi.',
     },
 
     { type: 'h2', text: 'Bugün Sitede Olanlar', id: 'sitede-neler-var' },
@@ -80,10 +80,10 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Tarayıcı veri sağlayıcılarına hiç bağlanmıyor, bütün istekler sunucudan gidiyor. Ücretsiz kaynakların dakikada kaç istek kabul ettiği belli. Bin kişi aynı hisseye baksa da sağlayıcıya tek sorgu gitmeli.',
+      text: 'Tarayıcı veri sağlayıcılarına hiç bağlanmıyor, bütün istekler sunucudan gidiyor. Ücretsiz kaynaklar dakikada belli sayıda istek kabul ediyor, bu yüzden bin kişi aynı hisseye baksa da sağlayıcıya tek sorgu gitmesi gerekiyor.',
     },
 
-    { type: 'h2', text: 'Fiyat Kaç Saniye Yaşar?', id: 'sayilarla' },
+    { type: 'h2', text: 'Fiyatı Ne Kadar Saklıyorum?', id: 'sayilarla' },
     {
       type: 'code',
       lang: 'ts',
@@ -114,13 +114,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Piyasa kapalıyken sitede son seansın fiyatı duruyor, onu 15 dakika saklamak sorun değil. Asıl dikkat isteyen yer seansın değiştiği an. Ön seansta fiyatı bir dakika saklıyorum. Açılışa 30 saniye kala saklarsam, açılıştan sonraki ilk 30 saniyede sana eski seansın fiyatını göstermiş olurum. `boundedTtl` süreyi seansın bitişine göre kısaltıyor, 15 saniyenin de altına inmiyor.',
+      text: 'Piyasa kapalıyken son seansın fiyatı duruyor, onu 15 dakika saklamanın bir zararı yok. Dikkat etmem gereken yer seansın değiştiği an. Ön seansta fiyatı bir dakika saklıyorum. Açılışa 30 saniye kala da aynı süreyi kullansam, eski seansın fiyatı açılıştan sonraki ilk 30 saniyede hala ekranda kalırdı. `boundedTtl` bu yüzden süreyi seansın bitişine göre kısaltıyor ama 15 saniyenin altına da indirmiyor.',
     },
 
     { type: 'h2', text: 'Bilmiyorsam Boş Bırakıyorum', id: 'ekranda-uydurma-sayi-yok' },
     {
       type: 'p',
-      text: 'Kendime baştan koyduğum bir kural var: ekranda uydurma sayı olmayacak. Kulağa kolay geliyor ama eksik bir değer kodda çok kolay sıfıra dönüşüyor.',
+      text: 'Baştan beri uymaya çalıştığım bir kural var, ekrana uydurma sayı koymuyorum. Söylemesi kolay ama eksik bir değer kodda sen farkına varmadan sıfıra dönüşebiliyor. Uygularken şöyle yapıyorum.',
     },
     {
       type: 'ul',
@@ -133,7 +133,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bunun kodda bir karşılığı var. Her sağlayıcının yanıtı aynı tipe dönüşüyor ve bu tipte veri kadar verinin nereden, ne zaman geldiği de yer alıyor.',
+      text: 'Kodda da her sağlayıcının yanıtını aynı tipe çeviriyorum. Bu tipte verinin yanında nereden ve ne zaman geldiği de duruyor.',
     },
     {
       type: 'code',
@@ -158,29 +158,29 @@ export type ProviderResult<T> = ProviderOk<T> | ProviderFail;`,
     },
     {
       type: 'p',
-      text: '`stale` alanı benim için en önemlisi. “Veri var ama eski” demek. Onu “veri yok” ile aynı kefeye koyarsan elindeki işe yarar bilgiyi atıyorsun. “Veri var” ile aynı kefeye koyarsan okuru yanıltıyorsun.',
+      text: 'Buradaki `stale`, “veri var ama eski” demek. Bunu “veri yok” gibi işlesem elimdeki işe yarar bilgiyi atmış olurum, güncel veri gibi göstersem de okuru yanıltırım. Ayrı bir alan olması bu yüzden işime yarıyor.',
     },
     { type: 'h3', text: 'Brent Kartını Neden Kaldırdım?' },
     {
       type: 'p',
-      text: 'Brent petrol için bulduğum ücretsiz kaynak bazen birkaç gün geriden geliyordu. Diğeri petrolün değil, petrolü takip eden bir fonun fiyatını veriyordu. Fonun bir payı ile bir varil petrol aynı şey değil. İki kötü seçenekten birini beğenemeyince kartı kaldırdım. Altın için fonu gösteriyorum ama adını olduğu gibi yazıyorum: GLD.',
+      text: 'Brent petrol için bulduğum ücretsiz kaynaklardan biri bazen birkaç gün geriden geliyordu. Diğeri de petrolün kendisini değil, petrolü takip eden bir fonun fiyatını veriyordu ve fonun bir payıyla bir varil petrol aynı şey değil. İkisi de içime sinmeyince kartı kaldırdım. Altın için ise fonu gösteriyorum ama kartta adı neyse o yazıyor, GLD.',
     },
 
     { type: 'h2', text: 'Oranı Değil, Girdisini Almak', id: 'orani-degil-girdisini-saklamak' },
     {
       type: 'p',
-      text: 'SNDK’ya döneyim. ABD hisselerinde sağlayıcının hazır oranını kullanmayı bıraktım. Ondan yalnızca son on iki ayın hisse başına kazancını alıyorum, oranı sayfadaki fiyattan kendim hesaplıyorum. Fiyat değişince oran da değişiyor. Şirket zarar etmişse oranı hiç göstermiyorum, çünkü eksi bir F/K kimseye bir şey anlatmıyor.',
+      text: 'SNDK’daki sorunu, ABD hisselerinde sağlayıcının hazır oranını kullanmayı bırakarak çözdüm. Ondan artık yalnızca son on iki ayın hisse başına kazancını alıyorum ve oranı sayfadaki fiyattan kendim hesaplıyorum. Fiyat değişince oran da değişiyor. Şirket zarar etmişse oranı hiç göstermiyorum, çünkü eksi bir F/K’nın okura faydası yok.',
     },
     {
       type: 'callout',
       variant: 'tip',
-      text: 'Hazır hesaplanmış bir oranı ekrana koyuyorsan tersinden çarp. Sonuç aynı sayfadaki fiyatı vermiyorsa biri eskidir.',
+      text: 'Sen de bir yerden hazır oran alıp ekrana koyuyorsan bir kere tersinden çarp. Aynı sayfadaki fiyatı vermiyorsa ikisinden biri eskimiştir.',
     },
 
     { type: 'h2', text: 'Yazıları Kim Yazıyor?' },
     {
       type: 'p',
-      text: 'Bülteni, Mercek’i, bilanço ve teknik analizleri Claude yazıyor. Belirli saatlerde çalışan görevler siteden o günün verisini alıyor, metni yazıp geri gönderiyor.',
+      text: 'Bülteni, Mercek’i, bilanço ve teknik analizleri Claude yazıyor. Belirli saatlerde çalışan görevlerim var, bunlar siteden o günün verisini alıyor, metni yazdırıp siteye geri gönderiyor.',
     },
     {
       type: 'table',
@@ -195,11 +195,11 @@ export type ProviderResult<T> = ProviderOk<T> | ProviderFail;`,
     },
     {
       type: 'p',
-      text: 'Hesabı ona yaptırmıyorum. Hareketli ortalamaları sunucu fiyat geçmişinden hesaplıyor, Claude bu sayıları yorumluyor. Bir dil modeli ortalamayı yanlış hesapladığında bunu gayet akıcı bir cümleyle yapar, okurken yakalayamazsın.',
+      text: 'Hesapları ise ona yaptırmıyorum. Hareketli ortalamaları sunucu fiyat geçmişinden hesaplıyor, Claude hazır sayıları yorumluyor. Dil modeli bir ortalamayı yanlış hesaplasa bile cümlesi gayet düzgün oluyor, okurken yakalamak çok zor.',
     },
     {
       type: 'p',
-      text: 'Grafikler de resim olarak gelmiyor. Yazıyla birlikte sayıları saklıyorum, grafiği sayfa çiziyor. Koyu temada koyu, telefonda dar görünmesi bu yüzden.',
+      text: 'Grafikleri de resim olarak kaydetmiyorum. Yazıyla birlikte sayıları saklıyorum ve grafiği sayfa çiziyor, bu sayede koyu temaya da telefon ekranına da uyuyor.',
     },
   ],
 }

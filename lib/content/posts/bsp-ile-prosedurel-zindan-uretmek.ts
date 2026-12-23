@@ -5,27 +5,27 @@ export const post: BlogPost = {
   tag: 'Oyun',
   title: 'Rastgele Zindan Üretirken Haritada Kalan Hayalet Odalar',
   excerpt:
-    'Dungeon Mates’te bazı katlarda canavarsız, sandıksız, hiçbir odaya ait olmayan boşluklar vardı. BSP ile harita üretmeyi ve o boşlukların nereden çıktığını anlattım.',
+    'Dungeon Mates’in bazı katlarında içi bomboş, hiçbir odaya ait olmayan yerler çıkıyordu. BSP ile haritayı nasıl ürettiğimi ve o boşlukların nereden geldiğini anlattım.',
   date: '2026-08-03',
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   content: [
     {
       type: 'lead',
-      text: 'Dungeon Mates’in bazı katlarında garip bir yer vardı. Yürüyebildiğin, duvarları olan, içinde ne canavar ne sandık bulunan bir oda. Oyun oranın varlığından haberdar değildi. Haritayı üreten kod odayı silmiş, zeminini silmeyi unutmuştu.',
+      text: 'Dungeon Mates’in bazı katlarında garip odalar vardı. Duvarları var, içinde yürüyebiliyorsun ama ne canavar var ne sandık. Meğer haritayı üreten kod o odaları listeden siliyor, zeminlerini haritada bırakıyormuş.',
     },
     {
       type: 'p',
-      text: 'Rastgele üretimin huyu bu. Çoğu zaman çalışıyor, bozulduğunda da ekranda hata mesajı değil tuhaf bir oda görüyorsun.',
+      text: 'Haritayı rastgele üretince hatalar da böyle çıkıyor. Oyun çökmüyor, hata mesajı da vermiyor, sadece arada bir tuhaf bir odaya denk geliyorsun.',
     },
 
-    { type: 'h2', text: 'Aynı Zindana İki Kez Girmemek', id: 'oyunda-neler-var' },
+    { type: 'h2', text: 'Nasıl Bir Oyun?', id: 'oyunda-neler-var' },
     {
       type: 'p',
-      text: 'Oyunu arkadaşlarımla tarayıcıda oynayalım diye yazdım. Biri oda açıp bağlantıyı atıyor, en fazla dört kişi aynı zindana giriyor. Altı sınıf var. Hikaye modunda on kat inip sonunda Kral Karanmir’le dövüşüyoruz. Haritalar sabit olsaydı birkaç oyundan sonra herkes merdivenin yerini ezberlerdi.',
+      text: 'Oyunu arkadaşlarımla tarayıcıda oynayalım diye yazdım. Biri oda açıp bağlantıyı atıyor, en fazla dört kişi aynı zindana giriyor. Altı sınıftan birini seçiyorsun, hikaye modunda on kat inip sonunda Kral Karanmir’le dövüşüyorsun. Haritalar sabit olsaydı birkaç oyundan sonra herkes merdivenin yerini ezberlerdi.',
     },
     {
       type: 'p',
-      text: 'Haritanın biçimi dövüşü de değiştiriyor. Minotor hücuma kalktı mı sekiz kareye kadar dümdüz koşuyor, yön değiştirmiyor. Önüne duvar çıkarsa çarpıp sersemliyor. Geniş odada yana çekilirsin. Koridordaysan dönüşe ne kadar yakın olduğun önemli.',
+      text: 'Haritanın biçimi dövüşü de etkiliyor. Mesela Minotor hücuma kalkınca sekiz kareye kadar dümdüz koşuyor ve yön değiştiremiyor, önüne duvar çıkarsa çarpıp sersemliyor. Geniş bir odadaysan yana çekilmen yetiyor. Koridorda yakalandıysan bir sonraki dönüşe yetişmen gerekiyor.',
     },
     {
       type: 'figure',
@@ -39,7 +39,7 @@ export const post: BlogPost = {
     { type: 'h2', text: 'Kararı Kim Veriyor?', id: 'nasil-calisiyor' },
     {
       type: 'p',
-      text: 'Oyunun kuralları Node.js sunucusunda işliyor. Sunucu saniyede 20 kez konumları, çarpışmaları ve hasarı hesaplayıp Socket.IO ile herkese gönderiyor. Yalnızca bunu beklesem karakter tuşa geç tepki verirdi. Bu yüzden tarayıcı aynı hareketi hemen kendisi de hesaplıyor, sunucudan farklı bir konum gelirse karakteri oraya yumuşakça kaydırıyor. İki tarafın çarpışma hesabı ayrışınca karakter duvarda takılıyor ya da ışınlanıyor. O yüzden ikisi de aynı fonksiyonu kullanıyor.',
+      text: 'Oyunun kuralları Node.js sunucusunda işliyor. Sunucu saniyede 20 kez konumları, çarpışmaları ve hasarı hesaplayıp Socket.IO ile herkese gönderiyor. Yalnızca bunu beklesem karakter tuşa geç tepki verirdi, o yüzden tarayıcı aynı hareketi beklemeden kendisi de hesaplıyor. Sunucudan farklı bir konum gelirse karakteri oraya yumuşakça kaydırıyor. İki taraf çarpışmayı farklı hesaplarsa karakter duvarda takılıyor ya da ışınlanıyor, bu yüzden ikisinde de aynı fonksiyonu kullanıyorum.',
     },
     {
       type: 'figure',
@@ -57,11 +57,11 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Akla ilk gelen yöntem rastgele yerlere rastgele odalar koymak. Odalar üst üste biner. Çakışanları atarsan bu kez bazı odalara yer kalmaz.',
+      text: 'Akla ilk gelen yöntem rastgele yerlere rastgele odalar koymak ama o zaman odalar üst üste biniyor. Çakışanları atınca da bazı odalara yer kalmıyor.',
     },
     {
       type: 'p',
-      text: 'Ben işe tersinden başlıyorum. Katın tamamını tek bir dikdörtgen sayıp ikiye bölüyorum, her parçayı yine ikiye. Bölünemeyen parçanın içine bir oda koyuyorum. Her oda kendi parçasında kaldığı için çakışma kontrolüne gerek kalmıyor. Yöntemin adı ikili uzay bölümleme (Binary Space Partitioning, BSP).',
+      text: 'Ben işe tersinden başlıyorum. Katın tamamını tek bir dikdörtgen sayıp ikiye bölüyorum, sonra her parçayı yine ikiye. Artık bölünemeyecek kadar küçülen parçanın içine bir oda koyuyorum. Her oda kendi parçasında kaldığı için çakışma diye bir dert olmuyor. Yöntemin adı ikili uzay bölümleme, İngilizcesi Binary Space Partitioning, kısaca BSP.',
     },
     {
       type: 'code',
@@ -84,17 +84,17 @@ if (canSplitH && canSplitV) {
     },
     {
       type: 'p',
-      text: 'Bölmenin nerede duracağını en büyük oda belirliyor. Tek kişilik oyunda odanın kenarı en fazla 16 kare, dört kare de duvar ve koridor payı bırakıyorum. Her parçaya en az 20 kare kalmalı. 40 karelik kenar tam ortadan bölünüyor, 39 karelik kenar olduğu gibi kalıyor.',
+      text: 'Bölmenin nerede duracağını en büyük oda belirliyor. Tek kişilik oyunda odanın kenarı en fazla 16 kare, ben de dört kare duvar ve koridor payı bırakıyorum. Yani her parçaya en az 20 kare kalması gerekiyor. 40 karelik kenar tam ortadan bölünebiliyor, 39 karelik kenar olduğu gibi kalıyor.',
     },
     {
       type: 'p',
-      text: 'Uzun kenarı bölüyorum ki parçalar ince uzun şeritlere dönmesin. Odalar yerleşince listedeki her odayı bir sonrakine beş kare genişliğinde bir koridorla bağlıyorum. Önce yatay mı dikey mi gideceğini zar belirliyor, aynı oda düzeninden farklı yollar çıkabiliyor.',
+      text: 'Hep uzun kenarı bölüyorum ki parçalar ince uzun şeritlere dönmesin. Odalar yerleşince listedeki her odayı bir sonrakine beş kare genişliğinde bir koridorla bağlıyorum. Koridorun önce yatay mı dikey mi gideceği rastgele, bu yüzden aynı oda düzeninden bile farklı yollar çıkabiliyor.',
     },
 
-    { type: 'h2', text: 'Dört Kişiye Yetecek Yer, Tek Kişiyi Sıkmayacak Yol', id: 'oyuncu-sayisi-haritayi-degistiriyor' },
+    { type: 'h2', text: 'Oyuncu Sayısına Göre Harita', id: 'oyuncu-sayisi-haritayi-degistiriyor' },
     {
       type: 'p',
-      text: 'Büyük harita tek başına oynayan için dakikalarca boş koridor demek. Küçük haritada da dört kişi birbirinin üstüne biniyor. Hem harita boyutu hem canavar kalabalığı oyuncu sayısına bağlı.',
+      text: 'Tek başına oynuyorsan büyük harita dakikalarca boş koridorda yürümek demek. Küçük haritada da dört kişi birbirinin üstüne biniyor. O yüzden haritanın boyutunu da canavar sayısını da oyuncu sayısına göre değiştiriyorum.',
     },
     {
       type: 'table',
@@ -108,17 +108,17 @@ if (canSplitH && canSplitV) {
     },
     {
       type: 'p',
-      text: 'Bu ayar bir hatayı da beraberinde getirdi. Kat ilerledikçe canavarların saldırısını artıran ayrı bir çarpan daha var. Oyuncu sayısına göre ölçekleyen fonksiyon, kat çarpanını eziyordu. Birlikte oynarken canavarlar onuncu katta bile birinci kattaki kadar vuruyordu. Tek kişilik oyun ise olması gerekenin iki katı sertti. Ekranda hata yoktu. Dışarıdan görülebilecek tek belirti, tek başına çok zor, birlikte çok kolay bir oyundu. Bunu oyuncunun becerisine yormak da mümkündü.',
+      text: 'Bu ayar yanında bir hata da getirdi. Kat ilerledikçe canavarların saldırısını artıran ayrı bir çarpan daha var ve oyuncu sayısına göre ölçekleyen fonksiyon onun üstüne yazıyordu. Birlikte oynarken canavarlar onuncu katta bile birinci kattaki kadar vuruyordu, tek kişilik oyun ise olması gerekenin iki katı sertti. Ortada bir hata mesajı olmadığı için dışarıdan bakan biri oyunun tek başına çok zor, arkadaşlarla çok kolay olduğunu düşünür, belki de bunu kendi oynayışına yorardı.',
     },
 
     { type: 'h2', text: 'Odayı Sildim, Zemini Kaldı', id: 'hicbir-odaya-ait-olmayan-bosluklar' },
     {
       type: 'p',
-      text: 'Hayalet odaların sebebi bir katı iki ayrı yerde tutmamdı. `rooms` odaların listesi. `tiles` her karenin zemin mi duvar mı olduğu. Canavarları listeye bakarak yerleştiriyorum, nereye yürüyebileceğini karelere bakarak buluyorum.',
+      text: 'Hayalet odaların sebebi, bir katı iki ayrı yerde tutmamdı. `rooms` odaların listesi, `tiles` ise her karenin zemin mi duvar mı olduğunu söylüyor. Canavarları listeye bakarak yerleştiriyorum, nerede yürünebileceğine ise karelerden bakıyorum.',
     },
     {
       type: 'p',
-      text: 'Bölme işlemi bazen kat için istediğimden fazla oda çıkarıyor. Dokuz oda çıkmış, sekiz oda istiyorsam sonuncuyu listeden atıyordum. Ama o oda çoktan haritaya oyulmuştu. Oyunun gözünde yoktu, oyuncunun ayağının altında vardı.',
+      text: 'Bölme işlemi bazen istediğimden fazla oda çıkarıyor. Sekiz oda isterken dokuz oda çıktıysa sonuncuyu listeden atıyordum. Ama o oda haritaya çoktan oyulmuş oluyordu. Oyun orada oda olduğunu bilmiyordu, oyuncu ise içine girebiliyordu.',
     },
     {
       type: 'code',
@@ -133,27 +133,27 @@ if (canSplitH && canSplitV) {
     },
     {
       type: 'p',
-      text: '`uncarveRoom` fazla odaların karelerini yeniden kapatıyor. Sıra önemli: koordinatlar `rooms` içinde olduğu için önce zemini kapatıyorum, listeyi en son kısaltıyorum.',
+      text: '`uncarveRoom` fazla odaların karelerini yeniden duvara çeviriyor. Koordinatlar `rooms` içinde durduğu için önce zemini kapatmam, listeyi en son kısaltmam gerekiyor.',
     },
 
     { type: 'h2', text: 'Haritanın Tamamı Tarayıcıda', id: 'haritayi-kim-goruyor' },
     {
       type: 'p',
-      text: 'Sunucu yalnızca bir başlangıç sayısı gönderse, her tarayıcı haritayı kendisi üretebilirdi. Bunun için herkesin rastgele sayıları tam aynı sırayla tüketmesi gerekir. Bir tarayıcının fazladan attığı tek zar, ondan sonraki her odayı değiştirir. Haritayı sunucuda üretip herkese hazır göndermek daha az risk.',
+      text: 'Sunucu yalnızca bir başlangıç sayısı gönderse her tarayıcı haritayı kendisi üretebilirdi. Ama bunun için herkesin rastgele sayıları tam aynı sırayla kullanması lazım. Bir tarayıcı fazladan tek bir sayı çekse ondan sonraki bütün odalar farklı çıkar. Haritayı sunucuda üretip herkese hazır göndermek bana daha az riskli geldi.',
     },
     {
       type: 'p',
-      text: 'Bunun bir bedeli var. Görmediğin yerler ekranda karanlık ama verisi tarayıcına çoktan gelmiş durumda. Ağ sekmesini açan biri boss odasının yerini okuyabilir. Birlikte oynanan bir oyunda kandıracağın kişi kendi takım arkadaşın olduğu için şimdilik böyle bıraktım. Oyunda artık bir düello modu da var ama tek bir arenada geçiyor, orada saklanacak harita yok. Oyuncuları bu zindanlarda karşı karşıya getirirsem ilk değiştireceğim yer burası.',
+      text: 'Bunun da kötü bir yanı var. Görmediğin yerler ekranda karanlık ama verisi tarayıcına çoktan gelmiş oluyor, ağ sekmesini açan biri boss odasının yerini okuyabilir. Birlikte oynanan bir oyunda kandıracağın kişi kendi takım arkadaşın olduğu için şimdilik böyle bıraktım. Oyunda artık bir düello modu da var ama tek bir arenada geçiyor, orada saklanacak bir harita yok. Bir gün oyuncuları bu zindanlarda karşı karşıya getirirsem önce burayı değiştirmem gerekecek.',
     },
 
     { type: 'h2', text: 'Bütün Odalara Gidilebiliyor mu?', id: 'geriye-donup-bakinca' },
     {
       type: 'p',
-      text: 'Harita bitince sunucu başlangıç odasından suyu salıyor gibi düşün: yürünebilen bütün kareleri tek tek işaretliyor. Listedeki bir odanın merkezi işaretlenmemişse oraya en yakın ulaşılabilir odadan yeni bir koridor açılıyor.',
+      text: 'Harita bitince sunucu başlangıç odasından yola çıkıp yürünebilen bütün kareleri tek tek işaretliyor, suyun haritaya yayılması gibi düşünebilirsin. Listedeki bir odanın merkezi işaretlenmemişse en yakın ulaşılabilir odadan oraya yeni bir koridor açılıyor.',
     },
     {
       type: 'p',
-      text: 'Bu kontrol hayalet odaları yakalayamazdı. Listeden çıkmış bir odayı kimse aramıyor. Yani elimde “her odaya yol var mı” sorusunun cevabı vardı, “her zemin bir odaya mı ait” sorusunu ise hiç sormamıştım.',
+      text: 'Bu kontrol hayalet odaları yakalayamazdı, çünkü yalnızca listedeki odalara bakıyor ve onlar listeden çoktan çıkmıştı. Her odaya yol var mı diye bakıyordum ama her zeminin bir odaya ait olup olmadığına bakmak aklıma gelmemişti.',
     },
   ],
 }

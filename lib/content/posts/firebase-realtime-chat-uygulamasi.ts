@@ -5,17 +5,17 @@ export const post: BlogPost = {
   tag: 'Gerçek Zamanlı',
   title: 'Bu Mesajı Gerçekten Sen mi Yazdın?',
   excerpt:
-    '2021’de yazdığım sohbet uygulamasında isteyen herkes başkasının adına mesaj atabiliyordu. Aynı soruya üç projede verdiğim üç cevabı karşılaştırdım.',
+    '2021’de yazdığım sohbet uygulamasında isteyen herkes başkasının adına mesaj atabiliyordu. Mesajı kimin yazdığını üç projemde nasıl anladığımı karşılaştırdım.',
   date: '2026-05-16',
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   content: [
     {
       type: 'lead',
-      text: '2021’de yazdığım ilk sohbet uygulamasının kodunu bu yazı için yeniden açtım. Sunucu tarafı altı satır. Çalışıyor, hızlı, kısa. Ve isteyen herkes başka biriymiş gibi mesaj atabiliyor.',
+      text: 'Bu yazı için 2021’de yazdığım ilk sohbet uygulamasının kodunu yeniden açtım. Sunucu tarafı altı satır ve gayet güzel çalışıyor. Yalnız isteyen herkes başka biriymiş gibi mesaj atabiliyor.',
     },
     {
       type: 'p',
-      text: 'O kodda kimliğin tek işi vardı: kendi mesajlarımı sağda, gelenleri solda göstermek.',
+      text: 'O zamanlar kimliği yalnızca kendi mesajlarımı sağda, gelenleri solda göstermek için kullanıyormuşum.',
     },
 
     { type: 'h2', text: 'Altı Satırlık Sunucu', id: 'sunucu-yalnizca-yanki-yapiyordu' },
@@ -32,7 +32,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Bağlanan herkese bir kimlik veriyor, gelen mesajı olduğu gibi bağlı bütün tarayıcılara iletiyor. `body` içinde ne geldiğine bakmıyor.',
+      text: 'Sunucu bağlanan herkese bir kimlik veriyor, gelen mesajı da olduğu gibi bağlı bütün tarayıcılara iletiyor. `body` içinde ne geldiğine hiç bakmıyor.',
     },
     {
       type: 'code',
@@ -47,17 +47,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Sorun `id: yourID` kısmında. Mesajın kime ait olduğunu mesajı gönderen söylüyor. Tarayıcının konsolunu açıp oraya başkasının kimliğini yazarsan sunucu itiraz etmiyor, karşı taraf da mesajı o kişiden gelmiş görüyor.',
+      text: 'Sorun `id: yourID` kısmında. Mesajın kimden geldiğini mesajı gönderen tarayıcı söylüyor. Konsolu açıp oraya başkasının kimliğini yazarsan sunucu itiraz etmiyor, karşı taraf da mesajı o kişi yazmış sanıyor.',
     },
     {
       type: 'p',
-      text: 'Düzeltmek bir satır sürerdi. Sunucu `socket.id` değerini zaten biliyor. Tarayıcıdan yalnızca metni alıp kimliği kendisi eklese yeterdi.',
+      text: 'Düzeltmesi bir satırlık iş aslında. Sunucu `socket.id` değerini zaten biliyor, tarayıcıdan yalnızca metni alıp kimliği kendisi eklese yeterdi.',
     },
 
     { type: 'h2', text: 'Adı Kodun İçine Yazmak', id: 'bir-ay-once-firebase' },
     {
       type: 'p',
-      text: 'Sohbet uygulamasından bir ay önce, Mayıs 2021’de yaptığım küçük sosyal ağ arayüzünde sorun başka bir biçimdeydi. Gönderiler doğrudan Firestore’a yazılıyordu.',
+      text: 'Sohbet uygulamasından bir ay önce, Mayıs 2021’de küçük bir sosyal ağ arayüzü yapmıştım. Orada gönderiler doğrudan Firestore’a yazılıyordu ve benzer bir sorun vardı.',
     },
     {
       type: 'code',
@@ -72,17 +72,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Formu kim doldurursa doldursun gönderi benim adımla çıkıyor. Deneme projesiydi, tek kullanıcısı bendim. Yine de saatin nereden geldiğine bak: `serverTimestamp()`. Gönderinin saatini tarayıcıya bırakmamışım, adını bırakmışım.',
+      text: 'Formu kim doldurursa doldursun gönderi benim adımla çıkıyor. Deneme projesiydi ve tek kullanıcısı bendim, o yüzden sorun olmamış. İşin komik yanı, saati `serverTimestamp()` ile sunucudan almışım. Saat konusunda tarayıcıya güvenmemişim ama adı elle yazıp geçmişim.',
     },
     {
       type: 'p',
-      text: 'Firestore kuralları o depoda durmadığı için kimin yazmasına izin verdiğimi bugün koddan çıkaramıyorum. Kurallar da kodun parçası, onunla birlikte saklanmalı.',
+      text: 'Firestore kuralları o depoda durmadığı için kimin yazmasına izin verdiğimi bugün koda bakarak anlayamıyorum. Keşke kuralları da kodla birlikte saklasaydım.',
     },
 
-    { type: 'h2', text: 'Kimlik Puan Demek Olunca', id: 'bes-yil-sonra-karalama' },
+    { type: 'h2', text: 'Karalama’da Tahmini Kim Yazdı?', id: 'bes-yil-sonra-karalama' },
     {
       type: 'p',
-      text: 'Karalama’da biri kelimeyi çiziyor, diğerleri sohbete tahmin yazıyor. Kimliği tarayıcıya sorsaydım herkes başkasının adına puan toplardı. Burada satır şöyle.',
+      text: 'Karalama’da biri kelimeyi çiziyor, diğerleri sohbete tahmin yazıyor. Kimliği burada da tarayıcıya sorsaydım isteyen başkasının adına tahmin gönderip puan toplayabilirdi. O yüzden satır şöyle.',
     },
     {
       type: 'code',
@@ -92,7 +92,7 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: '`trimmed` oyuncunun yazdığı metin. Kim olduğunu mesajın içinden değil, bağlantının kendisinden okuyorum. Cevap “güneş” ise aynı kelimeyi yazan üç kişiye üç farklı şey oluyor.',
+      text: '`trimmed` oyuncunun yazdığı metin. Kimin yazdığını ise mesajın içinden almıyorum, bağlantının kendisinden okuyorum. Bu bilgi puan dışında da işe yarıyor. Cevap “güneş” iken aynı kelimeyi üç farklı oyuncu yazarsa sunucu üçüne de farklı davranıyor.',
     },
     {
       type: 'table',
@@ -105,27 +105,27 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Aynı metin geliyor, sunucunun ne yapacağını gönderenin o andaki durumu belirliyor. Metne bakarak bu kararı veremezdi.',
+      text: 'Üçünün de yazdığı metin aynı olduğu için sunucu yalnızca metne baksaydı bu ayrımı yapamazdı.',
     },
 
     { type: 'h2', text: 'Bağlantı Kimliği Hesap Değildir', id: 'firebase-de-aynisi-nasil-olurdu' },
     {
       type: 'p',
-      text: 'Karalama’daki yöntemin de bir sınırı var. `socket.id` bağlantıya ait. Sayfayı yenileyince değişiyor. On dakikalık bir oyunda bu yeter, gelecek yıl hala okunacak bir gönderide yetmez.',
+      text: 'Karalama’daki yöntem de her yere uymuyor. `socket.id` bağlantıya ait olduğu için sayfayı yenileyince değişiyor. On dakikalık bir oyunda bu sorun değil ama gelecek yıl da okunacak bir gönderinin kime ait olduğunu böyle saklayamazsın.',
     },
     {
       type: 'p',
-      text: 'O gönderi formunu bugün başkalarına açsam her kayıtta oturum açan kullanıcının hesap kimliğini saklardım. Firestore kuralında da kayıttaki kimliğin oturumdakiyle aynı olmasını şart koşardım. Kontrolü yalnızca forma koymak yetmez, çünkü formu atlayıp Firestore’a doğrudan yazmak mümkün.',
+      text: 'O gönderi formunu bugün başkalarına açsam her kayıtta oturum açan kullanıcının hesap kimliğini saklardım. Firestore kuralında da kayıttaki kimlikle oturumdakinin aynı olmasını şart koşardım. Kontrolü yalnızca forma koymak yetmiyor, çünkü formu atlayıp doğrudan Firestore’a yazmak mümkün.',
     },
 
     { type: 'h2', text: 'Hangisi Nerede?', id: 'bugun-hangisini-secerdim' },
     {
       type: 'p',
-      text: 'Birkaç kişinin düzenlediği ortak bir alışveriş listesi için Firestore ile başlarım. Sunucu yazmadan herkes aynı listeyi görür, kimin yazabileceğini kurallar söyler.',
+      text: 'Birkaç kişinin birlikte düzenlediği bir alışveriş listesi yapacak olsam Firestore ile başlardım. Sunucu yazmadan herkes aynı listeyi görüyor, kimin yazabileceğini de kurallarla belirliyorsun.',
     },
     {
       type: 'p',
-      text: 'Bir şeyi birilerinden saklamam gerektiği an kendi sunucumu yazarım. Karalama’da kelimeyi yalnızca çizen bilmeli. Doğru cevabı bulan yazdığını sadece bulanlara gösterebilmeli. İkisinde de sunucunun her mesajda kime ne göstereceğine yeniden karar vermesi gerekiyor.',
+      text: 'Oyunculardan bir şey saklamam gerekiyorsa kendi sunucumu yazıyorum. Karalama’da kelimeyi yalnızca çizen bilmeli, doğru cevabı bulan kişinin yazdıkları da yalnızca bulanlara gitmeli. Bunun için sunucunun her mesajı kime göstereceğine tek tek bakması gerekiyor.',
     },
   ],
 }

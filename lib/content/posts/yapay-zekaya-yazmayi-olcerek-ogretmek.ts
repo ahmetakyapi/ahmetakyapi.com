@@ -5,27 +5,28 @@ export const post: BlogPost = {
   tag: 'Yapay Zeka',
   title: 'Yapay Zekaya Yazı Kuralı Eklemek Neden İşe Yaramadı?',
   excerpt:
-    'Metinlerimi düzelten yapay zeka editörüne iki kural ekledim, ikisi de düzeltmesi gereken hatayı düzeltti, puan ise artmadı. Sekiz örnekli küçük bir sınavla neyi yanlış ölçtüğümü anlattım.',
+    'Metinlerimi düzelten yapay zeka editörüne iki kural ekledim. Kurallar istediğim hataları düzeltti ama puan artmadı. Sorunun talimatta değil sınavda olduğunu nasıl fark ettiğimi anlattım.',
   date: '2026-12-22',
+  updated: '2026-12-23',
   project: 'dev-starter',
   content: [
     {
       type: 'lead',
-      text: 'Yazılarımı düzelten yapay zeka editörü, bağlantı koptuğunda çıkan bir hata mesajını düzeltirken sonuna “sorun sürerse destek ekibimize yazın” cümlesini de bırakıyordu. Ürünün destek ekibi yok. Mesaj akıcı, kibar ve yanlıştı. Aynı metni üç kez verdim, üçünde de destek ekibi yerinde duruyordu.',
+      text: 'Yazılarımı düzelten yapay zeka editörüne, bağlantı koptuğunda çıkan bir hata mesajı verdim. Mesajın sonundaki “sorun sürerse destek ekibimize yazın” cümlesini olduğu gibi bıraktı. Halbuki ürünün destek ekibi yok. Aynı metni üç kez denedim, üçünde de destek ekibi yerinde duruyordu.',
     },
     {
       type: 'p',
-      text: 'Böyle bir hatayı görünce yapılacak iş belli gibi: talimata bir cümle daha eklersin. O cümlenin bir işe yarayıp yaramadığını ise çoğu zaman bilmezsin.',
+      text: 'Böyle bir şey görünce insanın ilk aklına gelen talimata bir cümle daha eklemek oluyor. O cümlenin gerçekten işe yarayıp yaramadığına ise çoğu zaman bakmıyoruz.',
     },
 
-    { type: 'h2', text: 'Hissetmek Yerine Saymak' },
+    { type: 'h2', text: 'Küçük Bir Sınav Hazırladım', id: 'hissetmek-yerine-saymak' },
     {
       type: 'p',
-      text: 'Editör dediğim şey bir talimat dosyası. İçinde sevdiğim ve sevmediğim cümleler, yasak kalıplar, yazım kuralları var. Dosya büyüdükçe yeni bir kuralın eskilerini nasıl etkilediğini okuyarak anlamak mümkün olmuyor.',
+      text: 'Editör dediğim şey bir talimat dosyası. İçinde sevdiğim ve sevmediğim cümleler, yasak kalıplar, yazım kuralları var. Dosya büyüdükçe yeni bir kuralın eskilerini nasıl etkilediğini okuyarak anlayamaz hale geldim.',
     },
     {
       type: 'p',
-      text: 'Bir sınav hazırladım. Sekiz kısa metin, her birinin yanında benim beğeneceğim bir cevap. Blog girişi, arayüz etiketi, çeviri kokan bir paragraf, hata mesajı. Üç metni de sakladım, onlara yalnızca en sonda bakılacak.',
+      text: 'Ben de bir sınav hazırladım. Sekiz kısa metin seçtim, her birinin yanına beğeneceğim bir cevap yazdım. İçlerinde blog girişi, arayüz etiketi, çeviri kokan bir paragraf ve hata mesajı var. Üç metni de yalnızca en sonda bakmak üzere ayırdım.',
     },
     {
       type: 'steps',
@@ -37,13 +38,13 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'Hakeme 1 ile 5 arasında puan verdirmedim. “3/5” bana neyi düzelteceğimi söylemiyor. “Bağlamda olmayan bir bilgi eklemiş mi” sorusunun cevabı söylüyor. Hakemin başka bir model olması da önemli, çünkü modeller kendi yazdıklarını fazla beğeniyor.',
+      text: 'Hakeme 1 ile 5 arasında puan verdirmedim, çünkü “3/5” bana neyi düzelteceğimi söylemiyor. “Bağlamda olmayan bir bilgi eklemiş mi” gibi bir sorunun cevabı söylüyor. Hakem olarak başka bir model kullanıyorum, modeller kendi yazdıklarını fazla beğenebiliyor.',
     },
 
-    { type: 'h2', text: 'İki Kural, Sıfır İlerleme' },
+    { type: 'h2', text: 'İlk İki Kural', id: 'iki-kural-sifir-ilerleme' },
     {
       type: 'p',
-      text: 'Bu iki denemeden önce puan yüzde 91’di. Hatalara bakıp en sık görüleni seçtim, talimata tek bir kural ekledim, sınavı tekrar çalıştırdım.',
+      text: 'Bu iki kuraldan önce puan yüzde 91’di. Hatalara bakıp en sık görüleni seçtim, talimata tek bir kural ekledim ve sınavı tekrar çalıştırdım. Sonra o kuralı geri alıp aynısını ikinci bir kuralla denedim.',
     },
     {
       type: 'table',
@@ -55,35 +56,35 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'İkisi de tam olarak istediğim hatayı düzeltti. Toplam ya düştü ya yerinde saydı, çünkü bu sırada hiç dokunmadığım örneklerin puanı değişmişti. İlk bakışta kurallar birbirini bozuyor gibi duruyor. Sebep başkaydı.',
+      text: 'İki kural da istediğim hatayı düzeltti ama toplam puan birinde düştü, birinde aynı kaldı. Çünkü hiç dokunmadığım örneklerin puanı da değişmişti. İlk bakışta kurallar birbirini bozuyor sandım.',
     },
     {
       type: 'p',
-      text: 'Aynı metni aynı talimatla iki kez verince iki farklı cevap geliyor. Örnek başına puan, hiçbir şey değişmeden altı üzerinden üç puan oynayabiliyordu. Benim kuralımın etkisi bu gürültünün altında kalıyordu.',
+      text: 'Aynı metni aynı talimatla iki kez verince iki farklı cevap geliyormuş. Hiçbir şey değiştirmesem bile bir örneğin puanı altı üzerinden üç puan oynayabiliyordu. Bu kadar oynama varken kuralın etkisini göremiyordum.',
     },
     {
       type: 'quote',
-      text: 'Tek denemeyle ölçtüğüm şey kuralım değil, o günkü şansımmış.',
+      text: 'Tek denemeyle ölçtüğüm şey biraz da o günkü şansımmış.',
     },
 
     { type: 'h2', text: 'Sınavın Kendisi Bozuktu' },
     {
       type: 'p',
-      text: 'İki şeyi düzelttim, ikisi de talimatta değil sınavdaydı.',
+      text: 'Talimatı bırakıp sınavda iki şeyi düzelttim.',
     },
     {
       type: 'p',
-      text: 'Her metni üç kez çalıştırmaya başladım. Biri iyi, biri kötü gelirse artık bunu görüyorum.',
+      text: 'Önce her metni üç kez çalıştırmaya başladım. Biri iyi, biri kötü gelirse artık bunu görüyorum.',
     },
     {
       type: 'p',
-      text: 'İkinci sorun örneklerden birindeydi: gerçek bir projemin tanıtımıydı ve içinde gerçek sayılar vardı. Editör gidip projeye bakıyor, “burada 21 değil 22 komut var” diye not düşüyordu. Haklıydı! Ama sınav bunu sormuyordu ve puan, editörün o gün projeye bakıp bakmadığına göre oynuyordu. Örneği uydurma bir araç ve uydurma sayılarla değiştirdim.',
+      text: 'İkinci sorun örneklerden birindeydi. Gerçek bir projemin tanıtımını kullanmıştım, içinde gerçek sayılar vardı. Editör gidip projeye bakıyor, “burada 21 değil 22 komut var” diye not düşüyordu. Haklıydı da! Ama sınavda bunu sormuyordum ve puan, editörün o gün projeye bakıp bakmadığına göre değişiyordu. Örneği uydurma bir araç ve uydurma sayılarla değiştirdim.',
     },
 
     { type: 'h2', text: 'Bu Kez İşe Yarayan İki Kural' },
     {
       type: 'p',
-      text: 'Üç tekrarla yeni taban yüzde 88,1 oldu. Sorulardan biri de değiştiği için eski 91’le birebir kıyaslanmaz ama o 91’e artık pek güvenmiyorum. Sonra aynı yöntemi baştan uyguladım: bir hata, bir kural, bir sınav.',
+      text: 'Üç tekrarla yeni başlangıç puanı yüzde 88,1 oldu. Sorulardan biri de değiştiği için eski 91’le birebir kıyaslanmaz, zaten o 91’e artık pek güvenmiyorum. Sonra aynı yöntemi baştan uyguladım, her seferinde tek bir hata seçip tek bir kural ekledim.',
     },
     {
       type: 'table',
@@ -96,17 +97,17 @@ export const post: BlogPost = {
     },
     {
       type: 'p',
-      text: 'En başta sakladığım üç metin de yüzde 86’dan yüzde 92,1’e çıktı. Burada kendimi kandırmam kolay, çünkü ilk ölçümde betik “dört” diye yazılan 4’ü kayıp sayı sanmıştı. O düzelince başlangıç yüzde 90 ediyor. İlk ölçüm tek, ikincisi üç tekrarla yapıldı. Kalan iki puanın bir kısmı da şans olabilir.',
+      text: 'En başta ayırdığım üç metin de yüzde 86’dan yüzde 92,1’e çıktı ama bu sayıya da biraz temkinli bakıyorum. İlk ölçümde betik “dört” diye yazılan 4’ü kayıp sayı sanmıştı, onu düzeltince başlangıç yüzde 90 ediyor. Üstelik ilk ölçüm tek denemeyle, ikincisi üç tekrarla yapıldı. Kalan iki puanın bir kısmı da şans olabilir.',
     },
 
     { type: 'h2', text: 'Yüzde 97,6 Alan Sıkıcı Yazılar' },
     {
       type: 'p',
-      text: 'Birkaç gün sonra bu blogdaki yazıların hepsi aynı anlayışla elden geçti. Yanlış bilgi yoktu, yasak kalıp yoktu, cümleler temizdi. Geri dönüp okuyunca yazıların tatsızlaştığını gördüm.',
+      text: 'Birkaç gün sonra bu blogdaki yazıların hepsi aynı anlayışla elden geçti. Yanlış bilgi ve yasak kalıp kalmamıştı ama geri dönüp okuyunca yazıların tatsızlaştığını gördüm.',
     },
     {
       type: 'p',
-      text: 'Sebebi sınavda duruyordu. Altı sorunun beşi bir hatayı arıyordu. Uydurma var mı, kalıp var mı, yazım yanlış mı. Altıncısı “düzeltmeden yayınlar mıydı” diyordu. Okurun yazıyı sonuna kadar okuyup okumayacağını soran yoktu. Temizlik hata sayılabilecek her şeyi ayıklarken bunları da götürmüştü: yanıldığım anları, emin olmadığım kararları. Elde kusursuz ve kimsenin hatırlamayacağı metinler kaldı.',
+      text: 'Sınava dönüp bakınca sebebi anlaşılıyordu. Altı sorunun beşi hata arıyordu, uydurma var mı, kalıp var mı, yazım yanlış mı diye. Altıncısı da düzeltmeden yayımlanıp yayımlanmayacağını soruyordu. Okurun yazıyı sonuna kadar okuyup okumayacağını soran yoktu. Temizlik sırasında yanıldığım anlar ve emin olmadığım kararlar da metinden çıkmış, geriye düzgün ama kimsenin aklında kalmayacak yazılar kalmıştı.',
     },
     {
       type: 'compare',
@@ -119,21 +120,21 @@ export const post: BlogPost = {
         label: 'Şimdiki hali',
         value: '31 Ağustos’ta menüden bir hikaye seçip sayfayı yenilemeden baktığımda gizlenen kart sayısı sıfırdı.',
       },
-      note: 'Spoiler koruması yazısından. İki cümle de doğru, birinde bir şey oluyor.',
+      note: 'Spoiler koruması yazısından bir örnek. İki cümle de doğru ama ikincisinde ne olduğunu merak ediyorsun.',
     },
     {
       type: 'p',
-      text: 'Bu yazıyla birlikte bütün yazılar yeniden yazıldı. Editörün talimatına da yeni bir bölüm girdi: yazı bir olayla başlar, yanılgı ve bedel metinden çıkarılmaz, düzgün ama tatsız metin de hatadır.',
+      text: 'Bunun üzerine bütün yazılar yeniden yazıldı. Editörün talimatına da yeni bir bölüm ekledim. Yazı bir olayla başlayacak, yanıldığım yerler metinden çıkarılmayacak, düzgün ama tatsız metin de hata sayılacak.',
     },
 
     { type: 'h2', text: 'Kendi Editörünü Kuracaksan' },
     {
       type: 'p',
-      text: 'Sekiz örnek yeter, yüz tane toplamaya çalışma. Ama her birini üç kez çalıştır. Kural eklemeden önce puanın kendi kendine ne kadar oynadığını ölç, yoksa belki işe yarayan bir kuralı benim gibi çöpe atarsın.',
+      text: 'Kendine böyle bir şey kuracaksan sekiz örnek yetiyor, yüz tane toplamaya çalışma. Ama her birini üç kez çalıştır. Kural eklemeden önce puanın kendi kendine ne kadar oynadığına da bak, yoksa belki işe yarayan bir kuralı benim gibi geri alırsın.',
     },
     {
       type: 'p',
-      text: 'Bir de sınavına “bunu sonuna kadar okur muydum” sorusunu koy. Ben talimatı değiştirdim ama bu soruyu kendi sınavıma henüz eklemedim. Yani yeni bölümün yazıları gerçekten daha okunur yaptığını ölçmüş değilim.',
+      text: 'Sınavına “bunu sonuna kadar okur muydum” diye bir soru da koy. Ben talimatı değiştirdim ama bu soruyu kendi sınavıma henüz eklemedim, o yüzden yeni bölümün yazıları gerçekten daha okunur yapıp yapmadığını bilmiyorum.',
     },
   ],
 }

@@ -7,9 +7,9 @@ export const projects: Project[] = [
     slug: 'acilis-zili',
     group: 'platform',
     description:
-      'ABD borsalarını Türkiye saatiyle takip etmek için yaptığım Türkçe piyasa sitesi. Bugün hangi şirket bilanço açıklıyor, zil ne zaman çalıyor, Buffett son çeyrekte ne almış, hepsi tek yerde. Her işlem günü bülten, Mercek yazıları ve teknik analizler yayımlanıyor.',
+      'ABD borsalarını Türkiye saatiyle takip etmek için yaptığım Türkçe piyasa sitesi. Seansın kaçta açılacağını, bugün hangi şirketlerin bilanço açıklayacağını ve ünlü yatırımcıların son çeyrekte ne aldığını buradan görebiliyorsun. Her işlem günü bülten, Mercek yazıları ve teknik analizler de yayımlanıyor.',
     detail:
-      'Seans New York’ta hep 09.30’da açılır, Türkiye’de yazın 16.30, kışın 17.30 olur. Tatilleri, erken kapanışları ve yaz saatini New York takvimine göre hesaplayıp çeviriyorum. Ekranda uydurma sayı yok: fiyatın kaynağı ve işlem saati yanında duruyor, bilmediğim alan boş kalıyor.',
+      'Seans New York’ta hep 09.30’da açılıyor ama bu bizde yazın 16.30’a, kışın 17.30’a geliyor. Tatilleri, erken kapanışları ve yaz saatini New York takvimine göre hesaplayıp Türkiye saatine çeviriyorum. Fiyatların yanında kaynağı ve işlem saati yazıyor, bulamadığım bir veri varsa o alanı boş bırakıyorum.',
     tags: ['Next.js 16', 'React 19', 'Tailwind v4', 'Drizzle', 'PostgreSQL', 'next-auth v5'],
     link: 'https://aciliszili.com',
     explore: [
@@ -35,9 +35,9 @@ export const projects: Project[] = [
     slug: 'sek-sek',
     group: 'oyun',
     description:
-      'Türkiye’nin 81 ilinden Tokyo’ya, La Paz’a uzanan 146 şehirlik bir platform oyunu. Duvarlardan sekip meydana ulaşıyor, bekçiyi yenip şehrin hatıralarını defterine ekliyorsun. Tek başına ya da aynı ekranda iki kişi oynanıyor. Kendi bölümünü çizip başkalarına da oynatabilirsin.',
+      'Türkiye’nin 81 ilinden başlayıp Tokyo’ya, La Paz’a kadar giden 146 şehirlik bir platform oyunu. Duvarlardan sekerek şehrin meydanına ulaşıyor, bekçiyi yeniyor, yol üstündeki hatıraları defterine ekliyorsun. Tek başına ya da aynı ekranda iki kişi oynanıyor. İstersen kendi bölümünü çizip başkalarına da oynatabilirsin.',
     detail:
-      'Haritalar düz metin, fizik motorunu TypeScript ile kendim yazdım, saniyede 120 adım çalışıyor. Bir değişiklikten sonra 146 şehri elle oynayamadığım için bunu bir bot yapıyor: oyunun kendi fiziğiyle zıplayıp çıkışa ve her hatıraya giden bir yol arıyor.',
+      'Haritaları düz metin olarak yazıyorum, fizik motorunu da TypeScript ile kendim yazdım. Bir şeyi değiştirdikten sonra 146 şehri elle oynayamadığım için bu işi bir bot yapıyor. Oyunun kendi fiziğiyle zıplayıp çıkışa ve bütün hatıralara ulaşılıp ulaşılamadığına bakıyor.',
     tags: ['TypeScript', 'Canvas', 'Next.js 16', 'React 19', 'Capacitor', 'Drizzle', 'Neon', 'Vitest'],
     link: 'https://sek-sek.vercel.app',
     explore: [
@@ -63,9 +63,9 @@ export const projects: Project[] = [
     slug: 'nimbstia',
     group: 'arac',
     description:
-      'Mac’in menü çubuğunda duran beş araç: pano geçmişi, ekran yakalama, pencere düzeni, proje açıcı ve video indirici. Bir saat önce kopyaladığın kodu bulur, son iki pencereyi yan yana getirir, projeni editörde açarsın. Ücretsiz ve açık kaynak.',
+      'Mac’in menü çubuğunda duran beş küçük araç. Pano geçmişi, ekran yakalama, pencere düzeni, proje açıcı ve video indirici var. Bir saat önce kopyaladığın kodu bulabiliyor, son iki pencereyi yan yana getirebiliyor, projeni editörde açabiliyorsun. Ücretsiz ve açık kaynak.',
     detail:
-      'Bir hatayı tarif ederken ekranın o kısmını seçip okla işaretliyor, görünen isimleri bulanıklaştırıyorum. Bunların hepsi görüntüyü kaydetmeden oluyor. Paneller Hammerspoon üzerinde Lua ve JavaScript ile çalışıyor, pano geçmişi Mac’inden çıkmıyor. Arayüz Türkçe ve İngilizce.',
+      'Birine bir hatayı anlatırken ekranın o kısmını seçip okla işaretliyor, görünen isimleri bulanıklaştırıyorum, üstelik görüntüyü önce kaydetmem gerekmiyor. Paneller Hammerspoon üzerinde Lua ve JavaScript ile çalışıyor, pano geçmişi Mac’inden çıkmıyor. Arayüz Türkçe ve İngilizce.',
     tags: ['macOS', 'Hammerspoon', 'Lua', 'JavaScript', 'HTML', 'CSS'],
     link: 'https://github.com/ahmetakyapi/Nimbstia',
     github: 'https://github.com/ahmetakyapi/Nimbstia',
@@ -85,7 +85,7 @@ export const projects: Project[] = [
     description:
       'Ehliyet sınavına önceki yıllarda çıkmış 890 soruyla hazırlanabileceğin bir uygulama. Denemede gerçek sınavdaki gibi 50 soru ve 45 dakika var. Otobüste beş dakikan varsa rastgele 20 soru da çözebilirsin.',
     detail:
-      'Deneme sınavında cevaplar süre bitince ya da sınavı tamamlayınca açılıyor. Pratik yaparken ise her cevabın ardından açıklamayı hemen okuyabiliyorsun. Yanlış yaptığın sorular ayrı bir listede birikiyor. Böylece bir sonraki çalışmaya nereden başlayacağını görebiliyorsun.',
+      'Deneme sınavında cevaplar süre bitince ya da sınavı tamamlayınca açılıyor. Pratik yaparken ise her cevaptan sonra açıklamasını hemen okuyabiliyorsun. Yanlış yaptığın sorular ayrı bir listede birikiyor, bir sonraki sefer oradan devam edebilirsin.',
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind v4', 'Neon'],
     link: 'https://ehliyet-kampi.vercel.app',
     explore: [
@@ -103,9 +103,9 @@ export const projects: Project[] = [
     slug: 'mimio',
     group: 'platform',
     description:
-      'Ergoterapistlerin haftalık programlarını hazırlayıp seansları kaydedebildikleri bir çalışma alanı. Terapist yedi oyundan birini danışanın dosyasından açıyor, sonuç yine o dosyaya düşüyor. Deftere puan yazmak gerekmiyor.',
+      'Ergoterapistlerin haftalık programlarını hazırlayıp seanslarını kaydedebildikleri bir çalışma alanı. Terapist yedi oyundan birini danışanın dosyasından açıyor, oyunun sonucu da yine o dosyaya kaydediliyor. Puanları deftere elle yazmaya gerek kalmıyor.',
     detail:
-      'Başladığımda bu mesleği bilmiyordum. İlk sürümde seans notu tek bir kutuydu, altı gün sonra ergoterapistlerin kendi biçimi olan SOAP eklendi: danışanın anlattığı, terapistin gördüğü, değerlendirme ve plan ayrı ayrı. Oyunun puanı da o günün notuna bağlı duruyor.',
+      'Başladığımda bu mesleği bilmiyordum. İlk sürümde seans notu tek bir kutuydu, altı gün sonra ergoterapistlerin kullandığı SOAP biçimini ekledim. Artık danışanın anlattığı, terapistin gördüğü, değerlendirme ve plan ayrı ayrı yazılıyor. Oyunun puanı da o günün notuna bağlı duruyor.',
     tags: ['Next.js 15', 'TypeScript', 'Tailwind v4', 'Neon', 'Framer Motion'],
     link: 'https://mimios.vercel.app',
     explore: [
@@ -125,9 +125,9 @@ export const projects: Project[] = [
     slug: 'onepiece-hub',
     group: 'platform',
     description:
-      'Bölümleri, karakterleri ve büyük dövüşleri Türkçe anlatan bir One Piece rehberi. Nerede kaldığını seçiyorsun, listede sonrasına ait hikayeler bulanıklaşıyor. Merak ettiğin kartı tek başına açabiliyorsun.',
+      'Bölümleri, karakterleri ve büyük dövüşleri Türkçe anlatan bir One Piece rehberi. Nerede kaldığını seçtiğinde listede sonrasına ait hikayeler bulanıklaşıyor. Merak ettiğin bir kart olursa yalnızca onu açabiliyorsun.',
     detail:
-      'Spoiler koruması yayına çıktıktan sonra dört ay boyunca sayfa yenilenmeden çalışmadı: düğme korumanın açık olduğunu söylüyordu, kartlar yine de okunuyordu. Sebebi aynı React hook’unun 37 ayrı kopyasıydı. Hikayesini yazıda anlattım.',
+      'Spoiler koruması yayına çıktıktan sonra dört ay boyunca sayfa yenilenmeden çalışmadı. Düğme korumanın açık olduğunu söylüyordu ama kartlar okunuyordu. Sebebi aynı React hook’unun 37 ayrı kopyasıydı, nasıl olduğunu yazıda anlattım.',
     tags: ['Next.js 16', 'TypeScript', 'Drizzle', 'Neon', 'JWT'],
     link: 'https://onepiece-hub.vercel.app',
     explore: [
@@ -147,9 +147,9 @@ export const projects: Project[] = [
     slug: 'harfiyen',
     group: 'oyun',
     description:
-      'Her sabah 09.00’da üç yeni Türkçe kare bulmaca. 6×6 ile ısınır, kahve molasında 8×8’i çözer, vaktin varsa 10×10’a girersin. Herkes aynı gün aynı bulmacayı çözüyor. Kaçırdığın günler arşivde bekliyor.',
+      'Her sabah 09.00’da üç yeni Türkçe kare bulmaca açılıyor. 6×6 kısa bir molada biter, 8×8 biraz daha uzun sürer, vaktin varsa 10×10’u da çözersin. Herkes aynı gün aynı bulmacayı çözüyor, kaçırdığın günler de arşivde duruyor.',
     detail:
-      'Süreyi sunucu tutuyor, cevaplar da orada kalıyor. Sayfanın kaynağına bakan biri çözümü göremiyor, saatini geri alan da sıralamada öne geçemiyor.',
+      'Süreyi sunucu tutuyor, cevaplar da sunucuda kalıyor. Yani sayfanın kaynağına bakarak çözümü bulamıyorsun, bilgisayarının saatini geri alarak da sıralamada öne geçemiyorsun.',
     tags: ['Next.js', 'TypeScript', 'Drizzle', 'Neon', 'Vitest'],
     link: 'https://harfiyen.vercel.app',
     explore: [
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     description:
       'Arkadaşlarınla bir lig kurup kendi takımını yönettiğin Türkçe futbol menajerlik oyunu. İki ligdeki 36 kulüpten birini seçiyor, transfer yapıyor ve maç öncesi taktiğini belirliyorsun. Maçlar her akşam kendiliğinden oynanıyor, canlı anlatımdan pozisyonları dakika dakika takip edebiliyorsun.',
     detail:
-      'Maçlar rastgele ama tekrar oynatılabilir. Motorun rastgele sayı dizisi her maçta o maçın fikstürdeki kimliğiyle başlıyor. 83. dakikadaki gole itiraz gelirse aynı maçı aynı pozisyonlarla yeniden çalıştırıp bakabiliyorum.',
+      'Maçlarda rastgelelik var ama her maç aynı şekilde yeniden oynatılabiliyor, çünkü rastgele sayı dizisi maçın fikstürdeki kimliğiyle başlıyor. Biri 83. dakikadaki gole itiraz ederse maçı aynı pozisyonlarla yeniden çalıştırıp bakabiliyorum.',
     tags: ['Next.js 16', 'React 19', 'Drizzle', 'TypeScript', 'Cron'],
     link: 'https://elevenforge.vercel.app',
     explore: [
@@ -189,9 +189,9 @@ export const projects: Project[] = [
     slug: 'digynotes',
     group: 'arac',
     description:
-      'Filmlerden, kitaplardan, oyunlardan ve yolculuklardan aklında kalanları yazabileceğin kişisel bir arşiv. Bir diziye puan verebilir, bir şehir için gezi notları tutabilir, farklı türden kayıtları aynı koleksiyonda buluşturabilirsin. Takip ettiğin kişilerin son notları da akışına gelir.',
+      'İzlediğin filmleri, okuduğun kitapları, oynadığın oyunları ve gezdiğin yerleri not alabileceğin kişisel bir arşiv. Bir diziye puan verebilir, bir şehir için gezi notları tutabilir, hepsini aynı koleksiyonda toplayabilirsin. Takip ettiğin kişilerin son notları da akışına düşüyor.',
     detail:
-      'Bir film eklerken adını yazman yeterli. Uygulama önce Türkçe sonuçları arıyor, ardından afişi, yılı ve yönetmeni getiriyor. Filmler ve diziler için TMDB’yi, oyunlar için RAWG’yi, kitaplar için Open Library’yi, yerler için OpenStreetMap’i kullanıyorum.',
+      'Bir film eklerken adını yazman yeterli. Uygulama önce Türkçe sonuçlara bakıyor, afişini, yılını ve yönetmenini kendisi getiriyor. Filmler ve diziler için TMDB’yi, oyunlar için RAWG’yi, kitaplar için Open Library’yi, yerler için OpenStreetMap’i kullanıyorum.',
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'Neon', 'NextAuth', 'Tailwind CSS'],
     link: 'https://digy-notes.vercel.app',
     explore: [
@@ -215,7 +215,7 @@ export const projects: Project[] = [
     description:
       'Bir arkadaşının çizdiği kelimeyi süre dolmadan bulmaya çalıştığın çok oyunculu bir oyun. Oda bağlantısını paylaşman yeterli. Her turda bir kişi çiziyor, diğerleri tahminlerini yazıyor. Kelimeyi erken bulan daha çok puan kazanıyor. İstersen kendi kelimelerini ekleyebilir veya odaya bir bot çağırabilirsin.',
     detail:
-      '“Bisiklet” yerine “bisklet” yazarsan mesajın sohbete düşmüyor, yoksa cevabı herkese vermiş olursun. Sunucu yalnızca sana çok yaklaştığını söylüyor. Kelimenin kendisi de tur bitene kadar yalnızca çizen kişide.',
+      '“Bisiklet” yerine “bisklet” yazarsan mesajın sohbete düşmüyor, yoksa cevabı herkese vermiş olurdun. Sunucu yalnızca sana çok yaklaştığını söylüyor. Tur bitene kadar kelimeyi çizen kişiden başkası göremiyor.',
     tags: ['Next.js 16', 'Socket.io', 'Node.js', 'React 19', 'Zustand', 'TypeScript', 'Monorepo'],
     link: 'https://karalama.vercel.app',
     explore: [
@@ -237,7 +237,7 @@ export const projects: Project[] = [
     description:
       'Tek başına ya da en fazla üç arkadaşınla oynayabileceğin, her seferinde haritası değişen bir zindan oyunu. Altı sınıftan birini seçip Zephara’nın on katına iniyorsun. Yol boyunca tılsımlar topluyor, gizli odalar buluyor ve ekibinle birlikte dokuz bölüm sonu düşmanıyla karşılaşıyorsun.',
     detail:
-      'Dövüşü sunucu saniyede yirmi kez hesaplıyor, tarayıcı da beklemeden kahramanını hareket ettiriyor. Haritayı önce bölüp sonra oda koyarak üretiyorum. Bir dönem silinen odaların zemini haritada kalıyordu, o hayalet odaları yazıda anlattım.',
+      'Dövüşü sunucu saniyede yirmi kez hesaplıyor, tarayıcı da onu beklemeden kahramanını hareket ettiriyor. Her zindanın haritası baştan üretiliyor. Bir dönem sildiğim odaların zemini haritada kalıyordu, bunu nasıl çözdüğümü yazıda anlattım.',
     tags: ['Next.js 16', 'Socket.io', 'Node.js', 'React 19', 'Canvas', 'Web Audio', 'TypeScript'],
     link: 'https://dungeon-mates.vercel.app',
     explore: [
@@ -259,7 +259,7 @@ export const projects: Project[] = [
     description:
       'Psikologların randevularını, seans notlarını ve ödemelerini takip edebildiği bir klinik yönetim paneli. Ajandadaki bir randevudan danışanın dosyasına geçebilir, önceki notlarına göz atabilir ve görüşmenin ardından tahsilatı kaydedebilirsin.',
     detail:
-      'Seanslar, notlar, ödemeler ve serbest meslek makbuzları aynı danışan kaydına bağlı. Kimin neyi ödediğini görmek için farklı listelerde aynı ismi tekrar tekrar aramak gerekmiyor.',
+      'Seanslar, notlar, ödemeler ve serbest meslek makbuzları aynı danışan kaydına bağlı. Kimin neyi ödediğini görmek için aynı ismi farklı listelerde tekrar tekrar aramıyorsun.',
     tags: ['Next.js 16', 'React 19', 'Drizzle', 'Neon', 'Recharts', 'next-auth v5'],
     link: 'https://derinay.vercel.app',
     explore: [
@@ -280,7 +280,7 @@ export const projects: Project[] = [
     description:
       'Aynı tarihte iki farklı hisseye eşit tutarda yatırım yapsaydın bugün ne olurdu? Başlangıç tutarını ve tarih aralığını seçtiğinde iki yatırımın günlük değeri aynı grafikte görünür. Getirileri, dalgalanmaları ve en sert düşüşleri karşılaştırabilir, sonucu bir bağlantıyla paylaşabilirsin.',
     detail:
-      'Dövizle işlem gören hisselerde her işlem gününün fiyatını o günün kuruyla liraya çeviriyorum. Böylece grafikte hem hissenin kendi hareketini hem de kur değişiminin toplam değere etkisini görebiliyorsun.',
+      'Dövizle işlem gören hisselerde her günün fiyatını o günün kuruyla liraya çeviriyorum. Yani grafikte hissenin kendi hareketiyle birlikte kur değişiminin etkisini de görüyorsun.',
     tags: ['React 18', 'TypeScript', 'Go', 'Neon', 'Redis', 'TanStack Query'],
     link: 'https://keskealsaydim.vercel.app',
     github: 'https://github.com/ahmetakyapi/keskealsaydim',
@@ -294,9 +294,9 @@ export const projects: Project[] = [
     slug: 'dev-starter',
     group: 'arac',
     description:
-      'Yeni bir projeye başlarken kullandığım her şey: Next.js şablonları, 211 bileşenlik bir katalog, on renk paleti ve metin yazan, tasarım denetleyen yapay zeka ajanlarım. Bileşenleri Pusula adlı örnek uygulamanın içinde çalışırken de görebilirsin.',
+      'Yeni bir projeye başlarken kullandığım başlangıç paketi. İçinde Next.js şablonları, 211 bileşenlik bir katalog, on renk paleti ve metin yazan, tasarım denetleyen yapay zeka ajanlarım var. Bileşenleri Pusula adlı örnek uygulamada çalışırken de görebilirsin.',
     detail:
-      'Tema ve bileşenler iki ayrı npm paketi. Paleti değiştirince tablodan grafiğe her ekran birlikte değişiyor. Ajanlara yazdığım kuralların işe yarayıp yaramadığını da küçük sınavlarla ölçüyorum, puanı artırmayan kural geri alınıyor.',
+      'Tema ve bileşenler iki ayrı npm paketi. Paleti değiştirince tablodan grafiğe bütün ekranlar birlikte değişiyor. Ajanlara yazdığım kuralların işe yarayıp yaramadığını da küçük sınavlarla ölçüyorum, puanı artırmayan kuralı geri alıyorum.',
     tags: ['Next.js 16', 'TypeScript', 'Tailwind v4', 'React 19', 'Motion', 'Claude Code'],
     link: 'https://dev-starter-storybook.vercel.app',
     explore: [
@@ -322,7 +322,7 @@ export const projects: Project[] = [
     description:
       'Türkiye’nin 81 ilinde ve ilçelerinde sahura ve iftara ne kadar kaldığını gösteren bir uygulama. Bulunduğun ilçeyi seçtiğinde günün altı namaz vaktini ve bir sonraki vakte kalan süreyi görebilirsin. Sayfa açık kaldığı sürece imsak ve iftardan on beş dakika önce hatırlatma da alabilirsin.',
     detail:
-      'Zayıf bir bağlantıda bile vakitleri hemen göstermek için son alınan listeyi cihazda saklıyorum. Uygulama açıldığında önce bu listeyi gösteriyor, ardından güncel saatleri kontrol ediyor.',
+      'İnternetin zayıf olduğunda da vakitleri hemen görebilesin diye son alınan listeyi cihazda saklıyorum. Uygulama önce bu listeyi gösteriyor, ardından güncel saatleri kontrol ediyor.',
     tags: ['React 18', 'Vite', 'JavaScript', 'Service Worker'],
     link: 'https://ramazan-vakitleri.vercel.app',
     github: 'https://github.com/ahmetakyapi/ramazan-vakitleri',
@@ -336,9 +336,9 @@ export const projects: Project[] = [
     slug: 'ahmetakyapi-com',
     group: 'platform',
     description:
-      'Geliştirdiğim ürünleri ve tasarım kararlarımı anlattığım kişisel sitem. Bir projeyi ekran görüntüleriyle inceleyebilir, kullandığım teknolojilere göre başka işler bulabilir ya da doğrudan o projeyi anlatan yazıya geçebilirsin.',
+      'Yaptığım işleri ve onları yaparken neyle uğraştığımı anlattığım kişisel sitem. Projelerin ekran görüntülerine bakabilir, kullandığım teknolojilere göre arama yapabilir, varsa o projeyi anlatan yazıya geçebilirsin.',
     detail:
-      'Yazılar Markdown değil, TypeScript dosyası. Bir tablonun satır alanını hiç yazmazsam site derlenmiyor. Projeler, arama ve paylaşım kartları aynı kayıttan besleniyor. Ana sayfadaki küre bir kütüphane değil, Canvas ve biraz trigonometri.',
+      'Yazıları Markdown yerine TypeScript dosyalarında tutuyorum, bir tablonun satırlarını yazmayı unutursam site derlenmiyor. Proje listesi, arama ve paylaşım kartları aynı kayıttan besleniyor. Ana sayfadaki küreyi de kütüphane kullanmadan Canvas ile çizdim.',
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'View Transitions', 'Satori OG'],
     link: 'https://www.ahmetakyapi.com',
     github: 'https://github.com/ahmetakyapi/ahmetakyapi.com',

@@ -29,8 +29,9 @@ import type { HomeContent } from '@/lib/site-content'
  */
 const PRODUCT_LINKS = [
   { name: 'Açılış Zili', slug: 'acilis-zili' },
+  { name: 'Sek-Sek', slug: 'sek-sek' },
+  { name: 'DigyNotes', slug: 'digynotes' },
   { name: 'Derinay', slug: 'derinay' },
-  { name: 'Ramazan Vakitleri', slug: 'ramazan-vakitleri' },
   { name: 'Dungeon Mates', slug: 'dungeon-mates' },
 ] as const
 
