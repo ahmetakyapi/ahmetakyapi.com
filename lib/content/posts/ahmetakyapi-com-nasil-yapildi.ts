@@ -49,16 +49,43 @@ export const post: BlogPost = {
 
     { type: 'h2', text: 'Kullandığım Teknolojiler' },
     {
-      type: 'table',
-      head: ['Bölüm', 'Kullandığım araçlar', 'Sitedeki işlevi'],
-      rows: [
-        ['Arayüz', 'Next.js 16, React 19, TypeScript', 'Sayfaların çoğunu derleme sırasında hazırlıyorum.'],
-        ['Tasarım', 'Tailwind CSS v4', 'İki temanın renklerini tek dosyadan yönetiyorum.'],
-        ['Geçişler', 'View Transitions', 'Proje önizlemesi sayfa değişirken büyüyüp kapağa yerleşiyor.'],
-        ['Animasyon', 'CSS', 'Hareketi öğenin ekrandaki konumuna bağlıyorum.'],
-        ['İçerik', 'TypeScript', 'Yazılarda ve proje bilgilerinde unuttuğum alanları editörde görebiliyorum.'],
-        ['Paylaşım görselleri', 'Satori', 'Her yazının ve projenin görselini siteyi derlerken oluşturuyorum.'],
-        ['Yayın', 'Vercel', 'Ana dala gönderdiğim değişiklikler otomatik olarak yayımlanıyor.'],
+      type: 'features',
+      items: [
+        {
+          title: 'Arayüz',
+          tools: 'Next.js 16, React 19, TypeScript',
+          text: 'Sayfaların çoğunu derleme sırasında hazırlıyorum.',
+        },
+        {
+          title: 'Tasarım',
+          tools: 'Tailwind CSS v4',
+          text: 'İki temanın renklerini tek dosyadan yönetiyorum.',
+        },
+        {
+          title: 'Geçişler',
+          tools: 'View Transitions',
+          text: 'Proje önizlemesi sayfa değişirken büyüyüp kapağa yerleşiyor.',
+        },
+        {
+          title: 'Animasyon',
+          tools: 'CSS',
+          text: 'Hareketi öğenin ekrandaki konumuna bağlıyorum.',
+        },
+        {
+          title: 'İçerik',
+          tools: 'TypeScript',
+          text: 'Yazılarda ve proje bilgilerinde unuttuğum alanları editörde görebiliyorum.',
+        },
+        {
+          title: 'Paylaşım görselleri',
+          tools: 'Satori',
+          text: 'Her yazının ve projenin görselini siteyi derlerken oluşturuyorum.',
+        },
+        {
+          title: 'Yayın',
+          tools: 'Vercel',
+          text: 'Ana dala gönderdiğim değişiklikler otomatik olarak yayımlanıyor.',
+        },
       ],
     },
 
@@ -125,12 +152,13 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
       text: 'İlk sürümde animasyonlar için framer-motion kullanıyordum ve ana sayfanın indirdiği JavaScript’in yarısına yakını bu kütüphaneydi. Kütüphanenin yaptığı işleri tek tek yazdım. Çoğu CSS ile oluyordu, kalanı için de birkaç satır JavaScript yetti.',
     },
     {
-      type: 'stats',
-      label: 'Sayfanın İndirdiği JavaScript, Önce ve Sonra (KB)',
-      items: [
-        { value: '181 → 104', note: 'Ana sayfa' },
-        { value: '179 → 99', note: 'Projeler' },
-        { value: '146 → 104', note: 'Yazı sayfası' },
+      type: 'bars',
+      label: 'Sayfanın İndirdiği JavaScript',
+      legend: ['Önce', 'Sonra'],
+      rows: [
+        { title: 'Ana sayfa', bars: [{ value: 181, text: '181 KB' }, { value: 104, text: '104 KB' }] },
+        { title: 'Projeler', bars: [{ value: 179, text: '179 KB' }, { value: 99, text: '99 KB' }] },
+        { title: 'Yazı sayfası', bars: [{ value: 146, text: '146 KB' }, { value: 104, text: '104 KB' }] },
       ],
     },
     {
@@ -164,7 +192,7 @@ document.documentElement.dataset.theme = match ? match[1] : 'light'`,
     { type: 'h2', text: 'Telefonda Tablo ve Küre', id: 'telefonda-da-rahat-olsun' },
     {
       type: 'p',
-      text: 'Yukarıdaki üç sütunlu tabloyu telefonda yana kaydırman gerekmiyor, her satır ayrı bir karta dönüşüyor.',
+      text: 'Yazılardaki tabloları telefonda yana kaydırman gerekmiyor, her satır kendi başlığıyla alt alta diziliyor.',
     },
     {
       type: 'p',

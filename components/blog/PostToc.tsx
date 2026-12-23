@@ -15,7 +15,7 @@ function TocList({ sections }: { sections: PostSection[] }) {
       {sections.map((section, index) => (
         <li key={section.id}>
           <a href={`#${section.id}`}>
-            <span className="post-toc-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span className="post-toc-index" aria-hidden="true">{index + 1}</span>
             <span><Inline text={section.text} /></span>
           </a>
         </li>

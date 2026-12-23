@@ -20,17 +20,28 @@ export const post: BlogPost = {
 
     { type: 'h2', text: 'Bir Tur Nasıl Geçiyor?', id: 'oyun-nasil-isliyor' },
     {
-      type: 'table',
-      head: ['Aşama', 'Odada neler oluyor?'],
-      rows: [
-        [
-          'Lobi',
-          'Odayı kuran kişi çizim süresini seçiyor. İsterse kelime listesini kendisi hazırlıyor ya da odaya bot ekliyor.',
-        ],
-        ['Kelime seçimi', 'Seçenekleri yalnızca çizecek kişi görüyor. Süre dolarsa oyun içlerinden birini seçiyor.'],
-        ['Çizim', 'Diğer oyuncular çizimi izleyip boşluklardan kelimenin kaç harfli olduğunu öğreniyor.'],
-        ['İpuçları', 'Süre azaldıkça bazı harfler açılıyor.'],
-        ['Tur sonu', 'Herkes cevabı ve o turda kazandığı puanı görüyor.'],
+      type: 'steps',
+      items: [
+        {
+          title: 'Lobi',
+          text: 'Odayı kuran kişi çizim süresini seçiyor. İsterse kelime listesini kendisi hazırlıyor ya da odaya bot ekliyor.',
+        },
+        {
+          title: 'Kelime seçimi',
+          text: 'Seçenekleri yalnızca çizecek kişi görüyor. Süre dolarsa oyun içlerinden birini seçiyor.',
+        },
+        {
+          title: 'Çizim',
+          text: 'Diğer oyuncular çizimi izleyip boşluklardan kelimenin kaç harfli olduğunu öğreniyor.',
+        },
+        {
+          title: 'İpuçları',
+          text: 'Süre azaldıkça bazı harfler açılıyor.',
+        },
+        {
+          title: 'Tur sonu',
+          text: 'Herkes cevabı ve o turda kazandığı puanı görüyor.',
+        },
       ],
     },
     {
@@ -44,19 +55,22 @@ export const post: BlogPost = {
       text: 'Oyunda veri tabanı yok. Her oda sunucunun belleğinde, oda koduyla eşleşen bir nesne olarak duruyor. Son oyuncu çıkınca oda siliniyor, sunucu yeniden başlarsa bütün odalar gidiyor. On dakikalık bir oyun için kalıcı kayıt tutmaya değmez dedim, hala da öyle düşünüyorum.',
     },
     {
-      type: 'steps',
+      type: 'features',
       items: [
         {
           title: 'apps/web',
           text: 'Lobi, tuval, sohbet ve puan tablosu burada. Arayüzde Next.js 16 ve React 19, odanın durumunu takip etmek için Zustand kullanıyorum.',
+          glyph: 'ekran',
         },
         {
           title: 'apps/server',
           text: 'Socket.IO sunucusu odaları yönetiyor, süreyi tutuyor, tahminleri değerlendiriyor ve botları oynatıyor.',
+          glyph: 'sunucu',
         },
         {
           title: 'packages/shared',
           text: 'Bir çizgiyi tarif eden veri tipinden puan hesabına kadar iki tarafın kullandığı kodu burada tutuyorum.',
+          glyph: 'ortak',
         },
       ],
     },

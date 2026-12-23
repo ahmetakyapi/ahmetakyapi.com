@@ -96,16 +96,7 @@ if (canSplitH && canSplitV) {
       type: 'p',
       text: 'Tek başına oynuyorsan büyük harita dakikalarca boş koridorda yürümek demek. Küçük haritada da dört kişi birbirinin üstüne biniyor. O yüzden haritanın boyutunu da canavar sayısını da oyuncu sayısına göre değiştiriyorum.',
     },
-    {
-      type: 'table',
-      head: ['Oyuncu sayısı', 'Klasik harita (kare)', 'Canavar sayısı çarpanı'],
-      rows: [
-        ['1', '68 × 68', '0,85'],
-        ['2', '78 × 78', '1,15'],
-        ['3', '88 × 88', '1,35'],
-        ['4', '96 × 96', '1,55'],
-      ],
-    },
+    { type: 'art', name: 'zindan', label: 'Oyuncu Sayısına Göre Klasik Harita' },
     {
       type: 'p',
       text: 'Bu ayar yanında bir hata da getirdi. Kat ilerledikçe canavarların saldırısını artıran ayrı bir çarpan daha var ve oyuncu sayısına göre ölçekleyen fonksiyon onun üstüne yazıyordu. Birlikte oynarken canavarlar onuncu katta bile birinci kattaki kadar vuruyordu, tek kişilik oyun ise olması gerekenin iki katı sertti. Ortada bir hata mesajı olmadığı için dışarıdan bakan biri oyunun tek başına çok zor, arkadaşlarla çok kolay olduğunu düşünür, belki de bunu kendi oynayışına yorardı.',

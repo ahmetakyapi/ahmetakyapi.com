@@ -197,7 +197,7 @@ export default async function ProjectPage({ params }: PageProps<'/projeler/[slug
                   <ChevronLeft aria-hidden="true" />
                 </Link>
                 <span className="project-position">
-                  {String(position + 1).padStart(2, '0')} <span>/</span> {String(ordered.length).padStart(2, '0')}
+                  {position + 1} <span>/</span> {ordered.length}
                 </span>
                 <Link href={`/projeler/${next.slug}`} transitionTypes={['nav-forward']} aria-label={`Sonraki proje, ${next.title}`} title={next.title}>
                   <ChevronRight aria-hidden="true" />

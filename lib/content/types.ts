@@ -46,6 +46,26 @@ export interface Project {
   stats?: { value: string; label: string }[]
 }
 
+export type ArtName = 'ziplama' | 'zindan' | 'spoiler' | 'gunes'
+
+export type GlyphName =
+  | 'sira'
+  | 'kart'
+  | 'hedef'
+  | 'rota'
+  | 'fark'
+  | 'tarama'
+  | 'dizi'
+  | 'saat'
+  | 'grafik'
+  | 'takvim'
+  | 'pasta'
+  | 'mum'
+  | 'yazi'
+  | 'ekran'
+  | 'sunucu'
+  | 'ortak'
+
 export type Block =
   /** Giriş paragrafı: yazının ilk cümlesi, gövdeden bir punto büyük. */
   | { type: 'lead'; text: string }
@@ -62,8 +82,34 @@ export type Block =
   /** Vurgulu tek cümle: bölümü kapatan ya da açan cümle. */
   | { type: 'quote'; text: string }
   | { type: 'table'; head: string[]; rows: string[][] }
-  /** Rakam ızgarası: büyük değer, altında etiketi. */
-  | { type: 'stats'; label?: string; items: { value: string; note: string }[] }
+  /** Sıfırdan başlayan çubuklar. Birden çok çubukta sonuncusu vurgulu; `legend` aynı sırada. */
+  | {
+      type: 'bars'
+      label: string
+      legend?: string[]
+      rows: { title: string; bars: { value: number; text: string }[]; detail?: string }[]
+      note?: string
+    }
+  /** Yüzde ekseninde önce → sonra. `from` yoksa tek nokta (başlangıç). */
+  | {
+      type: 'range'
+      label: string
+      min: number
+      max: number
+      rows: { title: string; from?: number; to: number; detail?: string }[]
+      note?: string
+    }
+  /** Saat saat akış. `live`: seansın açık olduğu satırlar, `mark`: açılış ve kapanış. */
+  | {
+      type: 'timeline'
+      label: string
+      rows: { time: string; text: string; detail: string; live?: boolean; mark?: boolean }[]
+      note?: string
+    }
+  /** Sırası olmayan maddeler: küçük çizim ya da harfle, numarasız. */
+  | { type: 'features'; items: { title: string; text: string; tools?: string; glyph?: GlyphName; letter?: string }[] }
+  /** Tek yazıya özel çizim (components/blog/PostViz.tsx → ART). */
+  | { type: 'art'; name: ArtName; label: string; note?: string }
   /** İki halin karşılaştırması: öncesi / sonrası. */
   | {
       type: 'compare'

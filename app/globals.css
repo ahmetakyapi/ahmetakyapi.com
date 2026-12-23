@@ -1378,7 +1378,7 @@ html.theme-switching::view-transition-new(root) {
     -webkit-text-fill-color: transparent;
   }
 
-  /* Bölüm numarası degradenin dışında, kendi renginde. */
+  /* Bölüm numarası degradenin dışında, düz marka renginde. */
   .post-prose > h2::before {
     -webkit-text-fill-color: var(--primary-ink);
   }
@@ -1669,20 +1669,13 @@ html.theme-switching::view-transition-new(root) {
   align-items: center;
   gap: 0.5rem;
   width: fit-content;
-  padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+  padding: 0.3rem 0.75rem;
   border-radius: 999px;
   background: color-mix(in oklab, var(--tint) 14%, transparent);
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 600;
   color: var(--tint-ink);
-}
-.tint-card-kicker::before {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-  background: var(--tint);
 }
 
 /* Ad: tonun koyu halinden kendisine degrade. Katmanda: kartlardaki mt-*

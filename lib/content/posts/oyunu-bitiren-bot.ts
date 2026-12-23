@@ -116,14 +116,15 @@ export const post: BlogPost = {
       text: 'Baştaki denemeye döneyim. Oyunun bir kopyasında yalnızca `jumpV` sayısını değiştirip botu İstanbul’da çalıştırdım.',
     },
     {
-      type: 'table',
-      head: ['Zıplama Hızı', 'Bütün Hamlelerle', 'Yalnızca Yürüme ve Zıplamayla'],
+      type: 'bars',
+      label: 'Yalnızca Yürüyüp Zıplayan Bot Nereye Kadar Gidebiliyor?',
       rows: [
-        ['312 (oyundaki)', 'Bitiriyor, 3/3 hatıra', '7.500 durumda çıkışı bulamadı, 175. sütuna vardı'],
-        ['280', 'Bitiriyor, 3/3 hatıra', '7.500 durumda çıkışı bulamadı, 175. sütuna vardı'],
-        ['240', 'Bitiriyor, 3/3 hatıra', '74. sütunda takıldı, deneyecek hamlesi kalmadı'],
-        ['120', 'Bitiriyor, 3/3 hatıra', '40. sütunda takıldı, deneyecek hamlesi kalmadı'],
+        { title: 'Zıplama hızı 312 (oyundaki)', bars: [{ value: 175, text: '175. sütun' }], detail: '7.500 durum denedi, çıkışı bulamadı.' },
+        { title: 'Zıplama hızı 280', bars: [{ value: 175, text: '175. sütun' }], detail: '7.500 durum denedi, çıkışı bulamadı.' },
+        { title: 'Zıplama hızı 240', bars: [{ value: 74, text: '74. sütun' }], detail: 'Takıldı, deneyecek hamlesi kalmadı.' },
+        { title: 'Zıplama hızı 120', bars: [{ value: 40, text: '40. sütun' }], detail: 'Takıldı, deneyecek hamlesi kalmadı.' },
       ],
+      note: 'Bütün hamleleri kullanabilen bot dört hızda da bölümü bitirip üç hatıranın üçünü topladı.',
     },
     {
       type: 'p',
@@ -136,7 +137,7 @@ export const post: BlogPost = {
     {
       type: 'callout',
       variant: 'info',
-      text: 'Tablodaki “7.500 durumda bulamadı” yol olmadığını göstermiyor, bot o kadar denedikten sonra aramayı bırakıyor. 240 ve 120’de ise deneyecek yer kalmadığı için arama kendiliğinden bitti.',
+      text: 'Botun 7.500 durumda çıkışı bulamaması yol olmadığını göstermiyor, bot o kadar denedikten sonra aramayı bırakıyor. 240 ve 120’de ise deneyecek yer kalmadığı için arama kendiliğinden bitti.',
     },
     {
       type: 'p',

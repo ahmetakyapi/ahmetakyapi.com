@@ -95,6 +95,12 @@ anlatmazsan yeniden yaz.
   bağlantılar), `updated` bugünün tarihi olur.
 - Görsel, tablo ya da kod bir şeyi cümleden daha iyi anlatıyorsa girer. Yazı
   içi görsel `public/projects/<proje>/` altında durur.
+- Sayı karşılaştırması tabloya yazılmaz: sıfırdan başlayan `bars`, dar
+  aralıktaki yüzdeler için `range`, günün akışı için `timeline`. Sırası olmayan
+  maddeler `features` (çizim ya da harfle), `steps` yalnız gerçekten sıralı
+  işler için. Yazıya özel çizim `art` (components/blog/PostViz.tsx). `table`
+  kısa hücreli, metin ağırlıklı karşılaştırmaya kalır (23 Aralık 2026).
+- Numara 1, 2, 3 diye yazılır, 01, 02 değil.
 
 ## 6. Bitti Demeden
 

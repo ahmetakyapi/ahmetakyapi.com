@@ -47,11 +47,23 @@ export const post: BlogPost = {
       text: 'Bu iki kuraldan önce puan yüzde 91’di. Hatalara bakıp en sık görüleni seçtim, talimata tek bir kural ekledim ve sınavı tekrar çalıştırdım. Sonra o kuralı geri alıp aynısını ikinci bir kuralla denedim.',
     },
     {
-      type: 'table',
-      head: ['Deneme', 'Hedeflediği Hata', 'Toplam Puan', 'Sonuç'],
+      type: 'range',
+      label: 'Kuralı Ekleyince Toplam Puan',
+      min: 80,
+      max: 100,
       rows: [
-        ['“Olgular olduğu gibi kalır”', 'Düzeldi, 4/6’dan 6/6’ya', '%91 → %84', 'Geri aldım'],
-        ['“Kısa metnin sonuna köprü cümlesi eklenmez”', 'Düzeldi, 3/6’dan 6/6’ya', '%91 → %91', 'Geri aldım'],
+        {
+          title: '“Olgular olduğu gibi kalır”',
+          from: 91,
+          to: 84,
+          detail: 'Hedeflediğim hata 4/6’dan 6/6’ya düzeldi ama toplam düştü, geri aldım.',
+        },
+        {
+          title: '“Kısa metnin sonuna köprü cümlesi eklenmez”',
+          from: 91,
+          to: 91,
+          detail: 'Hedeflediğim hata 3/6’dan 6/6’ya düzeldi, toplam yerinde saydı, bunu da geri aldım.',
+        },
       ],
     },
     {
@@ -87,12 +99,24 @@ export const post: BlogPost = {
       text: 'Üç tekrarla yeni başlangıç puanı yüzde 88,1 oldu. Sorulardan biri de değiştiği için eski 91’le birebir kıyaslanmaz, zaten o 91’e artık pek güvenmiyorum. Sonra aynı yöntemi baştan uyguladım, her seferinde tek bir hata seçip tek bir kural ekledim.',
     },
     {
-      type: 'table',
-      head: ['Talimattaki Değişiklik', 'Puan', 'Ne Düzeldi?'],
+      type: 'range',
+      label: 'Her Kuraldan Sonra Toplam Puan',
+      min: 80,
+      max: 100,
       rows: [
-        ['Başlangıç', '%88,1', ''],
-        ['Hata mesajına, bağlamın doğrulamadığı kanal ve söz taşınmaz', '%92,3', 'Olmayan destek ekibi'],
-        ['Yazara not son çaredir, tek cümledir, çıkarılanı tekrar etmez', '%97,6', 'Gereksiz notlar'],
+        { title: 'Başlangıç', to: 88.1 },
+        {
+          title: 'Hata mesajı kuralı',
+          from: 88.1,
+          to: 92.3,
+          detail: 'Bağlamda geçmeyen bir iletişim kanalı ya da söz mesaja yazılmıyor. Olmayan destek ekibi böyle gitti.',
+        },
+        {
+          title: 'Yazara not kuralı',
+          from: 92.3,
+          to: 97.6,
+          detail: 'Not ancak gerçekten gerekiyorsa yazılıyor, tek cümle oluyor ve metinden çıkarılanı tekrar etmiyor.',
+        },
       ],
     },
     {

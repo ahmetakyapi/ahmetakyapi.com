@@ -1,9 +1,10 @@
-import { ArrowRight, Check, Info, Lightbulb, Link2, Quote, TriangleAlert } from 'lucide-react'
+import { Check, Info, Lightbulb, Link2, Quote, TriangleAlert } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { ThemedImage } from '@/components/ui/ThemedImage'
 import type { Block } from '@/lib/content/types'
 import { CodeBlock } from './CodeBlock'
 import { Inline } from './Inline'
+import { ArtBlock, BarsBlock, FeaturesBlock, RangeBlock, TimelineBlock } from './PostViz'
 import type { PostSection } from './posts'
 
 /**
@@ -50,7 +51,7 @@ function BlockView({ block, section }: { block: Block; section?: PostSection }) 
 
     case 'h2':
       return (
-        /* Bölüm numarası CSS sayacından (blog.css). Numaranın yanında
+        /* Bölüm numarası CSS sayacından (blog.css). Satırın sağında
            bölümün bağlantısı: JavaScript'le tıklayınca adres panoya
            kopyalanır (HeadingAnchors), JavaScript yoksa düz çapa.
            Başlığın erişilebilir adı yalnız metni (`aria-labelledby`):
@@ -169,7 +170,9 @@ function BlockView({ block, section }: { block: Block; section?: PostSection }) 
            okunsun"; üç sütunlu tablo 480 piksele zorlanıyordu). Kart
            düzeninde `display` değiştiği için tablo rolleri açıkça yazılı;
            Safari aksi halde tablo anlamını düşürür. Geniş ekranda tablo
-           kayabilir: ilk sütun yerinde durur, sağ gölge "devamı var" der. */
+           kayabilir. Kısa hücreler (`data-short`) bölünmez: "%92,3" iki satıra
+           düşüyordu (23 Aralık 2026). Sayı karşılaştırması tabloya değil
+           `bars` ya da `range` bloğuna yazılır. */
         <div
           data-block="table"
           role="region"
@@ -196,7 +199,7 @@ function BlockView({ block, section }: { block: Block; section?: PostSection }) 
                         <Inline text={cell} />
                       </th>
                     ) : (
-                      <td key={ci} role="cell" data-label={block.head[ci]}>
+                      <td key={ci} role="cell" data-label={block.head[ci]} data-short={cell.length <= 14 || undefined}>
                         <Inline text={cell} />
                       </td>
                     ),
@@ -208,30 +211,24 @@ function BlockView({ block, section }: { block: Block; section?: PostSection }) 
         </div>
       )
 
-    case 'stats':
-      return (
-        <figure data-block="stats">
-          {block.label ? (
-            <figcaption data-part="label">
-              <Inline text={block.label} />
-            </figcaption>
-          ) : null}
-          <dl>
-            {block.items.map((item) => (
-              <div key={item.note}>
-                <dt>
-                  <Inline text={item.note} />
-                </dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </figure>
-      )
+    case 'bars':
+      return <BarsBlock block={block} />
+
+    case 'range':
+      return <RangeBlock block={block} />
+
+    case 'timeline':
+      return <TimelineBlock block={block} />
+
+    case 'features':
+      return <FeaturesBlock block={block} />
+
+    case 'art':
+      return <ArtBlock block={block} />
 
     case 'compare':
       return (
-        <figure data-block="compare">
+        <figure data-block="compare" className="post-viz" data-long={block.before.value.length > 40 || undefined}>
           {block.label ? (
             <figcaption data-part="label">
               <Inline text={block.label} />
@@ -244,7 +241,6 @@ function BlockView({ block, section }: { block: Block; section?: PostSection }) 
               </p>
               <p data-part="value">{block.before.value}</p>
             </div>
-            <ArrowRight data-part="arrow" aria-hidden="true" />
             <div data-part="after">
               <p data-part="side">
                 <Inline text={block.after.label} />
@@ -291,8 +287,7 @@ function assertNever(value: never): never {
 }
 
 /**
- * Bölüm bağlantısı: başlığın üstündeki numara satırında, numaranın hemen
- * sağında (blog.css → `.post-anchor`). Başlık metninin akışına girmez;
+ * Bölüm bağlantısı: başlığın ilk satırının sağ ucunda (blog.css → `.post-anchor`). Başlık metninin akışına girmez;
  * uzun başlıkta tek başına alt satıra düşen bir ikon olmaz.
  */
 function SectionAnchor({ id }: { id: string }) {

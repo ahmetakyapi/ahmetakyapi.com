@@ -30,52 +30,75 @@ export const post: BlogPost = {
 
     { type: 'h2', text: 'Bugün Sitede Olanlar', id: 'sitede-neler-var' },
     {
-      type: 'steps',
+      type: 'features',
       items: [
         {
           title: 'Bugün',
           text: 'Seansın açılışına ya da kapanışına kalan süre, endeksler, günün en çok yükselen ve düşen hisseleri, günün takvimi.',
+          glyph: 'saat',
         },
         {
           title: 'Şirketler',
           text: 'Fiyat grafiği, değerleme oranları, son bilanço ve haberler. Birkaç hisseyi aynı grafikte karşılaştırabiliyorsun.',
+          glyph: 'grafik',
         },
         {
           title: 'Bilançolar',
           text: 'Kim açılıştan önce, kim kapanıştan sonra açıklıyor. Sonuç gelince beklentiyle yan yana.',
+          glyph: 'takvim',
         },
         {
           title: 'Ünlü Yatırımcılar',
           text: 'Büyük fonların üç ayda bir bildirmek zorunda olduğu portföyler (13F). Kim ne almış, ne satmış.',
+          glyph: 'pasta',
         },
-        { title: 'Teknik Analiz', text: 'İşlem günlerinde üç kez, açılıştan önce ve seans içinde.' },
-        { title: 'Yazılar', text: 'Günlük bülten, tek bir olayı uzun uzun anlatan Mercek ve günün tek grafiği.' },
+        {
+          title: 'Teknik Analiz',
+          text: 'İşlem günlerinde üç kez, açılıştan önce ve seans içinde.',
+          glyph: 'mum',
+        },
+        {
+          title: 'Yazılar',
+          text: 'Günlük bülten, tek bir olayı uzun uzun anlatan Mercek ve günün tek grafiği.',
+          glyph: 'yazi',
+        },
       ],
     },
 
     { type: 'h2', text: 'Sayfanın Arkasında Ne Var?', id: 'nasil-kurdum' },
     {
-      type: 'table',
-      head: ['Bölüm', 'Kullandığım araçlar', 'Ne işe yarıyor?'],
-      rows: [
-        ['Arayüz', 'Next.js 16, React 19, TypeScript', 'Sayfanın ilk halini sunucuda hazırlıyorum.'],
-        ['Tasarım', 'Tailwind CSS v4', 'Renkleri ve boşlukları iki tema için ortak değişkenlerle tanımlıyorum.'],
-        [
-          'Veri tabanı',
-          'PostgreSQL ve Drizzle',
-          'Sorgulardan dönen değerlerin tiplerini tablo tanımlarından alıyorum.',
-        ],
-        [
-          'Grafikler',
-          'lightweight-charts ve SVG',
-          'Hisse grafikleri için kütüphaneyi kullanıyorum. Küçük grafikleri kendim çiziyorum.',
-        ],
-        ['Oturum açma', 'next-auth v5', 'Takip listesini ve portföyü kullanıcının hesabıyla ilişkilendiriyorum.'],
-        [
-          'Veri kaynakları',
-          'Alpaca, Finnhub, FRED, TCMB',
-          'Bu kaynaklardan fiyatları, şirket haberlerini, ekonomik verileri ve dolar kurunu alıyorum.',
-        ],
+      type: 'features',
+      items: [
+        {
+          title: 'Arayüz',
+          tools: 'Next.js 16, React 19, TypeScript',
+          text: 'Sayfanın ilk halini sunucuda hazırlıyorum.',
+        },
+        {
+          title: 'Tasarım',
+          tools: 'Tailwind CSS v4',
+          text: 'Renkleri ve boşlukları iki tema için ortak değişkenlerle tanımlıyorum.',
+        },
+        {
+          title: 'Veri tabanı',
+          tools: 'PostgreSQL, Drizzle',
+          text: 'Sorgulardan dönen değerlerin tiplerini tablo tanımlarından alıyorum.',
+        },
+        {
+          title: 'Grafikler',
+          tools: 'lightweight-charts, SVG',
+          text: 'Hisse grafikleri için kütüphaneyi kullanıyorum, küçük grafikleri kendim çiziyorum.',
+        },
+        {
+          title: 'Oturum açma',
+          tools: 'next-auth v5',
+          text: 'Takip listesini ve portföyü kullanıcının hesabıyla ilişkilendiriyorum.',
+        },
+        {
+          title: 'Veri kaynakları',
+          tools: 'Alpaca, Finnhub, FRED, TCMB',
+          text: 'Fiyatları, şirket haberlerini, ekonomik verileri ve dolar kurunu bunlardan alıyorum.',
+        },
       ],
     },
     {
@@ -104,12 +127,12 @@ export const post: BlogPost = {
 }`,
     },
     {
-      type: 'stats',
-      label: 'Fiyatlar için belirlediğim en uzun önbellek süreleri',
-      items: [
-        { value: '15 sn', note: 'Normal seans' },
-        { value: '1 dk', note: 'Açılış öncesi ve kapanış sonrası' },
-        { value: '15 dk', note: 'Piyasa kapalıyken' },
+      type: 'bars',
+      label: 'Bir Fiyatı En Fazla Ne Kadar Saklıyorum?',
+      rows: [
+        { title: 'Normal seans', bars: [{ value: 15, text: '15 saniye' }] },
+        { title: 'Açılış öncesi ve kapanış sonrası', bars: [{ value: 60, text: '1 dakika' }] },
+        { title: 'Piyasa kapalıyken', bars: [{ value: 900, text: '15 dakika' }] },
       ],
     },
     {

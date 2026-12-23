@@ -336,7 +336,7 @@
      Tek cümle                  Teknoloji
 
    Bölüm başlığı (`.prest-head`) satırların dilinden bilerek uzak: düz mavi,
-   önünde çizgi, yanında sayı; açıklama satırı yok. 9 Ekim 2026: satır
+   yanında sayı; açıklama satırı yok. 9 Ekim 2026: satır
    adlarıyla aynı degrade ve puntodaydı, listenin ilk satırı gibi okunuyordu.
    Aynı gün mono yazı da kalktı (okunurluk). */
 .prest-head {
@@ -347,7 +347,7 @@
 }
 
 /* 9 Ekim 2026: mono ve açık harf aralığından gövde yazısına geçti
-   (sitede mono yalnız rakam ve kod için). Satır adlarından ayrımı çizgi,
+   (sitede mono yalnız rakam ve kod için). Satır adlarından ayrımı
    sayı rozeti ve düz mavi renk taşıyor; adlar degrade ve kalın. */
 .prest-title {
   display: flex;
@@ -358,14 +358,6 @@
   letter-spacing: -0.01em;
   line-height: 1.75rem;
   color: var(--primary-ink);
-}
-
-/* Başlığın önünde kısa bir çizgi: ana sayfanın künye satırıyla aynı dil. */
-.prest-title::before {
-  content: "";
-  width: 1.75rem;
-  height: 1px;
-  background: currentColor;
 }
 
 .prest-count {
@@ -659,57 +651,54 @@
 }
 
 /* --- Önizleme --------------------------------------------------------------
-   Hareket azaltıldığında ve küçük ekranlarda satırdaki küçük görsel kalır.
-   Hassas işaretçide henüz ziyaret edilmeyen satırların görselleri indirilmez. */
+   Görsel, açıklama ile kategori arasındaki KENDİ sütununda açılır. 23 Aralık
+   2026: imleci izliyordu ve okunan cümlenin üstüne biniyordu. Sütun her
+   satırda aynı yerde; satırdan taşan kısmı komşu satırın boş sütununa gelir,
+   yazı örtmez. JavaScript yok. `display: none` iken görsel indirilmez.
+   Hareket azaltıldığında ve küçük ekranlarda satırdaki küçük görsel kalır. */
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .prow-in {
-    grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem) 2.5rem;
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 25vw, 21rem) clamp(9rem, 14vw, 13rem) 2.5rem;
     grid-template-areas:
-      "title meta arrow"
-      "lead meta arrow";
+      "title cover meta arrow"
+      "lead cover meta arrow";
     padding-block: 1.4rem;
   }
-  .pprev:not([data-armed]) {
-    display: none;
+  .prow-in:hover {
+    z-index: 1;
+  }
+  .prow-lead {
+    -webkit-line-clamp: 3;
   }
   .pprev {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 30;
-    width: min(22rem, 32vw, max(8rem, calc((100svh - 7rem) * 1.6)));
+    display: none;
+    position: absolute;
+    top: 50%;
+    width: 100%;
     pointer-events: none;
     border-radius: var(--radius-card);
     opacity: 0;
-    scale: 0.93;
-    box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--card-tint) 35%, var(--line)),
-      0 24px 48px -20px color-mix(in oklab, var(--card-tint) 40%, var(--scrim));
-    transition: opacity 160ms var(--ease-brand), scale 520ms var(--ease-brand);
+    translate: 0 -50%;
+    scale: 0.96;
+    box-shadow: 0 24px 48px -20px color-mix(in oklab, var(--card-tint) 40%, var(--scrim));
+    transition:
+      opacity 180ms var(--ease-brand),
+      scale 420ms var(--ease-brand),
+      display 180ms allow-discrete;
   }
   .prow .pprev > * {
     border-radius: inherit;
-    clip-path: inset(12% 18% round var(--radius-card));
-    transition: clip-path 440ms var(--ease-brand);
   }
   .prow-in:hover:not(:has(.prow-live:hover)) .pprev {
+    display: block;
     opacity: 1;
     scale: 1;
-  }
-  .prow-in:hover .pprev > * {
-    clip-path: inset(0 round var(--radius-card));
   }
   @starting-style {
     .prow-in:hover:not(:has(.prow-live:hover)) .pprev {
       opacity: 0;
-      scale: 0.93;
+      scale: 0.96;
     }
-    .prow-in:hover .pprev > * {
-      clip-path: inset(12% 18% round var(--radius-card));
-    }
-  }
-  .prow-in:not(:hover) .pprev :is(.cover-art-orb, .cover-art-rings) {
-    animation-play-state: paused;
   }
 }
 

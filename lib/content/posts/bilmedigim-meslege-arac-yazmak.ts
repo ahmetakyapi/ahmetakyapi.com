@@ -24,16 +24,43 @@ export const post: BlogPost = {
       text: 'Terapist her danışan için bir profil açıyor. Profilde yaş grubu, çalışılacak beceriler ve danışanın hangi işi ne kadar yardımla yapabildiği yazıyor. Haftalık planı bu dosyaya bakarak hazırlıyor, seansta oynatacağı oyunu da buradan açıyor. Şimdilik yedi oyun var.',
     },
     {
-      type: 'table',
-      head: ['Oyun', 'Oyuncunun görevi'],
-      rows: [
-        ['Sıra Hafızası', 'Bloklara gösterilen sırayla dokunmak'],
-        ['Kart Eşle', 'Kartların yerini hatırlayıp eşlerini bulmak'],
-        ['Mavi Nabız', 'Hedeflere hızlı ve isabetli dokunmak'],
-        ['Komut Rotası', 'Yönergeyi izleyip gerektiğinde durmak'],
-        ['Fark Avcısı', 'İki görsel arasındaki farkları bulmak'],
-        ['Hedef Tarama', 'Benzer şekiller arasından hedefi seçmek'],
-        ['Dizi Mantık', 'Örüntünün eksik parçasını tamamlamak'],
+      type: 'features',
+      items: [
+        {
+          title: 'Sıra Hafızası',
+          text: 'Bloklara gösterilen sırayla dokunmak',
+          glyph: 'sira',
+        },
+        {
+          title: 'Kart Eşle',
+          text: 'Kartların yerini hatırlayıp eşlerini bulmak',
+          glyph: 'kart',
+        },
+        {
+          title: 'Mavi Nabız',
+          text: 'Hedeflere hızlı ve isabetli dokunmak',
+          glyph: 'hedef',
+        },
+        {
+          title: 'Komut Rotası',
+          text: 'Yönergeyi izleyip gerektiğinde durmak',
+          glyph: 'rota',
+        },
+        {
+          title: 'Fark Avcısı',
+          text: 'İki görsel arasındaki farkları bulmak',
+          glyph: 'fark',
+        },
+        {
+          title: 'Hedef Tarama',
+          text: 'Benzer şekiller arasından hedefi seçmek',
+          glyph: 'tarama',
+        },
+        {
+          title: 'Dizi Mantık',
+          text: 'Örüntünün eksik parçasını tamamlamak',
+          glyph: 'dizi',
+        },
       ],
     },
     {
@@ -57,13 +84,28 @@ export const post: BlogPost = {
       text: 'SOAP adını dört bölümün baş harflerinden alıyor. Terapist notunu da bu sırayla yazıyor.',
     },
     {
-      type: 'table',
-      head: ['Alan', 'Notu okurken sorduğum soru'],
-      rows: [
-        ['S · Subjective', 'Danışan ya da ailesi ne anlattı?'],
-        ['O · Objective', 'Terapist seansta ne gözlemledi, ne ölçtü?'],
-        ['A · Assessment', 'Terapist bunları nasıl değerlendiriyor?'],
-        ['P · Plan', 'Bir sonraki adım ne?'],
+      type: 'features',
+      items: [
+        {
+          title: 'Subjective',
+          text: 'Danışan ya da ailesi ne anlattı?',
+          letter: 'S',
+        },
+        {
+          title: 'Objective',
+          text: 'Terapist seansta ne gözlemledi, ne ölçtü?',
+          letter: 'O',
+        },
+        {
+          title: 'Assessment',
+          text: 'Terapist bunları nasıl değerlendiriyor?',
+          letter: 'A',
+        },
+        {
+          title: 'Plan',
+          text: 'Bir sonraki adım ne?',
+          letter: 'P',
+        },
       ],
     },
     {

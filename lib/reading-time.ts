@@ -40,8 +40,21 @@ function blockWords(block: Block): { words: number; codeLines: number } {
           block.rows.reduce((n, row) => n + row.reduce((m, cell) => m + countWords(cell), 0), 0),
         codeLines: 0,
       }
-    case 'stats':
-      return { words: block.items.reduce((n, item) => n + countWords(item.note), 0), codeLines: 0 }
+    case 'features':
+      return {
+        words: block.items.reduce((n, item) => n + countWords(`${item.title} ${item.tools ?? ''} ${item.text}`), 0),
+        codeLines: 0,
+      }
+    case 'bars':
+    case 'range':
+      return {
+        words: block.rows.reduce<number>((n, row) => n + countWords(`${row.title} ${row.detail ?? ''}`), 0),
+        codeLines: 0,
+      }
+    case 'timeline':
+      return { words: block.rows.reduce((n, row) => n + countWords(`${row.text} ${row.detail}`), 0), codeLines: 0 }
+    case 'art':
+      return { words: countWords(`${block.label} ${block.note ?? ''}`) + 25, codeLines: 0 }
     case 'compare':
       return { words: countWords(block.note ?? '') + 6, codeLines: 0 }
     case 'code':

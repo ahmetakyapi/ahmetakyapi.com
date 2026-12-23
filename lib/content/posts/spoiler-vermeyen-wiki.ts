@@ -69,10 +69,9 @@ export const post: BlogPost = {
       text: '`useSpoilerGate()` içinde `useState` kullanmıştım ve bu hook’u hem menüde hem de listedeki 36 kartın her birinde çağırıyordum. React her çağrı için ayrı bir değer tuttuğundan menüden ark seçtiğimde yalnızca menünün kopyası değişiyordu. Kartlardaki 36 kopya, sayfa yenilenip `localStorage` tekrar okunana kadar eski seçimle kalıyordu.',
     },
     {
-      type: 'compare',
-      label: 'Koruma Açıldı, Sayfa Yenilenmedi',
-      before: { label: 'Her bileşen kendi kopyasını tutuyor', value: '0 kart gizli' },
-      after: { label: 'Hepsi tek kopyayı okuyor', value: '35 kart gizli' },
+      type: 'art',
+      name: 'spoiler',
+      label: 'İlk Arkı Seçip Sayfayı Yenilemeyince',
       note: 'Sayfayı yenileyince ilk sürümde de 35 kart gizleniyordu, hatayı fark etmek bu yüzden uzun sürdü.',
     },
     {

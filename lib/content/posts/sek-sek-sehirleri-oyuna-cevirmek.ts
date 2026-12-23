@@ -73,14 +73,7 @@ export const post: BlogPost = {
       type: 'p',
       text: 'Bir de oyuncunun lehine iki küçük hile var. Fark etmemen gerekiyor ama olmasa eksikliğini hissedersin.',
     },
-    {
-      type: 'stats',
-      label: 'Normal oyunda zıplama süreleri',
-      items: [
-        { value: '120 ms', note: 'Kenarı geçtikten sonra zıplamak için kalan süre' },
-        { value: '160 ms', note: 'Erken verilen zıplama komutunun geçerli olduğu süre' },
-      ],
-    },
+    { type: 'art', name: 'ziplama', label: 'Oyuncuya Tanınan İki Pay' },
     {
       type: 'p',
       text: 'Platformun kenarını geçtikten sonra 120 milisaniye boyunca hala yerdeymişsin gibi zıplayabiliyorsun. Yere inmeden 160 milisaniye önce bastıysan da oyun bunu aklında tutup iner inmez zıplatıyor. İkisini de kapatsam fizik daha doğru olurdu ama oyuncu “bastım, zıplamadı” derdi.',

@@ -88,8 +88,8 @@ export function FeaturedRow({ project, priority = false }: { project: Project; p
 
 /**
  * Listenin geri kalanı: ad, tek cümle ve kategori. Masaüstünde (ince
- * imleç) görsel gizli ve satırın üstünde durulunca imleci izleyen önizleme
- * olarak belirir (PreviewFollow); dokunmatikte satırın başında küçük görsel.
+ * imleç) görsel gizli ve satırın üstünde durulunca açıklamanın yanındaki boş
+ * sütunda belirir (projects.css → "Önizleme"); dokunmatikte satırın başında küçük görsel.
  *
  * Sağdaki ok bir DÜĞME GİBİ çizilir ama bağlantı değildir: satırın tamamı
  * bağlantının `::after` katmanıyla tıklanır, ok da o katmanın altında.
@@ -143,7 +143,7 @@ export function ProjectRow({ project }: { project: Project }) {
           project={project}
           morph="armed"
           alt=""
-          sizes="(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) 22rem, 9rem"
+          sizes="(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) 21rem, 9rem"
         />
       }
     />

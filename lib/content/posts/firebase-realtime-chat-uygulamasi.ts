@@ -94,15 +94,7 @@ export const post: BlogPost = {
       type: 'p',
       text: '`trimmed` oyuncunun yazdığı metin. Kimin yazdığını ise mesajın içinden almıyorum, bağlantının kendisinden okuyorum. Bu bilgi puan dışında da işe yarıyor. Cevap “güneş” iken aynı kelimeyi üç farklı oyuncu yazarsa sunucu üçüne de farklı davranıyor.',
     },
-    {
-      type: 'table',
-      head: ['“Güneş” yazan oyuncu', 'Sunucu ne yapıyor?'],
-      rows: [
-        ['Çizen kişi', 'Tahmini işleme almıyor.'],
-        ['Cevabı yeni bulan oyuncu', 'Puanı hesaplıyor. Odaya kimin bildiğini duyuruyor, kelimeyi gizli tutuyor.'],
-        ['Daha önce bilen oyuncu', 'Mesajı yalnızca o turda cevabı bulmuş oyunculara gönderiyor.'],
-      ],
-    },
+    { type: 'art', name: 'gunes', label: 'Aynı Kelimeye Üç Ayrı Karşılık' },
     {
       type: 'p',
       text: 'Üçünün de yazdığı metin aynı olduğu için sunucu yalnızca metne baksaydı bu ayrımı yapamazdı.',

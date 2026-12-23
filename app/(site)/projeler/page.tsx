@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { ProjectFilter } from '@/components/projects/ProjectFilter'
-import { PreviewFollow } from '@/components/projects/PreviewFollow'
 import { FeaturedRow, ProjectRow } from '@/components/projects/ProjectRow'
 import { FILTER_PARAM, LIST_ID, SEARCH_PARAM, projectSearchText } from '@/components/projects/project-text'
 import { PageTransition } from '@/components/site/PageTransition'
@@ -80,7 +79,6 @@ export default function ProjectsPage() {
           }))}
         />
         <script dangerouslySetInnerHTML={{ __html: FILTER_SCRIPT }} />
-        <PreviewFollow targetId={LIST_ID} />
       </Container>
     </PageTransition>
   )

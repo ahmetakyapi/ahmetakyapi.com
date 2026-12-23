@@ -326,15 +326,10 @@
   text-wrap: pretty;
 }
 
-/* Ara başlıklar BÖLÜM AÇAR (3 Ekim 2026, "başlıklar daha vurgulu,
-   bölümler arası geçişler daha iyi"). Önceden düzdü: numara ve cetvel yok,
-   gövdeden yalnız bir punto büyük; uzun yazıda nerede yeni bir bölüme
-   girildiği okunmuyordu. Şimdi her `h2` ince bir çizgiyle önceki bölümü
-   kapatır, çizginin başında kısa bir marka rengi parçası ve başlığın
-   üstünde bölüm numarası ("01") durur. Numara CSS sayacından:
-   içerikte yazılı değil, ekran okuyucu okumaz. `h3` bölüm içinde kalır.
-   9 Ekim 2026: numara mono 13 pikselden gövde yazısına, 15 piksel yarı
-   kalına geçti; harf aralığı kalktı (küçük mono numara okunmuyordu). */
+/* Ara başlıklar bölüm açar: önceki bölümü ince bir çizgi kapatır, numara
+   başlığın kendi satırında durur (1, 2, 3). 23 Aralık 2026: başlığın
+   üstündeki "01" ve renkli kısa çizgi kalktı, sahibi hazır şablon gibi
+   buldu. Numara CSS sayacından, ekran okuyucu okumaz. */
 .post-prose {
   counter-reset: post-section;
 }
@@ -342,15 +337,15 @@
 .post-prose > h2 {
   position: relative;
   counter-increment: post-section;
-  /* Aralık 3 Ekim akşamı daraltıldı ("geçişler arası boşluk çok"): 3,25em
-     + 1,75rem'den 2,25em + 1,25rem'e. Punto bir kademe büyüdü. */
   /* rem, em değil: em başlığın kendi puntosuna göre hesaplanıyordu ve
      42 piksellik başlıkta üst boşluk ~95 piksele çıkıyordu (ölçüldü). */
-  margin-top: 2.5rem;
-  padding-top: 1.25rem;
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  /* Sağda bölüm bağlantısının yeri. */
+  padding-right: 2.75rem;
   border-top: 1px solid var(--line);
-  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.625rem);
-  line-height: 1.12;
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+  line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.035em;
   color: var(--text-strong);
@@ -361,37 +356,15 @@
 }
 
 .post-prose > h2::before {
-  content: counter(post-section, decimal-leading-zero);
-  display: block;
-  margin-bottom: 0.75rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1;
+  content: counter(post-section) ".";
+  margin-right: 0.35em;
   font-variant-numeric: tabular-nums;
   color: var(--primary-ink);
 }
 
-.post-prose > h2::after {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 2.5rem;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--primary);
-  transform-origin: left;
-}
-
-.post-prose > h2:target::after {
-  width: 5rem;
-}
-
-/* Bölüm bağlantısı (PostBody → SectionAnchor, HeadingAnchors). Numara
-   satırında, numaranın sağında: başlığın kendi akışına girmez, uzun
-   başlıkta tek başına alt satıra düşmez. Hassas imleçte başlığın üzerine
-   gelince ya da klavyeyle odaklanınca belirir; dokunmatikte hep görünür,
-   soluk ve 44 piksellik vuruş alanıyla.
+/* Bölüm bağlantısı (PostBody → SectionAnchor, HeadingAnchors). İlk satırın
+   sağ ucunda; başlığın akışına girmez. Hassas imleçte başlığın üzerine
+   gelince ya da klavyeyle odaklanınca belirir, dokunmatikte hep görünür.
    TUZAK (globals.css → "Başlık mürekkebi"): başlık degradeyi
    `background-clip: text` ile boyuyor ve metin dolgusu saydam. Bağlantının
    kendi opaklığı onu ayrı katmana alıyor; içindeki metin ancak kendi dolgu
@@ -400,17 +373,14 @@
    a`, altı çizili ve mavi) yoksa bunu eziyordu. */
 .post-prose .post-anchor {
   position: absolute;
-  /* Numara satırının ortası: üst boşluk 1,25rem + numara satırının yarısı
-     (0,9375rem / 2), eksi kutunun yarısı. */
-  top: calc(1.25rem + 0.47rem - 1rem);
-  left: 1.5rem;
+  top: calc(1.75rem + 0.575em - 1rem);
+  right: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   height: 2rem;
   padding-inline: 0.5rem;
   border-radius: 999px;
-  font-size: var(--text-small);
   font-weight: 500;
   letter-spacing: normal;
   line-height: 1;
@@ -432,8 +402,12 @@
 .post-prose .post-anchor :is([data-part="done"], [data-part="tip"], [data-part="error"]) {
   display: none;
 }
+.post-prose .post-anchor :is([data-part="tip"], [data-part="error"]) {
+  font-size: var(--text-small);
+}
 .post-prose .post-anchor[data-copy] {
   opacity: 1;
+  background: var(--surface-solid);
   color: var(--primary-ink);
 }
 .post-prose .post-anchor[data-copy="done"] [data-part="idle"] {
@@ -454,9 +428,9 @@
 @media (pointer: coarse) {
   .post-prose .post-anchor {
     opacity: 0.85;
-    /* 44 piksellik vuruş alanı; kutu numara satırına göre yeniden ortalı. */
-    top: calc(1.25rem + 0.47rem - 1.375rem);
-    left: calc(1.5rem - 0.375rem);
+    /* 44 piksellik vuruş alanı. */
+    top: calc(1.75rem + 0.575em - 1.375rem);
+    right: -0.5rem;
     height: 2.75rem;
     padding-inline: 0.875rem;
   }
@@ -478,15 +452,8 @@
   scroll-margin-top: 1rem;
 }
 
-/* Bölüm başlığı görünüme girerken çizgi soldan uzar, başlık hafifçe
-   yükselir. Desteksiz ya da hareketi azaltan okuyucuda son hal. Çizgi
-   genişlikle değil ölçekle uzar: kaydırma zaman çizelgesinde genişlik her
-   karede ana iş parçacığında yerleşim ister, ölçek bileşiciye gider. */
-@keyframes post-rule-in {
-  from {
-    scale: 0 1;
-  }
-}
+/* Bölüm başlığı görünüme girerken hafifçe yükselir. Desteksiz ya da
+   hareketi azaltan okuyucuda son hal. */
 @keyframes post-head-in {
   from {
     opacity: 0.01;
@@ -499,11 +466,6 @@
       animation: post-head-in var(--ease-brand) both;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
-    }
-    .post-prose > h2::after {
-      animation: post-rule-in var(--ease-brand) both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 30%;
     }
   }
 }
@@ -575,16 +537,16 @@
 }
 
 /* --------------------------------------------------------------------------
-   Yüzeyler: kod, tablo, rakamlar, karşılaştırma, not. Gövdeyle aynı
+   Yüzeyler: kod ve not. Gövdeyle aynı
    kenarda; derinlik tonla ve tek piksellik çizgiyle, gölge ve degrade yok.
    -------------------------------------------------------------------------- */
-.post-prose > :is([data-block="code"], [data-block="table"], [data-block="stats"], [data-block="compare"], [data-block="callout"]) {
+.post-prose > :is([data-block="code"], [data-block="callout"]) {
   margin-block: 1.5em;
   border: 1px solid var(--line);
   border-radius: var(--radius-button, 0.75rem);
 }
 
-.post-prose > :is(h2, h3) + :is([data-block="code"], [data-block="table"], [data-block="stats"], [data-block="compare"], [data-block="callout"]) {
+.post-prose > :is(h2, h3) + :is([data-block="code"], [data-block="callout"]) {
   margin-top: 1em;
 }
 
@@ -597,7 +559,7 @@
   outline-offset: -2px;
 }
 
-/* Künye başlığı (rakamlar, karşılaştırma). */
+/* Grafiklerin başlığı. */
 .post-prose [data-part="label"] {
   margin: 0 0 1rem;
   font-size: 0.9375rem;
@@ -705,52 +667,50 @@
   }
 }
 
-/* Tablo: dar ekranda kayar, ilk sütun yerinde durur. Sağdaki gölge
-   yalnızca devamı varken görünür: üstteki örtü içerikle birlikte kayar
-   (`local`) ve sona gelince gölgeyi kapatır. */
+/* Tablo: kutu yok. Başlık satırının altında belirgin, satırların arasında
+   ince çizgi; kenarları gövde metniyle aynı hatta. */
 .post-prose > [data-block="table"] {
+  margin-block: 2em;
   overflow-x: auto;
-  background:
-    linear-gradient(to left, var(--surface-solid) 45%, transparent) right center / 2.5rem 100% no-repeat local,
-    linear-gradient(to left, color-mix(in srgb, var(--text-strong) 14%, transparent), transparent) right center / 1rem 100% no-repeat scroll,
-    var(--surface-solid);
 }
 
 .post-prose [data-block="table"] table {
   width: 100%;
-  min-width: calc(var(--cols, 3) * 10rem);
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.5;
+  /* Gövdedeki `anywhere` sütunu tek rakama kadar daraltıyordu. */
+  overflow-wrap: break-word;
 }
 
 .post-prose [data-block="table"] :is(th, td) {
-  padding: 0.75rem 1rem;
+  padding: 0.9rem 1.5rem 0.9rem 0;
   text-align: left;
-  vertical-align: top;
+  vertical-align: baseline;
+}
+
+.post-prose [data-block="table"] :is(th, td):last-child {
+  padding-right: 0;
 }
 
 .post-prose [data-block="table"] thead th {
-  border-bottom: 1px solid var(--line);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--text-strong);
-  white-space: nowrap;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .post-prose [data-block="table"] tbody tr:hover :is(th, td) {
-    background: color-mix(in srgb, var(--surface-solid) 93%, var(--primary));
-  }
+  padding-block: 0 0.7rem;
+  border-bottom: 2px solid var(--line-strong);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .post-prose [data-block="table"] tbody tr + tr > * {
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--line);
 }
 
 .post-prose [data-block="table"] td {
   color: var(--prose-ink);
+}
+
+.post-prose [data-block="table"] td[data-short] {
+  white-space: nowrap;
 }
 
 .post-prose [data-block="table"] tbody th {
@@ -758,35 +718,11 @@
   color: var(--text-strong);
 }
 
-/* Sabit ilk sütun: opak zemin, sağında ince ayraç. */
-.post-prose [data-block="table"] :is(th, td):first-child {
-  position: sticky;
-  left: 0;
-  z-index: 1;
-  background: var(--surface-solid);
-  box-shadow: inset -1px 0 0 var(--line-soft);
-}
-
-@media (min-width: 640px) {
-  .post-prose [data-block="table"] thead tr th {
-    background: color-mix(in srgb, var(--surface-solid) 88%, var(--primary));
-  }
-}
-
-/* Telefon: satır başına bir kart, kaydırma yok (PostBody → 'table').
-   Satır başlığı kartın başlığı; her değerin üstünde sütun adı küçük
-   künye olarak. Sütun başlık satırı görsel olarak gizli, ekran okuyucuda
-   duruyor. */
+/* Telefon: her satır alt alta, kaydırma yok (PostBody → 'table'). Sütun
+   başlıkları görsel olarak gizli, ekran okuyucuda duruyor. */
 @media (max-width: 639.98px) {
-  .post-prose > [data-block="table"] {
-    overflow-x: visible;
-    background: var(--surface-solid);
-  }
   .post-prose [data-block="table"] :is(table, tbody, tr, th, td) {
     display: block;
-  }
-  .post-prose [data-block="table"] table {
-    min-width: 0;
   }
   .post-prose [data-block="table"] thead {
     position: absolute;
@@ -797,149 +733,570 @@
     white-space: nowrap;
   }
   .post-prose [data-block="table"] tbody tr {
-    padding: 0.9rem 1rem 1rem;
-  }
-  .post-prose [data-block="table"] tbody tr + tr {
+    padding-block: 1rem;
     border-top: 1px solid var(--line);
   }
   .post-prose [data-block="table"] tbody tr + tr > * {
     border-top: 0;
   }
-  .post-prose [data-block="table"] :is(th, td),
-  .post-prose [data-block="table"] :is(th, td):first-child {
-    position: static;
+  .post-prose [data-block="table"] :is(th, td) {
     padding: 0;
-    background: none;
-    box-shadow: none;
-  }
-  .post-prose [data-block="table"] tbody th {
-    font-size: 1rem;
-    line-height: 1.4;
   }
   .post-prose [data-block="table"] td {
-    margin-top: 0.6rem;
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+  .post-prose [data-block="table"] td[data-short] {
+    white-space: normal;
   }
   .post-prose [data-block="table"] td::before {
     content: attr(data-label);
-    display: block;
-    margin-bottom: 0.15rem;
-    font-size: var(--text-small);
-    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.7;
     color: var(--text-muted);
   }
 }
 
-/* Rakamlar: değer büyük, etiketi altında. */
-.post-prose > [data-block="stats"],
-.post-prose > [data-block="compare"] {
-  padding: 1.1rem 1.1rem 1.25rem;
+/* --------------------------------------------------------------------------
+   Grafikler (components/blog/PostViz.tsx). Tek zemin, içinde ikinci bir
+   kutu yok. Eski değer nötr, yeni değer marka renginde; metin her zaman
+   metin renginde.
+   -------------------------------------------------------------------------- */
+.post-prose > .post-viz {
+  --viz-muted: color-mix(in oklab, var(--text-muted) 62%, var(--page-bg));
+  margin-block: 2em;
+  padding: 1.25rem 1.15rem 1.35rem;
+  border-radius: var(--radius-card);
   background: var(--surface);
+  line-height: 1.5;
+  overflow-wrap: break-word;
 }
 
-@media (min-width: 640px) {
-  .post-prose > [data-block="stats"],
-  .post-prose > [data-block="compare"] {
-    padding: 1.25rem 1.5rem 1.4rem;
-  }
+.post-prose .post-viz > [data-part="label"] {
+  margin-bottom: 1.35rem;
+  font-size: 1.0625rem;
 }
 
-.post-prose [data-block="stats"] dl {
+.post-prose .post-viz > [data-part="note"] {
+  margin-top: 1.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--prose-ink);
+}
+
+.post-prose .post-viz :is(ul, ol) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-  gap: 1.25rem 1.5rem;
+  list-style: none;
 }
 
-.post-prose [data-block="stats"] dl > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 0.4rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
-}
-
-.post-prose [data-block="stats"] dd {
-  margin: 0;
-  font-size: 1.75rem;
-  line-height: 1.05;
+.post-prose .post-viz [data-part="title"] {
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  color: var(--primary-ink);
+  color: var(--text-strong);
 }
 
-.post-prose [data-block="stats"] dt {
-  font-size: 0.875rem;
-  line-height: 1.45;
+.post-prose .post-viz [data-part="detail"] {
+  font-size: 0.9375rem;
   color: var(--text-body);
 }
 
-/* Karşılaştırma: önce sessiz, sonra vurgu rengi. */
+.post-prose .post-viz [data-part="value"] {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-strong);
+}
+
+@media (min-width: 640px) {
+  .post-prose > .post-viz {
+    padding: 1.6rem 1.75rem 1.75rem;
+  }
+}
+
+/* Çubuklar */
+.post-prose [data-block="bars"] ul {
+  gap: 1.25rem;
+}
+
+.post-prose [data-block="bars"] [data-part="bar"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.75rem;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.post-prose [data-block="bars"] [data-part="track"] > span {
+  display: block;
+  height: 0.875rem;
+  min-width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--primary);
+}
+
+.post-prose [data-block="bars"] [data-part="bar"][data-muted] [data-part="track"] > span {
+  background: var(--viz-muted);
+}
+
+.post-prose [data-block="bars"] [data-part="bar"][data-muted] [data-part="value"] {
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.post-prose [data-block="bars"] [data-part="legend"] {
+  display: flex;
+  gap: 1.25rem;
+  margin: -0.75rem 0 1.25rem;
+  font-size: 0.875rem;
+  color: var(--text-body);
+}
+
+.post-prose [data-block="bars"] [data-part="legend"] > span::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.45rem;
+  border-radius: 3px;
+  background: var(--primary);
+  vertical-align: -0.06em;
+}
+
+.post-prose [data-block="bars"] [data-part="legend"] > [data-muted]::before {
+  background: var(--viz-muted);
+}
+
+/* Puan ekseni: önceki puan halka, yeni puan dolu nokta. */
+.post-prose [data-block="range"] ul {
+  gap: 1.6rem;
+}
+
+.post-prose [data-block="range"] li {
+  --tone: var(--primary);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.25rem;
+  align-items: baseline;
+}
+
+.post-prose [data-block="range"] li[data-trend="down"] {
+  --tone: var(--danger);
+}
+
+.post-prose [data-block="range"] li [data-part="value"] {
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.post-prose [data-block="range"] [data-part="from"] {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.post-prose [data-block="range"] [data-part="track"] {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 1rem;
+  margin: 0.65rem 0.5rem 0.55rem;
+}
+
+.post-prose [data-block="range"] [data-part="track"]::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1px) -0.5rem;
+  background: var(--line-strong);
+}
+
+.post-prose [data-block="range"] [data-part="track"] > span {
+  position: absolute;
+}
+
+.post-prose [data-block="range"] [data-part="span"] {
+  top: calc(50% - 3px);
+  left: var(--a);
+  width: calc(var(--b) - var(--a));
+  height: 6px;
+  background: var(--tone);
+}
+
+.post-prose [data-block="range"] :is([data-part="start"], [data-part="end"]) {
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  translate: -50% -50%;
+}
+
+.post-prose [data-block="range"] [data-part="start"] {
+  left: var(--from);
+  border: 3px solid var(--tone);
+  background: var(--page-bg);
+}
+
+.post-prose [data-block="range"] [data-part="end"] {
+  left: var(--to);
+  background: var(--tone);
+}
+
+.post-prose [data-block="range"] li [data-part="detail"] {
+  grid-column: 1 / -1;
+  max-width: 34rem;
+}
+
+.post-prose [data-block="range"] [data-part="axis"] {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.35rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* Saat akışı: seans açıkken çizgi kalın ve renkli. */
+.post-prose [data-block="timeline"] li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem 1rem minmax(0, 1fr);
+  column-gap: 0.85rem;
+  padding-bottom: 1.15rem;
+}
+
+.post-prose [data-block="timeline"] li:last-child {
+  padding-bottom: 0;
+}
+
+.post-prose [data-block="timeline"] [data-part="time"] {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--text-strong);
+}
+
+.post-prose [data-block="timeline"] [data-part="dot"] {
+  z-index: 1;
+  justify-self: center;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: 0.45rem;
+  border-radius: 999px;
+  background: var(--viz-muted);
+}
+
+.post-prose [data-block="timeline"] li:is([data-live], [data-mark]) [data-part="dot"] {
+  background: var(--primary);
+}
+
+.post-prose [data-block="timeline"] li[data-mark] [data-part="dot"] {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.25rem;
+}
+
+.post-prose [data-block="timeline"] li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  bottom: -0.75rem;
+  left: calc(3.25rem + 0.85rem + 0.5rem);
+  width: 2px;
+  translate: -50% 0;
+  background: var(--line-strong);
+}
+
+.post-prose [data-block="timeline"] li[data-live]::before {
+  width: 6px;
+  background: var(--primary);
+}
+
+.post-prose [data-block="timeline"] [data-part="body"] > span {
+  display: block;
+}
+
+/* Sırasız maddeler: zemin ve çerçeve yok, solda çizim ya da harf. */
+.post-prose > [data-block="features"] {
+  display: grid;
+  gap: 1.5rem 2.25rem;
+  margin-block: 2em;
+  list-style: none;
+  overflow-wrap: break-word;
+}
+
+.post-prose > [data-block="features"] > li {
+  display: flex;
+  gap: 1rem;
+}
+
+.post-prose [data-block="features"] [data-part="title"] {
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-strong);
+}
+
+.post-prose [data-block="features"] [data-part="text"] {
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.post-prose [data-block="features"] [data-part="glyph"] {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+
+.post-prose [data-block="features"] [data-part="glyph"] * {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.post-prose [data-block="features"] [data-part="glyph"] .on {
+  fill: color-mix(in oklab, var(--primary) 28%, transparent);
+  stroke: var(--primary);
+}
+
+.post-prose [data-block="features"] [data-part="glyph"] .line {
+  stroke: var(--primary);
+}
+
+.post-prose [data-block="features"] [data-part="letter"] {
+  flex: none;
+  width: 2.75rem;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--primary-ink);
+}
+
+@media (min-width: 640px) {
+  .post-prose > [data-block="features"]:not([data-wide]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Araçlı liste: solda iş, sağda araçlar ve açıklaması. */
+.post-prose > [data-block="features"][data-wide] {
+  gap: 0;
+}
+
+.post-prose > [data-block="features"][data-wide] > li {
+  display: block;
+  padding-block: 0.95rem;
+  border-top: 1px solid var(--line);
+}
+
+.post-prose > [data-block="features"][data-wide] > li:first-child {
+  border-top: 0;
+}
+
+.post-prose [data-block="features"] [data-part="tools"] {
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--primary-ink);
+}
+
+@media (min-width: 640px) {
+  .post-prose [data-block="features"][data-wide] > li > div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+  .post-prose [data-block="features"][data-wide] [data-part="text"] {
+    grid-column: 2;
+  }
+}
+
+/* Karşılaştırma: iki sütun, aralarında çizgi. Kod değeri mono değil,
+   gövde yazısı; uzun cümle küçük puntoda. */
 .post-prose [data-block="compare"] [data-part="pair"] {
   display: grid;
-  gap: 0.6rem;
-  align-items: center;
+  gap: 1.15rem;
+}
+
+.post-prose [data-block="compare"] [data-part="after"] {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.post-prose [data-block="compare"] [data-part="side"] {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.post-prose [data-block="compare"] [data-part="value"] {
+  margin-top: 0.3rem;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.post-prose [data-block="compare"][data-long] [data-part="value"] {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+.post-prose [data-block="compare"] [data-part="before"] [data-part="value"] {
+  color: var(--text-muted);
 }
 
 @media (min-width: 640px) {
   .post-prose [data-block="compare"] [data-part="pair"] {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 0.9rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  .post-prose [data-block="compare"] [data-part="after"] {
+    padding: 0 0 0 1.75rem;
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
   }
 }
 
-.post-prose [data-block="compare"] :is([data-part="before"], [data-part="after"]) {
-  height: 100%;
-  padding: 0.85rem 1rem 0.95rem;
-  border-radius: 0.5rem;
-}
-
-.post-prose [data-block="compare"] [data-part="before"] {
-  background: var(--surface-sunken);
-}
-
-.post-prose [data-block="compare"] [data-part="after"] {
-  background: var(--primary-wash);
-}
-
-.post-prose [data-block="compare"] [data-part="side"] {
-  font-size: 0.875rem;
-  line-height: 1.35;
-  color: var(--text-body);
-}
-
-.post-prose [data-block="compare"] [data-part="value"] {
-  margin-top: 0.35rem;
-  font-size: 1.375rem;
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text-strong);
-}
-
-.post-prose [data-block="compare"] [data-part="after"] :is([data-part="side"], [data-part="value"]) {
-  color: var(--primary-ink);
-}
-
-.post-prose [data-block="compare"] [data-part="arrow"] {
-  justify-self: center;
-  width: 1rem;
-  height: 1rem;
-  color: var(--text-muted);
-  rotate: 90deg;
+/* Yazıya özel çizimler */
+.viz-duo {
+  display: grid;
+  gap: 1.75rem;
 }
 
 @media (min-width: 640px) {
-  .post-prose [data-block="compare"] [data-part="arrow"] {
-    rotate: none;
+  .viz-duo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.post-prose [data-block="compare"] [data-part="note"] {
-  margin-top: 1rem;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--prose-ink);
+.post-prose .viz-duo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.post-prose .viz-duo [data-part="value"] {
+  margin-top: 0.9rem;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.post-prose .viz-duo [data-part="detail"] {
+  margin-top: 0.2rem;
+}
+
+.post-viz .ground {
+  fill: color-mix(in oklab, var(--text-muted) 26%, var(--page-bg));
+}
+
+.post-viz .zone {
+  fill: color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+.post-viz .path {
+  fill: none;
+  stroke: var(--viz-muted);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.post-viz .path.on {
+  stroke: var(--primary);
+}
+
+.post-viz .path.solid {
+  stroke-dasharray: none;
+}
+
+.post-viz :is(.runner, .ghost) {
+  fill: none;
+  stroke: var(--text-strong);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.post-viz .runner circle {
+  fill: var(--text-strong);
+}
+
+.post-viz .ghost {
+  stroke: var(--viz-muted);
+}
+
+.post-viz :is(.open, .veiled) rect {
+  fill: color-mix(in oklab, var(--primary) 26%, var(--page-bg));
+}
+
+.post-viz .veiled rect {
+  fill: color-mix(in oklab, var(--text-muted) 16%, var(--page-bg));
+}
+
+.post-viz :is(.open, .veiled) path {
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.post-viz .veiled path {
+  stroke: color-mix(in oklab, var(--text-muted) 40%, var(--page-bg));
+}
+
+.post-prose .post-viz .viz-floors {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .post-prose .post-viz .viz-floors {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.viz-floor-box {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 1;
+  margin-bottom: 0.75rem;
+}
+
+.viz-floor-box .on {
+  fill: var(--primary);
+}
+
+.post-prose .post-viz .viz-guess {
+  gap: 1.15rem;
+}
+
+.viz-guess > li {
+  display: grid;
+  gap: 0.6rem 1.75rem;
+  font-size: 1rem;
+}
+
+.viz-guess [data-part="detail"] {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.viz-guess [data-part="bubble"] {
+  display: inline-block;
+  padding: 0.4rem 0.95rem 0.45rem;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
+  background: var(--primary);
+  font-weight: 600;
+  color: var(--on-primary);
+}
+
+@media (min-width: 640px) {
+  .viz-guess > li {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    align-items: end;
+  }
 }
 
 /* Not kutusu: türüne göre ton; metin gövdeyle aynı renkte, bir kademe küçük. */
